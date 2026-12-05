@@ -30,6 +30,7 @@ export interface AiEndeksiRaporu {
     maliyet: string;
   };
   motorKirilimi: string;
+  olculenMotorlar: readonly string[];
   markalar: EndeksMarkaSatiri[];
   disMecralar: EndeksDisMecraSatiri[];
   yasalUyarilar: [string, string, string];
@@ -57,6 +58,7 @@ export const AI_ENDEKSI_2026_RAPORLARI: readonly AiEndeksiRaporu[] = [
     },
     motorKirilimi:
       'ChatGPT 36/36, Perplexity 36/36, Claude 35/36 (1 timeout), Gemini 22/36 (web aramasız / 14 kota 429). Web aramalı yanıt oranı: 107/108 (%99,1).',
+    olculenMotorlar: ['ChatGPT', 'Claude', 'Perplexity', 'Gemini'],
     markalar: [
       { marka: 'DentGroup', anilma: '27 / 129 (%20,9)', ilkUc: '23 (%17,8)', hayalet: '8 / 8 (%100)' },
       { marka: 'WestDent Clinic', anilma: '25 / 129 (%19,4)', ilkUc: '18 (%14,0)', hayalet: '16 / 16 (%100)' },
@@ -126,6 +128,7 @@ export const AI_ENDEKSI_2026_RAPORLARI: readonly AiEndeksiRaporu[] = [
     },
     motorKirilimi:
       'Claude 36/36, Perplexity 36/36, ChatGPT 12/36 (PET-01..04 sonrası 429 kota), Gemini 0/36 (günlük kota 429). Geçerli yanıtların tamamı web aramalıdır.',
+    olculenMotorlar: ['ChatGPT', 'Claude', 'Perplexity'],
     markalar: [
       { marka: 'Purina / Pro Plan', anilma: '42 / 84 (%50,0)', ilkUc: '28 (%33,3)', hayalet: '—' },
       { marka: 'Royal Canin', anilma: '41 / 84 (%48,8)', ilkUc: '32 (%38,1)', hayalet: '—' },
@@ -195,6 +198,7 @@ export const AI_ENDEKSI_2026_RAPORLARI: readonly AiEndeksiRaporu[] = [
     },
     motorKirilimi:
       'Claude 36/36 (463 atıf), Perplexity 36/36 (397 atıf), Gemini 1/36 (B2B-01 sonrası 429), ChatGPT 0/36 (429 kota). Web aramalı yanıt: 72 (Yerli SaaS 256 atıf, Ajans TR 292 atıf, B2B EN 312 atıf).',
+    olculenMotorlar: ['Claude', 'Perplexity', 'Gemini'],
     markalar: [
       { marka: 'Logo Yazılım / İşbaşı', anilma: '24 / 73 (%32,9)', ilkUc: '23 (%31,5)', hayalet: '22 / 23 (%95,7)' },
       { marka: 'Netsis (ERP)', anilma: '23 / 73 (%31,5)', ilkUc: '18 (%24,7)', hayalet: '22 / 23 (%95,7)' },

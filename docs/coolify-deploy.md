@@ -53,6 +53,12 @@ location = /home { return 301 /; }
 location ~ ^/(roi-nedir|landing-page-nedir|cpm-nedir|ctr-nedir|kpi-nedir|smm-nedir|smo-nedir|cpi-nedir|ppc-nedir|pps-nedir|ads-nedir|afk-nedir|rtb-nedir|tos-nedir|c2c-nedir|nft-nedir|word-of-mouth|html-nedir|css-nedir|cms-nedir|ftp-nedir|mms-nedir|uhd-nedir|ugc-nedir|serp-nedir|nike-logo|ferrari-logo|mercedes-benz-logo|david-ogilvy|leo-burnett|william-bernbach|eli-aciman|jeffi-medina|koc-holdingin-logosunu|lacoste-nasil-kuruldu|markalardan-ilham|reklam-ajanslarının-kisa-tarihi|reklam-planinin-ilk-karari|iyi-ki-ben-bir-yaratici|illustrasyon-sanatinin|reklam-ajanslariyla-calismanin|reklamciligin-dahi-ismi|reklaminiz-sattirmiyorsa|pazarlama-ve-reklamda|calismaktan-zevk-duyanlara|bir-ulke-sahip-oldugu|izmir-seo-kelimesini-telaffuz-eden-ilk-dijital-reklam-ajansi|izmir-en-koklu-dijital-reklam-ajansi|web-sitesi-cozumleri|digital-medya-ve-arama-motoru|merhaba-dupia-kasifleri|eski-reklamlar|metadan-facebook-ve-whatsapp|ios-icin-whatsappa|twitter-engellenen-hesaplari|whatsapp-sesli-mesajlarin|wired-uk-istanbulun|madonna-dan-nft|meta-hesaplar-merkezi|twitter-hissedarlarindan)$ {
     return 410;
 }
+
+# Markdown AI/kanıt dosyalarını text/markdown olarak sun
+location ~* \.md$ {
+    default_type "text/markdown; charset=utf-8";
+    add_header X-Content-Type-Options "nosniff" always;
+}
 ```
 
 > Not: Coolify'da nginx custom config'i editlenemeyse alternatif: `public/_redirects` dosyası (Netlify/Cloudflare Pages syntax).

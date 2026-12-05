@@ -497,7 +497,13 @@ export function datasetSchema(opts: {
   datePublished: string;
   keywords: string[];
   variableMeasured?: string[];
+  measuredEngines?: readonly string[];
 }) {
+  const motorListesi =
+    opts.measuredEngines && opts.measuredEngines.length > 0
+      ? opts.measuredEngines.join(', ')
+      : 'ChatGPT, Claude, Perplexity, Gemini';
+
   return {
     '@type': 'Dataset',
     '@id': `${opts.url}#dataset`,
@@ -508,8 +514,7 @@ export function datasetSchema(opts: {
     datePublished: opts.datePublished,
     creator: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
-    measurementTechnique:
-      'Resmi yapay zekâ sağlayıcı API uç noktaları üzerinden tekrarlı istatistiksel ölçüm (ChatGPT, Claude, Perplexity, Gemini)',
+    measurementTechnique: `Resmi yapay zekâ sağlayıcı API uç noktaları üzerinden tekrarlı istatistiksel ölçüm (${motorListesi})`,
     variableMeasured: opts.variableMeasured ?? [
       'Marka Anılma Oranı',
       'İlk 3 Sıra Oranı',

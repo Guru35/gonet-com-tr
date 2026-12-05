@@ -270,6 +270,11 @@ const TR_KOKLER: readonly NavKok[] = [
         baslik: 'Yayınlar & Rehber',
         ogeler: [
           {
+            href: '/arastirma',
+            label: 'Araştırmalar',
+            aciklama: 'Türkiye Yapay Zekâ Görünürlük Endeksi 2026 raporları',
+          },
+          {
             href: '/blog',
             label: 'Blog',
             aciklama: 'Strateji, SEO ve AI yazıları',
@@ -598,6 +603,7 @@ export const NAVIGASYON_PAKETLERI: Record<Dil, DilNavigasyonPaketi> = {
       '/ekibimiz',
       '/ik',
       '/kurumsal-kimlik',
+      '/arastirma',
       '/blog',
       '/sss',
       '/iletisim',

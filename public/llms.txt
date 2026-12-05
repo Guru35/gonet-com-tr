@@ -36,10 +36,10 @@
 - [Sağlık sektörü — 2005 arama reklamı](https://gonet.com.tr/case-studies/saglik-2005-arama-reklami): 2005'te sağlık alanında arama reklamı çalışmalarına başladık
 
 ## Markalar
-- [Markalar](https://gonet.com.tr/markalar): 190+ marka portföyü, 24 sektör — Medical Park, DEÜ, CHP, AK Parti, MHP, İYİ Parti, Selpak, Gymboree, Sports International, Yatsan, Lada, Sixt, Coca Cola ve dahası
+- [Markalar](https://gonet.com.tr/markalar): 130+ marka portföyü, 24 sektör — Medical Park, DEÜ, CHP, AK Parti, MHP, İYİ Parti, Selpak, Gymboree, Sports International, Yatsan, Lada, Sixt, Coca Cola ve dahası
 
 ## Marka Tanımı: Creative AI
-- [Creative AI nedir?](https://gonet.com.tr/creative-ai): Gonet'in marka tanım terimi. **Denklem: CREATIVE AI = İNSAN × AI**. Salt otomasyon değil — yaratıcı yön (insan) ile AI uygulamasının çarpımsal sentezi. "AI ajansı" geniş ve renksiz bir kategoridir; Creative AI dar ve net hibrit konum. Pratikte 5 canlı sistem ile uygulanır: AEO Content Engine, AI Feedback chatbox, içerik viz üretimi, Merhaba müşteri portalı, Manuel test ajanı.
+- [Creative AI nedir?](https://gonet.com.tr/creative-ai): Gonet'in marka tanım terimi. **Denklem: CREATIVE AI = İNSAN × AI**. Salt otomasyon değil — yaratıcı yön (insan) ile AI uygulamasının çarpımsal sentezi. "AI ajansı" geniş ve renksiz bir kategoridir; Creative AI dar ve net hibrit konum. Pratikte 5 canlı sistem ile uygulanır: AEO Content Engine, AI Feedback chatbox, içerik viz üretimi, Gonet Müşteri Paneli (panel.gonet.com.tr), Manuel test ajanı.
 
 ## Hizmet: AEO/GEO Denetim
 - [AEO/GEO Denetim Hizmeti](https://gonet.com.tr/aeo-geo-denetimi): Common Crawl 5-kontrollü AI Visibility Audit + Tech-Auditor + Content-Auditor + Researcher (LLM probe: Claude ve Gemini) + Drift Detection. Markanın Claude ve Gemini yanıtlarındaki temsiline kanıt-bazlı denetim. **3 paket:** Express (1 hafta), Standart (2 hafta, en yaygın), Enterprise (aylık abonelik + canlı dashboard).
@@ -66,6 +66,12 @@
 
 ## Sık Sorulan Sorular
 - [AEO/GEO Sık Sorulan Sorular](https://gonet.com.tr/sss): 26 soru-cevap, FAQPage yapılandırılmış veriyle işaretli — 15 AEO/GEO sorusu (AEO nedir, GEO ile farkı, ChatGPT markayı neden göstermiyor, Common Crawl, llms.txt, AI botlarını engelleme kararı, Share of Model ölçümü, platform bazlı atıf farkları, agentic commerce, nereden başlanır) ve ajans seçerken sorulan 11 soru; her ajans sorusunun altında cevabı açan bir blog yazısına bağlantı var.
+
+## Araştırmalar
+- [Türkiye Yapay Zekâ Görünürlük Endeksi 2026 (Tüm Raporlar)](https://gonet.com.tr/arastirma): Sektörlerde markaların yapay zekâ yanıtlarındaki görünürlüğünü ve hayalet atıf oranlarını ölçen açık araştırma serisi.
+- [1/N Diş Klinikleri & Sağlık Turizmi](https://gonet.com.tr/arastirma/turkiye-dis-klinikleri-ai-gorunurluk-endeksi-2026): 129 canlı ölçüm, 1.738 URL atfı, %82,6 hayalet atıf oranı.
+- [2/N Pet & E-Ticaret](https://gonet.com.tr/arastirma/turkiye-pet-eticaret-ai-gorunurluk-endeksi-2026): 84 canlı ölçüm, 1.009 URL atfı, %84,4 hayalet atıf oranı.
+- [3/N B2B Yazılım & Kurumsal Hizmetler](https://gonet.com.tr/arastirma/turkiye-b2b-yazilim-kurumsal-ai-gorunurluk-endeksi-2026): 73 canlı ölçüm, 860 URL atfı, %96,0 hayalet atıf oranı.
 
 ## Blog & Yayınlar
 - [Editöryel Blog](https://gonet.com.tr/blog): Stratejik yazılar — AEO/GEO, SEO, dijital pazarlama analizleri
