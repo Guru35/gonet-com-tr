@@ -1,0 +1,62 @@
+---
+interface Props {
+  sayfaUrl: string;
+  slug: string;
+}
+
+const { sayfaUrl, slug } = Astro.props;
+
+const prompt = `${sayfaUrl} adresindeki Gonet rehberini 5 maddede özetle ve ana çıkarımları listele.`;
+const encodedPrompt = encodeURIComponent(prompt);
+const headingId = `ai-ozet-${slug}`;
+
+const butonlar = [
+  {
+    ad: 'ChatGPT',
+    href: `https://chatgpt.com/?q=${encodedPrompt}`,
+    ariaLabel: 'Bu rehberi ChatGPT ile özetlet (yeni sekmede açılır)',
+  },
+  {
+    ad: 'Perplexity',
+    href: `https://www.perplexity.ai/search?q=${encodedPrompt}`,
+    ariaLabel: 'Bu rehberi Perplexity ile özetlet (yeni sekmede açılır)',
+  },
+  {
+    ad: 'Claude',
+    href: `https://claude.ai/new?q=${encodedPrompt}`,
+    ariaLabel: 'Bu rehberi Claude ile özetlet (yeni sekmede açılır)',
+  },
+] as const;
+---
+
+<section
+  aria-labelledby={headingId}
+  data-ai-ozet-butonlari="true"
+  class="mt-16 lg:mt-20 pt-10 border-t border-black"
+>
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <h2
+      id={headingId}
+      class="text-xs font-bold uppercase tracking-[0.26em] text-black"
+    >
+      Bu rehberi yapay zekâya özetlet
+    </h2>
+    <span class="text-[11px] font-medium uppercase tracking-[0.2em] opacity-70">
+      Tek Tıkla 5 Maddelik Özet
+    </span>
+  </div>
+
+  <div class="flex flex-wrap gap-3">
+    {butonlar.map((b) => (
+      <a
+        href={b.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={b.ariaLabel}
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-black bg-white text-black text-xs font-bold uppercase tracking-[0.18em] hover:bg-black hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff0000]"
+      >
+        {b.ad} <span aria-hidden="true" class="ml-1.5">↗</span>
+      </a>
+    ))}
+  </div>
+</section>

@@ -141,6 +141,8 @@ export const organizationSchema = {
     'https://www.facebook.com/GonetCompany/',
     'https://www.slideshare.net/gonetpigme',
     'https://www.edvido.com/tr/ajans/gonet',
+    'https://clutch.co/profile/gonet-0',
+    'https://github.com/Guru35',
   ],
   department: [
     {
