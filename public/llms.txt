@@ -84,3 +84,10 @@
 - **Üyelikler:** İzmir Reklamcılar Derneği (İRD), Interactive Advertising Bureau (IAB)
 - **Onaylar:** Google ajans programı (2005–2017)
 - **Dijital varlıklar:** [LinkedIn](https://www.linkedin.com/company/gonet-interactive-advertising-agency), [Behance](https://www.behance.net/GonetCompany), [Instagram](https://www.instagram.com/gonetinteractive/), [Clutch](https://clutch.co/profile/gonet-0), [GitHub](https://github.com/Guru35)
+
+## Doğrulanmış Kimlik ve Kanıt Dosyaları (/facts & /ai/*.md)
+- [Doğrulanmış Kurumsal Bilgiler (/facts)](https://gonet.com.tr/facts): Kuruluş (2000, İzmir), hukuki ünvan, ad ayrıştırma, güncel paket fiyatları ve KVKK/API ilkeleri.
+- [Kurumsal Kimlik ve Şeffaf Hibrit Yapı](https://gonet.com.tr/ai/gonet-company.md): 1 insan kurucu + 27 uzman AI ajanı modeli ve yasal şeffaflık beyanı.
+- [Gonet Görünürlük Ürünü ve Paketler](https://gonet.com.tr/ai/gonet-product.md): Başlangıç 4.500 TL/ay, Standart 9.500 TL/ay, Kurumsal 18.000 TL/ay (+ KDV), M4/M5 ölçüm ve KVKK kuralları.
+- [Hizmet Alanları](https://gonet.com.tr/ai/gonet-services.md): AEO/GEO, Teknik SEO, Creative AI ve Ticari AI Medya Lisanslama.
+- [Doğrulanmış Ölçümler ve Kanıtlar](https://gonet.com.tr/ai/gonet-proof.md): Birinci taraf canlı denetim sonuçları ile üçüncü taraf kanıtların ayrıştırılmış özeti.
