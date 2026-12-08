@@ -1,131 +1,45 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  ARACLAR_SICILI,
+  GONET_LABS_ORG_ID,
+  SEFFAF_AI_ARAC_SERIDI,
+} from '../../data/araclar-sicili';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
-const title = 'Gonet Araçlar & Gonet One — SEO, AEO, CRMgo, MetriGO ve RızaGo | Gonet';
+const title = 'Gonet Araçlar & Gonet One — Ücretsiz Yeşil AI Araçları, CRMgo, MetriGO ve RızaGo | Gonet';
 const description =
-  'Gonet ücretsiz teknik SEO/AEO analiz aracı ve Gonet One modüler ürün ailesi (CRMgo, MetriGO, RızaGo, Görünürlük) tek vitrin merkezinde.';
+  'Gonet Labs ücretsiz yapay zekâ ve teknik SEO/AEO araçları ile Gonet One modüler ürün ailesi (CRMgo, MetriGO, RızaGo, Görünürlük) tek vitrin merkezinde.';
 const url = `${SITE_URL}/araclar`;
 
-const pageSchema = webpageSchema({
-  title,
-  description,
-  url,
-  type: 'CollectionPage',
-  breadcrumb: [
-    { name: 'Ana sayfa', url: `${SITE_URL}/` },
-    { name: 'Araçlar', url },
-  ],
+const aracSayfaDizini = path.resolve(process.cwd(), 'src/pages/araclar');
+
+function aracSayfasiMevcutMu(slug: string): boolean {
+  return (
+    fs.existsSync(path.join(aracSayfaDizini, `${slug}.astro`)) ||
+    fs.existsSync(path.join(aracSayfaDizini, slug, 'index.astro'))
+  );
+}
+
+const dinamikUcretsizAraclar = ARACLAR_SICILI.map((arac) => {
+  const yayinda = aracSayfasiMevcutMu(arac.slug);
+  return {
+    ...arac,
+    yayinda,
+    hedefHref: yayinda ? `/araclar/${arac.slug}` : `/teklif-al?kaynak=arac_${arac.slug}`,
+    aksiyonMetni: yayinda ? arac.vitrinCtaMetni : 'Kurumsal Teklif ve Erken Bildirim →',
+    semaUrl: yayinda ? `${SITE_URL}/araclar/${arac.slug}` : `${url}#arac-${arac.slug}`,
+  };
 });
 
-const catalogSchema = {
-  '@type': 'ItemList',
-  '@id': `${url}#araclar-listesi`,
-  name: 'Gonet Araçları ve Gonet One Modülleri',
-  numberOfItems: 4,
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      item: {
-        '@type': 'SoftwareApplication',
-        name: 'Ücretsiz SEO & AEO Analizi',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-        url: `${SITE_URL}/araclar/seo-analiz`,
-        description:
-          '25 noktada yapay zekâ bot erişimi, Schema.org yapısal veri, teknik SEO ve alıntılanabilirlik denetimi.',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
-        provider: { '@id': ORG_ID },
-      },
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      item: {
-        '@type': 'SoftwareApplication',
-        name: 'CRMgo — Talep ve Kanal Doğrulama',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-        url: `${SITE_URL}/araclar/crmgo`,
-        description:
-          'Gerçek müşteri taleplerini botlardan ve testlerden ayıran, sunucu kanıtlı B2B talep ve kanal doğrulama modülü.',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
-        provider: { '@id': ORG_ID },
-      },
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      item: {
-        '@type': 'SoftwareApplication',
-        name: 'MetriGO — Kanıta Dayalı Reklam Performans Denetçisi',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-        url: `${SITE_URL}/araclar/crmgo#metrikgo`,
-        description:
-          'GA4 ve sunucu verisini birleştirerek gerçek dönüşüm maliyetini (CPA) ölçen reklam denetim modülü.',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
-        provider: { '@id': ORG_ID },
-      },
-    },
-    {
-      '@type': 'ListItem',
-      position: 4,
-      item: {
-        '@type': 'SoftwareApplication',
-        name: 'RızaGo — KVKK Çerez Uyumu ve Kaçak Piksel Denetçisi',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-        url: `${SITE_URL}/araclar/crmgo#rizago`,
-        description:
-          'Reddet seçeneği sonrası yazılan kaçak takip çerezlerini tespit eden ve avukat onay mührü sunan KVKK modülü.',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
-        provider: { '@id': ORG_ID },
-      },
-    },
-  ],
-};
-
-const faqs = faqSchema([
-  {
-    question: 'Gonet Araçlar ve Gonet One hangi modüllerden oluşur?',
-    answer:
-      'Gonet One; talep ve kanal doğrulama için CRMgo, reklam performans denetimi için MetriGO, KVKK ve çerez uyumu için RızaGo ve yapay zekâ görünürlük takibi için Görünürlük modüllerini tek müşteri panelinde birleştirir.',
-  },
-  {
-    question: 'Araçları kullanmak için ödeme yapmadan başlayabilir miyim?',
-    answer:
-      'Evet. Ücretsiz SEO & AEO Analizi kayıt gerektirmeden çalışır. Gonet One (CRMgo, MetriGO, RızaGo, Görünürlük) için ise 0 TL/ay Free kancasıyla panel.gonet.com.tr üzerinden ön tarama ve teşhis başlatabilirsiniz.',
-  },
-  {
-    question: 'Giriş ve oturum güvenliği nasıl sağlanıyor?',
-    answer:
-      'Tüm ürün oturumları izole panel.gonet.com.tr kapısı üzerinden __Host-panel_oturum güvenlik politikasıyla yönetilir; alt alan adları arasında güvensiz wildcard çerez paylaşılmaz.',
-  },
-]);
-
-const schemas = [pageSchema, catalogSchema, faqs];
-
-const aracKartlari = [
+const gonetOneModulleri = [
   {
     no: '01',
-    etiket: 'Ücretsiz Teknik Denetim',
-    baslik: 'Ücretsiz SEO & AEO Analizi',
-    ozet: 'Web sitenizin ChatGPT, Perplexity, Claude ve Google AI motorlarına ne kadar hazır olduğunu 25 kontrol noktasında ölçün.',
-    ozellikler: [
-      '21+ yapay zekâ botu ve robots.txt erişim kontrolü',
-      'Schema.org JSON-LD, canonical ve llms.txt doğrulaması',
-      'Kayıt gerektirmeyen anlık ön tarama',
-    ],
-    href: '/araclar/seo-analiz',
-    cta: 'SEO & AEO Analizini Aç →',
-  },
-  {
-    no: '02',
     etiket: 'Gonet One · Talep & Ölçüm',
     baslik: 'CRMgo & MetriGO',
-    ozet: 'Gerçek müşteri taleplerini sahte/test trafikten ayırın; reklam raporlarındaki şişirilmiş dönüşümleri sunucu kanıtıyla doğrulayın.',
+    ozet: 'Gerçek müşteri taleplerini sahte ve test trafikten ayırın; reklam raporlarındaki şişirilmiş dönüşümleri sunucu kanıtıyla doğrulayın.',
     ozellikler: [
       'Ölçüm güvenilirlik skoru ve kırık dönüşüm sinyali teşhisi',
       'GA4 + sunucu kanıtlı gerçek CPA ve kanal atfı',
@@ -135,7 +49,7 @@ const aracKartlari = [
     cta: 'CRMgo & MetriGO İncele →',
   },
   {
-    no: '03',
+    no: '02',
     etiket: 'Gonet One · KVKK & Gizlilik',
     baslik: 'RızaGo (KVKK & Çerez)',
     ozet: 'Ziyaretçi "Reddet" dedikten sonra bile arka planda çalışan kaçak pikselleri yakalayın ve şirket avukatınızla SHA-256 uyum mührü oluşturun.',
@@ -148,7 +62,7 @@ const aracKartlari = [
     cta: 'RızaGo Detaylarını Gör →',
   },
   {
-    no: '04',
+    no: '03',
     etiket: 'Gonet One · AI Görünürlük',
     baslik: 'Görünürlük (AEO / GEO)',
     ozet: 'Markanızın ChatGPT, Claude, Gemini ve Perplexity yanıtlarındaki anılma payını, atıf hatalarını ve rakip konumunu haftalık izleyin.',
@@ -161,6 +75,106 @@ const aracKartlari = [
     cta: 'AEO / GEO Denetimini İncele →',
   },
 ];
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'CollectionPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url },
+  ],
+});
+
+const gonetLabsCreator = {
+  '@type': 'Organization',
+  '@id': GONET_LABS_ORG_ID,
+  name: 'Gonet Labs',
+  url: `${SITE_URL}/labs`,
+  parentOrganization: { '@id': ORG_ID },
+};
+
+const catalogOgeleri = [
+  ...dinamikUcretsizAraclar.map((arac) => ({
+    '@type': 'SoftwareApplication',
+    name: arac.baslik,
+    applicationCategory: arac.applicationCategory,
+    operatingSystem: 'Web',
+    url: arac.semaUrl,
+    description: arac.kisaOzet,
+    disambiguatingDescription: `${arac.seffafAiBeyani}. ${arac.kvkkRozeti}`,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+    creator: gonetLabsCreator,
+    provider: { '@id': ORG_ID },
+  })),
+  {
+    '@type': 'SoftwareApplication',
+    name: 'CRMgo — Talep ve Kanal Doğrulama',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: `${SITE_URL}/araclar/crmgo`,
+    description:
+      'Gerçek müşteri taleplerini botlardan ve testlerden ayıran, sunucu kanıtlı B2B talep ve kanal doğrulama modülü.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+    provider: { '@id': ORG_ID },
+  },
+  {
+    '@type': 'SoftwareApplication',
+    name: 'MetriGO — Kanıta Dayalı Reklam Performans Denetçisi',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: `${SITE_URL}/araclar/crmgo#metrikgo`,
+    description:
+      'GA4 ve sunucu verisini birleştirerek gerçek dönüşüm maliyetini (CPA) ölçen reklam denetim modülü.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+    provider: { '@id': ORG_ID },
+  },
+  {
+    '@type': 'SoftwareApplication',
+    name: 'RızaGo — KVKK Çerez Uyumu ve Kaçak Piksel Denetçisi',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: `${SITE_URL}/araclar/crmgo#rizago`,
+    description:
+      'Reddet seçeneği sonrası yazılan kaçak takip çerezlerini tespit eden ve avukat onay mührü sunan KVKK modülü.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+    provider: { '@id': ORG_ID },
+  },
+];
+
+const catalogSchema = {
+  '@type': 'ItemList',
+  '@id': `${url}#araclar-listesi`,
+  name: 'Gonet Ücretsiz Yeşil AI Araçları ve Gonet One Modülleri',
+  numberOfItems: catalogOgeleri.length,
+  itemListElement: catalogOgeleri.map((oge, dizin) => ({
+    '@type': 'ListItem',
+    position: dizin + 1,
+    item: oge,
+  })),
+};
+
+const faqs = faqSchema([
+  {
+    question: 'Gonet Araçlar ve Gonet One hangi modüllerden oluşur?',
+    answer:
+      'Gonet Araçlar merkezinde Gonet Labs tarafından geliştirilen kayıt gerektirmeyen ücretsiz yapay zekâ ve teknik analiz araçları yer alır. Gonet One ise talep doğrulama için CRMgo, reklam performans denetimi için MetriGO, KVKK çerez uyumu için RızaGo ve yapay zekâ görünürlük takibi için Görünürlük modüllerini tek müşteri panelinde birleştirir.',
+  },
+  {
+    question: 'Ücretsiz yapay zekâ araçlarında yüklediğim dosyalar saklanır mı?',
+    answer:
+      'Hayır. Tarayıcı içi çalışan Yeşil AI araçlarında dosyalarınız cihazınızdan dışarı çıkmaz ve model eğitimi amacıyla kesinlikle saklanmaz. Gonet One için de 0 TL/ay Free kancasıyla panel.gonet.com.tr üzerinden ön tarama başlatabilirsiniz.',
+  },
+  {
+    question: 'Giriş ve oturum güvenliği nasıl sağlanıyor?',
+    answer:
+      'Tüm ürün oturumları izole panel.gonet.com.tr kapısı üzerinden __Host-panel_oturum güvenlik politikasıyla yönetilir; alt alan adları arasında güvensiz wildcard çerez paylaşılmaz.',
+  },
+]);
+
+const schemas = [pageSchema, catalogSchema, faqs];
 
 const catiPaketler = [
   {
@@ -196,43 +210,42 @@ const catiPaketler = [
     style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
   >
     <div class="max-w-5xl mx-auto px-6 py-20">
-      <nav class="text-sm text-slate-500 mb-10" aria-label="Breadcrumb">
+      <nav class="text-sm text-slate-600 mb-10" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap">
           <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
           <li aria-hidden="true">/</li>
-          <li class="text-slate-700" aria-current="page">Araçlar</li>
+          <li class="text-slate-800" aria-current="page">Araçlar</li>
         </ol>
       </nav>
-      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-8">
-        Gonet Araçlar · Gonet One Ürün Ekosistemi
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] text-slate-700 mb-8">
+        Gonet Araçlar · Gonet Labs &amp; Gonet One Ekosistemi
       </p>
       <h1 class="editorial-display text-[10vw] lg:text-[5.5vw] xl:text-[84px] leading-[0.95] mb-10">
         Tahmine değil,<br />
         <span style="color:#ff0000">kanıta dayalı araçlar.</span>
       </h1>
       <p class="text-xl text-slate-700 leading-relaxed max-w-3xl mb-10">
-        Ücretsiz teknik SEO &amp; AEO ön denetiminden başlayın; talep doğrulama
-        (<strong>CRMgo</strong>), reklam performans denetimi (<strong>MetriGO</strong>),
-        KVKK çerez güvenliği (<strong>RızaGo</strong>) ve yapay zekâ görünürlüğünü tek çatı
-        altında birleştiren <strong>Gonet One</strong> ile bütçenizi koruyun.
+        Sıfır-saklama güvenceli ücretsiz yapay zekâ ve teknik SEO &amp; AEO araçlarıyla hemen üretin;
+        talep doğrulama (<strong>CRMgo</strong>), reklam performans denetimi (<strong>MetriGO</strong>),
+        KVKK çerez güvenliği (<strong>RızaGo</strong>) ve yapay zekâ görünürlüğünü tek çatı altında
+        birleştiren <strong>Gonet One</strong> ile bütçenizi koruyun.
       </p>
       <div class="flex flex-wrap gap-4">
         <a
           href="/araclar/crmgo"
-          class="inline-flex items-center justify-center min-h-[44px] px-7 py-3 text-white font-medium transition"
-          style="background-color:#ff0000"
+          class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-black text-white font-medium hover:bg-slate-800 transition"
         >
           CRMgo &amp; Gonet One İncele →
         </a>
         <a
           href="/araclar/seo-analiz"
-          class="inline-flex items-center justify-center min-h-[44px] px-7 py-3 border border-black bg-white text-black font-medium hover:bg-black hover:text-white transition"
+          class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 border border-black bg-white text-black font-medium hover:bg-black hover:text-white transition"
         >
           Ücretsiz SEO &amp; AEO Testi
         </a>
         <a
           href="https://panel.gonet.com.tr/giris?urun=gonet-one&paket=free"
-          class="inline-flex items-center justify-center min-h-[44px] px-7 py-3 border border-slate-300 bg-slate-50 text-black font-medium hover:border-black transition"
+          class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 border border-slate-400 bg-slate-50 text-black font-medium hover:border-black transition"
         >
           Müşteri Paneli Girişi
         </a>
@@ -240,21 +253,102 @@ const catiPaketler = [
     </div>
   </section>
 
-  <section class="bg-slate-50 border-t border-slate-200">
+  <section class="bg-slate-50 border-t border-slate-200" aria-labelledby="ucretsiz-araclar-baslik">
     <div class="max-w-5xl mx-auto px-6 py-20">
-      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Araç Vitrini</p>
-      <h2 class="editorial-display text-4xl md:text-5xl mb-14 leading-[0.95]">
-        4 modül, tek çalışma alanı.
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <p class="text-[10px] font-medium uppercase tracking-[0.4em] text-slate-700">
+          {SEFFAF_AI_ARAC_SERIDI}
+        </p>
+        <span class="inline-flex items-center px-3 py-1 border border-slate-400 bg-white text-xs font-medium text-slate-800">
+          Kayıtsız İlk Çıktı · Sıfır Eğitim Saklaması
+        </span>
+      </div>
+      <h2 id="ucretsiz-araclar-baslik" class="editorial-display text-4xl md:text-5xl mb-6 leading-[0.95]">
+        Ücretsiz yapay zekâ ve denetim araçları.
       </h2>
+      <p class="text-slate-700 max-w-3xl mb-14 leading-relaxed">
+        Tarayıcı içi çalışan açık kaynak mimarili araçlarımızda dosyalarınız e-posta duvarına takılmadan
+        işlenir ve yapay zekâ eğitimi için saklanmaz.
+      </p>
+
       <div class="grid md:grid-cols-2 gap-8">
-        {aracKartlari.map((kart) => (
-          <article class="bg-white border border-slate-300 p-8 flex flex-col justify-between">
+        {dinamikUcretsizAraclar.map((arac) => (
+          <article
+            id={`arac-${arac.slug}`}
+            class="bg-white border border-slate-300 p-8 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <p class="editorial-display text-4xl" style="color:#ff0000">{arac.siraNo}</p>
+                {arac.yayinda ? (
+                  <span class="inline-flex items-center px-2.5 py-1 border border-green-800 bg-green-50 text-xs font-semibold text-green-950">
+                    Canlı · Ücretsiz
+                  </span>
+                ) : (
+                  <span class="inline-flex items-center px-2.5 py-1 border border-slate-500 bg-slate-100 text-xs font-semibold text-slate-800">
+                    Dalga 1 · Yayın Sırasında
+                  </span>
+                )}
+              </div>
+
+              <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-slate-700 mb-3">
+                {arac.kategoriEtiketi}
+              </p>
+
+              <h3 class="text-2xl font-medium text-black mb-3">
+                {arac.yayinda ? (
+                  <a href={arac.hedefHref} class="hover:underline">
+                    {arac.baslik}
+                  </a>
+                ) : (
+                  arac.baslik
+                )}
+              </h3>
+
+              <p class="text-slate-700 text-sm mb-4 leading-relaxed">{arac.kisaOzet}</p>
+
+              <p class="text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 px-3 py-2 mb-5">
+                {arac.kvkkRozeti}
+              </p>
+
+              <ul class="space-y-2 text-sm text-slate-800 mb-8">
+                {arac.ozellikler.map((madde) => (
+                  <li>• {madde}</li>
+                ))}
+              </ul>
+            </div>
+
+            <footer>
+              <a
+                href={arac.hedefHref}
+                class="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition"
+              >
+                {arac.aksiyonMetni}
+              </a>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border-t border-slate-200" aria-labelledby="gonet-one-moduller-baslik">
+    <div class="max-w-5xl mx-auto px-6 py-20">
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] text-slate-700 mb-6">
+        Gonet One Platformu
+      </p>
+      <h2 id="gonet-one-moduller-baslik" class="editorial-display text-4xl md:text-5xl mb-14 leading-[0.95]">
+        Talep, ölçüm ve KVKK tek çalışma alanında.
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        {gonetOneModulleri.map((kart) => (
+          <article class="bg-slate-50 border border-slate-300 p-8 flex flex-col justify-between">
             <div>
               <p class="editorial-display text-4xl mb-2" style="color:#ff0000">{kart.no}</p>
-              <p class="text-[10px] font-medium uppercase tracking-[0.3em] text-slate-500 mb-3">
+              <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-slate-700 mb-3">
                 {kart.etiket}
               </p>
-              <h3 class="text-2xl font-medium mb-3">
+              <h3 class="text-2xl font-medium text-black mb-3">
                 <a href={kart.href} class="hover:underline">
                   {kart.baslik}
                 </a>
@@ -269,7 +363,7 @@ const catiPaketler = [
             <footer>
               <a
                 href={kart.href}
-                class="inline-flex items-center justify-center min-h-[44px] px-5 py-2 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition"
+                class="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition"
               >
                 {kart.cta}
               </a>
@@ -280,9 +374,9 @@ const catiPaketler = [
     </div>
   </section>
 
-  <section class="bg-white border-t border-slate-200">
+  <section class="bg-slate-50 border-t border-slate-200">
     <div class="max-w-5xl mx-auto px-6 py-20">
-      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Gonet One Paketleri</p>
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] text-slate-700 mb-6">Gonet One Paketleri</p>
       <h2 class="editorial-display text-4xl md:text-5xl mb-6 leading-[0.95]">
         4 modül birlikte, tek fatura.
       </h2>
@@ -293,11 +387,11 @@ const catiPaketler = [
       </p>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {catiPaketler.map((p) => (
-          <article class="border border-slate-300 bg-slate-50 p-6 flex flex-col justify-between">
+          <article class="border border-slate-300 bg-white p-6 flex flex-col justify-between">
             <div>
-              <h3 class="text-xl font-medium mb-1">{p.ad}</h3>
+              <h3 class="text-xl font-medium text-black mb-1">{p.ad}</h3>
               <p class="editorial-display text-3xl mb-3" style="color:#ff0000">{p.fiyat}</p>
-              <p class="text-xs font-medium uppercase tracking-wider text-slate-600 mb-3">
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-700 mb-3">
                 {p.hedef}
               </p>
               <p class="text-sm text-slate-700 leading-relaxed mb-6">{p.ozet}</p>
@@ -305,7 +399,7 @@ const catiPaketler = [
             <footer>
               <a
                 href={`https://panel.gonet.com.tr/giris?urun=gonet-one&paket=${p.ad.toLowerCase().replace('+', '_plus')}`}
-                class="inline-flex items-center justify-center w-full min-h-[44px] px-4 py-2 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition"
+                class="inline-flex items-center justify-center w-full min-h-[48px] px-4 py-2.5 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition"
               >
                 {p.ad === 'Free' ? 'Ücretsiz Başla →' : `${p.ad} Seç →`}
               </a>
@@ -316,9 +410,9 @@ const catiPaketler = [
     </div>
   </section>
 
-  <section class="bg-slate-50 border-t border-slate-200" aria-labelledby="araclar-sss-baslik">
+  <section class="bg-white border-t border-slate-200" aria-labelledby="araclar-sss-baslik">
     <div class="max-w-4xl mx-auto px-6 py-20">
-      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Sıkça Sorulan Sorular</p>
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] text-slate-700 mb-6">Sıkça Sorulan Sorular</p>
       <h2 id="araclar-sss-baslik" class="editorial-display text-4xl md:text-5xl mb-12 leading-[0.95]">
         Merak edilenler
       </h2>
@@ -328,19 +422,20 @@ const catiPaketler = [
             Gonet Araçlar ve Gonet One hangi modüllerden oluşur?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
-            Gonet One; talep ve kanal doğrulama için CRMgo, reklam performans denetimi için
-            MetriGO, KVKK ve çerez uyumu için RızaGo ve yapay zekâ görünürlük takibi için
-            Görünürlük modüllerini tek müşteri panelinde birleştirir.
+            Gonet Araçlar merkezinde Gonet Labs tarafından geliştirilen kayıt gerektirmeyen ücretsiz
+            yapay zekâ ve teknik analiz araçları yer alır. Gonet One ise talep doğrulama için CRMgo,
+            reklam performans denetimi için MetriGO, KVKK çerez uyumu için RızaGo ve yapay zekâ
+            görünürlük takibi için Görünürlük modüllerini tek müşteri panelinde birleştirir.
           </p>
         </details>
         <details class="border-b border-slate-300 pb-6">
           <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Araçları kullanmak için ödeme yapmadan başlayabilir miyim?
+            Ücretsiz yapay zekâ araçlarında yüklediğim dosyalar saklanır mı?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
-            Evet. Ücretsiz SEO &amp; AEO Analizi kayıt gerektirmeden çalışır. Gonet One (CRMgo,
-            MetriGO, RızaGo, Görünürlük) için ise 0 TL/ay Free kancasıyla panel.gonet.com.tr
-            üzerinden ön tarama ve teşhis başlatabilirsiniz.
+            Hayır. Tarayıcı içi çalışan Yeşil AI araçlarında dosyalarınız cihazınızdan dışarı çıkmaz
+            ve model eğitimi amacıyla kesinlikle saklanmaz. Gonet One için de 0 TL/ay Free kancasıyla
+            panel.gonet.com.tr üzerinden ön tarama başlatabilirsiniz.
           </p>
         </details>
         <details class="pb-6">
