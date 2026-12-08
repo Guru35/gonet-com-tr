@@ -73,8 +73,8 @@ test('CEOYNG1-053: /araclar/index dinamik kırık link kalkanı ve /araclar/seo-
     seoHtml.includes('https://panel.gonet.com.tr/api/halka-acik/arac-lead'),
     'Halka açık CRMgo aday kapısı uç noktası bulunmalı',
   );
-  for (const alan of ['kaynak', 'aracSlug', 'kvkkAcikRiza', 'eposta']) {
-    assert.ok(seoHtml.includes(alan), `AracDonusumKancasi JSON şema alanı bulunmalı: ${alan}`);
+  for (const alan of ['kaynak', 'aracSlug', 'kvkkAcikRiza', 'eposta', 'data-arac-turnstile', 'turnstileToken', 'X-Turnstile-Token', "execution: 'execute'"]) {
+    assert.ok(seoHtml.includes(alan), `AracDonusumKancasi alanı bulunmalı: ${alan}`);
   }
   assert.ok(
     seoHtml.includes('https://panel.gonet.com.tr/giris?urun=crmgo&amp;kaynak=araclar/seo-analiz') ||

@@ -21,6 +21,11 @@ const {
   leadEndpoint = 'https://panel.gonet.com.tr/api/halka-acik/arac-lead',
 } = Astro.props;
 
+const TURNSTILE_SITE_KEY =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ||
+  import.meta.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+  '0x4AAAAAAGSPNi5GvDpHXVf4';
+
 const temizSlug = toolSlug.trim().replace(/[^a-z0-9_-]/gi, '').slice(0, 48) || 'genel';
 const arac = aracSicilGetir(temizSlug) ?? ARACLAR_SICILI[0];
 
@@ -35,6 +40,7 @@ const epostaInputId = `arac-aday-eposta-${temizSlug}`;
 const epostaYardimId = `arac-aday-eposta-yardim-${temizSlug}`;
 const kvkkInputId = `arac-aday-kvkk-${temizSlug}`;
 const kvkkAciklamaId = `arac-aday-kvkk-aciklama-${temizSlug}`;
+const turnstileKutuId = `arac-aday-turnstile-${temizSlug}`;
 const durumKutuId = `arac-aday-durum-${temizSlug}`;
 ---
 
@@ -153,6 +159,13 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
         </div>
 
         <div
+          id={turnstileKutuId}
+          data-arac-turnstile
+          data-sitekey={TURNSTILE_SITE_KEY}
+          class="empty:hidden"
+        ></div>
+
+        <div
           id={durumKutuId}
           data-arac-aday-durum
           role="status"
@@ -236,6 +249,100 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
     var leadEndpoint = kok.getAttribute('data-lead-endpoint') || 'https://panel.gonet.com.tr/api/halka-acik/arac-lead';
     var panelHref = kok.getAttribute('data-panel-href') || 'https://panel.gonet.com.tr/giris?urun=crmgo';
     var teklifHref = kok.getAttribute('data-teklif-href') || '/teklif-al';
+    var turnstileEl = form ? form.querySelector('[data-arac-turnstile]') : null;
+    var turnstileSiteKey = (turnstileEl && turnstileEl.getAttribute('data-sitekey')) || '';
+    var turnstileScriptPromise = null;
+    var turnstileWidgetId = null;
+    var resolveTurnstileToken = null;
+
+    function settleTurnstileToken(token) {
+      if (resolveTurnstileToken) {
+        var fn = resolveTurnstileToken;
+        resolveTurnstileToken = null;
+        fn(token || '');
+      }
+    }
+
+    function ensureTurnstileScript() {
+      if (window.turnstile && typeof window.turnstile.render === 'function') {
+        return Promise.resolve(window.turnstile);
+      }
+      if (turnstileScriptPromise) return turnstileScriptPromise;
+      turnstileScriptPromise = new Promise(function (resolve) {
+        var s = document.createElement('script');
+        var timer = setTimeout(function () {
+          turnstileScriptPromise = null;
+          resolve(window.turnstile || null);
+        }, 8000);
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async = true;
+        s.defer = true;
+        s.onload = function () {
+          clearTimeout(timer);
+          resolve(window.turnstile || null);
+        };
+        s.onerror = function () {
+          clearTimeout(timer);
+          turnstileScriptPromise = null;
+          resolve(null);
+        };
+        document.head.appendChild(s);
+      });
+      return turnstileScriptPromise;
+    }
+
+    async function ensureTurnstileWidget() {
+      if (!turnstileSiteKey || !turnstileEl) return null;
+      var ts = await ensureTurnstileScript();
+      if (!ts || typeof ts.render !== 'function') return null;
+      if (turnstileWidgetId === null) {
+        try {
+          turnstileEl.innerHTML = '';
+          turnstileWidgetId = ts.render(turnstileEl, {
+            sitekey: turnstileSiteKey,
+            action: 'arac_lead',
+            execution: 'execute',
+            appearance: 'interaction-only',
+            callback: function (token) { settleTurnstileToken(token); },
+            'error-callback': function () { settleTurnstileToken(''); },
+            'expired-callback': function () { settleTurnstileToken(''); },
+          });
+        } catch (e) {
+          turnstileWidgetId = null;
+          return null;
+        }
+      }
+      return ts;
+    }
+
+    async function getFreshTurnstileToken() {
+      var ts = await ensureTurnstileWidget();
+      if (!ts || turnstileWidgetId === null) return '';
+      settleTurnstileToken('');
+      return new Promise(function (resolve) {
+        var timer = setTimeout(function () {
+          if (resolveTurnstileToken === done) {
+            resolveTurnstileToken = null;
+            resolve('');
+          }
+        }, 12000);
+        function done(token) {
+          clearTimeout(timer);
+          resolve(token || '');
+        }
+        resolveTurnstileToken = done;
+        try {
+          ts.reset(turnstileWidgetId);
+          ts.execute(turnstileWidgetId);
+        } catch (e) {
+          if (resolveTurnstileToken === done) {
+            resolveTurnstileToken = null;
+            clearTimeout(timer);
+            resolve('');
+          }
+        }
+      });
+    }
 
     function kopruKartiniAc() {
       if (!kopruKarti) return;
@@ -343,21 +450,29 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
         gonderBtn.disabled = true;
         gonderBtn.textContent = 'Yönlendiriliyor…';
 
+        var turnstileToken = await getFreshTurnstileToken();
+
         var govde = {
           kaynak: kaynakEtiketi,
           aracSlug: temizSlug,
           kvkkAcikRiza: eposta.length > 0 ? kvkkAcikRiza : false,
           eposta: eposta.length > 0 ? eposta : undefined,
+          turnstileToken: turnstileToken || undefined,
           istemciZamani: new Date().toISOString(),
         };
+
+        var istekBasliklari = {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        };
+        if (turnstileToken) {
+          istekBasliklari['X-Turnstile-Token'] = turnstileToken;
+        }
 
         try {
           var yanit = await fetch(leadEndpoint, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
+            headers: istekBasliklari,
             body: JSON.stringify(govde),
           });
 
