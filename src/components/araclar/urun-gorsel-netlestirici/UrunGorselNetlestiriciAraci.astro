@@ -1,0 +1,390 @@
+---
+// Araç 5 — Ürün Görsel Netleştirici İnteraktif Bileşeni (CEOYNG1-049A).
+// Model: Kandinsky-ImageSR-2.0 (MIT), creativity = 0 (ürün etiketi & yazısı korunur).
+// Yalnız ortak BFF (/api/araclar/gorsel-netlestirici) veya tarayıcı içi deterministik yedek kullanır.
+---
+
+<section
+  class="border-2 border-black bg-slate-50 p-6 md:p-8"
+  aria-labelledby="arac-baslik"
+  data-urun-netlestirici
+>
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-300 pb-5 mb-6">
+    <div>
+      <h2 id="arac-baslik" class="text-xl font-bold text-slate-900">
+        Ürün Görseli Yükle veya Örnek Görselle Dene
+      </h2>
+      <p class="text-sm text-slate-600 mt-1">
+        PNG, JPEG veya WebP ürün fotoğrafını 2x veya 4x büyütüp netleştirin.
+      </p>
+    </div>
+    <div class="inline-flex items-center gap-2 border border-emerald-700 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+      <span>creativity = 0 · Etiket &amp; Yazı Bozulmaz Kilidi</span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-5 space-y-5">
+      <div
+        class="border-2 border-dashed border-slate-400 bg-white p-6 text-center transition hover:border-black"
+        data-birakma-alani
+      >
+        <label
+          for="urun-gorsel-girdi"
+          class="block cursor-pointer space-y-2"
+        >
+          <span class="block text-base font-semibold text-slate-900">
+            Bilgisayarınızdan ürün fotoğrafı seçin
+          </span>
+          <span class="block text-xs text-slate-600">
+            veya dosyayı bu kutunun içine sürükleyip bırakın (en fazla 10 MB)
+          </span>
+          <span class="inline-block mt-3 px-4 py-2 bg-black text-white text-sm font-medium">
+            Görsel Seç
+          </span>
+        </label>
+        <input
+          id="urun-gorsel-girdi"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          class="sr-only"
+          data-dosya-girdi
+        />
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button
+          type="button"
+          class="flex-1 px-4 py-3 border border-black bg-white text-slate-900 text-sm font-semibold hover:bg-slate-100 transition cursor-pointer"
+          data-ornek-dugme
+        >
+          Örnek Ürün Görseliyle Dene
+        </button>
+      </div>
+
+      <fieldset class="border border-slate-300 bg-white p-4">
+        <legend class="px-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+          Netleştirme Ölçeği
+        </legend>
+        <div class="grid grid-cols-2 gap-3 mt-1">
+          <label class="flex items-center gap-2 p-2.5 border border-slate-300 cursor-pointer hover:border-black">
+            <input type="radio" name="netlestirme-olcek" value="2" checked data-olcek-secim />
+            <span class="text-sm font-medium text-slate-900">2x Standart (Web)</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 border border-slate-300 cursor-pointer hover:border-black">
+            <input type="radio" name="netlestirme-olcek" value="4" data-olcek-secim />
+            <span class="text-sm font-medium text-slate-900">4x Katalog / Baskı</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button
+          type="button"
+          class="flex-1 px-6 py-3.5 text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          style="background-color:#ff0000"
+          data-netlestir-dugme
+          disabled
+        >
+          Görseli Netleştir
+        </button>
+        <a
+          href="#indir"
+          download="netlestirilmis-urun.png"
+          class="px-5 py-3.5 border border-black bg-black text-white text-sm font-semibold text-center hidden"
+          data-indir-baglanti
+        >
+          PNG İndir
+        </a>
+      </div>
+
+      <p
+        class="text-xs text-slate-700 bg-white border border-slate-300 p-3 min-h-[44px]"
+        role="status"
+        aria-live="polite"
+        data-durum-mesaj
+      >
+        Başlamak için bir ürün fotoğrafı seçin veya «Örnek Ürün Görseliyle Dene» düğmesine basın.
+      </p>
+    </div>
+
+    <div class="lg:col-span-7 space-y-4">
+      <div class="border border-slate-300 bg-white p-4">
+        <div class="flex items-center justify-between text-xs text-slate-600 mb-3">
+          <span><strong>Önce:</strong> <span data-once-boyut>—</span></span>
+          <span><strong>Sonra:</strong> <span data-sonra-boyut>—</span></span>
+        </div>
+
+        <div
+          class="relative w-full aspect-[4/3] bg-slate-100 border border-slate-200 overflow-hidden select-none"
+          data-karsilastirma-cerceve
+          style="--bolme: 50%;"
+        >
+          <div
+            class="absolute inset-0 flex items-center justify-center text-sm text-slate-500 p-6 text-center"
+            data-bos-yer-tutucu
+          >
+            Öncesi ve sonrası karşılaştırma sürgüsü burada açılacaktır.
+          </div>
+
+          <img
+            alt="Netleştirilmiş ürün görseli (Sonra)"
+            class="absolute inset-0 w-full h-full object-contain hidden"
+            data-sonra-img
+          />
+
+          <img
+            alt="Orijinal ürün görseli (Önce)"
+            class="absolute inset-0 w-full h-full object-contain hidden"
+            style="clip-path: inset(0 calc(100% - var(--bolme)) 0 0);"
+            data-once-img
+          />
+
+          <div
+            class="absolute top-0 bottom-0 w-0.5 bg-black pointer-events-none hidden"
+            style="left: var(--bolme);"
+            data-bolme-cizgi
+            aria-hidden="true"
+          ></div>
+
+          <span
+            class="absolute top-3 left-3 bg-black/80 text-white text-[11px] font-semibold px-2 py-0.5 hidden"
+            data-etiket-once
+          >
+            Önce
+          </span>
+          <span
+            class="absolute top-3 right-3 bg-emerald-800/90 text-white text-[11px] font-semibold px-2 py-0.5 hidden"
+            data-etiket-sonra
+          >
+            Sonra
+          </span>
+        </div>
+
+        <div class="mt-4">
+          <label for="karsilastirma-surgu" class="flex items-center justify-between text-xs font-medium text-slate-700 mb-1.5">
+            <span>Öncesi / Sonrası Karşılaştırma Sürgüsü</span>
+            <span data-surgu-yuzde>%50</span>
+          </label>
+          <input
+            id="karsilastirma-surgu"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            class="w-full accent-black cursor-pointer"
+            data-surgu-girdi
+            disabled
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KVKK Sıfır-Saklama & Şeffaf AI Beyanı -->
+  <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-300 pt-6">
+    <div class="bg-white border border-slate-300 p-4 text-xs text-slate-700 leading-relaxed">
+      <p class="font-bold text-slate-900 uppercase tracking-wider mb-1">
+        KVKK Sıfır-Saklama &amp; Şeffaf AI Beyanı
+      </p>
+      <p>
+        Yüklediğiniz ürün fotoğrafları kalıcı sunucu diskine veya veritabanına kaydedilmez; işlem
+        tamamlandığı anda bellekten temizlenir ve hiçbir yapay zekâ modelinin eğitiminde kullanılmaz.
+        Bu araç MIT lisanslı <strong>Kandinsky-ImageSR-2.0</strong> mimarisi ve
+        <strong>creativity = 0</strong> kilidiyle ürün etiketini, barkodu ve marka yazısını bozmadan
+        yalnızca keskinlik ve çözünürlüğü artırır.
+      </p>
+    </div>
+
+    <div class="bg-black text-white p-4 flex flex-col justify-between gap-3">
+      <div>
+        <p class="text-[11px] uppercase tracking-widest text-slate-300 font-semibold">
+          Gonet One · CRMgo Dönüşüm Kancası
+        </p>
+        <p class="text-sm font-semibold mt-1">
+          Netleştirdiğiniz ürün görsellerini müşteri tekliflerinize ve kataloglarınıza doğrudan bağlayın.
+        </p>
+      </div>
+      <div>
+        <a
+          href="https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/urun-gorsel-netlestirici"
+          class="inline-block px-4 py-2 text-xs font-semibold text-white transition"
+          style="background-color:#ff0000"
+        >
+          Gonet One CRMgo ile Devam Et →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    sentetikUrunGorseliUret,
+    urunGorseliNetlestir,
+    type NetlestirmeOlcegi,
+  } from './gorselNetlestirmeMotoru';
+
+  const kok = document.querySelector<HTMLElement>('[data-urun-netlestirici]');
+  if (kok) {
+    const dosyaGirdi = kok.querySelector<HTMLInputElement>('[data-dosya-girdi]');
+    const birakmaAlani = kok.querySelector<HTMLElement>('[data-birakma-alani]');
+    const ornekDugme = kok.querySelector<HTMLButtonElement>('[data-ornek-dugme]');
+    const netlestirDugme = kok.querySelector<HTMLButtonElement>('[data-netlestir-dugme]');
+    const indirBaglanti = kok.querySelector<HTMLAnchorElement>('[data-indir-baglanti]');
+    const durumMesaj = kok.querySelector<HTMLElement>('[data-durum-mesaj]');
+    const onceBoyut = kok.querySelector<HTMLElement>('[data-once-boyut]');
+    const sonraBoyut = kok.querySelector<HTMLElement>('[data-sonra-boyut]');
+    const cerceve = kok.querySelector<HTMLElement>('[data-karsilastirma-cerceve]');
+    const bosYerTutucu = kok.querySelector<HTMLElement>('[data-bos-yer-tutucu]');
+    const onceImg = kok.querySelector<HTMLImageElement>('[data-once-img]');
+    const sonraImg = kok.querySelector<HTMLImageElement>('[data-sonra-img]');
+    const bolmeCizgi = kok.querySelector<HTMLElement>('[data-bolme-cizgi]');
+    const etiketOnce = kok.querySelector<HTMLElement>('[data-etiket-once]');
+    const etiketSonra = kok.querySelector<HTMLElement>('[data-etiket-sonra]');
+    const surguGirdi = kok.querySelector<HTMLInputElement>('[data-surgu-girdi]');
+    const surguYuzde = kok.querySelector<HTMLElement>('[data-surgu-yuzde]');
+
+    let aktifVeriUrl: string | null = null;
+    let aktifDosyaAdi = 'netlestirilmis-urun.png';
+
+    function seciliOlcekAl(): NetlestirmeOlcegi {
+      const secili = kok.querySelector<HTMLInputElement>('[data-olcek-secim]:checked');
+      return secili?.value === '4' ? 4 : 2;
+    }
+
+    function surguGuncelle(deger: string) {
+      if (cerceve) cerceve.style.setProperty('--bolme', `${deger}%`);
+      if (surguYuzde) surguYuzde.textContent = `%${deger}`;
+    }
+
+    function gorselHazirla(veriUrl: string, dosyaAdi: string, w?: number, h?: number) {
+      aktifVeriUrl = veriUrl;
+      aktifDosyaAdi = dosyaAdi.replace(/\.[^.]+$/, '') + '-net.png';
+      if (onceImg && sonraImg && bosYerTutucu && netlestirDugme) {
+        onceImg.src = veriUrl;
+        sonraImg.src = veriUrl;
+        onceImg.classList.remove('hidden');
+        sonraImg.classList.remove('hidden');
+        bosYerTutucu.classList.add('hidden');
+        bolmeCizgi?.classList.remove('hidden');
+        etiketOnce?.classList.remove('hidden');
+        etiketSonra?.classList.remove('hidden');
+        netlestirDugme.disabled = false;
+      }
+      if (surguGirdi) {
+        surguGirdi.disabled = false;
+        surguGirdi.value = '50';
+        surguGuncelle('50');
+      }
+      if (onceBoyut && w && h) {
+        onceBoyut.textContent = `${w} × ${h} px`;
+      }
+      if (sonraBoyut) {
+        sonraBoyut.textContent = 'Netleştirme bekleniyor';
+      }
+      indirBaglanti?.classList.add('hidden');
+    }
+
+    const IZINLI_MIME_TIPLERI = new Set(['image/png', 'image/jpeg', 'image/webp']);
+
+    async function dosyadanOku(dosya: File) {
+      if (!IZINLI_MIME_TIPLERI.has(dosya.type)) {
+        if (durumMesaj) {
+          durumMesaj.textContent = 'Desteklenmeyen dosya türü. Lütfen yalnızca PNG, JPEG veya WebP ürün görseli yükleyin.';
+        }
+        return;
+      }
+      if (dosya.size > 10 * 1024 * 1024) {
+        if (durumMesaj) durumMesaj.textContent = 'Dosya boyutu 10 MB sınırını aşıyor. Lütfen daha küçük bir görsel seçin.';
+        return;
+      }
+      const okuyucu = new FileReader();
+      okuyucu.onerror = () => {
+        if (durumMesaj) {
+          durumMesaj.textContent = 'Görsel dosyası okunamadı. Lütfen başka bir dosya deneyin.';
+        }
+      };
+      okuyucu.onload = () => {
+        if (typeof okuyucu.result !== 'string') return;
+        const veriUrl = okuyucu.result;
+        const gecici = new Image();
+        gecici.onerror = () => {
+          if (durumMesaj) {
+            durumMesaj.textContent = 'Görsel çözümlenemedi; dosya bozuk veya desteklenmiyor olabilir.';
+          }
+        };
+        gecici.onload = () => {
+          gorselHazirla(veriUrl, dosya.name, gecici.naturalWidth, gecici.naturalHeight);
+          if (durumMesaj) durumMesaj.textContent = `«${dosya.name}» yüklendi. Şimdi «Görseli Netleştir» düğmesine basabilirsiniz.`;
+        };
+        gecici.src = veriUrl;
+      };
+      okuyucu.readAsDataURL(dosya);
+    }
+
+    dosyaGirdi?.addEventListener('change', () => {
+      const dosya = dosyaGirdi.files?.[0];
+      if (dosya) void dosyadanOku(dosya);
+      dosyaGirdi.value = '';
+    });
+
+    birakmaAlani?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      birakmaAlani.classList.add('border-black', 'bg-slate-100');
+    });
+    birakmaAlani?.addEventListener('dragleave', () => {
+      birakmaAlani.classList.remove('border-black', 'bg-slate-100');
+    });
+    birakmaAlani?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      birakmaAlani.classList.remove('border-black', 'bg-slate-100');
+      const dosya = e.dataTransfer?.files?.[0];
+      if (dosya) void dosyadanOku(dosya);
+    });
+
+    ornekDugme?.addEventListener('click', () => {
+      const ornek = sentetikUrunGorseliUret();
+      gorselHazirla(ornek.veriUrl, ornek.dosyaAdi, ornek.genislik, ornek.yukseklik);
+      if (durumMesaj) {
+        durumMesaj.textContent = 'Örnek ürün ambalajı yüklendi. «Görseli Netleştir» ile creativity=0 farkını test edin.';
+      }
+    });
+
+    surguGirdi?.addEventListener('input', () => {
+      surguGuncelle(surguGirdi.value);
+    });
+
+    netlestirDugme?.addEventListener('click', async () => {
+      if (!aktifVeriUrl || !netlestirDugme) return;
+      netlestirDugme.disabled = true;
+      const olcek = seciliOlcekAl();
+      if (durumMesaj) {
+        durumMesaj.textContent = `Kandinsky-ImageSR-2.0 (creativity=0, ${olcek}x) ile ürün etiketi korunarak netleştiriliyor...`;
+      }
+      try {
+        const sonuc = await urunGorseliNetlestir(aktifVeriUrl, olcek);
+        if (onceImg) onceImg.src = sonuc.onceVeriUrl;
+        if (sonraImg) sonraImg.src = sonuc.sonraVeriUrl;
+        if (onceBoyut) onceBoyut.textContent = `${sonuc.onceGenislik} × ${sonuc.onceYukseklik} px`;
+        if (sonraBoyut) sonraBoyut.textContent = `${sonuc.sonraGenislik} × ${sonuc.sonraYukseklik} px`;
+        if (indirBaglanti) {
+          indirBaglanti.href = sonuc.sonraVeriUrl;
+          indirBaglanti.download = aktifDosyaAdi;
+          indirBaglanti.classList.remove('hidden');
+        }
+        if (durumMesaj) {
+          const kaynakBilgi = sonuc.kaynak === 'bff' ? 'Sunucu BFF (Kandinsky-ImageSR-2.0)' : 'Cihaz içi güvenli motor';
+          durumMesaj.textContent = `Tamamlandı (${sonuc.sureMs} ms · ${kaynakBilgi}). Sürgüyü kaydırarak etiket netliğini karşılaştırın.`;
+        }
+      } catch (hata) {
+        if (durumMesaj) {
+          durumMesaj.textContent = hata instanceof Error ? hata.message : 'Görsel netleştirme sırasında bir hata oluştu.';
+        }
+      } finally {
+        netlestirDugme.disabled = false;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArkaPlanSiliciAraci from '../../components/araclar/urun-arka-plan-silici/ArkaPlanSiliciAraci.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Ürün Arka Plan Silici — Tarayıcı İçi Yapay Zekâ Dekupe | Gonet';
+const description =
+  'E-ticaret ürün fotoğraflarının arka planını sunucuya 0 bayt görsel göndermeden doğrudan tarayıcınızda (WebGPU / WASM) ücretsiz silin ve şeffaf PNG indirin.';
+const url = `${SITE_URL}/araclar/urun-arka-plan-silici`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url },
+    { name: 'Ürün Arka Plan Silici', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Ürün Arka Plan Silici',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const faqMaddeleri = [
+  {
+    question: 'Yüklediğim ürün fotoğrafları sunucuya gönderiliyor mu?',
+    answer:
+      'Hayır. Arka plan silme işlemi WebGPU veya WebAssembly (WASM) aracılığıyla tamamen kendi tarayıcınızda çalışır. Gonet veya üçüncü taraf sunuculara 0 bayt görsel aktarılır ve KVKK kapsamında hiçbir görsel saklanmaz.',
+  },
+  {
+    question: 'Hangi açık kaynak yapay zekâ modeli kullanılıyor?',
+    answer:
+      'Ticari kullanıma açık Apache-2.0 lisanslı Xenova/modnet modeli kullanılır. Tarayıcınız WebGPU destekliyorsa fp16/fp32 hızlandırma, desteklemiyorsa otomatik olarak WASM q8 yedeği devreye girer.',
+  },
+  {
+    question: 'Hangi dosya biçimlerini yükleyip indirebilirim?',
+    answer:
+      'PNG, JPG ve WebP biçimindeki ürün görsellerini yükleyebilirsiniz. İşlem sonunda gerçek alfa kanallı (şeffaf arka planlı) PNG dosyası indirilir ve önceden beyaz veya koyu vitrin zemininde kontrol edilebilir.',
+  },
+  {
+    question: '500’den fazla ürün fotoğrafı için toplu otomasyon mümkün mü?',
+    answer:
+      'Evet. Tarayıcı aracı tekli ve hızlı kontroller için ücretsizdir. Pazaryeri ve e-ticaret kataloglarınız için toplu stüdyo iş akışı ve özel entegrasyon taleplerinizi /teklif-al üzerinden veya müşteri panelimizden iletebilirsiniz.',
+  },
+];
+
+const faqs = faqSchema(faqMaddeleri);
+const graph = [pageSchema, appSchema, faqs];
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: 'KVKK Sıfır-Saklama Garantisi',
+    aciklama:
+      'Yüklediğiniz ürün fotoğrafları cihazınızın yerel belleğinden dışarı çıkmaz. Sunucuya 0 bayt görsel aktarımı yapılır ve görselleriniz model eğitiminde kullanılmaz.',
+  },
+  {
+    no: '02',
+    baslik: 'Apache-2.0 Yeşil Motor (Xenova/modnet)',
+    aciklama:
+      'Ticari kısıtlı modeller yerine Apache-2.0 lisanslı Xenova/modnet modeli doğrudan tarayıcı içi ESM WebWorker üzerinden çalıştırılır; WebGPU yoksa otomatik WASM CPU yedeğine geçer.',
+  },
+  {
+    no: '03',
+    baslik: 'Öncesi / Sonrası Şeffaf PNG Önizleme',
+    aciklama:
+      'Erişilebilir kaydırıcı ile orijinal fotoğrafı ve dekupe edilmiş sonucu yan yana kıyaslayın; damalı, saf beyaz veya koyu vitrin zemininde kenar temizliğini doğrulayıp PNG olarak indirin.',
+  },
+  {
+    no: '04',
+    baslik: 'E-Ticaret & Katalog Dönüşüm Desteği',
+    aciklama:
+      'Yüzlerce SKU içeren Trendyol, Amazon veya özel e-ticaret kataloğunuz için ölçeklenebilir görsel otomasyonu ve Creative AI prodüksiyon desteği alın.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={graph}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <nav class="text-sm text-slate-600 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li>Araçlar</li>
+          <li aria-hidden="true">/</li>
+          <li class="text-black font-medium" aria-current="page">Ürün Arka Plan Silici</li>
+        </ol>
+      </nav>
+
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-6">
+        Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[76px] leading-[0.95] mb-8 break-words">
+        Ürün arka planını<br />
+        <span style="color:var(--accent-text)">cihazınızda silin.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
+        E-ticaret ürün fotoğraflarınızın arka planını tek tıkla şeffaf PNG formatına dönüştürün.
+        Görselleriniz sunucuya yüklenmez; <strong>WebGPU / WASM</strong> motoru doğrudan tarayıcınızda çalışır.
+      </p>
+
+      <!-- Şeffaf KVKK Sıfır-Saklama Beyanı -->
+      <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <strong class="text-black">KVKK Sıfır-Saklama Beyanı:</strong> Seçtiğiniz görseller Gonet veya üçüncü taraf
+        sunuculara aktarılmaz (0 bayt yükleme), saklanmaz ve yapay zekâ eğitiminde kullanılmaz. Detaylar için{' '}
+        <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
+      </div>
+
+      <ArkaPlanSiliciAraci />
+    </div>
+  </section>
+
+  <!-- Teknik Mimari ve Avantajlar -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari & Gizlilik</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+        Tarayıcıda çalışan<br />ticari temiz dekupe.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-white border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-3xl sm:text-4xl mb-3" style="color:var(--accent-text)">
+              {k.no}
+            </p>
+            <h3 class="text-xl sm:text-2xl font-medium mb-3 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dönüşüm Kancası (/teklif-al + Müşteri Paneli) -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
+            B2B Katalog & Stüdyo Otomasyonu
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
+            500+ ürünlük pazaryeri kataloğunuzu toplu işleyelim
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
+            Markanıza özel toplu arka plan temizleme, tutarlı stüdyo ışığı ve Creative AI görsel üretim hattı için teklif alın.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <a
+            href="/teklif-al"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
+            style="background-color:#c80000"
+          >
+            Toplu Çözüm Teklifi Al →
+          </a>
+          <a
+            href="https://panel.gonet.com.tr/giris"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
+          >
+            Müşteri Paneli →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
