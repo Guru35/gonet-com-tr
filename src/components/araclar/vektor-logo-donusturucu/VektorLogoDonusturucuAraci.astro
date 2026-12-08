@@ -1,0 +1,942 @@
+---
+/**
+ * Gonet Labs — Vektör Logo Dönüştürücü İstemci Bileşeni
+ * Tamamen tarayıcı içinde (wasm_vtracer MIT WebAssembly WebWorker) çalışır.
+ * Türkçe büyük İ ve küçük i noktalarının silinmemesi için filter_speckle=0 varsayılan kilitlidir.
+ * Sunucuya 0 bayt görsel aktarılır.
+ */
+---
+
+<div
+  id="arac-vektor-kapsayici"
+  class="border-2 border-black bg-slate-50 p-4 sm:p-6 md:p-8"
+  data-arac="vektor-logo-donusturucu"
+>
+  <!-- Üst Bilgi & Çalışma Ortamı Rozeti -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-300">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">
+        Tarayıcı İçi Vektörleştirme · 0 Bayt Aktarım
+      </p>
+      <p class="text-sm text-slate-700 mt-1">
+        Görseliniz cihazınızdan çıkmaz; açık kaynaklı
+        <strong class="font-semibold text-black">vtracer (MIT WASM)</strong>
+        motoru <code class="font-mono text-xs bg-white border border-slate-300 px-1.5 py-0.5">filter_speckle=0</code>
+        kilidiyle Türkçe <strong class="font-semibold text-black">İ / i</strong> noktalarını korur.
+      </p>
+    </div>
+    <div class="shrink-0">
+      <span
+        id="vektor-motor-rozet"
+        class="inline-flex items-center gap-2 px-3 py-2 border border-black bg-white text-xs font-medium text-black"
+      >
+        <span class="inline-block w-2 h-2 bg-slate-400" id="vektor-motor-nokta" aria-hidden="true"></span>
+        <span id="vektor-motor-metin">Beklemede (Talep Üzerine Yüklenir)</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Dosya Yükleme ve Örnek Logo Alanı -->
+  <div class="mt-6">
+    <div
+      id="vektor-birakma-alani"
+      class="border-2 border-dashed border-slate-400 bg-white p-6 sm:p-10 text-center transition-colors"
+    >
+      <input
+        id="vektor-dosya-girdisi"
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
+        class="sr-only"
+      />
+      <p class="text-base sm:text-lg font-medium text-black">
+        Logo veya ikon görselinizi buraya sürükleyip bırakın ya da cihazınızdan seçin
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2">
+        PNG, JPG, WebP, GIF veya BMP · Şeffaf PNG arka planı desteklenir
+      </p>
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <label
+          for="vektor-dosya-girdisi"
+          class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-6 py-3 bg-black text-white text-sm font-medium cursor-pointer hover:opacity-90 transition"
+        >
+          Logo Görseli Seç
+        </label>
+        <button
+          id="vektor-ornek-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer"
+        >
+          Örnek Türkçe Logoyla Dene (İ / i)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ön Ayar Profilleri ve Türkçe İ/i Nokta Koruma Kilidi -->
+  <div class="mt-6 border border-slate-300 bg-white p-4 sm:p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-black">
+          Vektör Profili ve Türkçe Nokta Koruması
+        </h2>
+        <p class="text-xs text-slate-600 mt-1">
+          Küçük noktaların ve noktalama işaretlerinin korunması için varsayılan
+          <strong class="text-black">filter_speckle = 0</strong> kilitlidir.
+        </p>
+      </div>
+      <span
+        id="vektor-speckle-rozet"
+        class="inline-flex items-center px-3 py-1.5 border border-black bg-slate-50 text-xs font-mono font-medium text-black shrink-0"
+      >
+        filter_speckle: 0 (İ/i Korumalı)
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" aria-label="Hazır vektör profilleri">
+      <button
+        type="button"
+        data-profil="logo"
+        aria-pressed="true"
+        class="vektor-profil-btn min-h-[44px] px-4 py-2.5 border border-black bg-black text-white text-left text-xs font-medium cursor-pointer transition"
+      >
+        <span class="block font-semibold">Logo &amp; Tipografi (Varsayılan)</span>
+        <span class="block opacity-85 mt-0.5">Renkli · Spline · filter_speckle=0</span>
+      </button>
+      <button
+        type="button"
+        data-profil="muhur"
+        aria-pressed="false"
+        class="vektor-profil-btn min-h-[44px] px-4 py-2.5 border border-black bg-white text-black text-left text-xs font-medium cursor-pointer transition"
+      >
+        <span class="block font-semibold">Tek Renk Mühür / Damga</span>
+        <span class="block opacity-80 mt-0.5">Siyah-Beyaz · Keskin Hat · filter_speckle=0</span>
+      </button>
+      <button
+        type="button"
+        data-profil="poster"
+        aria-pressed="false"
+        class="vektor-profil-btn min-h-[44px] px-4 py-2.5 border border-black bg-white text-black text-left text-xs font-medium cursor-pointer transition"
+      >
+        <span class="block font-semibold">Çok Renkli İllüstrasyon</span>
+        <span class="block opacity-80 mt-0.5">Yüksek Renk · Cutout · filter_speckle=0</span>
+      </button>
+    </div>
+
+    <details class="mt-4 pt-4 border-t border-slate-200">
+      <summary class="text-xs sm:text-sm font-medium text-black cursor-pointer min-h-[44px] flex items-center">
+        İnce Ayarlar (Renk Modu, Eğri Tipi, Türkçe İ/i Nokta Filtresi, Şeffaf Arka Plan)
+      </summary>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div>
+          <label for="vektor-renk-modu" class="block font-medium text-black mb-1.5">Renk Modu</label>
+          <select
+            id="vektor-renk-modu"
+            class="w-full min-h-[44px] border border-black bg-white text-black px-3 py-2 text-sm"
+          >
+            <option value="color" selected>Renkli (Color)</option>
+            <option value="binary">Siyah-Beyaz (Binary)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="vektor-egri-modu" class="block font-medium text-black mb-1.5">Çizim / Eğri Modu</label>
+          <select
+            id="vektor-egri-modu"
+            class="w-full min-h-[44px] border border-black bg-white text-black px-3 py-2 text-sm"
+          >
+            <option value="spline" selected>Spline (Yumuşak Bézier)</option>
+            <option value="polygon">Polygon (Düz Çizgi)</option>
+            <option value="none">Pixel (Keskin Piksel)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="vektor-katman-modu" class="block font-medium text-black mb-1.5">Katman Hiyerarşisi</label>
+          <select
+            id="vektor-katman-modu"
+            class="w-full min-h-[44px] border border-black bg-white text-black px-3 py-2 text-sm"
+          >
+            <option value="stacked" selected>Katmanlı (Stacked)</option>
+            <option value="cutout">Kesik Mozaik (Cutout)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="vektor-speckle-aralik" class="font-medium text-black">
+              Nokta Filtresi (filter_speckle)
+            </label>
+            <output id="vektor-speckle-deger" for="vektor-speckle-aralik" class="font-mono text-xs text-black">
+              0 px
+            </output>
+          </div>
+          <input
+            id="vektor-speckle-aralik"
+            type="range"
+            min="0"
+            max="16"
+            step="1"
+            value="0"
+            class="vektor-range w-full min-h-[44px] cursor-pointer"
+          />
+          <p class="text-xs text-slate-600 mt-0.5">
+            Türkçe İ/i noktalarının korunması için <strong>0</strong> bırakın.
+          </p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="vektor-renk-hassasiyet" class="font-medium text-black">
+              Renk Hassasiyeti (color_precision)
+            </label>
+            <output id="vektor-renk-deger" for="vektor-renk-hassasiyet" class="font-mono text-xs text-black">
+              6
+            </output>
+          </div>
+          <input
+            id="vektor-renk-hassasiyet"
+            type="range"
+            min="1"
+            max="8"
+            step="1"
+            value="6"
+            class="vektor-range w-full min-h-[44px] cursor-pointer"
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="vektor-kose-esik" class="font-medium text-black">
+              Köşe Eşiği (corner_threshold)
+            </label>
+            <output id="vektor-kose-deger" for="vektor-kose-esik" class="font-mono text-xs text-black">
+              60°
+            </output>
+          </div>
+          <input
+            id="vektor-kose-esik"
+            type="range"
+            min="0"
+            max="180"
+            step="5"
+            value="60"
+            class="vektor-range w-full min-h-[44px] cursor-pointer"
+          />
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <label class="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer text-xs sm:text-sm text-black">
+          <input
+            id="vektor-seffaf-arkaplan"
+            type="checkbox"
+            checked
+            class="vektor-checkbox w-5 h-5 cursor-pointer"
+          />
+          <span>Tam tuval beyaz arka planını otomatik şeffaf yap</span>
+        </label>
+
+        <button
+          id="vektor-yeniden-btn"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-black bg-white text-black text-xs sm:text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Seçili Ayarlarla Yeniden Vektörleştir
+        </button>
+      </div>
+    </details>
+  </div>
+
+  <!-- İlerleme ve Durum Bildirimi -->
+  <div id="vektor-ilerleme-kutusu" class="hidden mt-6 border border-slate-300 bg-white p-4 sm:p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+      <label for="vektor-ilerleme-cubugu" id="vektor-durum-etiket" class="text-sm font-medium text-black">
+        VTracer WASM hazırlanıyor...
+      </label>
+      <span id="vektor-sure-metin" class="text-xs font-mono text-slate-700"></span>
+    </div>
+    <progress id="vektor-ilerleme-cubugu" max="100" class="vektor-progress w-full block"></progress>
+  </div>
+
+  <p
+    id="vektor-ekran-okuyucu"
+    role="status"
+    aria-live="polite"
+    class="mt-3 text-xs sm:text-sm text-slate-700 min-h-[1.25rem]"
+  ></p>
+
+  <!-- Hata Kutusu -->
+  <div
+    id="vektor-hata-kutusu"
+    hidden
+    role="alert"
+    class="mt-4 border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+  ></div>
+
+  <!-- Yan Yana Öncesi / Sonrası Karşılaştırma ve SVG İndirme Alanı -->
+  <div id="vektor-sonuc-alani" hidden class="mt-6 border-t border-slate-300 pt-6">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-medium text-black">
+          Raster vs. Vektör (SVG) Karşılaştırma
+        </h2>
+        <p id="vektor-olcu-bilgisi" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Zemin Seçimi -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Önizleme zemini seçimi">
+          <span class="text-xs uppercase tracking-wider text-slate-600 mr-1">Zemin:</span>
+          <button
+            type="button"
+            data-zemin-sec="damali"
+            aria-pressed="true"
+            class="vektor-zemin-btn min-h-[44px] px-3 py-2 border border-black bg-black text-white text-xs font-medium cursor-pointer"
+          >
+            Şeffaf
+          </button>
+          <button
+            type="button"
+            data-zemin-sec="beyaz"
+            aria-pressed="false"
+            class="vektor-zemin-btn min-h-[44px] px-3 py-2 border border-black bg-white text-black text-xs font-medium cursor-pointer"
+          >
+            Beyaz
+          </button>
+          <button
+            type="button"
+            data-zemin-sec="koyu"
+            aria-pressed="false"
+            class="vektor-zemin-btn min-h-[44px] px-3 py-2 border border-black bg-white text-black text-xs font-medium cursor-pointer"
+          >
+            Koyu
+          </button>
+        </div>
+
+        <!-- Yakınlaştırma -->
+        <div class="flex items-center gap-1.5" role="group" aria-label="Yakınlaştırma oranı">
+          <span class="text-xs uppercase tracking-wider text-slate-600 mr-1">Yakınlaş:</span>
+          <button
+            type="button"
+            data-yakinlas="1"
+            aria-pressed="true"
+            class="vektor-zoom-btn min-h-[44px] min-w-[44px] px-2.5 py-2 border border-black bg-black text-white text-xs font-mono cursor-pointer"
+          >
+            1x
+          </button>
+          <button
+            type="button"
+            data-yakinlas="2"
+            aria-pressed="false"
+            class="vektor-zoom-btn min-h-[44px] min-w-[44px] px-2.5 py-2 border border-black bg-white text-black text-xs font-mono cursor-pointer"
+          >
+            2x
+          </button>
+          <button
+            type="button"
+            data-yakinlas="4"
+            aria-pressed="false"
+            class="vektor-zoom-btn min-h-[44px] min-w-[44px] px-2.5 py-2 border border-black bg-white text-black text-xs font-mono cursor-pointer"
+          >
+            4x
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yan Yana İki Panel -->
+    <div id="vektor-sahne" data-zemin="damali" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <figure class="border border-black bg-white overflow-hidden">
+        <figcaption class="px-4 py-2.5 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-black flex items-center justify-between">
+          <span>Orijinal (Piksel / Raster)</span>
+          <span id="vektor-orijinal-etiket" class="font-mono text-slate-600"></span>
+        </figcaption>
+        <div class="vektor-tuval-kutu overflow-auto flex items-center justify-center min-h-[240px] max-h-[420px] p-4">
+          <img
+            id="vektor-once-img"
+            alt="Yüklenen orijinal raster logo görseli"
+            class="max-w-full max-h-[360px] w-auto h-auto object-contain transition-transform duration-150 origin-center"
+          />
+        </div>
+      </figure>
+
+      <figure class="border border-black bg-white overflow-hidden">
+        <figcaption class="px-4 py-2.5 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-black flex items-center justify-between">
+          <span>Vektör Çıktısı (Ölçeklenebilir SVG)</span>
+          <span id="vektor-cikti-etiket" class="font-mono text-slate-600"></span>
+        </figcaption>
+        <div class="vektor-tuval-kutu overflow-auto flex items-center justify-center min-h-[240px] max-h-[420px] p-4">
+          <img
+            id="vektor-sonra-img"
+            alt="VTracer WASM ile üretilmiş vektör SVG logo önizlemesi"
+            class="max-w-full max-h-[360px] w-auto h-auto object-contain transition-transform duration-150 origin-center"
+          />
+        </div>
+      </figure>
+    </div>
+
+    <!-- İndirme ve Kopyalama Çubuğu -->
+    <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          id="vektor-indir-link"
+          href="#"
+          download="vektor-logo.svg"
+          class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white text-sm font-medium transition text-center"
+          style="background-color:#c80000"
+        >
+          Temiz SVG İndir (.svg)
+        </a>
+        <button
+          id="vektor-kopyala-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer"
+        >
+          SVG Kodunu Kopyala
+        </button>
+      </div>
+      <p class="text-xs text-slate-600">
+        Doğrudan Adobe Illustrator, Figma, CorelDRAW veya web sitenizde kullanabilirsiniz.
+      </p>
+    </div>
+
+    <!-- Güvenli Salt-Metin SVG Kodu Önizleme -->
+    <details class="mt-5 border border-slate-300 bg-white p-4">
+      <summary class="text-xs sm:text-sm font-medium text-black cursor-pointer min-h-[44px] flex items-center">
+        Üretilen SVG Kaynak Kodunu İncele
+      </summary>
+      <pre
+        id="vektor-kod-onizleme"
+        class="mt-3 p-3 bg-slate-50 border border-slate-200 text-xs font-mono text-black overflow-x-auto max-h-60 whitespace-pre-wrap break-all"
+      ></pre>
+    </details>
+  </div>
+</div>
+
+<style>
+  .vektor-progress {
+    height: 10px;
+    accent-color: #c80000;
+  }
+
+  .vektor-range,
+  .vektor-checkbox {
+    accent-color: #c80000;
+  }
+
+  #vektor-sahne[data-zemin="damali"] .vektor-tuval-kutu {
+    background-color: #f8fafc;
+    background-image:
+      linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+      linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+
+  #vektor-sahne[data-zemin="beyaz"] .vektor-tuval-kutu {
+    background-color: #ffffff;
+    background-image: none;
+  }
+
+  #vektor-sahne[data-zemin="koyu"] .vektor-tuval-kutu {
+    background-color: #0f172a;
+    background-image: none;
+  }
+
+  :global([data-theme="dark"]) #arac-vektor-kapsayici {
+    background-color: #141414;
+    border-color: var(--border);
+  }
+
+  :global([data-theme="dark"]) #arac-vektor-kapsayici .bg-white {
+    background-color: #0a0a0a;
+  }
+
+  :global([data-theme="dark"]) #arac-vektor-kapsayici .bg-slate-50 {
+    background-color: #1a1a1a;
+  }
+
+  :global([data-theme="dark"]) #arac-vektor-kapsayici .text-black {
+    color: #f2f2f2;
+  }
+
+  :global([data-theme="dark"]) #arac-vektor-kapsayici .text-slate-600,
+  :global([data-theme="dark"]) #arac-vektor-kapsayici .text-slate-700 {
+    color: #cbd5e1;
+  }
+
+  :global([data-theme="dark"]) #arac-vektor-kapsayici .border-black,
+  :global([data-theme="dark"]) #arac-vektor-kapsayici .border-slate-300,
+  :global([data-theme="dark"]) #arac-vektor-kapsayici .border-slate-200 {
+    border-color: var(--border);
+  }
+</style>
+
+<script>
+  import { svgTemizleVeNormalizeEt, svgIstatistikleriniHesapla } from './svgHijyen';
+
+  type ProfilAnahtari = 'logo' | 'muhur' | 'poster';
+
+  const PROFILLER: Record<
+    ProfilAnahtari,
+    {
+      colorMode: 'color' | 'binary';
+      pathSimplifyMode: 'spline' | 'polygon' | 'none';
+      hierarchical: 'stacked' | 'cutout';
+      filterSpeckle: number;
+      colorPrecision: number;
+      cornerThreshold: number;
+    }
+  > = {
+    logo: {
+      colorMode: 'color',
+      pathSimplifyMode: 'spline',
+      hierarchical: 'stacked',
+      filterSpeckle: 0,
+      colorPrecision: 6,
+      cornerThreshold: 60,
+    },
+    muhur: {
+      colorMode: 'binary',
+      pathSimplifyMode: 'spline',
+      hierarchical: 'stacked',
+      filterSpeckle: 0,
+      colorPrecision: 6,
+      cornerThreshold: 55,
+    },
+    poster: {
+      colorMode: 'color',
+      pathSimplifyMode: 'spline',
+      hierarchical: 'cutout',
+      filterSpeckle: 0,
+      colorPrecision: 7,
+      cornerThreshold: 60,
+    },
+  };
+
+  const MAX_KENAR = 1600;
+
+  const dosyaGirdisi = document.getElementById('vektor-dosya-girdisi') as HTMLInputElement | null;
+  const birakmaAlani = document.getElementById('vektor-birakma-alani');
+  const ornekBtn = document.getElementById('vektor-ornek-btn');
+  const yenidenBtn = document.getElementById('vektor-yeniden-btn') as HTMLButtonElement | null;
+  const motorNokta = document.getElementById('vektor-motor-nokta');
+  const motorMetin = document.getElementById('vektor-motor-metin');
+  const speckleRozet = document.getElementById('vektor-speckle-rozet');
+
+  const renkModuSecim = document.getElementById('vektor-renk-modu') as HTMLSelectElement | null;
+  const egriModuSecim = document.getElementById('vektor-egri-modu') as HTMLSelectElement | null;
+  const katmanModuSecim = document.getElementById('vektor-katman-modu') as HTMLSelectElement | null;
+  const speckleAralik = document.getElementById('vektor-speckle-aralik') as HTMLInputElement | null;
+  const speckleDeger = document.getElementById('vektor-speckle-deger');
+  const renkAralik = document.getElementById('vektor-renk-hassasiyet') as HTMLInputElement | null;
+  const renkDeger = document.getElementById('vektor-renk-deger');
+  const koseAralik = document.getElementById('vektor-kose-esik') as HTMLInputElement | null;
+  const koseDeger = document.getElementById('vektor-kose-deger');
+  const seffafArkaPlanKutu = document.getElementById('vektor-seffaf-arkaplan') as HTMLInputElement | null;
+
+  const ilerlemeKutusu = document.getElementById('vektor-ilerleme-kutusu');
+  const ilerlemeCubugu = document.getElementById('vektor-ilerleme-cubugu') as HTMLProgressElement | null;
+  const durumEtiket = document.getElementById('vektor-durum-etiket');
+  const sureMetin = document.getElementById('vektor-sure-metin');
+  const ekranOkuyucu = document.getElementById('vektor-ekran-okuyucu');
+  const hataKutusu = document.getElementById('vektor-hata-kutusu');
+
+  const sonucAlani = document.getElementById('vektor-sonuc-alani');
+  const olcuBilgisi = document.getElementById('vektor-olcu-bilgisi');
+  const orijinalEtiket = document.getElementById('vektor-orijinal-etiket');
+  const ciktiEtiket = document.getElementById('vektor-cikti-etiket');
+  const sahne = document.getElementById('vektor-sahne');
+  const onceImg = document.getElementById('vektor-once-img') as HTMLImageElement | null;
+  const sonraImg = document.getElementById('vektor-sonra-img') as HTMLImageElement | null;
+  const indirLink = document.getElementById('vektor-indir-link') as HTMLAnchorElement | null;
+  const kopyalaBtn = document.getElementById('vektor-kopyala-btn') as HTMLButtonElement | null;
+  const kodOnizleme = document.getElementById('vektor-kod-onizleme');
+
+  let worker: Worker | null = null;
+  let onceUrl: string | null = null;
+  let sonraUrl: string | null = null;
+  let sonSvgMetni = '';
+  let aktifDosyaAdi = 'vektor-logo';
+  let aktifGorsel: { rgba: Uint8Array; width: number; height: number } | null = null;
+  let islemSayaci = 0;
+
+  function bildirimYaz(mesaj: string) {
+    if (ekranOkuyucu) ekranOkuyucu.textContent = mesaj;
+  }
+
+  function hataGoster(mesaj: string) {
+    if (!hataKutusu) return;
+    hataKutusu.textContent = mesaj;
+    hataKutusu.hidden = false;
+    if (ilerlemeKutusu) ilerlemeKutusu.classList.add('hidden');
+    bildirimYaz(`Hata: ${mesaj}`);
+  }
+
+  function hatayiTemizle() {
+    if (!hataKutusu) return;
+    hataKutusu.hidden = true;
+    hataKutusu.textContent = '';
+  }
+
+  function rozetGuncelle(durum: 'beklemede' | 'yukleniyor' | 'hazir' | 'hata', metin: string) {
+    if (motorMetin) motorMetin.textContent = metin;
+    if (!motorNokta) return;
+    motorNokta.className = 'inline-block w-2 h-2';
+    if (durum === 'hazir') {
+      motorNokta.classList.add('bg-emerald-600');
+    } else if (durum === 'yukleniyor') {
+      motorNokta.classList.add('bg-amber-500');
+    } else if (durum === 'hata') {
+      motorNokta.classList.add('bg-red-600');
+    } else {
+      motorNokta.classList.add('bg-slate-400');
+    }
+  }
+
+  function speckleRozetGuncelle() {
+    const val = Number(speckleAralik?.value ?? 0);
+    if (speckleDeger) speckleDeger.textContent = `${val} px`;
+    if (speckleRozet) {
+      speckleRozet.textContent =
+        val === 0
+          ? 'filter_speckle: 0 (İ/i Korumalı)'
+          : `filter_speckle: ${val} (Özel Filtre)`;
+    }
+  }
+
+  function mevcutAyarlariOku() {
+    return {
+      colorMode: (renkModuSecim?.value === 'binary' ? 'binary' : 'color') as 'color' | 'binary',
+      pathSimplifyMode: (egriModuSecim?.value || 'spline') as 'spline' | 'polygon' | 'none',
+      hierarchical: (katmanModuSecim?.value === 'cutout' ? 'cutout' : 'stacked') as 'stacked' | 'cutout',
+      filterSpeckle: Number(speckleAralik?.value ?? 0),
+      colorPrecision: Number(renkAralik?.value ?? 6),
+      layerDifference: 16,
+      cornerThreshold: Number(koseAralik?.value ?? 60),
+      lengthThreshold: 4.0,
+      maxIterations: 10,
+      spliceThreshold: 45,
+      pathPrecision: 2,
+    };
+  }
+
+  function workerAl(): Worker {
+    if (worker) return worker;
+
+    worker = new Worker(new URL('./vektorWorker.ts', import.meta.url), {
+      type: 'module',
+    });
+
+    worker.addEventListener('message', (e: MessageEvent) => {
+      const veri = e.data;
+      if (!veri) return;
+
+      if (veri.type === 'STATUS') {
+        rozetGuncelle('yukleniyor', veri.stage === 'loading' ? 'WASM Motoru Yükleniyor...' : 'Vektörleştiriliyor...');
+        if (ilerlemeKutusu) ilerlemeKutusu.classList.remove('hidden');
+        if (durumEtiket) durumEtiket.textContent = veri.message || 'İşleniyor...';
+        if (ilerlemeCubugu) ilerlemeCubugu.removeAttribute('value');
+        return;
+      }
+
+      if (veri.type === 'READY') {
+        rozetGuncelle('hazir', `VTracer MIT WASM v${veri.version} Hazır`);
+        return;
+      }
+
+      if (veri.type === 'RESULT') {
+        try {
+          const temizSvg = svgTemizleVeNormalizeEt(
+            veri.svg,
+            veri.width,
+            veri.height,
+            Boolean(seffafArkaPlanKutu?.checked ?? true),
+          );
+          sonSvgMetni = temizSvg;
+
+          const ist = svgIstatistikleriniHesapla(temizSvg);
+          const svgBlob = new Blob([temizSvg], { type: 'image/svg+xml;charset=utf-8' });
+          if (sonraUrl) URL.revokeObjectURL(sonraUrl);
+          sonraUrl = URL.createObjectURL(svgBlob);
+
+          if (sonraImg) sonraImg.src = sonraUrl;
+          if (indirLink) {
+            indirLink.href = sonraUrl;
+            const temizAd = aktifDosyaAdi.replace(/\.[^.]+$/, '') || 'vektor-logo';
+            indirLink.download = `${temizAd}.svg`;
+          }
+          if (kodOnizleme) {
+            kodOnizleme.textContent =
+              temizSvg.length > 24000
+                ? `${temizSvg.slice(0, 24000)}\n\n<!-- Önizleme ilk 24 KB ile sınırlandı; indirilen .svg dosyası tamdır (${ist.boyutMetni}). -->`
+                : temizSvg;
+          }
+
+          if (orijinalEtiket) orijinalEtiket.textContent = `${veri.width}×${veri.height} px`;
+          if (ciktiEtiket) ciktiEtiket.textContent = `${ist.yolSayisi} path · ${ist.boyutMetni}`;
+          if (olcuBilgisi) {
+            olcuBilgisi.textContent =
+              `${veri.width}×${veri.height} px raster → ${ist.yolSayisi} vektör eğrisi (${ist.boyutMetni}) · ` +
+              `filter_speckle=${veri.filterSpeckle} · ${veri.sureMs} ms`;
+          }
+
+          if (ilerlemeCubugu) ilerlemeCubugu.value = 100;
+          if (durumEtiket) durumEtiket.textContent = 'Vektör SVG cihazınızda üretildi.';
+          if (sureMetin) sureMetin.textContent = `${veri.sureMs} ms`;
+          if (sonucAlani) sonucAlani.hidden = false;
+          if (yenidenBtn) yenidenBtn.disabled = false;
+
+          rozetGuncelle('hazir', `VTracer MIT WASM Hazır (${veri.sureMs} ms)`);
+          bildirimYaz(`Vektör dönüştürme tamamlandı: ${ist.yolSayisi} path, ${ist.boyutMetni}.`);
+        } catch (err) {
+          hataGoster(err instanceof Error ? err.message : 'SVG işlenirken hata oluştu.');
+        }
+        return;
+      }
+
+      if (veri.type === 'ERROR') {
+        rozetGuncelle('hata', 'Motor Hatası');
+        hataGoster(veri.message || 'Vektörleştirme başarısız oldu.');
+      }
+    });
+
+    worker.addEventListener('error', () => {
+      rozetGuncelle('hata', 'Worker Başlatılamadı');
+      hataGoster('Tarayıcı Web Worker başlatılırken hata oluştu. Sayfayı yenileyip tekrar deneyin.');
+    });
+
+    return worker;
+  }
+
+  function workerIleCalistir() {
+    if (!aktifGorsel) return;
+    hatayiTemizle();
+    if (ilerlemeKutusu) ilerlemeKutusu.classList.remove('hidden');
+    if (ilerlemeCubugu) ilerlemeCubugu.removeAttribute('value');
+    if (sureMetin) sureMetin.textContent = '';
+    if (durumEtiket) durumEtiket.textContent = 'Görsel yerel bellekte vektörleştiriliyor...';
+    bildirimYaz('Vektörleştirme başlatıldı.');
+
+    islemSayaci += 1;
+    const kopya = new Uint8Array(aktifGorsel.rgba);
+    workerAl().postMessage(
+      {
+        type: 'TRACE',
+        id: String(islemSayaci),
+        rgbaBuffer: kopya.buffer,
+        width: aktifGorsel.width,
+        height: aktifGorsel.height,
+        options: mevcutAyarlariOku(),
+      },
+      [kopya.buffer],
+    );
+  }
+
+  async function dosyaVeyaBlobIslenmeyeHazirla(blob: Blob, dosyaAdi: string) {
+    hatayiTemizle();
+    if (!blob.type.startsWith('image/')) {
+      hataGoster('Lütfen geçerli bir görsel dosyası (PNG, JPG, WebP, GIF veya BMP) seçin.');
+      return;
+    }
+
+    aktifDosyaAdi = dosyaAdi;
+    if (onceUrl) URL.revokeObjectURL(onceUrl);
+    onceUrl = URL.createObjectURL(blob);
+    if (onceImg) onceImg.src = onceUrl;
+
+    try {
+      const bitmap = await createImageBitmap(blob);
+      const olcek = Math.min(1, MAX_KENAR / Math.max(bitmap.width, bitmap.height));
+      const w = Math.max(1, Math.round(bitmap.width * olcek));
+      const h = Math.max(1, Math.round(bitmap.height * olcek));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) {
+        bitmap.close();
+        throw new Error('Tarayıcı Canvas bağlamı açılamadı.');
+      }
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(bitmap, 0, 0, w, h);
+      bitmap.close();
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      aktifGorsel = {
+        rgba: new Uint8Array(imgData.data.buffer),
+        width: w,
+        height: h,
+      };
+
+      workerIleCalistir();
+    } catch (err) {
+      hataGoster(err instanceof Error ? err.message : 'Görsel okunurken hata oluştu.');
+    }
+  }
+
+  async function ornekTurkceLogoOlusturVeCalistir() {
+    const c = document.createElement('canvas');
+    c.width = 640;
+    c.height = 360;
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+
+    // Saf beyaz zemin
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 640, 360);
+
+    // Kırmızı geometrik amblem
+    ctx.fillStyle = '#c80000';
+    ctx.fillRect(56, 76, 88, 88);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(82, 102, 36, 36);
+
+    // Türkçe İ / i / Ş / Ğ / Ü içeren yüksek kontrastlı marka tipografisi
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 54px sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.fillText('GONET DİJİTAL', 168, 76);
+
+    ctx.fillStyle = '#c80000';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.fillText('İZMİR · ÇÖZÜM ÜSSÜ', 168, 144);
+
+    // Küçük noktalı alt metin (filter_speckle=0 ile i/İ noktası sınaması)
+    ctx.fillStyle = '#334155';
+    ctx.font = '600 22px sans-serif';
+    ctx.fillText('iş · iletişim · içgörü · özgünlük', 56, 232);
+
+    const blob = await new Promise<Blob | null>((resolve) => c.toBlob((b) => resolve(b), 'image/png'));
+    if (blob) {
+      dosyaVeyaBlobIslenmeyeHazirla(blob, 'ornek-turkce-logo-gonet.png');
+    }
+  }
+
+  dosyaGirdisi?.addEventListener('change', () => {
+    const dosya = dosyaGirdisi.files?.[0];
+    if (dosya) dosyaVeyaBlobIslenmeyeHazirla(dosya, dosya.name);
+  });
+
+  ornekBtn?.addEventListener('click', () => {
+    ornekTurkceLogoOlusturVeCalistir();
+  });
+
+  yenidenBtn?.addEventListener('click', () => {
+    workerIleCalistir();
+  });
+
+  speckleAralik?.addEventListener('input', speckleRozetGuncelle);
+  renkAralik?.addEventListener('input', () => {
+    if (renkDeger && renkAralik) renkDeger.textContent = renkAralik.value;
+  });
+  koseAralik?.addEventListener('input', () => {
+    if (koseDeger && koseAralik) koseDeger.textContent = `${koseAralik.value}°`;
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-profil]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const anahtar = (btn.getAttribute('data-profil') || 'logo') as ProfilAnahtari;
+      const p = PROFILLER[anahtar];
+      if (!p) return;
+
+      if (renkModuSecim) renkModuSecim.value = p.colorMode;
+      if (egriModuSecim) egriModuSecim.value = p.pathSimplifyMode;
+      if (katmanModuSecim) katmanModuSecim.value = p.hierarchical;
+      if (speckleAralik) speckleAralik.value = String(p.filterSpeckle);
+      if (renkAralik) renkAralik.value = String(p.colorPrecision);
+      if (renkDeger) renkDeger.textContent = String(p.colorPrecision);
+      if (koseAralik) koseAralik.value = String(p.cornerThreshold);
+      if (koseDeger) koseDeger.textContent = `${p.cornerThreshold}°`;
+      speckleRozetGuncelle();
+
+      document.querySelectorAll<HTMLButtonElement>('[data-profil]').forEach((diger) => {
+        const aktif = diger === btn;
+        diger.setAttribute('aria-pressed', String(aktif));
+        diger.classList.toggle('bg-black', aktif);
+        diger.classList.toggle('text-white', aktif);
+        diger.classList.toggle('bg-white', !aktif);
+        diger.classList.toggle('text-black', !aktif);
+      });
+
+      if (aktifGorsel) workerIleCalistir();
+    });
+  });
+
+  if (birakmaAlani) {
+    ['dragenter', 'dragover'].forEach((olay) => {
+      birakmaAlani.addEventListener(olay, (e) => {
+        e.preventDefault();
+        birakmaAlani.classList.add('border-black', 'bg-slate-100');
+      });
+    });
+    ['dragleave', 'drop'].forEach((olay) => {
+      birakmaAlani.addEventListener(olay, (e) => {
+        e.preventDefault();
+        birakmaAlani.classList.remove('border-black', 'bg-slate-100');
+      });
+    });
+    birakmaAlani.addEventListener('drop', (e) => {
+      const dt = (e as DragEvent).dataTransfer;
+      const dosya = dt?.files?.[0];
+      if (dosya) dosyaVeyaBlobIslenmeyeHazirla(dosya, dosya.name);
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-zemin-sec]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const secim = btn.getAttribute('data-zemin-sec') || 'damali';
+      if (sahne) sahne.setAttribute('data-zemin', secim);
+      document.querySelectorAll<HTMLButtonElement>('[data-zemin-sec]').forEach((diger) => {
+        const aktif = diger === btn;
+        diger.setAttribute('aria-pressed', String(aktif));
+        diger.classList.toggle('bg-black', aktif);
+        diger.classList.toggle('text-white', aktif);
+        diger.classList.toggle('bg-white', !aktif);
+        diger.classList.toggle('text-black', !aktif);
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-yakinlas]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const oran = btn.getAttribute('data-yakinlas') || '1';
+      if (onceImg) onceImg.style.transform = `scale(${oran})`;
+      if (sonraImg) sonraImg.style.transform = `scale(${oran})`;
+      document.querySelectorAll<HTMLButtonElement>('[data-yakinlas]').forEach((diger) => {
+        const aktif = diger === btn;
+        diger.setAttribute('aria-pressed', String(aktif));
+        diger.classList.toggle('bg-black', aktif);
+        diger.classList.toggle('text-white', aktif);
+        diger.classList.toggle('bg-white', !aktif);
+        diger.classList.toggle('text-black', !aktif);
+      });
+    });
+  });
+
+  kopyalaBtn?.addEventListener('click', async () => {
+    if (!sonSvgMetni || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(sonSvgMetni);
+      const eskiMetin = kopyalaBtn.textContent;
+      kopyalaBtn.textContent = 'SVG Kodu Kopyalandı ✓';
+      bildirimYaz('Üretilen SVG kodu panoya kopyalandı.');
+      setTimeout(() => {
+        kopyalaBtn.textContent = eskiMetin || 'SVG Kodunu Kopyala';
+      }, 2200);
+    } catch {
+      hataGoster('Panoya kopyalama izni alınamadı; lütfen .svg dosyasını indirin.');
+    }
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (onceUrl) URL.revokeObjectURL(onceUrl);
+    if (sonraUrl) URL.revokeObjectURL(sonraUrl);
+    worker?.terminate();
+  });
+</script>
