@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VektorLogoDonusturucuAraci from '../../components/araclar/vektor-logo-donusturucu/VektorLogoDonusturucuAraci.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Vektör Logo Dönüştürücü (PNG/JPG → SVG) — Tarayıcı İçi VTracer | Gonet';
+const description =
+  'Logo ve ikon görsellerinizi sunucuya 0 bayt veri göndermeden doğrudan tarayıcınızda (VTracer MIT WASM) keskin SVG vektöre dönüştürün. Türkçe İ ve i noktalarını koruyan filter_speckle=0 kilidiyle ücretsiz indirin.';
+const url = `${SITE_URL}/araclar/vektor-logo-donusturucu`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url },
+    { name: 'Vektör Logo Dönüştürücü', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Vektör Logo Dönüştürücü',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  license: 'https://opensource.org/licenses/MIT',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const faqMaddeleri = [
+  {
+    question: 'Yüklediğim logo veya marka görselleri sunucuya gönderiliyor mu?',
+    answer:
+      'Hayır. Vektörleştirme işlemi WebAssembly (WASM) aracılığıyla tamamen kendi tarayıcınızda çalışır. Gonet veya üçüncü taraf sunuculara 0 bayt görsel aktarılır ve KVKK kapsamında hiçbir dosya saklanmaz.',
+  },
+  {
+    question: 'Türkçe İ ve i noktaları neden diğer araçlarda siliniyor ve burada nasıl korunuyor?',
+    answer:
+      'Çoğu otomatik vektörleştirici küçük noktaları gürültü sanıp filtreler (varsayılan filter_speckle=4). Bu araçta Türkçe büyük İ, küçük i, ü, ö, ç ve ş detaylarının eksiksiz korunması için filter_speckle=0 varsayılan olarak kilitlidir.',
+  },
+  {
+    question: 'Hangi açık kaynaklı vektörleştirme motoru kullanılıyor?',
+    answer:
+      'Ticari kullanıma açık MIT lisanslı visioncortex VTracer motorunun WebAssembly (wasm_vtracer) derlemesi doğrudan tarayıcı içi Web Worker üzerinden çalıştırılır.',
+  },
+  {
+    question: 'Karmaşık kurumsal logomuz için elle yeniden çizim veya marka kimliği paketi alabilir miyiz?',
+    answer:
+      'Evet. Tarayıcı aracı hızlı PNG/JPG → SVG dönüşümleri için ücretsizdir. Çok dilli marka kılavuzu, baskı/CMYK vektör yeniden çizimi ve dijital varlık yönetimi için /teklif-al sayfasından veya CRMgo müşteri panelimizden talep oluşturabilirsiniz.',
+  },
+];
+
+const faqs = faqSchema(faqMaddeleri);
+const graph = [pageSchema, appSchema, faqs];
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: 'KVKK Sıfır-Saklama Garantisi',
+    aciklama:
+      'Marka logolarınız ve taslak çizimleriniz cihazınızın yerel belleğinden dışarı çıkmaz. Sunucuya 0 bayt aktarım yapılır ve görselleriniz model eğitiminde kullanılmaz.',
+  },
+  {
+    no: '02',
+    baslik: 'Türkçe İ / i Nokta Koruması (filter_speckle=0)',
+    aciklama:
+      'Standart vektörleştiricilerin gürültü sanarak sildiği Türkçe İ, i, ü, ö, ş ve ç noktaları varsayılan filter_speckle=0 kilidi sayesinde tek parça halinde korunur.',
+  },
+  {
+    no: '03',
+    baslik: 'MIT Lisanslı VTracer WASM Motoru',
+    aciklama:
+      'Rust tabanlı visioncortex VTracer motoru (~143 KB WASM) Web Worker içinde çalışır; renkli katmanlı (Stacked), kesik mozaik (Cutout) veya siyah-beyaz mühür çıktısı üretir.',
+  },
+  {
+    no: '04',
+    baslik: 'Temiz SVG Hijyeni & Şeffaf Arka Plan',
+    aciklama:
+      'Üretilen SVG dosyaları olası betik/olay kalıntılarından arındırılır, responsive viewBox eklenir ve isteğe bağlı tek tıkla beyaz tuval arka planı şeffaflaştırılır.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={graph}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <nav class="text-sm text-slate-600 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li>Araçlar</li>
+          <li aria-hidden="true">/</li>
+          <li class="text-black font-medium" aria-current="page">Vektör Logo Dönüştürücü</li>
+        </ol>
+      </nav>
+
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-6">
+        Şeffaf Yapay Zekâ ve WebAssembly Aracı (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[76px] leading-[0.95] mb-8 break-words">
+        Logonuzu cihazınızda<br />
+        <span style="color:var(--accent-text)">keskin SVG yapın.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
+        PNG veya JPG marka logolarınızı sunucuya yüklemeden doğrudan tarayıcınızda ölçeklenebilir vektör
+        (<strong class="text-black">SVG</strong>) formatına dönüştürün. Türkçe <strong class="text-black">İ / i</strong>
+        noktalarını koruyan <code class="font-mono text-sm">filter_speckle=0</code> ayarıyla ücretsiz indirin.
+      </p>
+
+      <!-- Şeffaf Yapay Zekâ ve KVKK Sıfır-Saklama Beyanı -->
+      <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <strong class="text-black">Şeffaf Yapay Zekâ &amp; KVKK Sıfır-Saklama Beyanı:</strong> Bu araç
+        <strong class="text-black">Gonet Labs · Operatör: Gökhan Kazancı</strong> gözetiminde tamamen tarayıcı içi
+        <strong class="text-black">VTracer (MIT)</strong> motoruyla çalışır. Görselleriniz sunucuya aktarılmaz
+        (0 bayt yükleme) ve saklanmaz. Detaylar için{' '}
+        <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
+      </div>
+
+      <VektorLogoDonusturucuAraci />
+    </div>
+  </section>
+
+  <!-- Teknik Mimari ve Avantajlar -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari &amp; Tipografi Koruması</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+        Tarayıcıda çalışan<br />Türkçe uyumlu vektör motoru.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-white border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-3xl sm:text-4xl mb-3" style="color:var(--accent-text)">
+              {k.no}
+            </p>
+            <h3 class="text-xl sm:text-2xl font-medium mb-3 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dönüşüm Kancası (CRMgo + /teklif-al) -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
+            Marka Kimliği &amp; CRMgo Dijital Varlık Yönetimi
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
+            Kurumsal marka paketi veya elle vektör revizyonu mu gerekiyor?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
+            Baskıya hazır CMYK/Pantone vektör çizimleri, çok dilli marka kılavuzu ve müşteri adaylarınızı yönettiğiniz
+            CRMgo panel entegrasyonu için hemen harekete geçin.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <a
+            href="/teklif-al"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
+            style="background-color:#c80000"
+          >
+            Kurumsal Vektör Teklifi Al →
+          </a>
+          <a
+            href="https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/vektor-logo-donusturucu"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
+          >
+            CRMgo Müşteri Paneli →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
