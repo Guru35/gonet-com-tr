@@ -1,0 +1,818 @@
+---
+// İstemci tarafı Fatura ve Tablo Okuyucu uygulama kabuğu
+// Açılışta büyük model indirmesi yapılmaz; yalnızca kullanıcı tetiklediğinde WebGPU veya BFF çalışır.
+---
+
+<div
+  id="fatura-okuyucu-app"
+  class="border-2 border-black bg-slate-50 p-4 sm:p-6 md:p-8 space-y-6 min-w-0 max-w-full"
+>
+  <!-- 1. Donanım & Mod Durum Şeridi -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-300 pb-4">
+    <div class="space-y-1 min-w-0">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-aa">
+        Çalışma Ortamı
+      </p>
+      <p id="webgpu-durum-metni" class="text-sm text-slate-800 break-words" aria-live="polite">
+        Tarayıcı WebGPU yeteneği denetleniyor...
+      </p>
+    </div>
+    <button
+      id="ornek-yukle-btn"
+      type="button"
+      class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 border-2 border-black bg-white text-black text-sm font-semibold hover:bg-black hover:text-white transition cursor-pointer shrink-0"
+    >
+      Örnek Faturayı Yükle ve Dene
+    </button>
+  </div>
+
+  <!-- 2. Dosya Seçimi ve Çalıştırma Kontrolleri -->
+  <div class="grid md:grid-cols-[1fr_auto] gap-4 items-end">
+    <div class="min-w-0">
+      <label for="fatura-dosya" class="block text-sm font-semibold uppercase tracking-wider mb-2 text-black">
+        Fatura veya Tablo Belgesi Seçin
+      </label>
+      <p id="fatura-dosya-ipucu" class="text-xs text-slate-700 mb-2">
+        Yerel WebGPU modu için PNG, JPG veya WebP görseli; sunucu yedek (BFF) modu için görsel veya PDF seçebilirsiniz.
+      </p>
+      <input
+        id="fatura-dosya"
+        type="file"
+        accept="image/png,image/jpeg,image/webp,application/pdf"
+        aria-describedby="fatura-dosya-ipucu"
+        class="block w-full min-h-[44px] px-3 py-2 border border-slate-400 bg-white text-black text-sm file:mr-3 file:py-2 file:px-3 file:border file:border-black file:bg-slate-100 file:text-black file:text-xs file:font-semibold file:cursor-pointer"
+      />
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3 min-w-0">
+      <button
+        id="webgpu-oku-btn"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 text-white text-sm font-semibold transition cursor-pointer border-2 border-[#c20000] bg-[#c20000] hover:bg-black hover:border-black disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Belgeyi Oku (WebGPU)
+      </button>
+      <button
+        id="bff-oku-btn"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border-2 border-black bg-white text-black text-sm font-semibold hover:bg-black hover:text-white transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Sunucu Yedeğiyle Oku (BFF)
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. İlerleme ve Canlı Durum Bildirimi -->
+  <div id="durum-alani" class="bg-white border border-slate-300 p-4 space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <label for="okuma-ilerleme" class="text-xs font-semibold uppercase tracking-wider text-slate-700">
+        İşlem Durumu
+      </label>
+      <span id="ilerleme-yuzde" class="text-xs font-mono text-slate-700">Hazır</span>
+    </div>
+    <progress
+      id="okuma-ilerleme"
+      class="fatura-progress w-full h-2.5 block"
+      max="100"
+      value="0"
+    ></progress>
+    <p id="canli-durum-mesaji" class="text-sm text-slate-800 break-words" role="status" aria-live="polite">
+      Henüz belge okunmadı. Kendi faturanızı seçebilir veya üstteki «Örnek Faturayı Yükle ve Dene» düğmesiyle sentetik Türkçe faturayı anında deneyebilirsiniz.
+    </p>
+    <p id="hata-mesaji" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 p-3 break-words" role="alert"></p>
+  </div>
+
+  <!-- 4. Belge Önizleme + Düzenlenebilir Üst Alanlar -->
+  <div id="sonuc-bolumu" class="space-y-6">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Sol: Belge Önizlemesi -->
+      <div class="lg:col-span-5 bg-white border border-slate-300 p-4 space-y-3 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-black">
+            Belge Önizlemesi
+          </h3>
+          <span id="kaynak-rozeti" class="text-[11px] font-mono px-2 py-1 border border-slate-300 bg-slate-50 text-slate-800">
+            Bekleniyor
+          </span>
+        </div>
+        <div id="onizleme-cerceve" class="border border-slate-200 bg-slate-50 min-h-[200px] flex items-center justify-center p-3 overflow-hidden">
+          <p id="onizleme-bos" class="text-xs text-slate-600 text-center">
+            Görsel seçildiğinde veya örnek fatura yüklendiğinde önizleme burada görünür.
+          </p>
+          <img
+            id="onizleme-gorsel"
+            src=""
+            alt="Seçilen veya örnek fatura belgesi önizlemesi"
+            class="hidden max-w-full h-auto max-h-[340px] object-contain"
+          />
+          <p id="onizleme-pdf-notu" class="hidden text-xs text-slate-700 text-center px-3 break-words"></p>
+        </div>
+      </div>
+
+      <!-- Sağ: Düzenlenebilir Fatura Üst Bilgileri -->
+      <div class="lg:col-span-7 bg-white border border-slate-300 p-4 space-y-4 min-w-0">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-black">
+          Fatura Üst Bilgileri (Düzenlenebilir)
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="alan-satici" class="block text-xs font-medium text-slate-700 mb-1">
+              Satıcı Unvanı
+            </label>
+            <input
+              id="alan-satici"
+              type="text"
+              class="w-full min-h-[44px] px-3 py-2 border border-slate-400 bg-white text-black text-sm"
+              placeholder="Örn. Göksu Dijital Tasarım ve Stüdyo A.Ş."
+            />
+          </div>
+          <div>
+            <label for="alan-vkn" class="block text-xs font-medium text-slate-700 mb-1">
+              VKN / TCKN
+            </label>
+            <input
+              id="alan-vkn"
+              type="text"
+              inputmode="numeric"
+              class="w-full min-h-[44px] px-3 py-2 border border-slate-400 bg-white text-black text-sm"
+              placeholder="4120893456"
+            />
+          </div>
+          <div>
+            <label for="alan-fatura-no" class="block text-xs font-medium text-slate-700 mb-1">
+              Fatura No
+            </label>
+            <input
+              id="alan-fatura-no"
+              type="text"
+              class="w-full min-h-[44px] px-3 py-2 border border-slate-400 bg-white text-black text-sm"
+              placeholder="HFR-2026-008"
+            />
+          </div>
+          <div>
+            <label for="alan-tarih" class="block text-xs font-medium text-slate-700 mb-1">
+              Fatura Tarihi
+            </label>
+            <input
+              id="alan-tarih"
+              type="text"
+              class="w-full min-h-[44px] px-3 py-2 border border-slate-400 bg-white text-black text-sm"
+              placeholder="2026-11-18"
+            />
+          </div>
+          <div>
+            <label for="alan-para-birimi" class="block text-xs font-medium text-slate-700 mb-1">
+              Para Birimi
+            </label>
+            <select
+              id="alan-para-birimi"
+              class="w-full min-h-[44px] px-3 py-2 border border-slate-400 bg-white text-black text-sm"
+            >
+              <option value="TRY">TRY (Türk Lirası)</option>
+              <option value="USD">USD (ABD Doları)</option>
+              <option value="EUR">EUR (Avro)</option>
+              <option value="GBP">GBP (İngiliz Sterlini)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Düzenlenebilir Fatura Kalemleri Tablosu -->
+    <div class="bg-white border border-slate-300 p-4 space-y-4 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 id="fatura-tablo-baslik" class="text-base font-semibold text-black">
+            Çıkarılan Kalem Satırları (Düzenlenebilir Tablo)
+          </h3>
+          <p class="text-xs text-slate-700">
+            Hücrelere tıklayarak değerleri doğrudan düzeltebilir, yeni satır ekleyebilir veya silebilirsiniz.
+          </p>
+        </div>
+        <button
+          id="satir-ekle-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 border border-black bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-black hover:text-white transition cursor-pointer shrink-0"
+        >
+          + Satır Ekle
+        </button>
+      </div>
+
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="fatura-tablo-baslik"
+        class="fatura-table-wrapper border border-slate-300"
+      >
+        <table class="fatura-tablo w-full text-left text-sm">
+          <caption class="sr-only">Düzenlenebilir fatura kalemleri ve vergi hesaplama tablosu</caption>
+          <thead class="bg-slate-100 text-black border-b border-slate-300">
+            <tr>
+              <th scope="col" class="px-3 py-2.5 font-semibold text-xs uppercase tracking-wider">Açıklama / Hizmet</th>
+              <th scope="col" class="px-3 py-2.5 font-semibold text-xs uppercase tracking-wider">Miktar</th>
+              <th scope="col" class="px-3 py-2.5 font-semibold text-xs uppercase tracking-wider">Birim</th>
+              <th scope="col" class="px-3 py-2.5 font-semibold text-xs uppercase tracking-wider">Birim Fiyat</th>
+              <th scope="col" class="px-3 py-2.5 font-semibold text-xs uppercase tracking-wider">KDV %</th>
+              <th scope="col" class="px-3 py-2.5 font-semibold text-xs uppercase tracking-wider">Satır Tutarı</th>
+              <th scope="col" class="px-3 py-2.5 font-semibold text-xs uppercase tracking-wider">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="kalem-tablo-govde">
+            <!-- JS ile doldurulur; açılışta örnek satırla başlatılır -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Toplam Özeti & İndirme Çubuğu -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-3 border-t border-slate-300">
+        <dl class="grid grid-cols-3 gap-4 sm:gap-6 text-sm">
+          <div>
+            <dt class="text-xs text-slate-700">Ara Toplam</dt>
+            <dd id="ozet-ara-toplam" class="font-semibold text-black">0,00 ₺</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-slate-700">KDV Toplam</dt>
+            <dd id="ozet-kdv-toplam" class="font-semibold text-black">0,00 ₺</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold text-accent-aa">Genel Toplam</dt>
+            <dd id="ozet-genel-toplam" class="font-bold text-black">0,00 ₺</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            id="csv-indir-btn"
+            type="button"
+            class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-black text-white text-sm font-semibold hover:bg-[#c20000] transition cursor-pointer"
+          >
+            CSV İndir (Excel UTF-8 BOM)
+          </button>
+          <button
+            id="json-indir-btn"
+            type="button"
+            class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border-2 border-black bg-white text-black text-sm font-semibold hover:bg-black hover:text-white transition cursor-pointer"
+          >
+            JSON İndir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Ham Docling Çıktısı (İsteğe Bağlı İnceleme) -->
+    <details class="bg-white border border-slate-300 p-4">
+      <summary class="text-sm font-semibold cursor-pointer text-black min-h-[44px] flex items-center">
+        Ham Docling / Model Çıktısını İncele
+      </summary>
+      <pre
+        id="ham-cikti-alani"
+        class="mt-3 p-3 bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 overflow-x-auto whitespace-pre-wrap break-words max-h-[260px]"
+      ></pre>
+    </details>
+  </div>
+</div>
+
+<style>
+  /* Modern Web Guidance: <progress> tam özel stil kuralları */
+  .fatura-progress {
+    appearance: none;
+    border: 0 solid;
+    overflow: clip;
+    container-type: inline-size;
+    border-radius: 9999px;
+    background: var(--color-slate-200, #e2e8f0);
+    --progress-bar-indeterminate-size: 32%;
+    --progress-bar-indeterminate-duration: 1.5s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fatura-progress {
+      --progress-bar-indeterminate-duration: 10s;
+    }
+  }
+
+  .fatura-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .fatura-progress::-webkit-progress-value {
+    background: #c20000;
+    border-radius: 9999px;
+    transition: inline-size 0.25s ease;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+
+  .fatura-progress::-moz-progress-bar {
+    background: #c20000;
+    border-radius: 9999px;
+    transition: inline-size 0.25s ease;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+
+  .fatura-progress:indeterminate {
+    --progress-bar-animation: fatura-progress-indeterminate var(--progress-bar-indeterminate-duration) infinite linear;
+  }
+
+  @keyframes fatura-progress-indeterminate {
+    from,
+    to {
+      inline-size: var(--progress-bar-indeterminate-size);
+      margin-right: auto;
+    }
+    from {
+      translate: -100%;
+    }
+    to {
+      translate: 100cqi;
+    }
+  }
+
+  /* Modern Web Guidance: Responsive Tablo (@container ile 320px/375px mobil taşmasız kart düzeni) */
+  .fatura-table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+  }
+
+  .fatura-tablo {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .fatura-tablo thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+
+  @container (width < 640px) {
+    .fatura-tablo,
+    .fatura-tablo thead,
+    .fatura-tablo tbody,
+    .fatura-tablo tr,
+    .fatura-tablo td {
+      display: block;
+      width: 100%;
+    }
+
+    .fatura-tablo thead {
+      display: none;
+    }
+
+    .fatura-tablo tr {
+      border-bottom: 2px solid var(--color-slate-300, #cbd5e1);
+      padding: 0.75rem;
+      margin-block-end: 0.5rem;
+    }
+
+    .fatura-tablo td {
+      padding: 0.35rem 0;
+      border: 0;
+    }
+
+    .fatura-tablo td::before {
+      content: attr(data-label) ": ";
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-slate-700, #334155);
+      margin-bottom: 0.25rem;
+    }
+  }
+</style>
+
+<script>
+  import {
+    ORNEK_FATURA,
+    faturaCsvOlustur,
+    faturaJsonOlustur,
+    ornekFaturaGorselUriOlustur,
+    paraBicimle,
+    toplamlariHesapla,
+    type FaturaBelgesi,
+    type FaturaKalemi,
+  } from './faturaVeri';
+  import {
+    bffIleBelgeOku,
+    webgpuDurumunuDenetle,
+    webgpuIleBelgeOku,
+  } from './doclingIstemci';
+
+  const els = {
+    webgpuDurum: document.getElementById('webgpu-durum-metni') as HTMLParagraphElement | null,
+    dosyaGirdisi: document.getElementById('fatura-dosya') as HTMLInputElement | null,
+    webgpuBtn: document.getElementById('webgpu-oku-btn') as HTMLButtonElement | null,
+    bffBtn: document.getElementById('bff-oku-btn') as HTMLButtonElement | null,
+    ornekBtn: document.getElementById('ornek-yukle-btn') as HTMLButtonElement | null,
+    ilerleme: document.getElementById('okuma-ilerleme') as HTMLProgressElement | null,
+    ilerlemeYuzde: document.getElementById('ilerleme-yuzde') as HTMLSpanElement | null,
+    canliDurum: document.getElementById('canli-durum-mesaji') as HTMLParagraphElement | null,
+    hataKutusu: document.getElementById('hata-mesaji') as HTMLParagraphElement | null,
+    kaynakRozeti: document.getElementById('kaynak-rozeti') as HTMLSpanElement | null,
+    onizlemeBos: document.getElementById('onizleme-bos') as HTMLParagraphElement | null,
+    onizlemeGorsel: document.getElementById('onizleme-gorsel') as HTMLImageElement | null,
+    onizlemePdfNotu: document.getElementById('onizleme-pdf-notu') as HTMLParagraphElement | null,
+    saticiInput: document.getElementById('alan-satici') as HTMLInputElement | null,
+    vknInput: document.getElementById('alan-vkn') as HTMLInputElement | null,
+    faturaNoInput: document.getElementById('alan-fatura-no') as HTMLInputElement | null,
+    tarihInput: document.getElementById('alan-tarih') as HTMLInputElement | null,
+    paraBirimiSelect: document.getElementById('alan-para-birimi') as HTMLSelectElement | null,
+    kalemGovde: document.getElementById('kalem-tablo-govde') as HTMLTableSectionElement | null,
+    satirEkleBtn: document.getElementById('satir-ekle-btn') as HTMLButtonElement | null,
+    araToplamEl: document.getElementById('ozet-ara-toplam') as HTMLElement | null,
+    kdvToplamEl: document.getElementById('ozet-kdv-toplam') as HTMLElement | null,
+    genelToplamEl: document.getElementById('ozet-genel-toplam') as HTMLElement | null,
+    csvBtn: document.getElementById('csv-indir-btn') as HTMLButtonElement | null,
+    jsonBtn: document.getElementById('json-indir-btn') as HTMLButtonElement | null,
+    hamCiktiEl: document.getElementById('ham-cikti-alani') as HTMLPreElement | null,
+  };
+
+  let aktifBelge: FaturaBelgesi = structuredClone(ORNEK_FATURA);
+  let webgpuDestekli = false;
+  let secilenDosyaUrl: string | null = null;
+
+  function hataGoster(mesaj: string | null) {
+    if (!els.hataKutusu) return;
+    if (!mesaj) {
+      els.hataKutusu.textContent = '';
+      els.hataKutusu.classList.add('hidden');
+    } else {
+      els.hataKutusu.textContent = mesaj;
+      els.hataKutusu.classList.remove('hidden');
+    }
+  }
+
+  function durumGuncelle(mesaj: string, yuzde?: number, belirsiz = false) {
+    if (els.canliDurum) els.canliDurum.textContent = mesaj;
+    if (els.ilerleme) {
+      if (belirsiz) {
+        els.ilerleme.removeAttribute('value');
+      } else if (typeof yuzde === 'number') {
+        els.ilerleme.value = Math.max(0, Math.min(100, yuzde));
+      }
+    }
+    if (els.ilerlemeYuzde) {
+      els.ilerlemeYuzde.textContent = belirsiz
+        ? 'İşleniyor...'
+        : typeof yuzde === 'number'
+          ? `%${Math.round(yuzde)}`
+          : 'Hazır';
+    }
+  }
+
+  function islemKilit(calisiyor: boolean) {
+    if (els.webgpuBtn) els.webgpuBtn.disabled = calisiyor || !webgpuDestekli;
+    if (els.bffBtn) els.bffBtn.disabled = calisiyor;
+    if (els.ornekBtn) els.ornekBtn.disabled = calisiyor;
+  }
+
+  function toplamlariCiz() {
+    const toplamlar = toplamlariHesapla(aktifBelge.kalemler);
+    const pb = aktifBelge.ustBilgiler.paraBirimi || 'TRY';
+    if (els.araToplamEl) els.araToplamEl.textContent = paraBicimle(toplamlar.araToplam, pb);
+    if (els.kdvToplamEl) els.kdvToplamEl.textContent = paraBicimle(toplamlar.kdvToplam, pb);
+    if (els.genelToplamEl) els.genelToplamEl.textContent = paraBicimle(toplamlar.genelToplam, pb);
+  }
+
+  function hucreGirdisiOlustur(opts: {
+    deger: string | number;
+    tip: 'text' | 'number';
+    etiket: string;
+    adim?: string;
+    onInput: (yeniDeger: string) => void;
+  }): HTMLInputElement {
+    const input = document.createElement('input');
+    input.type = opts.tip;
+    if (opts.adim) input.step = opts.adim;
+    if (opts.tip === 'number') input.min = '0';
+    input.value = String(opts.deger);
+    input.setAttribute('aria-label', opts.etiket);
+    input.className =
+      'w-full min-h-[44px] px-2.5 py-1.5 border border-slate-300 bg-white text-black text-sm focus:border-black';
+    input.addEventListener('input', () => opts.onInput(input.value));
+    return input;
+  }
+
+  function tabloyuCiz() {
+    const govde = els.kalemGovde;
+    if (!govde) return;
+    govde.innerHTML = '';
+
+    const pb = aktifBelge.ustBilgiler.paraBirimi || 'TRY';
+
+    aktifBelge.kalemler.forEach((kalem, index) => {
+      const tr = document.createElement('tr');
+      tr.className = 'border-b border-slate-200 align-middle';
+
+      const satirTutariHucresi = document.createElement('td');
+      satirTutariHucresi.className = 'px-3 py-2 font-mono text-xs sm:text-sm text-black whitespace-nowrap';
+      satirTutariHucresi.dataset.label = 'Satır Tutarı';
+
+      const tutarGuncelle = () => {
+        const tutar = (Number(kalem.miktar) || 0) * (Number(kalem.birimFiyat) || 0);
+        satirTutariHucresi.textContent = paraBicimle(tutar, aktifBelge.ustBilgiler.paraBirimi || 'TRY');
+        toplamlariCiz();
+      };
+
+      // Açıklama
+      const tdAciklama = document.createElement('td');
+      tdAciklama.className = 'px-3 py-2 min-w-[200px]';
+      tdAciklama.dataset.label = 'Açıklama / Hizmet';
+      tdAciklama.appendChild(
+        hucreGirdisiOlustur({
+          deger: kalem.aciklama,
+          tip: 'text',
+          etiket: `${index + 1}. satır açıklaması`,
+          onInput: (v) => {
+            kalem.aciklama = v;
+          },
+        }),
+      );
+
+      // Miktar
+      const tdMiktar = document.createElement('td');
+      tdMiktar.className = 'px-3 py-2 min-w-[88px]';
+      tdMiktar.dataset.label = 'Miktar';
+      tdMiktar.appendChild(
+        hucreGirdisiOlustur({
+          deger: kalem.miktar,
+          tip: 'number',
+          adim: '0.01',
+          etiket: `${index + 1}. satır miktarı`,
+          onInput: (v) => {
+            kalem.miktar = Number.parseFloat(v) || 0;
+            tutarGuncelle();
+          },
+        }),
+      );
+
+      // Birim
+      const tdBirim = document.createElement('td');
+      tdBirim.className = 'px-3 py-2 min-w-[92px]';
+      tdBirim.dataset.label = 'Birim';
+      tdBirim.appendChild(
+        hucreGirdisiOlustur({
+          deger: kalem.birim,
+          tip: 'text',
+          etiket: `${index + 1}. satır birimi`,
+          onInput: (v) => {
+            kalem.birim = v;
+          },
+        }),
+      );
+
+      // Birim Fiyat
+      const tdFiyat = document.createElement('td');
+      tdFiyat.className = 'px-3 py-2 min-w-[110px]';
+      tdFiyat.dataset.label = 'Birim Fiyat';
+      tdFiyat.appendChild(
+        hucreGirdisiOlustur({
+          deger: kalem.birimFiyat,
+          tip: 'number',
+          adim: '0.01',
+          etiket: `${index + 1}. satır birim fiyatı`,
+          onInput: (v) => {
+            kalem.birimFiyat = Number.parseFloat(v) || 0;
+            tutarGuncelle();
+          },
+        }),
+      );
+
+      // KDV %
+      const tdKdv = document.createElement('td');
+      tdKdv.className = 'px-3 py-2 min-w-[82px]';
+      tdKdv.dataset.label = 'KDV %';
+      tdKdv.appendChild(
+        hucreGirdisiOlustur({
+          deger: kalem.kdvOrani,
+          tip: 'number',
+          adim: '1',
+          etiket: `${index + 1}. satır KDV oranı`,
+          onInput: (v) => {
+            kalem.kdvOrani = Number.parseFloat(v) || 0;
+            toplamlariCiz();
+          },
+        }),
+      );
+
+      satirTutariHucresi.textContent = paraBicimle(
+        (Number(kalem.miktar) || 0) * (Number(kalem.birimFiyat) || 0),
+        pb,
+      );
+
+      // Sil düğmesi
+      const tdIslem = document.createElement('td');
+      tdIslem.className = 'px-3 py-2';
+      tdIslem.dataset.label = 'İşlem';
+      const silBtn = document.createElement('button');
+      silBtn.type = 'button';
+      silBtn.textContent = 'Sil';
+      silBtn.setAttribute('aria-label', `${index + 1}. satırı sil`);
+      silBtn.className =
+        'min-h-[44px] min-w-[44px] px-3 py-2 border border-slate-400 bg-white text-black text-xs font-semibold hover:bg-black hover:text-white transition cursor-pointer';
+      silBtn.addEventListener('click', () => {
+        aktifBelge.kalemler.splice(index, 1);
+        tabloyuCiz();
+        toplamlariCiz();
+        durumGuncelle(`${index + 1}. satır tablodan çıkarıldı.`);
+      });
+      tdIslem.appendChild(silBtn);
+
+      tr.append(tdAciklama, tdMiktar, tdBirim, tdFiyat, tdKdv, satirTutariHucresi, tdIslem);
+      govde.appendChild(tr);
+    });
+  }
+
+  function belgeyiFormVeTabloyaBas(belge: FaturaBelgesi) {
+    aktifBelge = belge;
+    if (els.saticiInput) els.saticiInput.value = belge.ustBilgiler.saticiUnvani;
+    if (els.vknInput) els.vknInput.value = belge.ustBilgiler.vknTckn;
+    if (els.faturaNoInput) els.faturaNoInput.value = belge.ustBilgiler.faturaNo;
+    if (els.tarihInput) els.tarihInput.value = belge.ustBilgiler.faturaTarihi;
+    if (els.paraBirimiSelect) els.paraBirimiSelect.value = belge.ustBilgiler.paraBirimi || 'TRY';
+    if (els.hamCiktiEl) els.hamCiktiEl.textContent = belge.hamCikti;
+
+    if (els.kaynakRozeti) {
+      const etiket =
+        belge.kaynak === 'ornek'
+          ? 'Sentetik Örnek'
+          : belge.kaynak === 'webgpu'
+            ? 'WebGPU Yerel'
+            : 'BFF Sunucu';
+      els.kaynakRozeti.textContent = etiket;
+    }
+
+    tabloyuCiz();
+    toplamlariCiz();
+  }
+
+  function dosyaOnizlemeGuncelle(dosya: File) {
+    if (secilenDosyaUrl) {
+      URL.revokeObjectURL(secilenDosyaUrl);
+      secilenDosyaUrl = null;
+    }
+    if (dosya.type.startsWith('image/')) {
+      secilenDosyaUrl = URL.createObjectURL(dosya);
+      if (els.onizlemeGorsel) {
+        els.onizlemeGorsel.src = secilenDosyaUrl;
+        els.onizlemeGorsel.classList.remove('hidden');
+      }
+      els.onizlemeBos?.classList.add('hidden');
+      els.onizlemePdfNotu?.classList.add('hidden');
+    } else {
+      els.onizlemeGorsel?.classList.add('hidden');
+      els.onizlemeBos?.classList.add('hidden');
+      if (els.onizlemePdfNotu) {
+        els.onizlemePdfNotu.textContent = `Seçilen PDF: ${dosya.name} (${Math.round(dosya.size / 1024)} KB). PDF belgeler için «Sunucu Yedeğiyle Oku (BFF)» düğmesini kullanabilirsiniz.`;
+        els.onizlemePdfNotu.classList.remove('hidden');
+      }
+    }
+  }
+
+  function ornekFaturayiYukle() {
+    hataGoster(null);
+    const kopya = structuredClone(ORNEK_FATURA);
+    belgeyiFormVeTabloyaBas(kopya);
+    if (els.onizlemeGorsel) {
+      els.onizlemeGorsel.src = ornekFaturaGorselUriOlustur();
+      els.onizlemeGorsel.classList.remove('hidden');
+    }
+    els.onizlemeBos?.classList.add('hidden');
+    els.onizlemePdfNotu?.classList.add('hidden');
+    durumGuncelle(
+      'Sentetik örnek fatura (Göksu Dijital Tasarım ve Stüdyo A.Ş. · HFR-2026-008) model indirmeden yüklendi. Tabloyu düzenleyip CSV veya JSON indirebilirsiniz.',
+      100,
+    );
+  }
+
+  function dosyaIndir(icerik: string, dosyaAdi: string, mimeTipi: string) {
+    const blob = new Blob([icerik], { type: mimeTipi });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = dosyaAdi;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // Üst alan değişikliklerini canlı senkronize et
+  els.saticiInput?.addEventListener('input', () => {
+    aktifBelge.ustBilgiler.saticiUnvani = els.saticiInput?.value ?? '';
+  });
+  els.vknInput?.addEventListener('input', () => {
+    aktifBelge.ustBilgiler.vknTckn = els.vknInput?.value ?? '';
+  });
+  els.faturaNoInput?.addEventListener('input', () => {
+    aktifBelge.ustBilgiler.faturaNo = els.faturaNoInput?.value ?? '';
+  });
+  els.tarihInput?.addEventListener('input', () => {
+    aktifBelge.ustBilgiler.faturaTarihi = els.tarihInput?.value ?? '';
+  });
+  els.paraBirimiSelect?.addEventListener('change', () => {
+    aktifBelge.ustBilgiler.paraBirimi = els.paraBirimiSelect?.value || 'TRY';
+    tabloyuCiz();
+    toplamlariCiz();
+  });
+
+  els.dosyaGirdisi?.addEventListener('change', () => {
+    const dosya = els.dosyaGirdisi?.files?.[0];
+    if (!dosya) return;
+    hataGoster(null);
+    dosyaOnizlemeGuncelle(dosya);
+    durumGuncelle(
+      `«${dosya.name}» seçildi. Okumayı başlatmak için WebGPU veya Sunucu Yedeği (BFF) düğmesine basın.`,
+      0,
+    );
+  });
+
+  els.ornekBtn?.addEventListener('click', ornekFaturayiYukle);
+
+  els.satirEkleBtn?.addEventListener('click', () => {
+    const yeniKalem: FaturaKalemi = {
+      id: `kalem-${Date.now()}`,
+      aciklama: 'Yeni hizmet veya ürün kalemi',
+      miktar: 1,
+      birim: 'Adet',
+      birimFiyat: 0,
+      kdvOrani: 20,
+    };
+    aktifBelge.kalemler.push(yeniKalem);
+    tabloyuCiz();
+    toplamlariCiz();
+    durumGuncelle('Tabloya yeni bir düzenlenebilir satır eklendi.');
+  });
+
+  els.webgpuBtn?.addEventListener('click', async () => {
+    const dosya = els.dosyaGirdisi?.files?.[0];
+    if (!dosya) {
+      hataGoster('Lütfen önce bir fatura veya tablo görseli seçin ya da «Örnek Faturayı Yükle ve Dene» düğmesini kullanın.');
+      return;
+    }
+    hataGoster(null);
+    islemKilit(true);
+    try {
+      const sonuc = await webgpuIleBelgeOku(dosya, (bilgi) => {
+        durumGuncelle(bilgi.durumMesaji, bilgi.yuzde, Boolean(bilgi.belirsiz));
+      });
+      belgeyiFormVeTabloyaBas(sonuc);
+    } catch (err) {
+      const mesaj = err instanceof Error ? err.message : 'WebGPU belge okuma hatası.';
+      hataGoster(mesaj);
+      durumGuncelle('WebGPU okuma durdu. Dilerseniz «Sunucu Yedeğiyle Oku (BFF)» düğmesini deneyebilirsiniz.', 0);
+    } finally {
+      islemKilit(false);
+    }
+  });
+
+  els.bffBtn?.addEventListener('click', async () => {
+    const dosya = els.dosyaGirdisi?.files?.[0];
+    if (!dosya) {
+      hataGoster('Lütfen önce sunucu yedek ucuna gönderilecek bir fatura belgesi seçin.');
+      return;
+    }
+    hataGoster(null);
+    islemKilit(true);
+    try {
+      const sonuc = await bffIleBelgeOku(dosya, (bilgi) => {
+        durumGuncelle(bilgi.durumMesaji, bilgi.yuzde, Boolean(bilgi.belirsiz));
+      });
+      belgeyiFormVeTabloyaBas(sonuc);
+    } catch (err) {
+      const mesaj = err instanceof Error ? err.message : 'Sunucu yedek ucu hatası.';
+      hataGoster(mesaj);
+      durumGuncelle('Sunucu yedeğiyle okuma tamamlanamadı.', 0);
+    } finally {
+      islemKilit(false);
+    }
+  });
+
+  els.csvBtn?.addEventListener('click', () => {
+    const csv = faturaCsvOlustur(aktifBelge);
+    const ad = (aktifBelge.ustBilgiler.faturaNo || 'fatura-tablo').replace(/[^a-zA-Z0-9-_]/g, '-');
+    dosyaIndir(csv, `${ad}.csv`, 'text/csv;charset=utf-8');
+    durumGuncelle(`Türkçe Excel uyumlu UTF-8 BOM CSV dosyası (${ad}.csv) indirildi.`);
+  });
+
+  els.jsonBtn?.addEventListener('click', () => {
+    const json = faturaJsonOlustur(aktifBelge);
+    const ad = (aktifBelge.ustBilgiler.faturaNo || 'fatura-tablo').replace(/[^a-zA-Z0-9-_]/g, '-');
+    dosyaIndir(json, `${ad}.json`, 'application/json;charset=utf-8');
+    durumGuncelle(`JSON çıktısı (${ad}.json) indirildi.`);
+  });
+
+  // Açılışta sadece sentetik örnek tabloyu ve hafif WebGPU donanım denetimini başlat (model indirme YOK)
+  ornekFaturayiYukle();
+  webgpuDurumunuDenetle().then((durum) => {
+    webgpuDestekli = durum.destekli;
+    if (els.webgpuDurum) {
+      els.webgpuDurum.textContent = durum.neden;
+    }
+    if (els.webgpuBtn) {
+      els.webgpuBtn.disabled = !durum.destekli;
+    }
+  });
+</script>
