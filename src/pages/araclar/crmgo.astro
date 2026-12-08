@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
-const title = 'CRMgo, MetrikGo & RızaGo — Gonet One B2B Büyüme ve KVKK Uyum Platformu | Gonet';
+const title = 'CRMgo, MetriGO & RızaGo — Gonet One B2B Büyüme ve KVKK Uyum Platformu | Gonet';
 const description =
-  'Gerçek müşteri taleplerini bot ve testlerden ayıran CRMgo, sunucu kanıtlı reklam denetçisi MetrikGo ve Reddet-sonrası kaçak çerez yakalayıcı RızaGo tek panelde.';
+  'Gerçek müşteri taleplerini bot ve testlerden ayıran CRMgo, sunucu kanıtlı reklam denetçisi MetriGO ve Reddet-sonrası kaçak çerez yakalayıcı RızaGo tek panelde.';
 const url = `${SITE_URL}/araclar/crmgo`;
 
 const pageSchema = webpageSchema({
@@ -23,14 +23,14 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   '@id': `${url}#app`,
   name: 'CRMgo — Gonet One Talep, Reklam Doğrulama ve KVKK Uyum Platformu',
-  alternateName: ['CRMgo', 'MetrikGo', 'RızaGo', 'Gonet One'],
+  alternateName: ['CRMgo', 'MetriGO', 'RızaGo', 'Gonet One'],
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   url,
   description,
   featureList: [
     'CRMgo: Gerçek müşteri taleplerini bot ve test trafikten ayıran kanal doğrulama',
-    'MetrikGo: GA4 ve sunucu verisini eşleyen gerçek CPA ve ajans rapor denetimi',
+    'MetriGO: GA4 ve sunucu verisini eşleyen gerçek CPA ve ajans rapor denetimi',
     'RızaGo: Reddet seçeneği sonrası kaçak piksel taraması ve Avukat SHA-256 onay mührü',
     'Gonet One: 4 modül tek panelde ve __Host-panel_oturum güvenli oturum kapısı',
   ],
@@ -44,21 +44,21 @@ const appSchema = {
     },
     {
       '@type': 'Offer',
-      name: 'CRMgo + MetrikGo Pro',
+      name: 'CRMgo + MetriGO Pro',
       price: '3900',
       priceCurrency: 'TRY',
       url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=pro',
     },
     {
       '@type': 'Offer',
-      name: 'CRMgo + MetrikGo Business',
+      name: 'CRMgo + MetriGO Business',
       price: '8900',
       priceCurrency: 'TRY',
       url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=business',
     },
     {
       '@type': 'Offer',
-      name: 'CRMgo + MetrikGo Business+',
+      name: 'CRMgo + MetriGO Business+',
       price: '17500',
       priceCurrency: 'TRY',
       url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=business_plus',
@@ -69,9 +69,9 @@ const appSchema = {
 
 const faqs = faqSchema([
   {
-    question: 'CRMgo ve MetrikGo klasik reklam veya CRM panellerinden neyi farklı yapar?',
+    question: 'CRMgo ve MetriGO klasik reklam veya CRM panellerinden neyi farklı yapar?',
     answer:
-      'Klasik paneller reklam platformunun bildirdiği dönüşüm sayısını sorgulamadan kabul eder. CRMgo ve MetrikGo; gelen form taleplerini ekip testlerinden, botlardan ve yinelenen kayıtlardan ayırır, GA4 ile sunucu kayıtlarını eşleyerek gerçek müşteri edinme maliyetini (CPA) kanıtlar.',
+      'Klasik paneller reklam platformunun bildirdiği dönüşüm sayısını sorgulamadan kabul eder. CRMgo ve MetriGO; gelen form taleplerini ekip testlerinden, botlardan ve yinelenen kayıtlardan ayırır, GA4 ile sunucu kayıtlarını eşleyerek gerçek müşteri edinme maliyetini (CPA) kanıtlar.',
   },
   {
     question: 'Ücretsiz ön taramada teknik verilerim herkese açık görünür mü?',
@@ -109,7 +109,7 @@ const moduller = [
   {
     id: 'metrikgo',
     no: '02',
-    ad: 'MetrikGo',
+    ad: 'MetriGO',
     altBaslik: 'Kanıta Dayalı Reklam Performans Denetçisi',
     aciklama:
       'Reklam raporlarındaki iddia edilen dönüşümler ile sunucunuzda gerçekten oluşan müşteri taleplerini yan yana koyar. Ajans PDF ve Excel raporlarını gerçek veriyle saniyeler içinde kıyaslar.',
@@ -136,7 +136,7 @@ const moduller = [
 
 const paketSatirlari = [
   {
-    urun: 'CRMgo + MetrikGo',
+    urun: 'CRMgo + MetriGO',
     free: '0 TL/ay (Teşhis & Örnek Demo)',
     pro: '3.900 TL/ay (3 kullanıcı, gerçek CPA)',
     business: '8.900 TL/ay (10 kullanıcı, 15 AI denetim)',
@@ -182,7 +182,7 @@ const paketSatirlari = [
         </ol>
       </nav>
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-8">
-        Gonet One · CRMgo · MetrikGo · RızaGo
+        Gonet One · CRMgo · MetriGO · RızaGo
       </p>
       <h1 class="editorial-display text-[10vw] lg:text-[5.5vw] xl:text-[82px] leading-[0.95] mb-10">
         Raporlanan dönüşüm değil,<br />
@@ -191,7 +191,7 @@ const paketSatirlari = [
       <p class="text-xl text-slate-700 leading-relaxed max-w-3xl mb-10">
         Reklam bütçenizin ne kadarının kırık dönüşüm etiketleri, bot şişirmeleri veya KVKK uyumu
         dışındaki takip kodları nedeniyle boşa gittiğini görün. <strong>CRMgo</strong>,{' '}
-        <strong>MetrikGo</strong> ve <strong>RızaGo</strong> tek müşteri panelinde çalışır.
+        <strong>MetriGO</strong> ve <strong>RızaGo</strong> tek müşteri panelinde çalışır.
       </p>
       <div class="flex flex-wrap gap-4 items-center">
         <a
@@ -255,7 +255,7 @@ const paketSatirlari = [
       <div class="overflow-x-auto border border-slate-300">
         <table class="w-full text-left border-collapse text-sm">
           <caption class="sr-only">
-            Gonet One ve CRMgo, MetrikGo, RızaGo, Görünürlük 4 kademeli paket tablosu
+            Gonet One ve CRMgo, MetriGO, RızaGo, Görünürlük 4 kademeli paket tablosu
           </caption>
           <thead class="bg-slate-100 border-b border-slate-300">
             <tr>
@@ -306,11 +306,11 @@ const paketSatirlari = [
       <div class="space-y-6">
         <details class="border-b border-slate-300 pb-6" open>
           <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            CRMgo ve MetrikGo klasik reklam veya CRM panellerinden neyi farklı yapar?
+            CRMgo ve MetriGO klasik reklam veya CRM panellerinden neyi farklı yapar?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
             Klasik paneller reklam platformunun bildirdiği dönüşüm sayısını sorgulamadan kabul
-            eder. CRMgo ve MetrikGo; gelen form taleplerini ekip testlerinden, botlardan ve
+            eder. CRMgo ve MetriGO; gelen form taleplerini ekip testlerinden, botlardan ve
             yinelenen kayıtlardan ayırır, GA4 ile sunucu kayıtlarını eşleyerek gerçek müşteri edinme
             maliyetini (CPA) kanıtlar.
           </p>
