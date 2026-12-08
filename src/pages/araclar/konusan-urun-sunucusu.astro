@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KonusanSunucuAraci from '../../components/araclar/konusan-urun-sunucusu/KonusanSunucuAraci.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Konuşan Ürün Sunucusu — 3 Sabit Sentetik Karakter | Gonet';
+const description =
+  'Gerçek insan fotoğrafı yükleme ve ses klonlama olmadan yalnızca 3 sabit sentetik karakterle ürün tanıtım sunumları üretin. KVKK ve deepfake kalkanlı ücretsiz araç.';
+const url = `${SITE_URL}/araclar/konusan-urun-sunucusu`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url: `${SITE_URL}/araclar` },
+    { name: 'Konuşan Ürün Sunucusu', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Konuşan Ürün Sunucusu',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  license: 'https://opensource.org/licenses/MIT',
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const faqMaddeleri = [
+  {
+    question: 'Gerçek insan fotoğrafı yükleyebilir veya ses klonlayabilir miyim?',
+    answer:
+      'Hayır. KVKK ve deepfake güvenliği kalkanı gereği gerçek insan fotoğrafı yükleme ve ses klonlama bu araçta kesinlikle kapalıdır. Yalnızca Gonet Labs tarafından tanımlanan 3 sabit sentetik karakter (Elif, Demir, Lara) kullanılabilir.',
+  },
+  {
+    question: 'Üretilen ürün sunumları ticari kullanım için uygun mudur?',
+    answer:
+      'Evet. Araç yalnızca yeşil lisanslı (MIT, Apache-2.0 ve BSD-3) bileşenler ve sentetik karakterlerle çalışır. Elde edilen çıktıları ürün tanıtımı ve kampanya önizlemelerinizde güvenle kullanabilirsiniz.',
+  },
+  {
+    question: 'Girdiğim ürün metni sunucuda kaydediliyor mu?',
+    answer:
+      'Hayır. Tarayıcı içi sentetik önizleme modunda cihazınızdan dışarıya 0 bayt veri çıkar. Stüdyo BFF vekil ucu (/api/araclar/konusan-urun-sunucusu) kullanıldığında da veriler KVKK sıfır-saklama kuralı gereği kaydedilmez ve model eğitiminde kullanılmaz.',
+  },
+  {
+    question: 'Stüdyo BFF ucu 429 veya 502 döndürürse ne olur?',
+    answer:
+      'Ortak monolit BFF vekil ucu yoğunluk sınırına (429) veya geçici kesintiye (502/503) ulaştığında arayüz güvenli durum uyarısı verir ve tarayıcı içi sentetik önizleme kesintisiz çalışmaya devam eder.',
+  },
+];
+
+const faqs = faqSchema(faqMaddeleri);
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: '3 Sabit Sentetik Karakter & Deepfake Kalkanı',
+    aciklama:
+      'Gerçek insan yüzü yükleme ve ses klonlama tamamen kapalıdır. Yalnızca 3 kurumsal sentetik karakter ile etik ve KVKK uyumlu ürün tanıtımları hazırlanır.',
+  },
+  {
+    no: '02',
+    baslik: 'Tarayıcı İçi Dudak-Senkron & 0 Bayt Aktarım',
+    aciklama:
+      'WebAudio formant sentezi ve 16:9 Canvas sahne motoru cihazınızda çalışır; ağa veri göndermeden anlık önizleme ve .WAV ses çıktısı üretir.',
+  },
+  {
+    no: '03',
+    baslik: 'BFF Vekil Uç & 429/502 Güvenli Durum',
+    aciklama:
+      'Dış model barındırıcılarına tarayıcıdan doğrudan çağrı yapılmaz; tüm istekler ortak /api/araclar/konusan-urun-sunucusu BFF vekil ucundan geçer.',
+  },
+  {
+    no: '04',
+    baslik: 'Yeşil Lisans & Şeffaf Yapay Zekâ',
+    aciklama:
+      'MIT, Apache-2.0 ve BSD-3 uyumlu mimari ile çalışır; üretilen her sahnede görünür şeffaf yapay zekâ ve sentetik karakter beyanı yer alır.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, appSchema, faqs]}>
+  <section class="bg-white text-black">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14">
+      <nav aria-label="Sayfa yolu" class="text-xs uppercase tracking-[0.2em] text-slate-600 mb-4">
+        <a href="/" class="hover:underline">Ana sayfa</a>
+        <span class="mx-2">/</span>
+        <a href="/araclar" class="hover:underline">Araçlar</a>
+        <span class="mx-2">/</span>
+        <span class="text-black font-medium">Konuşan Ürün Sunucusu</span>
+      </nav>
+
+      <!-- Şeffaf Yapay Zekâ Beyanı -->
+      <p
+        class="inline-block border border-black bg-slate-50 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-black mb-6"
+      >
+        Yapay Zeka Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[72px] leading-[0.95] mb-8 break-words">
+        Konuşan ürün sunucusu<br />
+        <span style="color:var(--accent-text)">sentetik stüdyosu.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
+        Ürün ve hizmet açıklamalarınızı yalnızca <strong>3 sabit sentetik karakterle</strong> sesli ve
+        dudak-senkronlu tanıtım sahnesine dönüştürün. Gerçek insan fotoğrafı yükleme ve ses klonlama
+        güvenlik gereği kapalıdır.
+      </p>
+
+      <!-- Şeffaf KVKK Sıfır-Saklama & Deepfake Kalkanı Beyanı -->
+      <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <strong class="text-black">KVKK Sıfır-Saklama &amp; Deepfake Kalkanı:</strong> Tarayıcı içi sentetik
+        önizleme cihazınızda çalışır (0 bayt aktarım); BFF çağrılarında ise veriler kaydedilmez ve eğitimde
+        kullanılmaz. Ayrıntılar için{' '}
+        <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
+      </div>
+
+      <KonusanSunucuAraci />
+    </div>
+  </section>
+
+  <!-- Teknik Mimari ve Lisans Güvencesi -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari &amp; Güvenlik</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+        Deepfake kalkanlı,<br />sıfır-saklamalı sunum.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-white border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-3xl sm:text-4xl mb-3" style="color:var(--accent-text)">
+              {k.no}
+            </p>
+            <h3 class="text-xl sm:text-2xl font-medium mb-3 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Alt Dönüşüm Kancası (/teklif-al + CRMGO Paneli) -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
+            Ürün Tanıtım Kurgusu &amp; Dönüşüm Ölçümü
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
+            Ürün videolarınızdan gelen talepleri CRMgo ile doğrulayın
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
+            Markanıza özel kurumsal ürün tanıtım akışları ve sunucu kanıtlı dönüşüm takibi için hemen teklif alın veya müşteri paneline geçin.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <a
+            href="/teklif-al"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
+            style="background-color:#c80000"
+          >
+            Kurumsal Teklif Al →
+          </a>
+          <a
+            href="https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/konusan-urun-sunucusu"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
+          >
+            CRMgo Paneli →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
