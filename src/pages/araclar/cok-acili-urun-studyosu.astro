@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CokAciliUrunStudyosuAraci from '../../components/araclar/cok-acili-urun-studyosu/CokAciliUrunStudyosuAraci.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Çok Açılı Ürün Stüdyosu — Tarayıcı İçi 5 Açı | Gonet';
+const description =
+  'E-ticaret ve reklam kataloglarınız için tek ürün fotoğrafından tarayıcı içinde 0 bayt aktarımla (WebGL2 / Canvas) 5 farklı kamera açısı üretin; saf beyaz, krem veya şeffaf PNG olarak ücretsiz indirin.';
+const url = `${SITE_URL}/araclar/cok-acili-urun-studyosu`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url: `${SITE_URL}/araclar` },
+    { name: 'Çok Açılı Ürün Stüdyosu', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Çok Açılı Ürün Stüdyosu',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  inLanguage: 'tr',
+  isAccessibleForFree: true,
+  license: 'https://opensource.org/licenses/MIT',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const faqMaddeleri = [
+  {
+    question: 'Yüklediğim ürün fotoğrafları sunucuya gönderiliyor mu?',
+    answer:
+      'Hayır. Birincil çalışma modunda tüm çok açılı perspektif, stüdyo ışığı, temas gölgesi ve yansıma işlemleri WebGL2 ve HTML5 Canvas aracılığıyla tamamen kendi tarayıcınızda çalışır. Sunucuya 0 bayt görsel aktarılır ve KVKK kapsamında hiçbir ürün görseli saklanmaz.',
+  },
+  {
+    question: 'İsteğe bağlı Stüdyo BFF modu nasıl çalışır ve 429/502 hatasında ne olur?',
+    answer:
+      'Tarayıcıdan hiçbir dış model barındırıcısına doğrudan çağrı atılmaz. İsteğe bağlı Stüdyo BFF düğmesi yalnızca aynı alan adındaki /api/araclar/cok-acili-urun-studyosu vekil ucuna sıfır-saklama isteği gönderir; yoğunluk sınırı (429) veya geçici kesinti (502/503) durumunda güvenli durum mesajı gösterir ve yerel tarayıcı stüdyosu kesintisiz çalışmaya devam eder.',
+  },
+  {
+    question: 'Hangi kamera açılarını ve zemin seçeneklerini üretebilirim?',
+    answer:
+      'Tek ürün görselinden Ön Stüdyo (0°), Sağ 45° Perspektif, Sol 45° Perspektif, Üst / İzometrik (30°) ve Ayna Yansımalı Vitrin olmak üzere 5 ayrı kare üretilir. Saf beyaz pazaryeri zemini, sıcak krem stüdyo, koyu lüks vitrin veya alfa kanallı şeffaf PNG seçenekleriyle 1024×1024 ya da 1600×1600 çözünürlükte çıktı alabilirsiniz.',
+  },
+  {
+    question: 'Ticari e-ticaret kataloglarımız için toplu çok açılı stüdyo otomasyonu alabilir miyiz?',
+    answer:
+      'Evet. Ücretsiz stüdyo aracı tekli ürün testleri ve hızlı kampanya hazırlıkları içindir. Yüzlerce SKU içeren pazaryeri ve e-ticaret kataloglarınız için marka tutarlı Creative AI görsel üretim hattı ve CRMgo entegrasyonu için /teklif-al sayfasından veya müşteri panelimizden teklif isteyebilirsiniz.',
+  },
+];
+
+const faqs = faqSchema(faqMaddeleri);
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: 'KVKK Sıfır-Saklama & 0 Bayt Yerel İşleme',
+    aciklama:
+      'Ürün fotoğraflarınız ve taslak ambalajlarınız cihazınızdan dışarı çıkmaz; WebGL2 / Canvas motoru yerel bellekte çalışır ve görselleriniz hiçbir model eğitiminde kullanılmaz.',
+  },
+  {
+    no: '02',
+    baslik: 'Yeşil Lisanslı WebGL2 / Canvas 5 Açı Motoru',
+    aciklama:
+      'Yalnızca MIT / Apache-2.0 / BSD-3 uyumlu standart tarayıcı API’leri kullanılır. Ön 0°, Sağ/Sol 45°, Üst İzometrik ve Yansıma kareleri filigransız PNG olarak üretilir.',
+  },
+  {
+    no: '03',
+    baslik: 'BFF Vekil Uç & 429/502 Güvenli Geri Çekilme',
+    aciklama:
+      'İstemciden dış üçüncü taraf alan adlarına çağrı yapılmaz; isteğe bağlı /api/araclar/cok-acili-urun-studyosu vekil ucu yoğunlukta güvenli biçimde yerel motora devreder.',
+  },
+  {
+    no: '04',
+    baslik: 'Pazaryeri & Katalog İletişim Panosu',
+    aciklama:
+      'Her açıyı tekil yüksek çözünürlüklü PNG olarak indirebilir veya 5 açıyı tek sunum iletişim panosunda birleştirip ekip onayına hazır hale getirebilirsiniz.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, appSchema, faqs]}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14">
+      <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-700 mb-6">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/araclar" class="hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-black font-medium" aria-current="page">Çok Açılı Ürün Stüdyosu</li>
+        </ol>
+      </nav>
+
+      <!-- Şeffaf Yapay Zekâ Beyanı -->
+      <p
+        class="inline-block border border-black bg-slate-50 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-black mb-6"
+      >
+        Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[72px] leading-[0.95] mb-8 break-words">
+        Çok açılı ürün<br />
+        <span style="color:var(--accent-text)">stüdyosu cihazınızda.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
+        Tek ürün fotoğrafından saniyeler içinde 5 farklı kamera açısı, stüdyo ışığı, temas gölgesi ve
+        ayna yansımalı vitrin karesi üretin. Tüm birincil işlemler{' '}
+        <strong>WebGL2 / Canvas</strong> ile doğrudan tarayıcınızda çalışır.
+      </p>
+
+      <!-- Şeffaf KVKK Sıfır-Saklama Beyanı -->
+      <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-800 leading-relaxed">
+        <strong class="text-black">KVKK Sıfır-Saklama Beyanı:</strong> Birincil tarayıcı stüdyo modunda
+        ürün fotoğraflarınız sunuculara aktarılmaz (0 bayt yükleme), saklanmaz ve model eğitiminde
+        kullanılmaz. Detaylar için{' '}
+        <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
+      </div>
+
+      <CokAciliUrunStudyosuAraci />
+    </div>
+  </section>
+
+  <!-- Teknik Mimari ve Lisans Güvencesi -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari &amp; Gizlilik</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+        Tek kareden 5 açı,<br />sıfır-saklama güvencesi.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-white border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-3xl sm:text-4xl mb-3" style="color:var(--accent-text)">
+              {k.no}
+            </p>
+            <h3 class="text-xl sm:text-2xl font-medium mb-3 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Alt Dönüşüm Kancası (/teklif-al + CRMgo Müşteri Paneli) -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
+            B2B E-Ticaret &amp; Creative AI Stüdyo Hattı
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
+            Tüm ürün kataloğunuz için çok açılı stüdyo ve reklam dönüşümü kurun
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
+            Markanıza özel toplu ürün görsel üretimi, pazaryeri uyumlu paketleme ve CRMgo dönüşüm takibi için hemen teklif alın veya müşteri paneline geçin.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <a
+            href="/teklif-al"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
+            style="background-color:#c80000"
+          >
+            Stüdyo &amp; Katalog Teklifi Al →
+          </a>
+          <a
+            href="https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/cok-acili-urun-studyosu"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
+          >
+            CRMgo Müşteri Paneli →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
