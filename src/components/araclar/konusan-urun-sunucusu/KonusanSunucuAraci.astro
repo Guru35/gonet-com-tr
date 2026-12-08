@@ -1,0 +1,487 @@
+---
+/**
+ * Gonet Labs — Konuşan Ürün Sunucusu İstemci Bileşeni
+ * Kilit: Yalnız 3 sabit sentetik karakter (gerçek insan fotoğrafı yükleme ve ses klonlama KAPALI).
+ * Birincil Yol: Tarayıcı içi sentetik tuval + WebAudio dudak-senkron önizleme (0 bayt aktarım).
+ * İkincil Yol: Ortak monolit BFF vekil ucu (/api/araclar/konusan-urun-sunucusu) — 429/502 güvenli durum yönetimli.
+ */
+import { SABIT_SENTETIK_KARAKTERLER } from './sentetikSunucuMotoru';
+---
+
+<div
+  id="arac-konusan-sunucu-kapsayici"
+  class="border-2 border-black bg-slate-50 p-4 sm:p-6 md:p-8"
+  data-arac="konusan-urun-sunucusu"
+>
+  <!-- Üst Bilgi & Güvenlik Kalkanı Rozeti -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-300">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">
+        3 Sabit Sentetik Karakter · KVKK &amp; Deepfake Kalkanı Aktif
+      </p>
+      <p class="text-sm text-slate-700 mt-1">
+        Gerçek insan fotoğrafı yükleme ve ses klonlama tamamen kapalıdır. Yalnız 3 sabit sentetik karakterle
+        ürün tanıtım sunumu oluşturun.
+      </p>
+    </div>
+    <div class="shrink-0">
+      <span
+        id="sunucu-motor-rozet"
+        class="inline-flex items-center gap-2 px-3 py-2 border border-black bg-white text-xs font-medium text-black"
+      >
+        <span class="inline-block w-2 h-2 bg-emerald-600" aria-hidden="true"></span>
+        <span id="sunucu-motor-metin">Sentetik Stüdyo Hazır (0 Bayt)</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- 1. Adım: 3 Sabit Sentetik Karakter Seçimi -->
+  <fieldset class="mt-6">
+    <legend class="text-xs font-semibold uppercase tracking-wider text-slate-700 mb-3">
+      1. Sabit Sentetik Karakter Seçin (Yalnız 3 Lisanslı Karakter)
+    </legend>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      {SABIT_SENTETIK_KARAKTERLER.map((k, idx) => (
+        <label
+          class="relative flex flex-col justify-between border-2 border-black bg-white p-4 cursor-pointer hover:bg-slate-100 transition min-h-[112px]"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="block text-sm font-semibold text-black">{k.ad}</span>
+              <span class="block text-xs font-medium text-slate-700 mt-0.5">{k.rol}</span>
+            </div>
+            <input
+              type="radio"
+              name="sentetik-karakter"
+              value={k.id}
+              checked={idx === 0}
+              class="w-5 h-5 accent-black shrink-0 mt-0.5 cursor-pointer"
+            />
+          </div>
+          <p class="text-xs text-slate-700 mt-3 leading-relaxed">{k.aciklama}</p>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <!-- 2. Adım: Ürün ve Konuşma Metni Formu -->
+  <form id="sunucu-form" class="mt-6 space-y-4" novalidate>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label for="sunucu-urun-adi" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
+          Ürün veya Hizmet Adı
+        </label>
+        <span id="sunucu-urun-ipucu" class="block text-xs text-slate-700 mb-2">
+          Vitrin kartında başlık olarak görünür (en az 2 karakter).
+        </span>
+        <input
+          id="sunucu-urun-adi"
+          name="urunAdi"
+          type="text"
+          required
+          minlength="2"
+          maxlength="80"
+          value="Gonet CRMgo & Ölçüm Paketi"
+          aria-describedby="sunucu-urun-ipucu"
+          aria-invalid="false"
+          data-error="sunucu-urun-hata"
+          class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm"
+        />
+        <p id="sunucu-urun-hata" class="sunucu-hata-mesaji hidden mt-1.5 text-xs font-medium text-red-700">
+          Hata: Lütfen en az 2 karakterlik bir ürün veya hizmet adı girin.
+        </p>
+      </div>
+
+      <div>
+        <label for="sunucu-ton" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
+          Anlatım Tonu
+        </label>
+        <span id="sunucu-ton-ipucu" class="block text-xs text-slate-700 mb-2">
+          Sentetik hece temposunu ve vurguyu belirler.
+        </span>
+        <select
+          id="sunucu-ton"
+          name="ton"
+          aria-describedby="sunucu-ton-ipucu"
+          class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm"
+        >
+          <option value="kurumsal" selected>Kurumsal &amp; Güven Veren</option>
+          <option value="enerjik">Enerjik &amp; Kampanya Odaklı</option>
+          <option value="teknik">Teknik &amp; Ürün Detaylı</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="sunucu-metin" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
+        Ürün Tanıtım Konuşma Metni (Maks. 500 Karakter)
+      </label>
+      <span id="sunucu-metin-ipucu" class="block text-xs text-slate-700 mb-2">
+        Altyazı şeridinde ve dudak senkronunda kullanılır (en az 10 karakter).
+      </span>
+      <textarea
+        id="sunucu-metin"
+        name="senaryoMetni"
+        rows="3"
+        required
+        minlength="10"
+        maxlength="500"
+        aria-describedby="sunucu-metin-ipucu"
+        aria-invalid="false"
+        data-error="sunucu-metin-hata"
+        class="w-full px-3 py-2.5 border border-black bg-white text-black text-sm leading-relaxed"
+      >Merhaba, yeni nesil müşteri talep takip sistemimiz ile tüm reklam dönüşümlerinizi tek ekrandan sunucu kanıtıyla doğrulayın.</textarea>
+      <p id="sunucu-metin-hata" class="sunucu-hata-mesaji hidden mt-1.5 text-xs font-medium text-red-700">
+        Hata: Lütfen konuşma metni için en az 10 karakterlik bir ürün tanıtımı yazın.
+      </p>
+    </div>
+
+    <!-- Eylem Butonları -->
+    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+      <button
+        id="sunucu-sentetik-btn"
+        type="submit"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-black text-white text-sm font-medium hover:opacity-90 transition cursor-pointer"
+      >
+        Tarayıcıda Sentetik Sunumu Başlat
+      </button>
+      <button
+        id="sunucu-bff-btn"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer"
+      >
+        Stüdyo Yapay Zekâ ile Üret (BFF)
+      </button>
+    </div>
+  </form>
+
+  <!-- Durum & BFF 429/502 Güvenli Bildirim Alanı (tek polite live region) -->
+  <div
+    id="sunucu-durum-kutusu"
+    class="mt-5 border border-slate-400 bg-white p-4 text-sm text-slate-800"
+    role="status"
+    aria-live="polite"
+  >
+    <p id="sunucu-durum-metin">
+      Bir sentetik karakter seçip metninizi düzenleyin; tarayıcınızda 0 bayt aktarımla anında önizleyin.
+    </p>
+  </div>
+
+  <!-- Sahne Tuvali, Ses Oynatıcı, İndirme & Transkript -->
+  <div id="sunucu-sahne-kutusu" class="mt-6 border-2 border-black bg-white p-4 sm:p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-700">Sentetik Sunum Sahnesi (16:9)</p>
+        <p id="sunucu-cikti-ozet" class="text-sm font-medium text-black mt-0.5">
+          Elif (Sentetik-01) · Kurumsal Ürün Sunucusu
+        </p>
+      </div>
+      <span class="inline-flex items-center px-2.5 py-1 border border-slate-300 bg-slate-50 text-xs font-medium text-slate-800">
+        Yeşil Lisans · KVKK Sıfır-Saklama
+      </span>
+    </div>
+
+    <div class="mt-4 bg-slate-900 border border-black overflow-hidden">
+      <canvas
+        id="sunucu-tuval"
+        width="800"
+        height="450"
+        class="w-full h-auto block aspect-video"
+        aria-label="Sentetik konuşan ürün sunucusu sahne önizleme tuvali"
+      ></canvas>
+    </div>
+
+    <!-- İsteğe Bağlı BFF Video Çıktısı (Yalnız BFF video döndürdüğünde görünür) -->
+    <div id="sunucu-bff-video-kutu" class="hidden mt-4">
+      <video id="sunucu-bff-video" controls class="w-full border border-black aspect-video bg-black"></video>
+    </div>
+
+    <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+      <audio id="sunucu-ses-oynatici" controls class="w-full min-h-[44px]"></audio>
+      <a
+        id="sunucu-wav-indir"
+        href="#"
+        download="gonet-sentetik-sunum-sesi.wav"
+        aria-disabled="true"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 text-white text-sm font-medium shrink-0 transition text-center opacity-60 pointer-events-none"
+        style="background-color:#c80000"
+      >
+        .WAV İndir
+      </a>
+    </div>
+
+    <!-- WCAG 1.2.1 Erişilebilir Metin Dökümü (Transkript) -->
+    <details class="mt-4 border-t border-slate-200 pt-3">
+      <summary class="text-xs font-semibold uppercase tracking-wider text-slate-800 cursor-pointer">
+        Erişilebilir Konuşma Metni Dökümü (Transkript)
+      </summary>
+      <p id="sunucu-transkript" class="mt-2 text-sm text-slate-700 leading-relaxed">
+        Merhaba, yeni nesil müşteri talep takip sistemimiz ile tüm reklam dönüşümlerinizi tek ekrandan sunucu kanıtıyla doğrulayın.
+      </p>
+    </details>
+  </div>
+
+  <!-- KVKK / Deepfake Koruma Özeti -->
+  <div class="mt-5 pt-4 border-t border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700">
+    <p>
+      <strong class="text-black">KVKK &amp; Deepfake Kalkanı:</strong> Yalnızca 3 sabit sentetik karakter kullanılır; gerçek insan fotoğrafı yükleme ve ses klonlama kapalıdır.
+    </p>
+    <p class="shrink-0 font-medium text-black">MIT / Apache-2.0 / BSD-3</p>
+  </div>
+</div>
+
+<style>
+  input:user-invalid,
+  textarea:user-invalid {
+    border-color: #b91c1c;
+    background-color: #fef2f2;
+  }
+  input:user-invalid + .sunucu-hata-mesaji,
+  textarea:user-invalid + .sunucu-hata-mesaji {
+    display: block;
+  }
+</style>
+
+<script>
+  import {
+    karakterGetir,
+    metindenHeceZamanCizelgesiUret,
+    sentetikSunumSesiUret,
+    audioBufferToWavBlob,
+    sentetikSahneCiz,
+    type SunumTonu,
+    type HeceZamanDilimi,
+  } from './sentetikSunucuMotoru';
+  import { bffSunumUret } from './bffIstemci';
+
+  const form = document.getElementById('sunucu-form') as HTMLFormElement | null;
+  const urunAdiGirdi = document.getElementById('sunucu-urun-adi') as HTMLInputElement | null;
+  const tonSecim = document.getElementById('sunucu-ton') as HTMLSelectElement | null;
+  const metinGirdi = document.getElementById('sunucu-metin') as HTMLTextAreaElement | null;
+  const sentetikBtn = document.getElementById('sunucu-sentetik-btn') as HTMLButtonElement | null;
+  const bffBtn = document.getElementById('sunucu-bff-btn') as HTMLButtonElement | null;
+  const durumKutusu = document.getElementById('sunucu-durum-kutusu');
+  const durumMetin = document.getElementById('sunucu-durum-metin');
+  const motorMetin = document.getElementById('sunucu-motor-metin');
+  const ciktiOzet = document.getElementById('sunucu-cikti-ozet');
+  const tuval = document.getElementById('sunucu-tuval') as HTMLCanvasElement | null;
+  const sesOynatici = document.getElementById('sunucu-ses-oynatici') as HTMLAudioElement | null;
+  const wavIndir = document.getElementById('sunucu-wav-indir') as HTMLAnchorElement | null;
+  const transkriptAlani = document.getElementById('sunucu-transkript');
+  const bffVideoKutu = document.getElementById('sunucu-bff-video-kutu');
+  const bffVideo = document.getElementById('sunucu-bff-video') as HTMLVideoElement | null;
+
+  const azaltilmisHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let aktifBlobUrl: string | null = null;
+  let aktifDilimler: HeceZamanDilimi[] = [];
+  let animasyonId: number | null = null;
+
+  function seciliKarakterId(): string {
+    const secili = document.querySelector<HTMLInputElement>('input[name="sentetik-karakter"]:checked');
+    return secili?.value ?? 'elif';
+  }
+
+  function durumGuncelle(mesaj: string, uyariMi = false) {
+    if (!durumKutusu || !durumMetin) return;
+    durumMetin.textContent = mesaj;
+    durumKutusu.className = uyariMi
+      ? 'mt-5 border-2 border-amber-700 bg-amber-50 p-4 text-sm text-black'
+      : 'mt-5 border border-slate-400 bg-white p-4 text-sm text-slate-800';
+  }
+
+  function alanHataSenkronizeEt(el: HTMLInputElement | HTMLTextAreaElement) {
+    const hataId = el.dataset.error;
+    const hataEl = hataId ? document.getElementById(hataId) : null;
+    const gecersiz = el.matches(':user-invalid') || (!el.checkValidity() && el.dataset.etkilendi === '1');
+    el.setAttribute('aria-invalid', String(gecersiz));
+
+    if (hataId) {
+      const mevcut = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== hataId);
+      if (gecersiz) mevcut.push(hataId);
+      if (mevcut.length) el.setAttribute('aria-describedby', mevcut.join(' '));
+      else el.removeAttribute('aria-describedby');
+    }
+    if (hataEl) {
+      hataEl.classList.toggle('hidden', !gecersiz);
+    }
+  }
+
+  [urunAdiGirdi, metinGirdi].forEach((alan) => {
+    if (!alan) return;
+    alan.addEventListener('blur', () => {
+      alan.dataset.etkilendi = '1';
+      alanHataSenkronizeEt(alan);
+    });
+    alan.addEventListener('input', () => {
+      if (alan.dataset.etkilendi === '1') alanHataSenkronizeEt(alan);
+    });
+  });
+
+  function sahneyiCizAnlik(zamanSn = 0) {
+    if (!tuval) return;
+    const ctx = tuval.getContext('2d');
+    if (!ctx) return;
+
+    const karakter = karakterGetir(seciliKarakterId());
+    const urunAdi = urunAdiGirdi?.value ?? '';
+    const tamMetin = metinGirdi?.value ?? '';
+
+    let agizAcikligi = 0.08;
+    let aktifKelime = tamMetin;
+    if (aktifDilimler.length > 0 && sesOynatici && !sesOynatici.paused) {
+      const bulunan = aktifDilimler.find(
+        (d) => zamanSn >= d.baslangicSn && zamanSn <= d.bitisSn
+      );
+      if (bulunan) {
+        agizAcikligi = bulunan.agizAcikligi;
+      }
+    }
+
+    sentetikSahneCiz(ctx, tuval.width, tuval.height, {
+      karakter,
+      urunAdi,
+      aktifMetin: aktifKelime,
+      agizAcikligi,
+      zamanSn,
+      azaltilmisHareket,
+    });
+  }
+
+  function animasyonDongusu() {
+    if (!sesOynatici || sesOynatici.paused || sesOynatici.ended) {
+      sahneyiCizAnlik(0);
+      animasyonId = null;
+      return;
+    }
+    sahneyiCizAnlik(sesOynatici.currentTime);
+    animasyonId = requestAnimationFrame(animasyonDongusu);
+  }
+
+  sesOynatici?.addEventListener('play', () => {
+    if (animasyonId === null) {
+      animasyonId = requestAnimationFrame(animasyonDongusu);
+    }
+  });
+  sesOynatici?.addEventListener('pause', () => sahneyiCizAnlik(sesOynatici.currentTime));
+  sesOynatici?.addEventListener('ended', () => sahneyiCizAnlik(0));
+
+  document.querySelectorAll('input[name="sentetik-karakter"]').forEach((r) => {
+    r.addEventListener('change', () => {
+      const k = karakterGetir(seciliKarakterId());
+      if (ciktiOzet) ciktiOzet.textContent = `${k.ad} · ${k.rol}`;
+      sahneyiCizAnlik(0);
+    });
+  });
+
+  function formDogrula(): boolean {
+    const alanlar = [urunAdiGirdi, metinGirdi].filter(
+      (x): x is HTMLInputElement | HTMLTextAreaElement => Boolean(x)
+    );
+    let ilkGecersiz: HTMLElement | null = null;
+    for (const alan of alanlar) {
+      alan.dataset.etkilendi = '1';
+      alanHataSenkronizeEt(alan);
+      if (!alan.checkValidity() && !ilkGecersiz) {
+        ilkGecersiz = alan;
+      }
+    }
+    if (ilkGecersiz) {
+      ilkGecersiz.focus();
+      durumGuncelle('Lütfen işaretli zorunlu alanları geçerli biçimde doldurun.', true);
+      return false;
+    }
+    return true;
+  }
+
+  async function sentetikSunumCalistir() {
+    if (!formDogrula() || !sentetikBtn) return;
+
+    sentetikBtn.disabled = true;
+    const eski = sentetikBtn.textContent;
+    sentetikBtn.textContent = 'Sentetik Sunum Hazırlanıyor...';
+
+    try {
+      const karakter = karakterGetir(seciliKarakterId());
+      const ton = (tonSecim?.value ?? 'kurumsal') as SunumTonu;
+      const metin = metinGirdi?.value ?? '';
+      const { toplamSureSn, dilimler } = metindenHeceZamanCizelgesiUret(metin, ton, karakter);
+      aktifDilimler = dilimler;
+
+      const buffer = await sentetikSunumSesiUret(karakter, dilimler, toplamSureSn);
+      const blob = audioBufferToWavBlob(buffer);
+      const url = URL.createObjectURL(blob);
+
+      if (aktifBlobUrl && aktifBlobUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(aktifBlobUrl);
+      }
+      aktifBlobUrl = url;
+
+      if (sesOynatici) {
+        sesOynatici.src = url;
+      }
+      if (wavIndir) {
+        wavIndir.href = url;
+        wavIndir.download = `gonet-sunucu-${karakter.id}.wav`;
+        wavIndir.setAttribute('aria-disabled', 'false');
+        wavIndir.classList.remove('opacity-60', 'pointer-events-none');
+      }
+      if (transkriptAlani) transkriptAlani.textContent = metin;
+      if (ciktiOzet) ciktiOzet.textContent = `${karakter.ad} · ${toplamSureSn.toFixed(1)} sn · Sentetik Önizleme`;
+      if (motorMetin) motorMetin.textContent = 'Sentetik Sunum Hazır (0 Bayt)';
+      bffVideoKutu?.classList.add('hidden');
+
+      sahneyiCizAnlik(0);
+      durumGuncelle('Tarayıcınızda 0 bayt aktarımla sentetik ürün sunumu üretildi. Oynatıcıdan başlatıp dudak senkronunu izleyebilirsiniz.');
+      await sesOynatici?.play().catch(() => undefined);
+    } catch {
+      durumGuncelle('Tarayıcı ses bağlamı başlatılamadı; lütfen tekrar deneyin.', true);
+    } finally {
+      sentetikBtn.disabled = false;
+      sentetikBtn.textContent = eski;
+    }
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sentetikSunumCalistir();
+  });
+
+  bffBtn?.addEventListener('click', async () => {
+    if (!formDogrula() || !bffBtn) return;
+    bffBtn.disabled = true;
+    const eski = bffBtn.textContent;
+    bffBtn.textContent = 'Stüdyo BFF İsteniyor...';
+
+    try {
+      const karakter = karakterGetir(seciliKarakterId());
+      const sonuc = await bffSunumUret({
+        karakterId: karakter.id,
+        urunAdi: urunAdiGirdi?.value ?? '',
+        senaryoMetni: metinGirdi?.value ?? '',
+        ton: (tonSecim?.value ?? 'kurumsal') as SunumTonu,
+      });
+
+      if (sonuc.ok && sonuc.videoUrl && bffVideo && bffVideoKutu) {
+        bffVideo.src = sonuc.videoUrl;
+        bffVideoKutu.classList.remove('hidden');
+        if (motorMetin) motorMetin.textContent = 'Stüdyo BFF Aktif';
+        durumGuncelle(sonuc.mesaj, false);
+      } else if (sonuc.ok && sonuc.audioUrl && sesOynatici) {
+        sesOynatici.src = sonuc.audioUrl;
+        if (motorMetin) motorMetin.textContent = 'Stüdyo BFF Aktif';
+        durumGuncelle(sonuc.mesaj, false);
+      } else {
+        if (motorMetin) motorMetin.textContent = 'Sentetik Yedek Aktif';
+        durumGuncelle(sonuc.mesaj, true);
+      }
+    } finally {
+      bffBtn.disabled = false;
+      bffBtn.textContent = eski;
+    }
+  });
+
+  // İlk yüklemede sahneyi çiz
+  sahneyiCizAnlik(0);
+</script>
