@@ -25,6 +25,7 @@ export type SentetikDemoGorsel = {
 
 const BFF_UC_YOLU = "/api/araclar/gorsel-netlestirici";
 const MAKS_KENAR_PX = 2400;
+const GUVENLI_GORSEL_VERI_URL = /^data:image\/(png|jpeg|webp);base64,/i;
 
 /**
  * Kullanıcı dosya yüklemeden de test edebilmesi için ürün ambalajı, Türkçe etiket
@@ -76,7 +77,7 @@ export function sentetikUrunGorseliUret(): SentetikDemoGorsel {
   ctx.fillStyle = "#0f172a";
   ctx.font = "bold 16px system-ui, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("NAROVA", 180, 104);
+  ctx.fillText("EGE HASAT", 180, 104);
 
   ctx.fillStyle = "#b45309";
   ctx.font = "600 9px system-ui, sans-serif";
@@ -169,11 +170,15 @@ function unsharpMaskUygula(
 export async function tarayicidaNetlestir(
   onceVeriUrl: string,
   olcek: NetlestirmeOlcegi,
+  hazirImg?: HTMLImageElement,
 ): Promise<NetlestirmeSonucu> {
   const baslangic = performance.now();
-  const img = await gorselYukle(onceVeriUrl);
+  const img = hazirImg ?? (await gorselYukle(onceVeriUrl));
   const onceGenislik = img.naturalWidth || img.width;
   const onceYukseklik = img.naturalHeight || img.height;
+  if (onceGenislik <= 0 || onceYukseklik <= 0) {
+    throw new Error("Görsel boyutları geçersiz.");
+  }
 
   const hamHedefW = onceGenislik * olcek;
   const hamHedefH = onceYukseklik * olcek;
@@ -228,6 +233,9 @@ export async function urunGorseliNetlestir(
   const img = await gorselYukle(onceVeriUrl);
   const onceGenislik = img.naturalWidth || img.width;
   const onceYukseklik = img.naturalHeight || img.height;
+  if (onceGenislik <= 0 || onceYukseklik <= 0) {
+    throw new Error("Görsel boyutları geçersiz.");
+  }
 
   try {
     const denetleyici = new AbortController();
@@ -250,7 +258,7 @@ export async function urunGorseliNetlestir(
         genislik?: number;
         yukseklik?: number;
       };
-      if (typeof veri.sonraBase64 === "string" && veri.sonraBase64.startsWith("data:image/")) {
+      if (typeof veri.sonraBase64 === "string" && GUVENLI_GORSEL_VERI_URL.test(veri.sonraBase64)) {
         const ciktiImg = await gorselYukle(veri.sonraBase64);
         return {
           onceVeriUrl,
@@ -268,5 +276,5 @@ export async function urunGorseliNetlestir(
     // BFF hız sınırı/erişim yokken cihaz içi deterministik yedeğe geçilir.
   }
 
-  return tarayicidaNetlestir(onceVeriUrl, olcek);
+  return tarayicidaNetlestir(onceVeriUrl, olcek, img);
 }

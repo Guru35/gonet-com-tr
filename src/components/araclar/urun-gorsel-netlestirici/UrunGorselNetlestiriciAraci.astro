@@ -301,10 +301,20 @@
         return;
       }
       const okuyucu = new FileReader();
+      okuyucu.onerror = () => {
+        if (durumMesaj) {
+          durumMesaj.textContent = 'Görsel dosyası okunamadı. Lütfen başka bir dosya deneyin.';
+        }
+      };
       okuyucu.onload = () => {
         if (typeof okuyucu.result !== 'string') return;
         const veriUrl = okuyucu.result;
         const gecici = new Image();
+        gecici.onerror = () => {
+          if (durumMesaj) {
+            durumMesaj.textContent = 'Görsel çözümlenemedi; dosya bozuk veya desteklenmiyor olabilir.';
+          }
+        };
         gecici.onload = () => {
           gorselHazirla(veriUrl, dosya.name, gecici.naturalWidth, gecici.naturalHeight);
           if (durumMesaj) durumMesaj.textContent = `«${dosya.name}» yüklendi. Şimdi «Görseli Netleştir» düğmesine basabilirsiniz.`;
@@ -317,6 +327,7 @@
     dosyaGirdi?.addEventListener('change', () => {
       const dosya = dosyaGirdi.files?.[0];
       if (dosya) void dosyadanOku(dosya);
+      dosyaGirdi.value = '';
     });
 
     birakmaAlani?.addEventListener('dragover', (e) => {
