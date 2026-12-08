@@ -18,7 +18,7 @@ interface Props {
 const {
   toolSlug,
   arsivAcik = false,
-  leadEndpoint = '/api/crmgo/lead',
+  leadEndpoint = 'https://panel.gonet.com.tr/api/halka-acik/arac-lead',
 } = Astro.props;
 
 const temizSlug = toolSlug.trim().replace(/[^a-z0-9_-]/gi, '').slice(0, 48) || 'genel';
@@ -233,7 +233,7 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
     var gonderBtn = form ? form.querySelector('[data-arac-aday-gonder]') : null;
     var durumKutusu = form ? form.querySelector('[data-arac-aday-durum]') : null;
 
-    var leadEndpoint = kok.getAttribute('data-lead-endpoint') || '/api/crmgo/lead';
+    var leadEndpoint = kok.getAttribute('data-lead-endpoint') || 'https://panel.gonet.com.tr/api/halka-acik/arac-lead';
     var panelHref = kok.getAttribute('data-panel-href') || 'https://panel.gonet.com.tr/giris?urun=crmgo';
     var teklifHref = kok.getAttribute('data-teklif-href') || '/teklif-al';
 

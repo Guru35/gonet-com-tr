@@ -69,7 +69,13 @@ test('CEOYNG1-053: /araclar/index dinamik kırık link kalkanı ve /araclar/seo-
     seoHtml.includes('Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs)'),
     'Gonet Labs şeffaf AI şeridi görünür olmalı',
   );
-  assert.ok(seoHtml.includes('/api/crmgo/lead'), 'CRMgo 0-PII aday kapısı uç noktası bulunmalı');
+  assert.ok(
+    seoHtml.includes('https://panel.gonet.com.tr/api/halka-acik/arac-lead'),
+    'Halka açık CRMgo aday kapısı uç noktası bulunmalı',
+  );
+  for (const alan of ['kaynak', 'aracSlug', 'kvkkAcikRiza', 'eposta']) {
+    assert.ok(seoHtml.includes(alan), `AracDonusumKancasi JSON şema alanı bulunmalı: ${alan}`);
+  }
   assert.ok(
     seoHtml.includes('https://panel.gonet.com.tr/giris?urun=crmgo&amp;kaynak=araclar/seo-analiz') ||
       seoHtml.includes('https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/seo-analiz'),
