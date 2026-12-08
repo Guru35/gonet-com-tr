@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReklamMuzigiSfxAraci from '../../components/araclar/telifsiz-reklam-muzigi-sfx/ReklamMuzigiSfxAraci.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Telifsiz Reklam Müziği ve SFX Üretici — WebAudio & BFF | Gonet';
+const description =
+  'Reklam, Reels, Shorts ve kurumsal tanıtım videolarınız için tarayıcınızda 0 bayt aktarımla telifsiz reklam müziği döngüleri ve ses efektleri (SFX) üretin, .WAV olarak ticari kullanımla indirin.';
+const url = `${SITE_URL}/araclar/telifsiz-reklam-muzigi-sfx`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url: `${SITE_URL}/araclar` },
+    { name: 'Telifsiz Reklam Müziği ve SFX', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Telifsiz Reklam Müziği ve SFX Üretici',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  license: 'https://opensource.org/licenses/MIT',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const faqMaddeleri = [
+  {
+    question: 'Üretilen reklam müziği ve ses efektlerini ticari projelerde kullanabilir miyim?',
+    answer:
+      'Evet. Araç yalnızca yeşil lisanslı (MIT, Apache-2.0 ve BSD-3) WebAudio sentez ve açık lisanslı stüdyo motorlarıyla çalışır. Ürettiğiniz .WAV dosyalarını YouTube, Instagram Reels, TikTok, podcast ve kurumsal reklam kampanyalarınızda telifsiz ticari kullanımla değerlendirebilirsiniz.',
+  },
+  {
+    question: 'Ses üretim verilerim sunucuda saklanıyor mu?',
+    answer:
+      'Hayır. Tarayıcı içi WebAudio sentetik önizleme modunda cihazınızdan sunucuya 0 bayt veri çıkar. İsteğe bağlı Stüdyo BFF modunu (/api/araclar/reklam-muzigi-sfx) kullandığınızda da KVKK sıfır-saklama ilkesi gereği kısa sahne tarifiniz ve üretilen ses dosyası kaydedilmez ve model eğitiminde kullanılmaz.',
+  },
+  {
+    question: 'Stüdyo BFF modu 429 veya 502 hatası verirse ne olur?',
+    answer:
+      'Ortak monolit BFF vekil ucu yoğunluk sınırına (429) veya geçici kesintiye (502/503) ulaştığında arayüz güvenli durum uyarısı gösterir; tarayıcı içi WebAudio sentetik üretim ve .WAV indirme akışı hiçbir kesinti olmadan çalışmaya devam eder.',
+  },
+  {
+    question: 'Markamıza özel jingle, ses kimliği veya video prodüksiyon otomasyonu yaptırabilir miyiz?',
+    answer:
+      'Evet. Ücretsiz aracımız hızlı prototip ve tekli üretimler içindir. Markanıza özel ses kimliği, çoklu reklam kurgusu ve CRMGO destekli içerik üretim hattı için /teklif-al sayfasından veya müşteri panelimizden bizimle iletişime geçebilirsiniz.',
+  },
+];
+
+const faqs = faqSchema(faqMaddeleri);
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: 'Telifsiz Ticari Kullanım & Yeşil Lisans',
+    aciklama:
+      'Yalnızca MIT, Apache-2.0 ve BSD-3 uyumlu sentez katmanları kullanılır. Üretilen .WAV müzik ve SFX çıktılarını reklam, Reels ve kurumsal videolarda telif endişesi olmadan kullanabilirsiniz.',
+  },
+  {
+    no: '02',
+    baslik: 'Tarayıcı İçi WebAudio Sentetik Önizleme',
+    aciklama:
+      'OfflineAudioContext ile 44.1 kHz stereo ses döngüleri ve 5 farklı SFX (logo sting, whoosh, chime, riser, pop) saniyeler içinde cihazınızda sentezlenir ve dalga formuyla önizlenir.',
+  },
+  {
+    no: '03',
+    baslik: 'BFF Vekil Uç & 429/502 Güvenli Durum',
+    aciklama:
+      'Dış model barındırıcılarına doğrudan tarayıcı çağrısı atılmaz; tüm istekler ortak /api/araclar/reklam-muzigi-sfx BFF vekil ucundan geçer ve yoğunlukta güvenli geri çekilme uygular.',
+  },
+  {
+    no: '04',
+    baslik: 'KVKK Sıfır-Saklama & Şeffaf Yapay Zekâ',
+    aciklama:
+      'Gonet Labs şeffaflık standardı gereği hiçbir ses çıktısı veya istem metni saklanmaz, profilleme yapılmaz ve model eğitiminde kullanılmaz.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, appSchema, faqs]}>
+  <section class="bg-white text-black">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14">
+      <nav aria-label="Sayfa yolu" class="text-xs uppercase tracking-[0.2em] text-slate-600 mb-4">
+        <a href="/" class="hover:underline">Ana sayfa</a>
+        <span class="mx-2">/</span>
+        <a href="/araclar" class="hover:underline">Araçlar</a>
+        <span class="mx-2">/</span>
+        <span class="text-black font-medium">Telifsiz Reklam Müziği ve SFX</span>
+      </nav>
+
+      <!-- Şeffaf Yapay Zeka Beyanı -->
+      <p
+        class="inline-block border border-black bg-slate-50 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-black mb-6"
+      >
+        Yapay Zeka Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[74px] leading-[0.95] mb-8 break-words">
+        Telifsiz reklam müziği<br />
+        <span style="color:var(--accent-text)">ve SFX stüdyosu.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
+        Sosyal medya reklamları, Reels/Shorts videoları ve marka lansmanları için saniyeler içinde
+        telifsiz arka plan müziği veya ses efekti (SFX) üretin; dalga formunu dinleyip{' '}
+        <strong>44.1 kHz stereo .WAV</strong> olarak indirin.
+      </p>
+
+      <!-- Şeffaf KVKK Sıfır-Saklama & Telifsiz Kullanım Beyanı -->
+      <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <strong class="text-black">KVKK Sıfır-Saklama &amp; Ticari Lisans Beyanı:</strong> Tarayıcı içi WebAudio
+        sentezi cihazınızda çalışır (0 bayt aktarım); BFF stüdyo çağrılarında ise hiçbir veri saklanmaz ve
+        eğitimde kullanılmaz. Detaylar için{' '}
+        <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
+      </div>
+
+      <ReklamMuzigiSfxAraci />
+    </div>
+  </section>
+
+  <!-- Teknik Mimari ve Lisans Güvencesi -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari &amp; Lisans</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+        Telifsiz ticari kullanım,<br />sıfır-saklama güvencesi.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-white border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-3xl sm:text-4xl mb-3" style="color:var(--accent-text)">
+              {k.no}
+            </p>
+            <h3 class="text-xl sm:text-2xl font-medium mb-3 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Alt Dönüşüm Kancası (/teklif-al + CRMGO Paneli) -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
+            Marka Ses Kimliği &amp; Reklam Prodüksiyonu
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
+            Reklam ve sosyal medya içerik üretiminizi hızlandırın
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
+            Markanıza özel ses kimliği, sürekli kampanya kurgusu ve CRMGO müşteri portalı entegrasyonu için hemen iletişime geçin.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <a
+            href="/teklif-al"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
+            style="background-color:#c80000"
+          >
+            Prodüksiyon Teklifi Al →
+          </a>
+          <a
+            href="https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/telifsiz-reklam-muzigi-sfx"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
+          >
+            CRMGO Paneli →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

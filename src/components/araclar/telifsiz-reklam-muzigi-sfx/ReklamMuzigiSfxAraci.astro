@@ -1,0 +1,419 @@
+---
+/**
+ * Gonet Labs — Telifsiz Reklam Müziği ve SFX Üretici İstemci Bileşeni
+ * Birincil Yol: Tarayıcı içi WebAudio sentetik önizleme (0 bayt aktarım, anında .WAV indirme).
+ * İkincil Yol: Ortak monolit BFF vekil ucu (/api/araclar/reklam-muzigi-sfx) — 429/502 güvenli durum yönetimli.
+ */
+---
+
+<div
+  id="arac-muzik-sfx-kapsayici"
+  class="border-2 border-black bg-slate-50 p-4 sm:p-6 md:p-8"
+  data-arac="telifsiz-reklam-muzigi-sfx"
+>
+  <!-- Üst Bilgi & Canlı Motor Durumu -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-300">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">
+        Tarayıcı İçi WebAudio Sentez · 0 Bayt Aktarım + İsteğe Bağlı BFF
+      </p>
+      <p class="text-sm text-slate-700 mt-1">
+        Cihazınızda anında telifsiz reklam müziği döngüsü veya ses efekti üretin, dalga formunu dinleyip
+        <strong class="font-semibold text-black">.WAV</strong> olarak indirin.
+      </p>
+    </div>
+    <div class="shrink-0">
+      <span
+        id="ses-motor-rozet"
+        class="inline-flex items-center gap-2 px-3 py-2 border border-black bg-white text-xs font-medium text-black"
+      >
+        <span class="inline-block w-2 h-2 bg-emerald-600" id="ses-motor-nokta" aria-hidden="true"></span>
+        <span id="ses-motor-metin">WebAudio Hazır (0 Bayt Aktarım)</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Kategori Seçimi -->
+  <div class="mt-5" role="group" aria-label="Ses üretim kategorisi">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">Üretim Kategorisi</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button
+        id="kat-muzik-btn"
+        type="button"
+        aria-pressed="true"
+        class="min-h-[44px] px-4 py-3 border-2 border-black bg-black text-white text-sm font-medium text-left transition cursor-pointer"
+      >
+        Reklam Müziği Döngüsü (3–30 sn)
+      </button>
+      <button
+        id="kat-sfx-btn"
+        type="button"
+        aria-pressed="false"
+        class="min-h-[44px] px-4 py-3 border-2 border-black bg-white text-black text-sm font-medium text-left hover:bg-slate-100 transition cursor-pointer"
+      >
+        Ses Efekti / SFX (Logo Sting, Whoosh, Chime)
+      </button>
+    </div>
+  </div>
+
+  <!-- Parametre Kontrolleri -->
+  <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div id="ruh-hali-kutu">
+      <label for="ses-ruh-hali" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+        Müzik Ruh Hali
+      </label>
+      <select
+        id="ses-ruh-hali"
+        class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm"
+      >
+        <option value="kurumsal" selected>Kurumsal &amp; Güven Veren (Maj7)</option>
+        <option value="enerjik">Enerjik &amp; Dinamik (Kampanya)</option>
+        <option value="sinematik">Sinematik &amp; Derin (Lansman)</option>
+        <option value="minimal">Minimal &amp; Teknoloji (Arpej)</option>
+        <option value="lofi">Sıcak Lo-Fi (Sosyal Medya / Reels)</option>
+      </select>
+    </div>
+
+    <div id="sfx-turu-kutu" class="hidden">
+      <label for="ses-sfx-turu" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+        SFX Efekt Türü
+      </label>
+      <select
+        id="ses-sfx-turu"
+        class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm"
+      >
+        <option value="logo-sting" selected>Marka Logo Sting (Armonik İmza)</option>
+        <option value="whoosh">Geçiş Whoosh (Reels / Kurgu)</option>
+        <option value="bildirim-chime">Kristal Bildirim Chime</option>
+        <option value="yukselis-riser">Gerilim Yükselişi (Riser)</option>
+        <option value="tiklama-pop">Arayüz Tıklama / Pop</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="ses-bpm-girdi" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+        Tempo: <span id="ses-bpm-deger" class="text-black">112</span> BPM
+      </label>
+      <input
+        id="ses-bpm-girdi"
+        type="range"
+        min="70"
+        max="150"
+        step="2"
+        value="112"
+        class="w-full min-h-[44px] accent-black cursor-pointer"
+      />
+    </div>
+
+    <div>
+      <label for="ses-sure-girdi" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+        Süre: <span id="ses-sure-deger" class="text-black">8</span> saniye
+      </label>
+      <input
+        id="ses-sure-girdi"
+        type="range"
+        min="3"
+        max="30"
+        step="1"
+        value="8"
+        class="w-full min-h-[44px] accent-black cursor-pointer"
+      />
+    </div>
+  </div>
+
+  <!-- İsteğe Bağlı Senaryo / İstem (BFF Stüdyo Modu İçin) -->
+  <div class="mt-4">
+    <label for="ses-istem-girdi" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+      Kısa Sahne Tarifi (İsteğe Bağlı · Yalnız BFF Stüdyo Modunda Gönderilir)
+    </label>
+    <input
+      id="ses-istem-girdi"
+      type="text"
+      maxlength="240"
+      placeholder="Örn: 15 saniyelik teknoloji ürün lansmanı için temiz arka plan ritmi"
+      class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm"
+    />
+  </div>
+
+  <!-- Eylem Butonları -->
+  <div class="mt-6 flex flex-col sm:flex-row gap-3">
+    <button
+      id="ses-sentetik-btn"
+      type="button"
+      class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-black text-white text-sm font-medium hover:opacity-90 transition cursor-pointer"
+    >
+      Tarayıcıda Sentetik Üret ve Dinle
+    </button>
+    <button
+      id="ses-bff-btn"
+      type="button"
+      class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer"
+    >
+      Stüdyo Yapay Zekâ ile Üret (BFF)
+    </button>
+  </div>
+
+  <!-- Durum & BFF 429/502 Güvenli Bildirim Alanı -->
+  <div
+    id="ses-durum-kutusu"
+    class="hidden mt-5 border border-slate-400 bg-white p-4 text-sm text-slate-800"
+    role="status"
+    aria-live="polite"
+  >
+    <p id="ses-durum-metin"></p>
+  </div>
+
+  <!-- Dalga Formu Önizleme, Oynatıcı ve .WAV İndirme -->
+  <div id="ses-sonuc-kutusu" class="hidden mt-6 border-2 border-black bg-white p-4 sm:p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-700">Üretilen Ses Çıktısı</p>
+        <p id="ses-cikti-ozet" class="text-sm font-medium text-black mt-0.5"></p>
+      </div>
+      <span class="inline-flex items-center px-2.5 py-1 border border-slate-300 bg-slate-50 text-xs font-medium text-slate-800">
+        Telifsiz Ticari Kullanım · MIT / Apache-2.0
+      </span>
+    </div>
+
+    <div class="mt-4">
+      <canvas
+        id="ses-dalga-tuval"
+        width="640"
+        height="88"
+        class="w-full h-[88px] border border-slate-200 bg-slate-50 block"
+        aria-label="Üretilen sesin dalga formu grafiği"
+      ></canvas>
+    </div>
+
+    <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+      <audio id="ses-oynatici" controls class="w-full min-h-[44px]"></audio>
+      <a
+        id="ses-indir-link"
+        href="#"
+        download="gonet-telifsiz-ses.wav"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 text-white text-sm font-medium shrink-0 transition text-center"
+        style="background-color:#c80000"
+      >
+        .WAV İndir
+      </a>
+    </div>
+  </div>
+
+  <!-- Yeşil Lisans & Ticari Kullanım Özeti -->
+  <div class="mt-5 pt-4 border-t border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700">
+    <p>
+      <strong class="text-black">Yeşil Lisans Çerçevesi:</strong> Yalnızca MIT, Apache-2.0 ve BSD-3 uyumlu sentez/ses motorları kullanılır; telifsiz ticari kullanıma uygundur.
+    </p>
+    <p class="shrink-0 font-medium text-black">0 Bayt Varsayılan Aktarım</p>
+  </div>
+</div>
+
+<script>
+  import {
+    sentetikAudioBufferUret,
+    audioBufferToWavBlob,
+    dalgaFormuOrnekle,
+    dosyaAdiUret,
+    type SesKategorisi,
+    type RuhHali,
+    type SfxTuru,
+  } from './webAudioSentez';
+  import { bffSesUret } from './bffIstemci';
+
+  const katMuzikBtn = document.getElementById('kat-muzik-btn') as HTMLButtonElement | null;
+  const katSfxBtn = document.getElementById('kat-sfx-btn') as HTMLButtonElement | null;
+  const ruhHaliKutu = document.getElementById('ruh-hali-kutu');
+  const sfxTuruKutu = document.getElementById('sfx-turu-kutu');
+  const ruhHaliSecim = document.getElementById('ses-ruh-hali') as HTMLSelectElement | null;
+  const sfxTuruSecim = document.getElementById('ses-sfx-turu') as HTMLSelectElement | null;
+  const bpmGirdi = document.getElementById('ses-bpm-girdi') as HTMLInputElement | null;
+  const bpmDeger = document.getElementById('ses-bpm-deger');
+  const sureGirdi = document.getElementById('ses-sure-girdi') as HTMLInputElement | null;
+  const sureDeger = document.getElementById('ses-sure-deger');
+  const istemGirdi = document.getElementById('ses-istem-girdi') as HTMLInputElement | null;
+
+  const sentetikBtn = document.getElementById('ses-sentetik-btn') as HTMLButtonElement | null;
+  const bffBtn = document.getElementById('ses-bff-btn') as HTMLButtonElement | null;
+  const durumKutusu = document.getElementById('ses-durum-kutusu');
+  const durumMetin = document.getElementById('ses-durum-metin');
+  const sonucKutusu = document.getElementById('ses-sonuc-kutusu');
+  const ciktiOzet = document.getElementById('ses-cikti-ozet');
+  const dalgaTuval = document.getElementById('ses-dalga-tuval') as HTMLCanvasElement | null;
+  const oynatici = document.getElementById('ses-oynatici') as HTMLAudioElement | null;
+  const indirLink = document.getElementById('ses-indir-link') as HTMLAnchorElement | null;
+  const motorMetin = document.getElementById('ses-motor-metin');
+
+  let aktifKategori: SesKategorisi = 'muzik';
+  let aktifBlobUrl: string | null = null;
+  let tohumSayaci = 2026;
+
+  function kategoriGuncelle(yeni: SesKategorisi) {
+    aktifKategori = yeni;
+    const muzikMi = yeni === 'muzik';
+    katMuzikBtn?.setAttribute('aria-pressed', String(muzikMi));
+    katSfxBtn?.setAttribute('aria-pressed', String(!muzikMi));
+
+    if (katMuzikBtn && katSfxBtn) {
+      katMuzikBtn.className = muzikMi
+        ? 'min-h-[44px] px-4 py-3 border-2 border-black bg-black text-white text-sm font-medium text-left transition cursor-pointer'
+        : 'min-h-[44px] px-4 py-3 border-2 border-black bg-white text-black text-sm font-medium text-left hover:bg-slate-100 transition cursor-pointer';
+      katSfxBtn.className = !muzikMi
+        ? 'min-h-[44px] px-4 py-3 border-2 border-black bg-black text-white text-sm font-medium text-left transition cursor-pointer'
+        : 'min-h-[44px] px-4 py-3 border-2 border-black bg-white text-black text-sm font-medium text-left hover:bg-slate-100 transition cursor-pointer';
+    }
+
+    ruhHaliKutu?.classList.toggle('hidden', !muzikMi);
+    sfxTuruKutu?.classList.toggle('hidden', muzikMi);
+
+    if (sureGirdi && sureDeger) {
+      if (muzikMi) {
+        sureGirdi.min = '3';
+        sureGirdi.max = '30';
+        if (Number(sureGirdi.value) < 3) sureGirdi.value = '8';
+      } else {
+        sureGirdi.min = '2';
+        sureGirdi.max = '10';
+        if (Number(sureGirdi.value) > 10) sureGirdi.value = '3';
+      }
+      sureDeger.textContent = sureGirdi.value;
+    }
+  }
+
+  function durumGoster(mesaj: string, uyariMi = false) {
+    if (!durumKutusu || !durumMetin) return;
+    durumMetin.textContent = mesaj;
+    durumKutusu.className = uyariMi
+      ? 'mt-5 border-2 border-amber-700 bg-amber-50 p-4 text-sm text-black'
+      : 'mt-5 border border-slate-400 bg-white p-4 text-sm text-slate-800';
+  }
+
+  function dalgaCiz(ornekler: number[]) {
+    if (!dalgaTuval) return;
+    const ctx = dalgaTuval.getContext('2d');
+    if (!ctx) return;
+    const w = dalgaTuval.width;
+    const h = dalgaTuval.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, 0, w, h);
+
+    const adet = ornekler.length;
+    const bosluk = 2;
+    const genislik = Math.max(2, (w - bosluk * (adet + 1)) / adet);
+
+    ornekler.forEach((deger, idx) => {
+      const yukseklik = Math.max(6, Math.round(deger * (h - 16)));
+      const x = bosluk + idx * (genislik + bosluk);
+      const y = Math.round((h - yukseklik) / 2);
+      ctx.fillStyle = idx % 8 === 0 ? '#c80000' : '#0f172a';
+      ctx.fillRect(x, y, genislik, yukseklik);
+    });
+  }
+
+  function sesYukle(url: string, dosyaAdi: string, ozet: string, ornekler?: number[]) {
+    if (aktifBlobUrl && aktifBlobUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(aktifBlobUrl);
+    }
+    aktifBlobUrl = url;
+    if (oynatici) {
+      oynatici.src = url;
+    }
+    if (indirLink) {
+      indirLink.href = url;
+      indirLink.download = dosyaAdi;
+    }
+    if (ciktiOzet) {
+      ciktiOzet.textContent = ozet;
+    }
+    sonucKutusu?.classList.remove('hidden');
+    if (ornekler && ornekler.length > 0) {
+      dalgaCiz(ornekler);
+    } else {
+      dalgaCiz(Array.from({ length: 64 }, (_, i) => 0.25 + 0.55 * Math.abs(Math.sin(i * 0.35))));
+    }
+  }
+
+  async function sentetikUretCalistir() {
+    if (!sentetikBtn) return;
+    sentetikBtn.disabled = true;
+    const eskiYazi = sentetikBtn.textContent;
+    sentetikBtn.textContent = 'WebAudio Sentezleniyor...';
+    tohumSayaci += 7;
+
+    try {
+      const param = {
+        kategori: aktifKategori,
+        ruhHali: (ruhHaliSecim?.value ?? 'kurumsal') as RuhHali,
+        sfxTuru: (sfxTuruSecim?.value ?? 'logo-sting') as SfxTuru,
+        bpm: Number(bpmGirdi?.value ?? 112),
+        sureSn: Number(sureGirdi?.value ?? 8),
+        tohum: tohumSayaci,
+      };
+      const buffer = await sentetikAudioBufferUret(param);
+      const blob = audioBufferToWavBlob(buffer);
+      const url = URL.createObjectURL(blob);
+      const ornekler = dalgaFormuOrnekle(buffer, 64);
+      const ad = dosyaAdiUret(param);
+      const ozet =
+        param.kategori === 'muzik'
+          ? `Sentetik Reklam Müziği · ${param.ruhHali.toUpperCase()} · ${param.bpm} BPM · ${Math.round(buffer.duration)} sn`
+          : `Sentetik SFX (${param.sfxTuru}) · ${buffer.duration.toFixed(1)} sn · 44.1 kHz Stereo WAV`;
+
+      sesYukle(url, ad, ozet, ornekler);
+      if (motorMetin) motorMetin.textContent = 'WebAudio Sentez Tamamlandı (0 Bayt)';
+      durumGoster('Tarayıcı içinde telifsiz .WAV dosyanız üretildi. Oynatıcıdan dinleyip indirebilirsiniz.');
+    } catch {
+      durumGoster('Tarayıcı WebAudio bağlamı başlatılamadı; lütfen sayfayı yenileyip tekrar deneyin.', true);
+    } finally {
+      sentetikBtn.disabled = false;
+      sentetikBtn.textContent = eskiYazi;
+    }
+  }
+
+  katMuzikBtn?.addEventListener('click', () => kategoriGuncelle('muzik'));
+  katSfxBtn?.addEventListener('click', () => kategoriGuncelle('sfx'));
+  bpmGirdi?.addEventListener('input', () => {
+    if (bpmDeger && bpmGirdi) bpmDeger.textContent = bpmGirdi.value;
+  });
+  sureGirdi?.addEventListener('input', () => {
+    if (sureDeger && sureGirdi) sureDeger.textContent = sureGirdi.value;
+  });
+  sentetikBtn?.addEventListener('click', sentetikUretCalistir);
+
+  bffBtn?.addEventListener('click', async () => {
+    if (!bffBtn) return;
+    bffBtn.disabled = true;
+    const eskiYazi = bffBtn.textContent;
+    bffBtn.textContent = 'Stüdyo BFF İsteniyor...';
+
+    try {
+      const sonuc = await bffSesUret({
+        kategori: aktifKategori,
+        ruhHali: (ruhHaliSecim?.value ?? 'kurumsal') as RuhHali,
+        sfxTuru: (sfxTuruSecim?.value ?? 'logo-sting') as SfxTuru,
+        bpm: Number(bpmGirdi?.value ?? 112),
+        sureSn: Number(sureGirdi?.value ?? 8),
+        istem: istemGirdi?.value ?? '',
+      });
+
+      if (sonuc.ok && sonuc.audioUrl) {
+        const ad = dosyaAdiUret({
+          kategori: aktifKategori,
+          ruhHali: (ruhHaliSecim?.value ?? 'kurumsal') as RuhHali,
+          sfxTuru: (sfxTuruSecim?.value ?? 'logo-sting') as SfxTuru,
+          bpm: Number(bpmGirdi?.value ?? 112),
+          sureSn: Number(sureGirdi?.value ?? 8),
+        });
+        sesYukle(sonuc.audioUrl, ad, `BFF Stüdyo Çıktısı · ${sonuc.lisans ?? 'Apache-2.0 / MIT'}`);
+        if (motorMetin) motorMetin.textContent = 'Stüdyo BFF Aktif';
+        durumGoster(sonuc.mesaj, false);
+      } else {
+        if (motorMetin) motorMetin.textContent = 'WebAudio Yedek Aktif';
+        durumGoster(sonuc.mesaj, true);
+      }
+    } finally {
+      bffBtn.disabled = false;
+      bffBtn.textContent = eskiYazi;
+    }
+  });
+</script>
