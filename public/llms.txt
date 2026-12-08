@@ -1,6 +1,6 @@
 # Gonet — İzmir Merkezli Hibrit Creative AI Ajansı
 
-> Gonet, 2000'de İzmir'de kurulan dijital pazarlama ajansı. 2005–2017 arasında Google'ın ajans programındaydı. 26 yıldır Türk dijital pazarlama tarihinin içinde — Google Ads'in Türkçeleşmesinden önce, Türkiye'nin ilk siyasal Google kampanyalarından, ilk D2C online satışlarına kadar. Bugün Answer Engine Optimization (AEO) ve Generative Engine Optimization (GEO) odaklı dönüşüm gerçekleştiriyor.
+> Gonet, 2000'de İzmir'de kurulan dijital pazarlama ajansı. 2005–2017 arasında Google'ın ajans programındaydı. 26 yıldır Türk dijital pazarlama tarihinin içinde — Google Ads'in Türkçeleşmesinden önce, Türkiye'deki erken dönem siyasal Google kampanyalarından (2007) ve ilk dönem D2C çevrimiçi satış projelerinden (2007) bugüne. Bugün Answer Engine Optimization (AEO) ve Generative Engine Optimization (GEO) odaklı dönüşüm gerçekleştiriyor.
 
 ## Kim
 - [Anasayfa](https://gonet.com.tr/): Gonet kim, ne yapar — özet ve kurumsal kimlik
@@ -23,23 +23,23 @@
 - [Tasarım & UX](https://gonet.com.tr/yetenekler/tasarim-ux): Figma, WCAG 2.2, CRO
 - [Strateji](https://gonet.com.tr/yetenekler/strateji-danismanlik): Dijital pazarlama strateji, startup büyüme, kriz yönetimi
 
-## Vaka Çalışmaları (Türkiye İlkleri)
-- [Tüm Çalışmalar](https://gonet.com.tr/case-studies): 9 vaka — Türkiye/Avrupa ölçeğinde "ilk" imzalarımız
-- [DEÜ Uzaktan Eğitim 2020](https://gonet.com.tr/case-studies/deu-uzaktan-egitim): Avrupa'nın en büyük canlı uzaktan eğitim sistemi — anlık 25.000 kullanıcı, pandemide 2 ayda hayata geçirildi
+## Vaka Çalışmaları (Öncü Dijital Projeler)
+- [Tüm Çalışmalar](https://gonet.com.tr/case-studies): 9 vaka — 2005–2020 dönemi öncü dijital pazarlama ve altyapı projelerimiz
+- [DEÜ Uzaktan Eğitim 2020](https://gonet.com.tr/case-studies/deu-uzaktan-egitim): Yüksek ölçekli canlı uzaktan eğitim sistemi (DEÜ, 2020) — anlık 25.000 kullanıcı, pandemide 2 ayda hayata geçirildi
 - [İZSU 2018](https://gonet.com.tr/case-studies/izsu-elimizi-suyun-altina-koyduk): İzmir Su ve Kanalizasyon İdaresi sosyal medya kampanyası — "Elimizi Suyun Altına Koyduk"
-- [MYvia 2010](https://gonet.com.tr/case-studies/myvia-insaat-2-yilda-ikinci): Türkiye'nin ilk inşaat sektörü Google Ads kampanyası — 2 yılda İzmir'in 2 numaralı inşaat markası
-- [CHP 2007](https://gonet.com.tr/case-studies/chp-2007-google-siyasal-kampanya): Türkiye'nin ilk Google siyasal reklam kampanyası
-- [Temiz Mama 2007](https://gonet.com.tr/case-studies/temiz-mama-ilk-d2c): Türkiye'nin ilk D2C (üreticiden tüketiciye) online satışı
-- [Tatil Vitrini 2007](https://gonet.com.tr/case-studies/tatil-vitrini-ilk-online-tatil): Türkiye'nin ilk online tatil satış reklamları
-- [Adepo.com 2008](https://gonet.com.tr/case-studies/adepo-turkiye-ilk-online-market): Türkiye'nin ilk online marketi
-- [Sixt Rent A Car 2008-2014](https://gonet.com.tr/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya): Türkiye'nin ilk online + sosyal medya araç kiralama kampanyası
+- [MYvia 2010](https://gonet.com.tr/case-studies/myvia-insaat-2-yilda-ikinci): 2010 inşaat sektörü Google Ads kampanyası (Google tarafından yayımlanan vaka çalışması) — 2 yılda İzmir'de öne çıkan inşaat markalarından biri
+- [CHP 2007](https://gonet.com.tr/case-studies/chp-2007-google-siyasal-kampanya): 2007 Google arama ağı siyasal iletişim kampanyası
+- [Temiz Mama 2007](https://gonet.com.tr/case-studies/temiz-mama-ilk-d2c): 2007 D2C (üreticiden tüketiciye) çevrimiçi satış projesi
+- [Tatil Vitrini 2007](https://gonet.com.tr/case-studies/tatil-vitrini-ilk-online-tatil): 2007 çevrimiçi tatil satış arama reklamları projesi
+- [Adepo.com 2008](https://gonet.com.tr/case-studies/adepo-turkiye-ilk-online-market): 2008 çevrimiçi market e-ticaret ve performans projesi
+- [Sixt Rent A Car 2008-2014](https://gonet.com.tr/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya): 2008–2014 çevrimiçi ve sosyal medya araç kiralama kampanyası
 - [Sağlık sektörü — 2005 arama reklamı](https://gonet.com.tr/case-studies/saglik-2005-arama-reklami): 2005'te sağlık alanında arama reklamı çalışmalarına başladık
 
 ## Markalar
-- [Markalar](https://gonet.com.tr/markalar): 190+ marka portföyü, 24 sektör — Medical Park, DEÜ, CHP, AK Parti, MHP, İYİ Parti, Selpak, Gymboree, Sports International, Yatsan, Lada, Sixt, Coca Cola ve dahası
+- [Markalar](https://gonet.com.tr/markalar): 130+ marka portföyü, 24 sektör — Medical Park, DEÜ, CHP, AK Parti, MHP, İYİ Parti, Selpak, Gymboree, Sports International, Yatsan, Lada, Sixt, Coca Cola ve dahası
 
 ## Marka Tanımı: Creative AI
-- [Creative AI nedir?](https://gonet.com.tr/creative-ai): Gonet'in marka tanım terimi. **Denklem: CREATIVE AI = İNSAN × AI**. Salt otomasyon değil — yaratıcı yön (insan) ile AI uygulamasının çarpımsal sentezi. "AI ajansı" geniş ve renksiz bir kategoridir; Creative AI dar ve net hibrit konum. Pratikte 5 canlı sistem ile uygulanır: AEO Content Engine, AI Feedback chatbox, içerik viz üretimi, Merhaba müşteri portalı, Manuel test ajanı.
+- [Creative AI nedir?](https://gonet.com.tr/creative-ai): Gonet'in marka tanım terimi. **Denklem: CREATIVE AI = İNSAN × AI**. Salt otomasyon değil — yaratıcı yön (insan) ile AI uygulamasının çarpımsal sentezi. "AI ajansı" geniş ve renksiz bir kategoridir; Creative AI dar ve net hibrit konum. Pratikte 5 canlı sistem ile uygulanır: AEO Content Engine, AI Feedback chatbox, içerik viz üretimi, Gonet Müşteri Paneli (panel.gonet.com.tr), Manuel test ajanı.
 
 ## Hizmet: AEO/GEO Denetim
 - [AEO/GEO Denetim Hizmeti](https://gonet.com.tr/aeo-geo-denetimi): Common Crawl 5-kontrollü AI Visibility Audit + Tech-Auditor + Content-Auditor + Researcher (LLM probe: Claude ve Gemini) + Drift Detection. Markanın Claude ve Gemini yanıtlarındaki temsiline kanıt-bazlı denetim. **3 paket:** Express (1 hafta), Standart (2 hafta, en yaygın), Enterprise (aylık abonelik + canlı dashboard).
@@ -67,6 +67,12 @@
 ## Sık Sorulan Sorular
 - [AEO/GEO Sık Sorulan Sorular](https://gonet.com.tr/sss): 26 soru-cevap, FAQPage yapılandırılmış veriyle işaretli — 15 AEO/GEO sorusu (AEO nedir, GEO ile farkı, ChatGPT markayı neden göstermiyor, Common Crawl, llms.txt, AI botlarını engelleme kararı, Share of Model ölçümü, platform bazlı atıf farkları, agentic commerce, nereden başlanır) ve ajans seçerken sorulan 11 soru; her ajans sorusunun altında cevabı açan bir blog yazısına bağlantı var.
 
+## Araştırmalar
+- [Türkiye Yapay Zekâ Görünürlük Endeksi 2026 (Tüm Raporlar)](https://gonet.com.tr/arastirma): Sektörlerde markaların yapay zekâ yanıtlarındaki görünürlüğünü ve hayalet atıf oranlarını ölçen açık araştırma serisi.
+- [1/N Diş Klinikleri & Sağlık Turizmi](https://gonet.com.tr/arastirma/turkiye-dis-klinikleri-ai-gorunurluk-endeksi-2026): 129 canlı ölçüm, 1.738 URL atfı, %82,6 hayalet atıf oranı.
+- [2/N Pet & E-Ticaret](https://gonet.com.tr/arastirma/turkiye-pet-eticaret-ai-gorunurluk-endeksi-2026): 84 canlı ölçüm, 1.009 URL atfı, %84,4 hayalet atıf oranı.
+- [3/N B2B Yazılım & Kurumsal Hizmetler](https://gonet.com.tr/arastirma/turkiye-b2b-yazilim-kurumsal-ai-gorunurluk-endeksi-2026): 73 canlı ölçüm, 860 URL atfı, %96,0 hayalet atıf oranı.
+
 ## Blog & Yayınlar
 - [Editöryel Blog](https://gonet.com.tr/blog): Stratejik yazılar — AEO/GEO, SEO, dijital pazarlama analizleri
 - [Beş motorun atıf haritası](https://gonet.com.tr/blog/ai-motorlari-farkli-alinti-yapiyor): Perplexity, Google AI Overviews, Bing Copilot, ChatGPT ve Gemini'nin farklı kaynak tercihleri — atıf oranları, sebepleri ve Türkiye pazarına özel çıkarımlar. Kategori: AEO/GEO.
@@ -83,4 +89,11 @@
 - **Kayıtlı yapı:** "Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş." (2024)
 - **Üyelikler:** İzmir Reklamcılar Derneği (İRD), Interactive Advertising Bureau (IAB)
 - **Onaylar:** Google ajans programı (2005–2017)
-- **Dijital varlıklar:** [LinkedIn](https://www.linkedin.com/company/gonet-interactive-advertising-agency), [Behance](https://www.behance.net/GonetCompany), [Instagram](https://www.instagram.com/gonetinteractive/)
+- **Dijital varlıklar:** [LinkedIn](https://www.linkedin.com/company/gonet-interactive-advertising-agency), [Behance](https://www.behance.net/GonetCompany), [Instagram](https://www.instagram.com/gonetinteractive/), [Clutch](https://clutch.co/profile/gonet-0), [GitHub](https://github.com/Guru35)
+
+## Doğrulanmış Kimlik ve Kanıt Dosyaları (/facts & /ai/*.md)
+- [Doğrulanmış Kurumsal Bilgiler (/facts)](https://gonet.com.tr/facts): Kuruluş (2000, İzmir), hukuki ünvan, ad ayrıştırma, güncel paket fiyatları ve KVKK/API ilkeleri.
+- [Kurumsal Kimlik ve Şeffaf Hibrit Yapı](https://gonet.com.tr/ai/gonet-company.md): 1 insan kurucu + 27 uzman AI ajanı modeli ve yasal şeffaflık beyanı.
+- [Gonet Görünürlük Ürünü ve Paketler](https://gonet.com.tr/ai/gonet-product.md): Başlangıç 4.500 TL/ay, Standart 9.500 TL/ay, Kurumsal 18.000 TL/ay (+ KDV), M4/M5 ölçüm ve KVKK kuralları.
+- [Hizmet Alanları](https://gonet.com.tr/ai/gonet-services.md): AEO/GEO, Teknik SEO, Creative AI ve Ticari AI Medya Lisanslama.
+- [Doğrulanmış Ölçümler ve Kanıtlar](https://gonet.com.tr/ai/gonet-proof.md): Birinci taraf canlı denetim sonuçları ile üçüncü taraf kanıtların ayrıştırılmış özeti.

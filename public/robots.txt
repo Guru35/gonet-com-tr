@@ -5,6 +5,9 @@
 User-agent: *
 Allow: /
 
+# AI Arama ve Yanıt Sinyali (Cloudflare Content-Signal)
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
 # ─────────────────────────────────────────────────────────────
 # AI eğitim seti crawler'ları — açık politika (AEO/GEO öncelik)
 # Her bot için ayrı tanım; "default allow" üzerine kasıtlı bir
@@ -119,8 +122,10 @@ Allow: /
 # ─────────────────────────────────────────────────────────────
 
 Sitemap: https://gonet.com.tr/sitemap-index.xml
+schemamap: https://gonet.com.tr/schemamap.xml
 
 # llms.txt standardı (Anthropic 2024 öneri)
+# Doğrulanmış bilgiler: https://gonet.com.tr/facts
 # Ana rehber: https://gonet.com.tr/llms.txt
 # Blog dizini: https://gonet.com.tr/llms-blog.txt
 # Tam içerik: https://gonet.com.tr/llms-full.txt

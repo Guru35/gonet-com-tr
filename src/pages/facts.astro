@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { organizationSchema, webpageSchema, SITE_URL } from '../lib/schema';
+
+const url = `${SITE_URL}/facts`;
+const title = 'Gonet Hakkında Doğrulanmış Gerçekler (/facts) — Gonet';
+const description =
+  'Gonet (gonet.com.tr) kurumsal kimliği, şeffaf hibrit IA ajans yapısı, Gonet Görünürlük Ürünü paket fiyatları ve KVKK/API ilkeleri için tek doğruluk kaynağı.';
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'AboutPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Doğrulanmış Bilgiler (/facts)', url },
+  ],
+});
+
+const kimlikOzeti = [
+  { etiket: 'Marka Adı', deger: 'Gonet' },
+  { etiket: 'Kuruluş', deger: '2000, İzmir, Türkiye' },
+  { etiket: 'Kurucu ve Tek Son Onay Makamı', deger: 'Gökhan Kazancı' },
+  { etiket: 'Hukuki Şirket', deger: 'Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş.' },
+  { etiket: 'Adres / Yerleşke', deger: 'DEPARK BAMBU Teknoparkı, İzmir, Türkiye' },
+  { etiket: 'Resmî Telefon', deger: '+90 232 465 00 15', href: 'tel:+902324650015' },
+  { etiket: 'Resmî Web Sitesi', deger: 'https://gonet.com.tr', href: 'https://gonet.com.tr' },
+  {
+    etiket: 'Ücretsiz Teknik/AI Denetim Aracı',
+    deger: 'https://seo.gonet.com.tr/',
+    href: 'https://seo.gonet.com.tr/',
+  },
+  {
+    etiket: 'Müşteri Paneli',
+    deger: 'https://panel.gonet.com.tr/',
+    href: 'https://panel.gonet.com.tr/',
+  },
+];
+
+const paketler = [
+  {
+    ad: 'Ücretsiz Ön Denetim',
+    fiyat: '0 TL',
+    kapsam: 'Giriş gerektirmez; 25 teknik SEO/AEO kontrolü ve 21 AI bot erişim testi',
+    motorlar: 'Teknik & Bot Erişim Denetimi (seo.gonet.com.tr)',
+  },
+  {
+    ad: 'Başlangıç Paketi',
+    fiyat: '4.500 TL/ay + KDV',
+    kapsam: '15 soru · ayda 2 kez ölçüm',
+    motorlar: '3 motor: ChatGPT, Gemini, Perplexity',
+  },
+  {
+    ad: 'Standart Paket',
+    fiyat: '9.500 TL/ay + KDV',
+    kapsam: '15 soru · haftalık ölçüm',
+    motorlar: '4 motor: ChatGPT, Gemini, Perplexity, Claude',
+  },
+  {
+    ad: 'Kurumsal Paket',
+    fiyat: '18.000 TL/ay + KDV',
+    kapsam: '30 soru · haftalık ölçüm',
+    motorlar: '4 motor: ChatGPT, Gemini, Perplexity, Claude',
+  },
+];
+
+const kanitDosyalari = [
+  {
+    baslik: 'Doğrulanmış Kurumsal Bilgiler (Markdown)',
+    url: '/facts.md',
+    aciklama: 'Bu sayfanın makine-okunur ham Markdown sürümü.',
+  },
+  {
+    baslik: 'Kurumsal Kimlik ve Şeffaf Hibrit Yapı',
+    url: '/ai/gonet-company.md',
+    aciklama: '1 insan kurucu + 27 uzman AI ajanı modeli, künye ve yasal şeffaflık beyanı.',
+  },
+  {
+    baslik: 'Gonet Görünürlük Ürünü ve Paketler',
+    url: '/ai/gonet-product.md',
+    aciklama: 'Ücretsiz denetim, ticari paketler, M4/M5 ölçüm ve KVKK kuralları.',
+  },
+  {
+    baslik: 'Hizmet Alanları ve Yetkinlik Matrisi',
+    url: '/ai/gonet-services.md',
+    aciklama: 'AEO/GEO, Teknik SEO, Creative AI ve Ticari AI Medya Lisanslama.',
+  },
+  {
+    baslik: 'Doğrulanmış Ölçümler ve Kanıtlar',
+    url: '/ai/gonet-proof.md',
+    aciklama: 'Birinci taraf canlı denetim sonuçları ile üçüncü taraf kanıtların ayrıştırılmış özeti.',
+  },
+  {
+    baslik: 'LLM Dizini (llms.txt)',
+    url: '/llms.txt',
+    aciklama: 'Yapay zekâ sistemleri için site haritası ve özet dizin.',
+  },
+  {
+    baslik: 'Tam LLM İçeriği (llms-full.txt)',
+    url: '/llms-full.txt',
+    aciklama: 'Tüm çekirdek sayfaların tek dosyada derlenmiş metin sürümü.',
+  },
+  {
+    baslik: 'Şema ve Kimlik Akışı (schemamap.xml)',
+    url: '/schemamap.xml',
+    aciklama: 'Doğrulanmış kimlik ve kanıt uç noktalarının XML akışı.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, organizationSchema]}>
+  <section class="bg-white text-black border-b border-black">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
+      <nav class="text-[10px] uppercase tracking-[0.3em] font-medium mb-10" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-3 flex-wrap">
+          <li><a href="/" class="hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="opacity-60" aria-current="page">Doğrulanmış Bilgiler (/facts)</li>
+        </ol>
+      </nav>
+
+      <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff0000] mb-4">
+        Tek Doğruluk Kaynağı · Son Doğrulama: 2026-12-05
+      </p>
+      <h1 class="editorial-display text-4xl lg:text-6xl xl:text-7xl leading-[0.95] mb-6 max-w-4xl">
+        Gonet — Doğrulanmış Kurumsal Bilgiler
+      </h1>
+      <p class="text-base lg:text-xl leading-relaxed max-w-3xl opacity-85 mb-8">
+        Gonet (gonet.com.tr) kurumsal kimliği, şeffaf hibrit IA ajans yapısı, Gonet Görünürlük Ürünü paket fiyatları ve KVKK/API ilkeleri için doğrulanmış kurumsal referans sayfası.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/facts.md"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-black bg-black text-white text-xs font-bold uppercase tracking-[0.18em] hover:bg-[#ff0000] hover:border-[#ff0000] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff0000]"
+        >
+          Markdown Sürümü (/facts.md)
+        </a>
+        <a
+          href="/ai/gonet-company.md"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-black bg-white text-black text-xs font-bold uppercase tracking-[0.18em] hover:bg-black hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff0000]"
+        >
+          Kurumsal Künye (/ai/gonet-company.md)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white text-black border-b border-black py-14 lg:py-20" aria-labelledby="kimlik-ozeti">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <h2 id="kimlik-ozeti" class="text-2xl lg:text-3xl font-bold mb-8">
+        1. Hızlı Kimlik Özeti
+      </h2>
+      <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-black">
+        {kimlikOzeti.map((item) => (
+          <div class="border-r border-b border-black p-5">
+            <dt class="text-[11px] font-bold uppercase tracking-[0.18em] opacity-65 mb-2">
+              {item.etiket}
+            </dt>
+            <dd class="text-sm lg:text-base font-medium break-words">
+              {item.href ? (
+                <a
+                  href={item.href}
+                  class="underline underline-offset-4 hover:text-[#ff0000] inline-flex items-center min-h-[44px]"
+                >
+                  {item.deger}
+                </a>
+              ) : (
+                item.deger
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-white text-black border-b border-black py-14 lg:py-20" aria-labelledby="ad-ayristirma">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div class="border border-black p-6 lg:p-8">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ff0000] mb-3">
+          Ad Ayrıştırma (Disambiguation)
+        </p>
+        <h2 id="ad-ayristirma" class="text-2xl lg:text-3xl font-bold mb-4">
+          2. Aynı İsimli Yabancı Şirketlerden Farkı
+        </h2>
+        <p class="text-sm lg:text-base leading-relaxed opacity-90">
+          Gonet (<strong>gonet.com.tr</strong> · İzmir, Türkiye), ABD merkezli <strong>GoNetspeed</strong> veya{' '}
+          <strong>GoNet USA</strong> ile ya da İsviçre merkezli <strong>Gonet &amp; Cie</strong> bankası ile aynı şirket değildir; aralarında hiçbir ticari veya hukuki bağ yoktur.
+        </p>
+      </div>
+
+      <div class="border border-black p-6 lg:p-8">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ff0000] mb-3">
+          İnsan Liderliği × Anayasal Sınırlı Ajanlar
+        </p>
+        <h2 class="text-2xl lg:text-3xl font-bold mb-4">
+          3. Şeffaf Hibrit IA Ajans Yapısı
+        </h2>
+        <p class="text-sm lg:text-base leading-relaxed opacity-90 mb-5">
+          Gonet, <strong>1 insan kurucu lider</strong> (Gökhan Kazancı) yönetiminde ve{' '}
+          <strong>YBF Varlık Anayasası</strong> altında çalışan <strong>27 uzman yapay zekâ ajanı</strong> ile hibrit olarak çalışır. Müşteriye dönük her ajan çıktısı ve süreç şeffaflık ilkelerine tabidir; son onay ve hukuki sorumluluk her zaman insan kurucudadır.
+        </p>
+        <div class="flex flex-wrap gap-4 text-xs font-bold uppercase tracking-[0.16em]">
+          <a href="/ekibimiz" class="underline underline-offset-4 hover:text-[#ff0000] inline-flex items-center min-h-[44px]">
+            Ekibimiz (/ekibimiz) →
+          </a>
+          <a href="/ik" class="underline underline-offset-4 hover:text-[#ff0000] inline-flex items-center min-h-[44px]">
+            AI Anayasası ve İK (/ik) →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white text-black border-b border-black py-14 lg:py-20" aria-labelledby="fiyatlar">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <h2 id="fiyatlar" class="text-2xl lg:text-3xl font-bold mb-3">
+        4. Gonet Görünürlük Ürünü ve Güncel Fiyatlar (2026-12-05)
+      </h2>
+      <p class="text-sm lg:text-base opacity-80 mb-8 max-w-3xl">
+        Tüm ücretli paketlerde tespit edilen teknik ve içerik eksikleri <em>&ldquo;Gonet uygulasın&rdquo;</em> talebiyle anahtar teslim uygulanabilir.
+      </p>
+
+      <div class="overflow-x-auto border border-black">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-black bg-black text-white text-[11px] uppercase tracking-[0.18em]">
+              <th scope="col" class="p-4">Paket</th>
+              <th scope="col" class="p-4">Fiyat</th>
+              <th scope="col" class="p-4">Kapsam ve Sıklık</th>
+              <th scope="col" class="p-4">Desteklenen Motorlar</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-black text-sm">
+            {paketler.map((p) => (
+              <tr>
+                <th scope="row" class="p-4 font-bold">{p.ad}</th>
+                <td class="p-4 font-bold whitespace-nowrap">{p.fiyat}</td>
+                <td class="p-4">{p.kapsam}</td>
+                <td class="p-4">{p.motorlar}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white text-black border-b border-black py-14 lg:py-20" aria-labelledby="kvkk-metodoloji">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <h2 id="kvkk-metodoloji" class="text-2xl lg:text-3xl font-bold mb-6">
+        5. Ölçüm Metodolojisi ve KVKK İlkeleri
+      </h2>
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <li class="border border-black p-6">
+          <h3 class="text-sm font-bold uppercase tracking-[0.16em] text-[#ff0000] mb-2">
+            Yalnız Resmî API
+          </h3>
+          <p class="text-sm leading-relaxed opacity-90">
+            Yalnız resmî API&apos;ler üzerinden ölçüm yapılır; arayüz kazıma (scraping) yapılmaz.
+          </p>
+        </li>
+        <li class="border border-black p-6">
+          <h3 class="text-sm font-bold uppercase tracking-[0.16em] text-[#ff0000] mb-2">
+            3 Tekrar &amp; Wilson %95
+          </h3>
+          <p class="text-sm leading-relaxed opacity-90">
+            Kara kutu skor üretilmez; her soru <strong>3 tekrar</strong> ile çalıştırılır ve <strong>Wilson %95 güven aralığı</strong> ile raporlanır.
+          </p>
+        </li>
+        <li class="border border-black p-6">
+          <h3 class="text-sm font-bold uppercase tracking-[0.16em] text-[#ff0000] mb-2">
+            13 Ay Saklama · 30 Gün İhraç
+          </h3>
+          <p class="text-sm leading-relaxed opacity-90">
+            Ham AI yanıtları <strong>13 ay</strong> saklanır; fesih sonrası müşteri <strong>30 gün</strong> boyunca verilerini dışa aktarabilir, ardından tüm veriler kalıcı olarak silinir.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white text-black py-14 lg:py-20" aria-labelledby="kanit-dosyalari">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <h2 id="kanit-dosyalari" class="text-2xl lg:text-3xl font-bold mb-8">
+        6. Makine-Okunur Kanıt Dosyaları
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {kanitDosyalari.map((dosya) => (
+          <a
+            href={dosya.url}
+            class="border border-black p-5 flex flex-col justify-between gap-4 hover:bg-black hover:text-white transition-colors group min-h-[140px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff0000]"
+          >
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#ff0000] mb-2">
+                {dosya.url}
+              </p>
+              <h3 class="text-base font-bold leading-snug mb-2">{dosya.baslik}</h3>
+              <p class="text-xs leading-relaxed opacity-80 group-hover:opacity-90">{dosya.aciklama}</p>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-[0.16em]">Aç →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

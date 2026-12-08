@@ -7,6 +7,8 @@ import YoneticiOzeti from '../../components/blog/YoneticiOzeti.astro';
 import KarsilastirmaTablosu from '../../components/blog/KarsilastirmaTablosu.astro';
 import SssAkordeon from '../../components/blog/SssAkordeon.astro';
 import InfografikBlok from '../../components/blog/InfografikBlok.astro';
+import OnDenetimCta from '../../components/blog/OnDenetimCta.astro';
+import AiOzetButonlari from '../../components/blog/AiOzetButonlari.astro';
 import { blogYayindaMi } from '../../lib/blog-yayin';
 
 // İnteraktif yazı bileşen haritası — frontmatter `interactive` anahtarına göre.
@@ -71,7 +73,7 @@ const blogCTAs: Record<string, { eyebrow: string; h2a: string; h2b: string; btn:
     eyebrow: 'Markanız her aramada üst sırada olsun',
     h2a: 'SEM stratejinizi',
     h2b: 'birlikte yazalım.',
-    btn: 'Google Partner ile konuşalım →',
+    btn: 'SEM stratejinizi konuşalım →',
   },
   'dijital-pazarlamada-23-yilda-neler-oldu': {
     eyebrow: '26 yıllık birikimi markanıza taşıyalım',
@@ -113,6 +115,16 @@ const cta = post.data.ozelCta || blogCTAs[post.id] || {
 };
 const ilkInfografik = post.data.infografikler?.[0];
 const sonrakiInfografikler = post.data.infografikler?.slice(1) ?? [];
+
+const ctaMetni = [post.id, post.data.category ?? '', ...(post.data.tags ?? [])]
+  .join(' ')
+  .toLocaleLowerCase('tr-TR');
+const ctaVaryant: 'varsayilan' | 'saglik' | 'eticaret' =
+  /(saglik|sağlık|klinik|hasta|dis|diş)/.test(ctaMetni)
+    ? 'saglik'
+    : /(e-ticaret|eticaret|ticaret|b2b|satis|satış)/.test(ctaMetni)
+      ? 'eticaret'
+      : 'varsayilan';
 
 // Sıradaki post — published DESC, current'tan bir sonraki (daha eski).
 // İnteraktif yazılar sonsuz-akış hedefi OLAMAZ: DOMParser ile enjekte edilince
@@ -269,6 +281,8 @@ const breadcrumb = webpageSchema({
 
       {ilkInfografik && <InfografikBlok item={ilkInfografik} />}
 
+      <OnDenetimCta slug={post.id} varyant={ctaVaryant} />
+
       <div class="prose-irregular">
         <Content />
       </div>
@@ -308,6 +322,8 @@ const breadcrumb = webpageSchema({
           )}
         </div>
       </footer>
+
+      <AiOzetButonlari sayfaUrl={url} slug={post.id} />
     </div>
   </article>
 

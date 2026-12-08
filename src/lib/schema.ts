@@ -141,6 +141,8 @@ export const organizationSchema = {
     'https://www.facebook.com/GonetCompany/',
     'https://www.slideshare.net/gonetpigme',
     'https://www.edvido.com/tr/ajans/gonet',
+    'https://clutch.co/profile/gonet-0',
+    'https://github.com/Guru35',
   ],
   department: [
     {
@@ -406,6 +408,7 @@ export function articleSchema(opts: {
   title: string;
   description: string;
   slug: string;
+  url?: string;
   published: Date;
   updated?: Date;
   author?: { name: string; role?: string; url?: string };
@@ -413,7 +416,7 @@ export function articleSchema(opts: {
   tags?: string[];
   image?: string;
 }) {
-  const url = `${SITE_URL}/blog/${opts.slug}`;
+  const url = opts.url || `${SITE_URL}/blog/${opts.slug}`;
   return {
     '@type': 'Article',
     '@id': `${url}#article`,
@@ -484,6 +487,42 @@ export function serviceSchema(opts: {
     areaServed: opts.areaServed || 'TR',
     serviceType: opts.name,
     url: `${SITE_URL}/uzmanlik/${opts.slug}`,
+  };
+}
+
+export function datasetSchema(opts: {
+  name: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  keywords: string[];
+  variableMeasured?: string[];
+  measuredEngines?: readonly string[];
+}) {
+  const motorListesi =
+    opts.measuredEngines && opts.measuredEngines.length > 0
+      ? opts.measuredEngines.join(', ')
+      : 'ChatGPT, Claude, Perplexity, Gemini';
+
+  return {
+    '@type': 'Dataset',
+    '@id': `${opts.url}#dataset`,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    inLanguage: 'tr-TR',
+    datePublished: opts.datePublished,
+    creator: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    measurementTechnique: `Resmi yapay zekâ sağlayıcı API uç noktaları üzerinden tekrarlı istatistiksel ölçüm (${motorListesi})`,
+    variableMeasured: opts.variableMeasured ?? [
+      'Marka Anılma Oranı',
+      'İlk 3 Sıra Oranı',
+      'Hayalet Atıf Oranı (Wilson %95 Güven Aralığı)',
+      'Dış Mecra Atıf Dağılımı',
+    ],
+    keywords: opts.keywords,
+    isAccessibleForFree: true,
   };
 }
 

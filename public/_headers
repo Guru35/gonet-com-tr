@@ -1,0 +1,7 @@
+/facts.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/ai/*
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff

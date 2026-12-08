@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OnDenetimCta from '../../components/blog/OnDenetimCta.astro';
+import AiOzetButonlari from '../../components/blog/AiOzetButonlari.astro';
+import {
+  AI_ENDEKSI_2026_RAPORLARI,
+  type AiEndeksiRaporu,
+} from '../../data/ai-endeksi-2026';
+import {
+  articleSchema,
+  datasetSchema,
+  faqSchema,
+  webpageSchema,
+  SITE_URL,
+} from '../../lib/schema';
+
+export function getStaticPaths() {
+  return AI_ENDEKSI_2026_RAPORLARI.map((rapor) => ({
+    params: { slug: rapor.slug },
+    props: { rapor },
+  }));
+}
+
+interface Props {
+  rapor: AiEndeksiRaporu;
+}
+
+const { rapor } = Astro.props;
+const url = `${SITE_URL}/arastirma/${rapor.slug}`;
+const digerRaporlar = AI_ENDEKSI_2026_RAPORLARI.filter((r) => r.slug !== rapor.slug);
+
+const dataset = datasetSchema({
+  name: rapor.h1,
+  description: rapor.metaDescription,
+  url,
+  datePublished: rapor.yayinTarihi,
+  keywords: rapor.keywords,
+  measuredEngines: rapor.olculenMotorlar,
+});
+
+const article = articleSchema({
+  title: rapor.h1,
+  description: rapor.metaDescription,
+  slug: rapor.slug,
+  url,
+  published: new Date(`${rapor.yayinTarihi}T09:00:00+03:00`),
+  category: 'Araştırma',
+  tags: rapor.keywords,
+});
+
+const webpage = webpageSchema({
+  title: rapor.h1,
+  description: rapor.metaDescription,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araştırmalar', url: `${SITE_URL}/arastirma` },
+    { name: rapor.sektorKisa, url },
+  ],
+});
+
+const faq = faqSchema(rapor.sss);
+---
+
+<BaseLayout
+  title={`${rapor.h1} — GONET`}
+  description={rapor.metaDescription}
+  canonical={url}
+  schemas={[dataset, article, webpage, faq]}
+>
+  <section class="bg-white text-black border-b border-black">
+    <div class="max-w-5xl mx-auto px-6 lg:px-10 py-14 lg:py-20">
+      <nav class="text-[10px] uppercase tracking-[0.3em] font-medium mb-10" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-3 flex-wrap">
+          <li><a href="/" class="hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/arastirma" class="hover:underline">Araştırmalar</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="opacity-60" aria-current="page">{rapor.sektorKisa}</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-4 mb-5 text-[11px] font-bold uppercase tracking-[0.24em]">
+        <span class="text-[#ff0000]">Türkiye AI Görünürlük Endeksi · {rapor.seriKodu}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={rapor.yayinTarihi}>{rapor.yayinTarihi}</time>
+      </div>
+
+      <h1 class="editorial-display text-3xl lg:text-5xl xl:text-6xl leading-[1.02] mb-6">
+        {rapor.h1}
+      </h1>
+
+      <p class="text-base lg:text-xl leading-relaxed opacity-85 mb-10">
+        {rapor.metaDescription}
+      </p>
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-black pt-6">
+        <div class="border border-black p-4">
+          <dt class="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-70">Geçerli Yanıt</dt>
+          <dd class="text-xl font-bold mt-1">{rapor.metrikler.gecerliYanit}</dd>
+        </div>
+        <div class="border border-black p-4">
+          <dt class="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-70">Toplam URL Atfı</dt>
+          <dd class="text-xl font-bold mt-1">{rapor.metrikler.toplamAtif}</dd>
+        </div>
+        <div class="border border-black p-4">
+          <dt class="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-70">Hayalet Atıf</dt>
+          <dd class="text-xl font-bold mt-1 text-[#ff0000]">{rapor.metrikler.hayaletOrani}</dd>
+        </div>
+        <div class="border border-black p-4">
+          <dt class="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-70">Wilson %95 GA</dt>
+          <dd class="text-xl font-bold mt-1">{rapor.metrikler.wilsonGa}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <article class="bg-white text-black">
+    <div class="max-w-5xl mx-auto px-6 lg:px-10 py-14 lg:py-20">
+      <aside
+        aria-label="Zorunlu Yasal Uyarılar ve Metodoloji Notu"
+        data-yasal-uyarilar="true"
+        class="mb-12 border border-black bg-[#fafafa] p-6 lg:p-8"
+      >
+        <h2 class="text-xs font-bold uppercase tracking-[0.24em] text-[#ff0000] mb-4">
+          Zorunlu Yasal Uyarılar ve Ölçüm Kapsamı
+        </h2>
+        <ul class="space-y-3 text-xs lg:text-sm leading-relaxed">
+          {rapor.yasalUyarilar.map((uyari) => (
+            <li class="border-l-2 border-black pl-3">{uyari}</li>
+          ))}
+        </ul>
+      </aside>
+
+      <OnDenetimCta slug={rapor.slug} varyant={rapor.ctaVaryant} />
+
+      <section class="mt-12">
+        <h2 class="editorial-display text-2xl lg:text-3xl mb-4">
+          Öne Çıkan Marka / Kurum Görünürlüğü
+        </h2>
+        <div class="overflow-x-auto border border-black">
+          <table class="w-full text-left text-sm border-collapse">
+            <caption class="sr-only">{rapor.sektorKisa} yapay zekâ anılma ve hayalet atıf tablosu</caption>
+            <thead class="bg-black text-white text-xs uppercase tracking-[0.14em]">
+              <tr>
+                <th scope="col" class="p-3.5">Marka / Kurum</th>
+                <th scope="col" class="p-3.5">Anılma Oranı</th>
+                <th scope="col" class="p-3.5">İlk 3 Sıra</th>
+                <th scope="col" class="p-3.5">Hayalet Atıf</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black">
+              {rapor.markalar.map((m) => (
+                <tr>
+                  <td class="p-3.5 font-semibold">{m.marka}</td>
+                  <td class="p-3.5">{m.anilma}</td>
+                  <td class="p-3.5">{m.ilkUc}</td>
+                  <td class="p-3.5">{m.hayalet}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="editorial-display text-2xl lg:text-3xl mb-4">
+          En Baskın Dış Mecralar ve Atıf Dağılımı
+        </h2>
+        <div class="overflow-x-auto border border-black">
+          <table class="w-full text-left text-sm border-collapse">
+            <caption class="sr-only">{rapor.sektorKisa} en çok atıf alan dış mecralar</caption>
+            <thead class="bg-black text-white text-xs uppercase tracking-[0.14em]">
+              <tr>
+                <th scope="col" class="p-3.5">Alan Adı</th>
+                <th scope="col" class="p-3.5">Atıf Sayısı</th>
+                <th scope="col" class="p-3.5">Yanıt Kapsamı</th>
+                <th scope="col" class="p-3.5">Mecra Türü</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black">
+              {rapor.disMecralar.map((d) => (
+                <tr>
+                  <td class="p-3.5 font-mono text-xs lg:text-sm">{d.alanAdi}</td>
+                  <td class="p-3.5 font-semibold">{d.atifSayisi}</td>
+                  <td class="p-3.5">{d.yanitOrani}</td>
+                  <td class="p-3.5">{d.kategori}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mt-14 border-t border-black pt-10">
+        <h2 class="editorial-display text-2xl lg:text-3xl mb-4">
+          Metodoloji ve Şeffaflık Notu
+        </h2>
+        <div class="space-y-3 text-sm lg:text-base leading-relaxed">
+          <p><strong>Soru Kırılımı:</strong> {rapor.metrikler.soruHedef}</p>
+          <p><strong>Motor Kırılımı:</strong> {rapor.motorKirilimi}</p>
+          <p><strong>API Maliyeti:</strong> {rapor.metrikler.maliyet}</p>
+          <p>
+            <strong>Hayalet Atıf ve Wilson %95 Güven Aralığı:</strong> Yapay zekâ yanıtının bir markayı metin içinde önermesine rağmen kendi web sitesine doğrudan URL bağlantısı vermemesi hayalet atıf olarak ölçülür; Wilson %95 güven aralığı örneklem yanılma payını gösterir.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="arastirma-sss-baslik" class="mt-14 border-t border-black pt-10">
+        <h2 id="arastirma-sss-baslik" class="editorial-display text-2xl lg:text-3xl mb-6">
+          Sıkça Sorulan Sorular
+        </h2>
+        <div class="divide-y divide-black border-y border-black">
+          {rapor.sss.map((item) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold leading-snug [&::-webkit-details-marker]:hidden">
+                <span>{item.question}</span>
+                <span class="shrink-0 text-xl font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-sm lg:text-base leading-relaxed opacity-90 pr-6">
+                {item.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <AiOzetButonlari sayfaUrl={url} slug={rapor.slug} />
+
+      <section class="mt-16 border-t border-black pt-10">
+        <h2 class="text-xs font-bold uppercase tracking-[0.24em] mb-6">
+          Serideki Diğer Endeks Raporları
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {digerRaporlar.map((d) => (
+            <a
+              href={`/arastirma/${d.slug}`}
+              class="block border border-black p-5 hover:bg-black hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff0000]"
+            >
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ff0000]">
+                Endeks {d.seriKodu}
+              </span>
+              <p class="text-base font-bold mt-1">{d.sektorKisa}</p>
+              <p class="text-xs opacity-75 mt-1">Geçerli yanıt: {d.metrikler.gecerliYanit} · Hayalet atıf: {d.metrikler.hayaletOrani}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
