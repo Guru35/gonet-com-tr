@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UrunGorselNetlestiriciAraci from '../../components/araclar/urun-gorsel-netlestirici/UrunGorselNetlestiriciAraci.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Ürün Görsel Netleştirici — Etiket Korumalı 2x / 4x Büyütme | Gonet';
+const description =
+  'E-ticaret ve katalog ürün fotoğraflarını Kandinsky-ImageSR-2.0 (creativity=0) mimarisiyle etiket ve marka yazısını bozmadan 2x veya 4x netleştirin. KVKK sıfır-saklama.';
+const url = `${SITE_URL}/araclar/urun-gorsel-netlestirici`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url: `${SITE_URL}/araclar` },
+    { name: 'Ürün Görsel Netleştirici', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Ürün Görsel Netleştirici',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  license: 'https://opensource.org/licenses/MIT',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const faqs = faqSchema([
+  {
+    question: 'Ürün üzerindeki marka yazısı veya içerik etiketi bozulur mu?',
+    answer:
+      'Hayır. Araç creativity = 0 kilidiyle çalışır; yani ürün üzerinde hayali yeni piksel veya harf üretmez. Yalnızca mevcut kenarları ve tipografiyi koruyarak çözünürlüğü 2x veya 4x artırır.',
+  },
+  {
+    question: 'Yüklediğim ürün fotoğrafları sunucuda saklanır mı?',
+    answer:
+      'Hayır. KVKK sıfır-saklama ilkesi gereği yüklediğiniz hiçbir görsel veritabanına kaydedilmez ve yapay zekâ eğitiminde kullanılmaz; işlem bitiminde bellekten anında temizlenir.',
+  },
+  {
+    question: 'Hangi dosya formatları ve boyutları desteklenir?',
+    answer:
+      'PNG, JPEG ve WebP formatlarında en fazla 10 MB boyutundaki ürün görsellerini yükleyebilir veya hiç dosya seçmeden «Örnek Ürün Görseliyle Dene» düğmesiyle test edebilirsiniz.',
+  },
+  {
+    question: '2x ile 4x ölçek arasında ne fark vardır?',
+    answer:
+      '2x ölçek e-ticaret ürün sayfaları ve sosyal medya vitrinleri için hızlı ve dengeli sonuç verir. 4x ölçek ise düşük çözünürlüklü ürün görsellerini katalog, broşür ve yakın plan detay görsellerine hazırlamak için uygundur.',
+  },
+]);
+
+const graph = [pageSchema, appSchema, faqs];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={graph}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-5xl mx-auto px-6 py-16 md:py-20">
+      <nav class="text-sm text-slate-500 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-slate-600">Araçlar</li>
+          <li aria-hidden="true">/</li>
+          <li class="text-slate-900 font-medium" aria-current="page">Ürün Görsel Netleştirici</li>
+        </ol>
+      </nav>
+
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6 text-slate-600">
+        Ücretsiz Araç · Kandinsky-ImageSR-2.0 (MIT) · creativity = 0
+      </p>
+
+      <h1 class="editorial-display text-[10vw] lg:text-[5vw] xl:text-[72px] leading-[0.98] mb-8">
+        Ürün fotoğrafını netleştir,<br />
+        <span style="color:#ff0000">etiketini bozma.</span>
+      </h1>
+
+      <p class="text-lg md:text-xl text-slate-700 leading-relaxed max-w-3xl mb-10">
+        Düşük çözünürlüklü ürün ve ambalaj fotoğraflarını marka yazısını, barkodu ve içerik
+        etiketini değiştirmeden <strong>2x veya 4x</strong> büyütün. Öncesi ve sonrası sürgüsüyle
+        farkı anında inceleyin.
+      </p>
+
+      <UrunGorselNetlestiriciAraci />
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="border border-slate-300 p-5 bg-white">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">01 · Etiket Koruması</p>
+          <h2 class="text-base font-bold text-slate-900 mb-2">Sıfır Yaratıcı Sapma (creativity=0)</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Üretken modellerdeki gibi marka adını bozmaz; yalnızca mevcut piksel kenarlarını ve
+            tipografiyi keskinleştirir.
+          </p>
+        </div>
+
+        <div class="border border-slate-300 p-5 bg-white">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">02 · KVKK Sıfır-Saklama</p>
+          <h2 class="text-base font-bold text-slate-900 mb-2">Eğitimde Kullanılmaz</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Ürün görselleriniz yalnızca sizin oturumunuz için işlenir; kalıcı sunucu diskine yazılmaz
+            ve model eğitimine sokulmaz.
+          </p>
+        </div>
+
+        <div class="border border-slate-300 p-5 bg-white">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">03 · BFF Hız Sınırı</p>
+          <h2 class="text-base font-bold text-slate-900 mb-2">Ortak Modüler Monolit Hattı</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Sunucu isteği yalnızca Gonet ortak BFF kapısı üzerinden geçer; erişim olmadığında cihaz
+            içi yedek motorla kesintisiz çalışır.
+          </p>
+        </div>
+      </div>
+
+      <section class="mt-14 border-t border-slate-300 pt-10" aria-labelledby="sss-baslik">
+        <h2 id="sss-baslik" class="text-2xl font-bold text-slate-900 mb-6">
+          Sık Sorulan Sorular
+        </h2>
+        <dl class="space-y-5">
+          <div class="border border-slate-200 p-5 bg-slate-50">
+            <dt class="font-semibold text-slate-900">Ürün üzerindeki marka yazısı veya içerik etiketi bozulur mu?</dt>
+            <dd class="mt-1.5 text-sm text-slate-700">
+              Hayır. Araç <code>creativity = 0</code> kilidiyle çalışır; ürün üzerinde hayali harf veya şekil üretmez, yalnız kenar ve yazı netliğini artırır.
+            </dd>
+          </div>
+          <div class="border border-slate-200 p-5 bg-slate-50">
+            <dt class="font-semibold text-slate-900">Yüklediğim ürün fotoğrafları sunucuda saklanır mı?</dt>
+            <dd class="mt-1.5 text-sm text-slate-700">
+              Hayır. KVKK sıfır-saklama ilkesi gereği görseller veritabanına kaydedilmez ve işlem bitiminde bellekten temizlenir.
+            </dd>
+          </div>
+          <div class="border border-slate-200 p-5 bg-slate-50">
+            <dt class="font-semibold text-slate-900">Hangi dosya formatları desteklenir?</dt>
+            <dd class="mt-1.5 text-sm text-slate-700">
+              PNG, JPEG ve WebP formatlarında en fazla 10 MB boyutundaki görselleri yükleyebilir veya «Örnek Ürün Görseliyle Dene» düğmesiyle anında test edebilirsiniz.
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
