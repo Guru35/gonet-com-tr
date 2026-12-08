@@ -1,0 +1,886 @@
+---
+/**
+ * Gonet Labs — Ses Deşifre ve SRT Altyazı Üretici İstemci Bileşeni
+ * Birincil Yol: Tarayıcı içi WebGPU / WASM ESM WebWorker (Whisper MIT/Apache-2.0, 0 bayt aktarım).
+ * Yedek Sözleşme Kancası: Uzun dosyalar veya WebGPU olmayan cihazlar için ortak monolit BFF (/api/araclar/ses-desifre).
+ * Not: Dış *.hf.space adreslerine kesinlikle istek atılmaz.
+ */
+---
+
+<div
+  id="arac-desifre-kapsayici"
+  class="border-2 border-black bg-slate-50 p-4 sm:p-6 md:p-8"
+  data-arac="ses-desifre-srt"
+>
+  <!-- Üst Bilgi & Çalışma Ortamı Rozeti -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-300">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">
+        Tarayıcı İçi Çıkarım · 0 Bayt Aktarım
+      </p>
+      <p class="text-sm text-slate-700 mt-1">
+        Ses ve video dosyalarınız cihazınızdan çıkmaz; açık kaynaklı
+        <strong class="font-semibold text-black">Whisper (MIT)</strong>
+        ağırlığı ilk kullanımda tarayıcı önbelleğine alınır.
+      </p>
+    </div>
+    <div class="shrink-0">
+      <span
+        id="desifre-motor-rozet"
+        class="inline-flex items-center gap-2 px-3 py-2 border border-black bg-white text-xs font-medium text-black"
+      >
+        <span class="inline-block w-2 h-2 bg-slate-400" id="desifre-motor-nokta" aria-hidden="true"></span>
+        <span id="desifre-motor-metin">Beklemede (Talep Üzerine Yüklenir)</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Motor Kademesi ve Dil Seçenekleri -->
+  <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label for="desifre-kademe-secim" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+        Model Kademesi (MIT / Apache-2.0)
+      </label>
+      <select
+        id="desifre-kademe-secim"
+        class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm"
+      >
+        <option value="hizli" selected>
+          Hızlı Kademe — whisper-base_timestamped (~78 MB WASM / ~201 MB WebGPU)
+        </option>
+        <option value="pro">
+          Yüksek Doğruluk (Pro) — whisper-large-v3-turbo q4f16 (~542 MB · Masaüstü WebGPU önerilir)
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label for="desifre-dil-secim" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+        Konuşma Dili
+      </label>
+      <select
+        id="desifre-dil-secim"
+        class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm"
+      >
+        <option value="tr" selected>Türkçe (tr)</option>
+        <option value="auto">Otomatik Algıla</option>
+        <option value="en">İngilizce (en)</option>
+        <option value="de">Almanca (de)</option>
+        <option value="fr">Fransızca (fr)</option>
+        <option value="es">İspanyolca (es)</option>
+        <option value="ar">Arapça (ar)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Dosya Yükleme ve Sentetik Örnek Ses Alanı -->
+  <div class="mt-5">
+    <div
+      id="desifre-birakma-alani"
+      class="border-2 border-dashed border-slate-400 bg-white p-6 sm:p-10 text-center transition-colors"
+    >
+      <input
+        id="desifre-dosya-girdisi"
+        type="file"
+        accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.ogg,.flac,.webm,.mp4,.mov"
+        class="sr-only"
+      />
+      <p class="text-base sm:text-lg font-medium text-black">
+        Ses veya video dosyanızı buraya sürükleyip bırakın ya da cihazınızdan seçin
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2">
+        MP3, WAV, M4A, OGG, WebM, MP4, MOV · Ses izi tarayıcıda 16 kHz PCM formatına çözülür
+      </p>
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <label
+          for="desifre-dosya-girdisi"
+          class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-6 py-3 bg-black text-white text-sm font-medium cursor-pointer hover:opacity-90 transition"
+        >
+          Ses veya Video Seç
+        </label>
+        <button
+          id="desifre-ornek-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer"
+        >
+          Sentetik Örnek Sesle Dene
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- İlerleme ve Durum Bildirimi -->
+  <div id="desifre-ilerleme-kutusu" class="hidden mt-6 border border-slate-300 bg-white p-4 sm:p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+      <label for="desifre-ilerleme-cubugu" id="desifre-durum-etiket" class="text-sm font-medium text-black">
+        Ses ve model hazırlanıyor...
+      </label>
+      <span id="desifre-yuzde-metin" class="text-xs font-mono text-slate-700"></span>
+    </div>
+    <progress id="desifre-ilerleme-cubugu" max="100" class="desifre-progress w-full block"></progress>
+  </div>
+
+  <p
+    id="desifre-ekran-okuyucu"
+    role="status"
+    aria-live="polite"
+    class="mt-3 text-xs sm:text-sm text-slate-700 min-h-[1.25rem]"
+  ></p>
+
+  <!-- Hata / Uyarı Kutusu -->
+  <div
+    id="desifre-hata-kutusu"
+    hidden
+    role="alert"
+    class="mt-4 border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+  ></div>
+
+  <!-- Uzun Dosya / Sunucu BFF Yedek Sözleşme Kancası -->
+  <div id="desifre-bff-kancasi" hidden class="mt-4 border border-black bg-white p-4 sm:p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-black">
+          Ortak Monolit BFF Sözleşmesi (/api/araclar/ses-desifre)
+        </p>
+        <p id="desifre-bff-aciklama" class="text-xs sm:text-sm text-slate-700 mt-1">
+          Dosya boyutu büyükse veya cihazınızda WebGPU desteği yoksa Gonet bellek-içi BFF ucu üzerinden sıfır-saklama ile işleyebilirsiniz.
+        </p>
+      </div>
+      <button
+        id="desifre-bff-btn"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-black bg-white text-black text-xs sm:text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer shrink-0"
+      >
+        Gonet BFF İle Deşifre Et
+      </button>
+    </div>
+  </div>
+
+  <!-- Ses/Video Oynatıcı ve Düzenlenebilir Zaman Damgalı Altyazı Sonuç Alanı -->
+  <div id="desifre-sonuc-alani" hidden class="mt-6 border-t border-slate-300 pt-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-medium text-black">
+          Zaman Damgalı Altyazı Editörü
+        </h2>
+        <p id="desifre-olcu-bilgisi" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+      </div>
+
+      <!-- İndirme ve Kopyalama Araç Çubuğu -->
+      <div class="flex flex-wrap gap-2">
+        <button
+          id="desifre-indir-srt"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-white font-medium text-xs sm:text-sm transition cursor-pointer"
+          style="background-color:#c80000"
+        >
+          .SRT İndir ↓
+        </button>
+        <button
+          id="desifre-indir-vtt"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 border border-black bg-white text-black font-medium text-xs sm:text-sm hover:bg-black hover:text-white transition cursor-pointer"
+        >
+          .VTT İndir ↓
+        </button>
+        <button
+          id="desifre-indir-txt"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 border border-black bg-white text-black font-medium text-xs sm:text-sm hover:bg-black hover:text-white transition cursor-pointer"
+        >
+          .TXT İndir ↓
+        </button>
+        <button
+          id="desifre-kopyala-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 border border-black bg-white text-black font-medium text-xs sm:text-sm hover:bg-black hover:text-white transition cursor-pointer"
+        >
+          SRT Kopyala
+        </button>
+      </div>
+    </div>
+
+    <!-- Yerel Medya Oynatıcısı (Senkron Dinleme) -->
+    <div id="desifre-medya-kutusu" class="mb-6 border border-black bg-white p-4">
+      <p class="text-xs font-medium uppercase tracking-wider text-slate-700 mb-2">
+        Yerel Medya Oynatıcı (Satırdaki Oynat Düğmesi İlgili Saniyeye Atlar)
+      </p>
+      <audio id="desifre-audio-oynatici" controls class="w-full" hidden></audio>
+      <video id="desifre-video-oynatici" controls class="w-full max-h-[320px] bg-black" hidden></video>
+    </div>
+
+    <!-- Satırlar Listesi -->
+    <div id="desifre-satirlar-listesi" class="space-y-3" aria-label="Düzenlenebilir altyazı satırları"></div>
+
+    <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <button
+        id="desifre-satir-ekle-btn"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer"
+      >
+        + Yeni Altyazı Satırı Ekle
+      </button>
+      <label
+        for="desifre-dosya-girdisi"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer text-center"
+      >
+        Yeni Ses / Video Seç
+      </label>
+    </div>
+
+    <!-- Ham .SRT Önizleme -->
+    <details class="mt-6 border border-slate-300 bg-white p-4">
+      <summary class="text-sm font-medium text-black cursor-pointer min-h-[44px] flex items-center">
+        Canlı .SRT Çıktı Önizlemesi
+      </summary>
+      <pre
+        id="desifre-ham-onizleme"
+        class="mt-3 p-3 bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap overflow-x-auto max-h-[280px]"
+      ></pre>
+    </details>
+  </div>
+</div>
+
+<style>
+  /* Native progress çubuğu (Modern Web Guidance uyumlu ayrı vendor kuralları) */
+  .desifre-progress {
+    appearance: none;
+    height: 10px;
+    border: 1px solid #000000;
+    background: #e2e8f0;
+    overflow: clip;
+    container-type: inline-size;
+    --progress-bar-indeterminate-size: 30%;
+    --progress-bar-indeterminate-animation-duration: 1.5s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .desifre-progress {
+      --progress-bar-indeterminate-animation-duration: 10s;
+    }
+  }
+  .desifre-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+  .desifre-progress::-webkit-progress-value {
+    background: #c80000;
+    transition: inline-size 0.2s ease;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+  .desifre-progress::-moz-progress-bar {
+    background: #c80000;
+    transition: inline-size 0.2s ease;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+  .desifre-progress:indeterminate {
+    --progress-bar-animation: desifre-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear;
+  }
+  @keyframes desifre-indeterminate {
+    from, to {
+      inline-size: var(--progress-bar-indeterminate-size);
+      margin-right: auto;
+    }
+    from { translate: -100%; }
+    to { translate: 100cqi; }
+  }
+</style>
+
+<script>
+  import {
+    type DesifreSatiri,
+    dosyaAdiTemizle,
+    srtUret,
+    txtUret,
+    vttUret,
+    zamanDamgasiGirdiCoz,
+    zamanDamgasiSrt,
+  } from './srtBicimlendirici';
+
+  const kademeSecim = document.getElementById('desifre-kademe-secim') as HTMLSelectElement | null;
+  const dilSecim = document.getElementById('desifre-dil-secim') as HTMLSelectElement | null;
+  const dosyaGirdisi = document.getElementById('desifre-dosya-girdisi') as HTMLInputElement | null;
+  const birakmaAlani = document.getElementById('desifre-birakma-alani');
+  const ornekBtn = document.getElementById('desifre-ornek-btn') as HTMLButtonElement | null;
+  const ilerlemeKutusu = document.getElementById('desifre-ilerleme-kutusu');
+  const ilerlemeCubugu = document.getElementById('desifre-ilerleme-cubugu') as HTMLProgressElement | null;
+  const durumEtiket = document.getElementById('desifre-durum-etiket');
+  const yuzdeMetin = document.getElementById('desifre-yuzde-metin');
+  const ekranOkuyucu = document.getElementById('desifre-ekran-okuyucu');
+  const hataKutusu = document.getElementById('desifre-hata-kutusu');
+  const bffKancasi = document.getElementById('desifre-bff-kancasi');
+  const bffAciklama = document.getElementById('desifre-bff-aciklama');
+  const bffBtn = document.getElementById('desifre-bff-btn') as HTMLButtonElement | null;
+  const sonucAlani = document.getElementById('desifre-sonuc-alani');
+  const olcuBilgisi = document.getElementById('desifre-olcu-bilgisi');
+  const motorNokta = document.getElementById('desifre-motor-nokta');
+  const motorMetin = document.getElementById('desifre-motor-metin');
+  const audioOynatici = document.getElementById('desifre-audio-oynatici') as HTMLAudioElement | null;
+  const videoOynatici = document.getElementById('desifre-video-oynatici') as HTMLVideoElement | null;
+  const satirlarListesi = document.getElementById('desifre-satirlar-listesi');
+  const hamOnizleme = document.getElementById('desifre-ham-onizleme');
+  const satirEkleBtn = document.getElementById('desifre-satir-ekle-btn') as HTMLButtonElement | null;
+  const indirSrtBtn = document.getElementById('desifre-indir-srt') as HTMLButtonElement | null;
+  const indirVttBtn = document.getElementById('desifre-indir-vtt') as HTMLButtonElement | null;
+  const indirTxtBtn = document.getElementById('desifre-indir-txt') as HTMLButtonElement | null;
+  const kopyalaBtn = document.getElementById('desifre-kopyala-btn') as HTMLButtonElement | null;
+
+  const HEDEF_ORNEK_HIZI = 16000;
+  const TARAYICI_BOYUT_ESIGI_BAYT = 45 * 1024 * 1024; // 45 MB
+  const TARAYICI_SURE_ESIGI_SN = 900; // 15 dakika
+
+  let worker: Worker | null = null;
+  let medyaUrl: string | null = null;
+  let aktifDosya: File | Blob | null = null;
+  let aktifDosyaAdi = 'ses-desifre';
+  let aktifVideoMu = false;
+  let islemSayaci = 0;
+  let satirlar: DesifreSatiri[] = [];
+
+  function bildirimYaz(metin: string) {
+    if (ekranOkuyucu) ekranOkuyucu.textContent = metin;
+  }
+
+  function hataGoster(metin: string) {
+    if (!hataKutusu) return;
+    hataKutusu.textContent = metin;
+    hataKutusu.hidden = false;
+    if (ilerlemeKutusu) ilerlemeKutusu.classList.add('hidden');
+    if (bffKancasi) bffKancasi.hidden = false;
+    bildirimYaz(metin);
+  }
+
+  function hatayiTemizle() {
+    if (!hataKutusu) return;
+    hataKutusu.textContent = '';
+    hataKutusu.hidden = true;
+  }
+
+  function rozetGuncelle(backend: string, dtype: string, durum: 'hazir' | 'calisiyor') {
+    if (motorMetin) {
+      const ad = backend === 'webgpu' ? `WebGPU (${dtype})` : backend === 'bff' ? 'Gonet BFF' : `WASM CPU (${dtype})`;
+      motorMetin.textContent = durum === 'calisiyor' ? `${ad} · İşleniyor` : `${ad} · Hazır`;
+    }
+    if (motorNokta) {
+      motorNokta.className =
+        durum === 'calisiyor'
+          ? 'inline-block w-2 h-2 bg-amber-500'
+          : 'inline-block w-2 h-2 bg-emerald-600';
+    }
+  }
+
+  function onizlemeyiGuncelle() {
+    if (hamOnizleme) {
+      hamOnizleme.textContent = srtUret(satirlar) || 'Henüz altyazı satırı yok.';
+    }
+  }
+
+  function aktifOynaticiyaAtla(saniye: number) {
+    const hedef = aktifVideoMu ? videoOynatici : audioOynatici;
+    if (!hedef) return;
+    hedef.currentTime = Math.max(0, saniye);
+    hedef.play().catch(() => {});
+  }
+
+  function satirlariCiz() {
+    if (!satirlarListesi) return;
+    satirlarListesi.textContent = '';
+
+    if (satirlar.length === 0) {
+      const bosBilgi = document.createElement('p');
+      bosBilgi.className = 'text-sm text-slate-600 border border-slate-300 bg-white p-4';
+      bosBilgi.textContent =
+        'Bu ses kaydında anlaşılır konuşma bölümü tespit edilmedi veya henüz satır eklenmedi. "+ Yeni Altyazı Satırı Ekle" düğmesiyle manuel zaman damgalı satır ekleyebilirsiniz.';
+      satirlarListesi.appendChild(bosBilgi);
+      onizlemeyiGuncelle();
+      return;
+    }
+
+    satirlar.forEach((satir, idx) => {
+      const kart = document.createElement('div');
+      kart.className = 'border border-black bg-white p-3 sm:p-4';
+
+      const ustSatir = document.createElement('div');
+      ustSatir.className = 'flex flex-wrap items-center justify-between gap-2 mb-3';
+
+      const solGrup = document.createElement('div');
+      solGrup.className = 'flex flex-wrap items-center gap-2';
+
+      const siraRozet = document.createElement('span');
+      siraRozet.className = 'inline-flex items-center justify-center px-2.5 py-1 bg-black text-white text-xs font-mono';
+      siraRozet.textContent = `#${idx + 1}`;
+      solGrup.appendChild(siraRozet);
+
+      const basId = `satir-bas-${idx}`;
+      const bitId = `satir-bit-${idx}`;
+
+      const basLabel = document.createElement('label');
+      basLabel.htmlFor = basId;
+      basLabel.className = 'sr-only';
+      basLabel.textContent = `Satır ${idx + 1} başlangıç zamanı`;
+
+      const basInput = document.createElement('input');
+      basInput.id = basId;
+      basInput.type = 'text';
+      basInput.value = zamanDamgasiSrt(satir.baslangicSn);
+      basInput.className = 'w-28 min-h-[44px] px-2 py-1 border border-slate-400 bg-white text-black text-xs font-mono';
+      basInput.addEventListener('change', () => {
+        const cozulmus = zamanDamgasiGirdiCoz(basInput.value);
+        if (cozulmus !== null) {
+          satir.baslangicSn = cozulmus;
+          basInput.value = zamanDamgasiSrt(cozulmus);
+          onizlemeyiGuncelle();
+        } else {
+          basInput.value = zamanDamgasiSrt(satir.baslangicSn);
+        }
+      });
+
+      const okSpan = document.createElement('span');
+      okSpan.setAttribute('aria-hidden', 'true');
+      okSpan.className = 'text-xs text-slate-600 font-mono';
+      okSpan.textContent = '→';
+
+      const bitLabel = document.createElement('label');
+      bitLabel.htmlFor = bitId;
+      bitLabel.className = 'sr-only';
+      bitLabel.textContent = `Satır ${idx + 1} bitiş zamanı`;
+
+      const bitInput = document.createElement('input');
+      bitInput.id = bitId;
+      bitInput.type = 'text';
+      bitInput.value = zamanDamgasiSrt(satir.bitisSn);
+      bitInput.className = 'w-28 min-h-[44px] px-2 py-1 border border-slate-400 bg-white text-black text-xs font-mono';
+      bitInput.addEventListener('change', () => {
+        const cozulmus = zamanDamgasiGirdiCoz(bitInput.value);
+        if (cozulmus !== null && cozulmus > satir.baslangicSn) {
+          satir.bitisSn = cozulmus;
+          bitInput.value = zamanDamgasiSrt(cozulmus);
+          onizlemeyiGuncelle();
+        } else {
+          bitInput.value = zamanDamgasiSrt(satir.bitisSn);
+        }
+      });
+
+      solGrup.append(basLabel, basInput, okSpan, bitLabel, bitInput);
+
+      const sagGrup = document.createElement('div');
+      sagGrup.className = 'flex items-center gap-2';
+
+      const oynatBtn = document.createElement('button');
+      oynatBtn.type = 'button';
+      oynatBtn.className = 'min-h-[44px] px-3 py-1.5 border border-black bg-white text-black text-xs font-medium hover:bg-black hover:text-white transition cursor-pointer';
+      oynatBtn.textContent = '▶ Oynat';
+      oynatBtn.addEventListener('click', () => aktifOynaticiyaAtla(satir.baslangicSn));
+
+      const silBtn = document.createElement('button');
+      silBtn.type = 'button';
+      silBtn.className = 'min-h-[44px] px-3 py-1.5 border border-slate-400 bg-white text-slate-700 text-xs font-medium hover:border-black hover:text-black transition cursor-pointer';
+      silBtn.textContent = 'Sil';
+      silBtn.setAttribute('aria-label', `Satır ${idx + 1} sil`);
+      silBtn.addEventListener('click', () => {
+        satirlar.splice(idx, 1);
+        satirlariCiz();
+      });
+
+      sagGrup.append(oynatBtn, silBtn);
+      ustSatir.append(solGrup, sagGrup);
+
+      const metinId = `satir-metin-${idx}`;
+      const metinLabel = document.createElement('label');
+      metinLabel.htmlFor = metinId;
+      metinLabel.className = 'sr-only';
+      metinLabel.textContent = `Satır ${idx + 1} altyazı metni`;
+
+      const metinAlani = document.createElement('textarea');
+      metinAlani.id = metinId;
+      metinAlani.rows = 2;
+      metinAlani.value = satir.metin;
+      metinAlani.className = 'w-full px-3 py-2 border border-slate-400 bg-white text-black text-sm leading-relaxed';
+      metinAlani.addEventListener('input', () => {
+        satir.metin = metinAlani.value;
+        onizlemeyiGuncelle();
+      });
+
+      kart.append(ustSatir, metinLabel, metinAlani);
+      satirlarListesi.appendChild(kart);
+    });
+
+    onizlemeyiGuncelle();
+  }
+
+  function dosyaIndir(icerik: string, uzanti: 'srt' | 'vtt' | 'txt') {
+    const blob = new Blob([icerik], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = dosyaAdiTemizle(aktifDosyaAdi, uzanti);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function workerAl(): Worker {
+    if (worker) return worker;
+    worker = new Worker(new URL('./desifreWorker.ts', import.meta.url), { type: 'module' });
+
+    worker.addEventListener('message', (ev: MessageEvent) => {
+      const msg = ev.data;
+      if (!msg) return;
+
+      if (msg.type === 'STATUS') {
+        rozetGuncelle(msg.backend || 'wasm', msg.dtype || 'q8', 'calisiyor');
+        if (ilerlemeKutusu) ilerlemeKutusu.classList.remove('hidden');
+        if (msg.stage === 'loading') {
+          if (durumEtiket) {
+            durumEtiket.textContent = `${msg.modelId || 'Whisper'} tarayıcıya indiriliyor (${msg.backend === 'webgpu' ? 'WebGPU' : 'WASM'})...`;
+          }
+          if (ilerlemeCubugu && ilerlemeCubugu.hasAttribute('value')) {
+            ilerlemeCubugu.removeAttribute('value');
+          }
+        } else if (msg.stage === 'transcribing') {
+          if (durumEtiket) durumEtiket.textContent = 'Ses dalgası cihazınızda zaman damgalı altyazıya dönüştürülüyor...';
+          if (ilerlemeCubugu) ilerlemeCubugu.removeAttribute('value');
+          if (yuzdeMetin) yuzdeMetin.textContent = '';
+        }
+      } else if (msg.type === 'PROGRESS') {
+        if (typeof msg.progress === 'number' && ilerlemeCubugu) {
+          ilerlemeCubugu.value = Math.round(msg.progress);
+          if (yuzdeMetin) yuzdeMetin.textContent = `%${Math.round(msg.progress)}`;
+        }
+      } else if (msg.type === 'RESULT') {
+        const {
+          satirlar: gelenSatirlar,
+          backend,
+          dtype,
+          durationMs,
+          audioDurationSec,
+          modelId,
+        } = msg;
+
+        satirlar = Array.isArray(gelenSatirlar) ? gelenSatirlar : [];
+        satirlariCiz();
+
+        if (olcuBilgisi) {
+          const islemSn = (durationMs / 1000).toFixed(2);
+          const sesSn = Number(audioDurationSec || 0).toFixed(1);
+          olcuBilgisi.textContent = `${satirlar.length} altyazı satırı · ${sesSn} sn ses · ${islemSn} sn işlem (${String(backend).toUpperCase()} / ${dtype} · ${modelId})`;
+        }
+
+        rozetGuncelle(backend, dtype, 'hazir');
+        if (ilerlemeKutusu) ilerlemeKutusu.classList.add('hidden');
+        if (sonucAlani) sonucAlani.hidden = false;
+
+        if (satirlar.length === 0) {
+          bildirimYaz(`Ses motoru (${String(backend).toUpperCase()}) doğrulandı (${(durationMs / 1000).toFixed(2)} sn), ancak kayıtta konuşma metni bulunamadı.`);
+        } else {
+          bildirimYaz(`Deşifre tamamlandı: ${satirlar.length} zaman damgalı altyazı satırı (${(durationMs / 1000).toFixed(2)} sn) indirmeye hazır.`);
+        }
+      } else if (msg.type === 'ERROR') {
+        hataGoster(msg.message || 'Ses deşifre sırasında bir hata oluştu.');
+      }
+    });
+
+    worker.addEventListener('error', () => {
+      hataGoster('Tarayıcı Web Worker başlatılırken hata oluştu. Lütfen sayfayı yenileyip tekrar deneyin.');
+    });
+
+    return worker;
+  }
+
+  async function sesi16kMonoCoz(dosya: Blob): Promise<{ pcm: Float32Array; durationSec: number }> {
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioCtx) {
+      throw new Error('Tarayıcınız Web Audio API ses çözümlemeyi desteklemiyor.');
+    }
+
+    const arrayBuffer = await dosya.arrayBuffer();
+    const geciciCtx = new AudioCtx({ sampleRate: HEDEF_ORNEK_HIZI });
+    let decoded: AudioBuffer;
+    try {
+      decoded = await geciciCtx.decodeAudioData(arrayBuffer.slice(0));
+    } finally {
+      await geciciCtx.close().catch(() => {});
+    }
+
+    const hedefUzunluk = Math.max(1, Math.ceil(decoded.duration * HEDEF_ORNEK_HIZI));
+    const offlineCtx = new OfflineAudioContext(1, hedefUzunluk, HEDEF_ORNEK_HIZI);
+    const kaynak = offlineCtx.createBufferSource();
+    kaynak.buffer = decoded;
+    kaynak.connect(offlineCtx.destination);
+    kaynak.start(0);
+    const monoBuffer = await offlineCtx.startRendering();
+
+    return {
+      pcm: monoBuffer.getChannelData(0).slice(),
+      durationSec: decoded.duration,
+    };
+  }
+
+  function medyaOynaticiyiHazirla(dosya: Blob, videoMu: boolean) {
+    if (medyaUrl) URL.revokeObjectURL(medyaUrl);
+    medyaUrl = URL.createObjectURL(dosya);
+    aktifVideoMu = videoMu;
+
+    if (audioOynatici && videoOynatici) {
+      if (videoMu) {
+        audioOynatici.hidden = true;
+        audioOynatici.removeAttribute('src');
+        videoOynatici.hidden = false;
+        videoOynatici.src = medyaUrl;
+      } else {
+        videoOynatici.hidden = true;
+        videoOynatici.removeAttribute('src');
+        audioOynatici.hidden = false;
+        audioOynatici.src = medyaUrl;
+      }
+    }
+  }
+
+  async function dosyayiBaslat(dosya: File | Blob, dosyaAdi: string) {
+    hatayiTemizle();
+    if (bffKancasi) bffKancasi.hidden = true;
+
+    const tur = dosya.type || '';
+    const gecerliUzanti = /\.(mp3|wav|m4a|ogg|flac|webm|mp4|mov|aac)$/i.test(dosyaAdi);
+    if (!tur.startsWith('audio/') && !tur.startsWith('video/') && !gecerliUzanti) {
+      hataGoster('Lütfen geçerli bir ses veya video dosyası (MP3, WAV, M4A, OGG, WebM, MP4, MOV) seçin.');
+      return;
+    }
+
+    aktifDosya = dosya;
+    aktifDosyaAdi = dosyaAdi;
+    const videoMu = tur.startsWith('video/') || /\.(mp4|mov|webm)$/i.test(dosyaAdi);
+    medyaOynaticiyiHazirla(dosya, videoMu);
+
+    if (dosya.size > TARAYICI_BOYUT_ESIGI_BAYT && bffKancasi && bffAciklama) {
+      bffAciklama.textContent = `Seçilen dosya ${(dosya.size / (1024 * 1024)).toFixed(1)} MB boyutunda. Tarayıcıda işleme devam edilir; uzun dosyalarda isterseniz Gonet sunucu BFF ucunu (/api/araclar/ses-desifre) kullanabilirsiniz.`;
+      bffKancasi.hidden = false;
+    }
+
+    if (ilerlemeKutusu) ilerlemeKutusu.classList.remove('hidden');
+    if (ilerlemeCubugu) ilerlemeCubugu.removeAttribute('value');
+    if (durumEtiket) durumEtiket.textContent = 'Ses izi tarayıcı içinde 16 kHz PCM formatına çözülüyor...';
+    if (yuzdeMetin) yuzdeMetin.textContent = '';
+    bildirimYaz('Ses dosyası tarayıcı içinde hazırlanıyor.');
+
+    try {
+      const { pcm, durationSec } = await sesi16kMonoCoz(dosya);
+      if (durationSec > TARAYICI_SURE_ESIGI_SN && bffKancasi) {
+        bffKancasi.hidden = false;
+      }
+
+      islemSayaci += 1;
+      const kademe = kademeSecim?.value === 'pro' ? 'pro' : 'hizli';
+      const dil = dilSecim?.value || 'tr';
+      const buffer = pcm.buffer;
+
+      workerAl().postMessage(
+        {
+          type: 'TRANSCRIBE',
+          id: String(islemSayaci),
+          audioBuffer: buffer,
+          sampleRate: HEDEF_ORNEK_HIZI,
+          durationSec,
+          kademe,
+          dil,
+        },
+        [buffer]
+      );
+    } catch (hata) {
+      hataGoster(
+        hata instanceof Error
+          ? `Ses dosyası tarayıcıda çözülemedi: ${hata.message}`
+          : 'Ses dosyası tarayıcıda çözülemedi.'
+      );
+    }
+  }
+
+  function wavBlobUret(ornekler: Float32Array, sampleRate: number): Blob {
+    const buffer = new ArrayBuffer(44 + ornekler.length * 2);
+    const view = new DataView(buffer);
+
+    const yazStr = (ofset: number, metin: string) => {
+      for (let i = 0; i < metin.length; i++) {
+        view.setUint8(ofset + i, metin.charCodeAt(i));
+      }
+    };
+
+    yazStr(0, 'RIFF');
+    view.setUint32(4, 36 + ornekler.length * 2, true);
+    yazStr(8, 'WAVE');
+    yazStr(12, 'fmt ');
+    view.setUint32(16, 16, true); // PCM
+    view.setUint16(20, 1, true); // Linear PCM
+    view.setUint16(22, 1, true); // Mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    yazStr(36, 'data');
+    view.setUint32(40, ornekler.length * 2, true);
+
+    let poz = 44;
+    for (let i = 0; i < ornekler.length; i++) {
+      const s = Math.max(-1, Math.min(1, ornekler[i]));
+      view.setInt16(poz, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      poz += 2;
+    }
+
+    return new Blob([buffer], { type: 'audio/wav' });
+  }
+
+  async function sentetikOrnekSesCalistir() {
+    // 3 saniyelik 16 kHz sentetik konuşma-ritmi formant testi (sıfır dış ağ isteği)
+    const sure = 3.0;
+    const ornekSayisi = Math.floor(HEDEF_ORNEK_HIZI * sure);
+    const pcm = new Float32Array(ornekSayisi);
+
+    for (let i = 0; i < ornekSayisi; i++) {
+      const t = i / HEDEF_ORNEK_HIZI;
+      // İki ayrı hece bloğu arasında sessizlik (0.0-1.2 sn ve 1.6-2.7 sn)
+      const aktifZarf =
+        (t >= 0.1 && t <= 1.2) || (t >= 1.6 && t <= 2.7)
+          ? Math.sin(Math.PI * ((t % 0.35) / 0.35))
+          : 0;
+      const temel = Math.sin(2 * Math.PI * 165 * t) * 0.45;
+      const formant1 = Math.sin(2 * Math.PI * 520 * t) * 0.25;
+      const formant2 = Math.sin(2 * Math.PI * 1450 * t) * 0.12;
+      pcm[i] = (temel + formant1 + formant2) * aktifZarf * 0.6;
+    }
+
+    const wavBlob = wavBlobUret(pcm, HEDEF_ORNEK_HIZI);
+    await dosyayiBaslat(wavBlob, 'gonet-sentetik-ornek-ses.wav');
+  }
+
+  async function bffIleDesifreEt() {
+    if (!aktifDosya) {
+      hataGoster('Önce bir ses veya video dosyası seçin.');
+      return;
+    }
+    hatayiTemizle();
+    rozetGuncelle('bff', 'monolit', 'calisiyor');
+    if (ilerlemeKutusu) ilerlemeKutusu.classList.remove('hidden');
+    if (ilerlemeCubugu) ilerlemeCubugu.removeAttribute('value');
+    if (durumEtiket) durumEtiket.textContent = 'Gonet BFF (/api/araclar/ses-desifre) üzerinden işleniyor...';
+
+    try {
+      const formData = new FormData();
+      formData.append('file', aktifDosya, aktifDosyaAdi);
+      formData.append('language', dilSecim?.value || 'tr');
+      formData.append('format', 'json');
+
+      const yanit = await fetch('/api/araclar/ses-desifre', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!yanit.ok) {
+        throw new Error(
+          yanit.status === 404 || yanit.status === 405 || yanit.status === 501
+            ? 'Sunucu BFF ucu (/api/araclar/ses-desifre) şu anda etkin değil; dosyayı tarayıcı içi WASM/WebGPU modunda işleyebilirsiniz.'
+            : `Sunucu BFF yanıtı başarısız oldu (HTTP ${yanit.status}).`
+        );
+      }
+
+      const veri = await yanit.json();
+      if (!Array.isArray(veri?.chunks)) {
+        throw new Error('BFF yanıtı beklenen zaman damgalı formatı içermiyor.');
+      }
+
+      satirlar = veri.chunks.map((c: any, idx: number) => ({
+        id: `bff-${idx + 1}`,
+        baslangicSn: Number(c.start || 0),
+        bitisSn: Number(c.end || Number(c.start || 0) + 2),
+        metin: String(c.text || '').trim(),
+      }));
+      satirlariCiz();
+      rozetGuncelle('bff', 'monolit', 'hazir');
+      if (ilerlemeKutusu) ilerlemeKutusu.classList.add('hidden');
+      if (sonucAlani) sonucAlani.hidden = false;
+      if (olcuBilgisi) {
+        olcuBilgisi.textContent = `${satirlar.length} altyazı satırı · Gonet Monolit BFF (/api/araclar/ses-desifre)`;
+      }
+      bildirimYaz(`Gonet BFF üzerinden ${satirlar.length} altyazı satırı hazırlandı.`);
+    } catch (hata) {
+      hataGoster(
+        hata instanceof Error ? hata.message : 'Gonet BFF isteği sırasında hata oluştu.'
+      );
+    }
+  }
+
+  dosyaGirdisi?.addEventListener('change', () => {
+    const dosya = dosyaGirdisi.files?.[0];
+    if (dosya) dosyayiBaslat(dosya, dosya.name);
+  });
+
+  ornekBtn?.addEventListener('click', () => {
+    sentetikOrnekSesCalistir();
+  });
+
+  bffBtn?.addEventListener('click', () => {
+    bffIleDesifreEt();
+  });
+
+  if (birakmaAlani) {
+    ['dragenter', 'dragover'].forEach((olay) => {
+      birakmaAlani.addEventListener(olay, (e) => {
+        e.preventDefault();
+        birakmaAlani.classList.add('border-black', 'bg-slate-100');
+      });
+    });
+    ['dragleave', 'drop'].forEach((olay) => {
+      birakmaAlani.addEventListener(olay, (e) => {
+        e.preventDefault();
+        birakmaAlani.classList.remove('border-black', 'bg-slate-100');
+      });
+    });
+    birakmaAlani.addEventListener('drop', (e) => {
+      const dt = (e as DragEvent).dataTransfer;
+      const dosya = dt?.files?.[0];
+      if (dosya) dosyayiBaslat(dosya, dosya.name);
+    });
+  }
+
+  satirEkleBtn?.addEventListener('click', () => {
+    const sonBitis = satirlar.length > 0 ? satirlar[satirlar.length - 1].bitisSn : 0;
+    satirlar.push({
+      id: `manuel-${Date.now()}`,
+      baslangicSn: sonBitis,
+      bitisSn: sonBitis + 2.5,
+      metin: 'Yeni altyazı metni',
+    });
+    satirlariCiz();
+  });
+
+  indirSrtBtn?.addEventListener('click', () => {
+    dosyaIndir(srtUret(satirlar), 'srt');
+  });
+
+  indirVttBtn?.addEventListener('click', () => {
+    dosyaIndir(vttUret(satirlar), 'vtt');
+  });
+
+  indirTxtBtn?.addEventListener('click', () => {
+    dosyaIndir(txtUret(satirlar, false), 'txt');
+  });
+
+  kopyalaBtn?.addEventListener('click', async () => {
+    const icerik = srtUret(satirlar);
+    if (!icerik) return;
+    try {
+      await navigator.clipboard.writeText(icerik);
+      const eskiMetin = kopyalaBtn.textContent;
+      kopyalaBtn.textContent = 'Kopyalandı ✓';
+      bildirimYaz('SRT altyazı metni panoya kopyalandı.');
+      setTimeout(() => {
+        if (kopyalaBtn) kopyalaBtn.textContent = eskiMetin;
+      }, 2000);
+    } catch {
+      hataGoster('Panoya kopyalama tarayıcı tarafından engellendi.');
+    }
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (medyaUrl) URL.revokeObjectURL(medyaUrl);
+    worker?.terminate();
+  });
+</script>
