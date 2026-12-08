@@ -1,0 +1,632 @@
+---
+/**
+ * Gonet Labs — Çok Açılı Ürün Stüdyosu İstemci Bileşeni
+ * Birincil Yol: Tarayıcı içi WebGL2 / Canvas 2D perspektif + ışık/gölge/yansıma stüdyosu (0 bayt aktarım).
+ * İkincil Yol: İsteğe bağlı BFF vekil ucu (/api/araclar/cok-acili-urun-studyosu) — 429/502 güvenli hata yönetimli.
+ */
+---
+
+<div
+  id="arac-cok-acili-studyo-kapsayici"
+  class="border-2 border-black bg-slate-50 p-4 sm:p-6 md:p-8 min-w-0"
+  data-arac="cok-acili-urun-studyosu"
+>
+  <!-- Üst Bilgi ve Canlı Motor Rozeti -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-300">
+    <div class="min-w-0">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-700">
+        Tarayıcı İçi WebGL2 / Canvas Stüdyo · 0 Bayt Aktarım + İsteğe Bağlı BFF
+      </p>
+      <p class="text-sm text-slate-700 mt-1">
+        Tek ürün fotoğrafından 5 farklı kamera açısı (<strong>Ön 0°, Sağ 45°, Sol 45°, Üst İzometrik, Yansıma</strong>)
+        üretin ve filigransız <strong>.PNG</strong> olarak indirin.
+      </p>
+    </div>
+    <div class="shrink-0">
+      <span
+        id="studyo-motor-rozet"
+        class="inline-flex items-center gap-2 px-3 py-2 border border-black bg-white text-xs font-medium text-black"
+      >
+        <span class="inline-block w-2 h-2 bg-emerald-700 shrink-0" aria-hidden="true"></span>
+        <span id="studyo-motor-metin">WebGL2 / Canvas Stüdyo Hazır (0 Bayt Aktarım)</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Ana Çalışma Alanı -->
+  <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Sol Sütun: Yükleme, Örnek Ürünler ve Stüdyo Ayarları -->
+    <div class="lg:col-span-5 space-y-5 min-w-0">
+      <!-- Sürükle-Bırak ve Dosya Seçici -->
+      <div
+        id="studyo-birakma-alani"
+        class="border-2 border-dashed border-black bg-white p-5 text-center transition hover:bg-slate-50"
+      >
+        <label for="studyo-dosya-girdi" class="block cursor-pointer space-y-2">
+          <span class="block text-base font-semibold text-black">
+            Bilgisayarınızdan ürün fotoğrafı seçin
+          </span>
+          <span class="block text-xs text-slate-700">
+            veya PNG / JPG / WebP dosyasını bu alana sürükleyip bırakın (en fazla 12 MB)
+          </span>
+          <span
+            class="inline-flex items-center justify-center min-h-[44px] mt-2 px-5 py-2.5 bg-black text-white text-sm font-medium"
+          >
+            Ürün Fotoğrafı Seç
+          </span>
+        </label>
+        <input
+          id="studyo-dosya-girdi"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          class="sr-only"
+        />
+      </div>
+
+      <!-- Örnek Ürün Modu (Ağ Bağımlılığı Sıfır) -->
+      <fieldset class="border border-slate-300 bg-white p-4">
+        <legend class="px-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+          Veya Hazır Örnek Ürünle Anında Deneyin
+        </legend>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-1">
+          <button
+            type="button"
+            data-ornek-urun="kupa"
+            class="min-h-[44px] px-3 py-2 border border-black bg-white text-black text-xs font-semibold hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition cursor-pointer"
+          >
+            Seramik Kupa
+          </button>
+          <button
+            type="button"
+            data-ornek-urun="sisecam"
+            class="min-h-[44px] px-3 py-2 border border-black bg-white text-black text-xs font-semibold hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition cursor-pointer"
+          >
+            Kozmetik Şişe
+          </button>
+          <button
+            type="button"
+            data-ornek-urun="kulaklik"
+            class="min-h-[44px] px-3 py-2 border border-black bg-white text-black text-xs font-semibold hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition cursor-pointer"
+          >
+            Kulaklık Kutusu
+          </button>
+        </div>
+      </fieldset>
+
+      <!-- Stüdyo Ayarları -->
+      <div class="border border-slate-300 bg-white p-4 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="studyo-zemin-secim" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+              Stüdyo Zemin Teması
+            </label>
+            <select
+              id="studyo-zemin-secim"
+              class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            >
+              <option value="saf-beyaz" selected>Saf Beyaz (Pazaryeri)</option>
+              <option value="sicak-krem">Sıcak Krem Stüdyo</option>
+              <option value="koyu-vitrin">Koyu Lüks Vitrin</option>
+              <option value="seffaf">Şeffaf PNG (Alfa Kanal)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="studyo-isik-secim" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+              Aydınlatma Profili
+            </label>
+            <select
+              id="studyo-isik-secim"
+              class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            >
+              <option value="yumusak-gun" selected>Yumuşak Gün Işığı</option>
+              <option value="dramatik-yan">Dramatik Yan Işık</option>
+              <option value="katalog-net">Yüksek Kontrast Katalog</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="studyo-cozunurluk-secim" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+            Çıktı Çözünürlüğü
+          </label>
+          <select
+            id="studyo-cozunurluk-secim"
+            class="w-full min-h-[44px] px-3 py-2 border border-black bg-white text-black text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          >
+            <option value="1024" selected>1024 × 1024 px (Web &amp; Pazaryeri)</option>
+            <option value="1600">1600 × 1600 px (Yüksek Çözünürlüklü Katalog)</option>
+          </select>
+        </div>
+
+        <div class="pt-1 border-t border-slate-200 space-y-2">
+          <label class="flex items-start gap-2.5 cursor-pointer min-h-[44px] py-1">
+            <input
+              id="studyo-zemin-temizle"
+              type="checkbox"
+              class="mt-0.5 h-5 w-5 shrink-0 border border-black accent-black cursor-pointer"
+            />
+            <span class="text-xs text-slate-800 leading-relaxed">
+              Düz beyaz veya açık renkli arka planı yumuşak kenar eşiğiyle otomatik şeffaflaştır
+            </span>
+          </label>
+
+          <div id="studyo-esik-kapsayici" class="hidden pl-7">
+            <label for="studyo-esik-girdi" class="block text-xs text-slate-700 mb-1">
+              Temizleme Hassasiyeti: <strong id="studyo-esik-deger" class="text-black">28</strong>
+            </label>
+            <input
+              id="studyo-esik-girdi"
+              type="range"
+              min="14"
+              max="56"
+              step="2"
+              value="28"
+              class="w-full min-h-[36px] accent-black cursor-pointer"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Üretim Düğmeleri -->
+      <div class="space-y-2.5">
+        <button
+          id="studyo-yerel-uret-btn"
+          type="button"
+          disabled
+          class="w-full min-h-[48px] px-5 py-3 text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          style="background-color:#c80000"
+        >
+          5 Açıyı Tarayıcıda Üret (0 Bayt Aktarım)
+        </button>
+
+        <button
+          id="studyo-bff-uret-btn"
+          type="button"
+          disabled
+          class="w-full min-h-[44px] px-4 py-2.5 border border-black bg-white text-black text-xs sm:text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        >
+          İsteğe Bağlı: Sunucu Stüdyo BFF İle Üret (Sıfır-Saklama)
+        </button>
+      </div>
+
+      <!-- Erişilebilir Durum Kutusu -->
+      <div
+        id="studyo-durum-kutu"
+        role="status"
+        aria-live="polite"
+        class="border border-slate-300 bg-white p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed min-h-[48px]"
+      >
+        Başlamak için ürün fotoğrafınızı seçin veya yukarıdaki hazır örnek ürünlerden birine tıklayın.
+      </div>
+    </div>
+
+    <!-- Sağ Sütun: Seçili Açı Önizlemesi ve 5 Açılık Galeri -->
+    <div class="lg:col-span-7 space-y-4 min-w-0">
+      <!-- Büyük Sahne Önizlemesi -->
+      <div class="border border-slate-300 bg-white p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs text-slate-700">
+          <span id="studyo-aktif-baslik" class="font-semibold text-black">
+            Sahne Önizleme
+          </span>
+          <span id="studyo-aktif-olcu">—</span>
+        </div>
+
+        <div
+          id="studyo-onizleme-cerceve"
+          class="relative w-full aspect-square max-h-[440px] mx-auto border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden"
+        >
+          <p id="studyo-bos-mesaj" class="text-sm text-slate-700 p-6 text-center max-w-sm">
+            Yüklenen ürün ve üretilen stüdyo açısı burada yüksek çözünürlüklü olarak önizlenir.
+          </p>
+          <img
+            id="studyo-onizleme-img"
+            alt="Seçilen çok açılı ürün stüdyosu önizlemesi"
+            class="w-full h-full object-contain hidden"
+          />
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p id="studyo-aktif-aciklama" class="text-xs text-slate-700">
+            5 açılık paket üretildiğinde her açı aşağıda listelenir ve tek tıkla indirilebilir.
+          </p>
+          <button
+            id="studyo-pano-indir-btn"
+            type="button"
+            disabled
+            class="min-h-[44px] px-4 py-2 border border-black bg-black text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          >
+            Tüm Açıları İletişim Panosu İndir (.PNG)
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Açı Sonuç Kartları -->
+      <div
+        id="studyo-galeri-izgara"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"
+        aria-label="Üretilen kamera açıları"
+      ></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    cokAciliPaketUret,
+    iletisimPanosuOlustur,
+    motorYetenekleriniAlgila,
+    ornekUrunGorseliUret,
+    type IsikProfili,
+    type OrnekUrunTuru,
+    type StudyoAyarlari,
+    type UretilenAciCiktisi,
+    type ZeminTemasi,
+  } from './studyoMotoru';
+  import { bffCokAciliUret } from './bffIstemci';
+
+  const kok = document.getElementById('arac-cok-acili-studyo-kapsayici');
+  if (kok) {
+    const motorMetin = document.getElementById('studyo-motor-metin');
+    const birakmaAlani = document.getElementById('studyo-birakma-alani');
+    const dosyaGirdi = document.getElementById('studyo-dosya-girdi') as HTMLInputElement | null;
+    const ornekDugmeler = kok.querySelectorAll<HTMLButtonElement>('[data-ornek-urun]');
+    const zeminSecim = document.getElementById('studyo-zemin-secim') as HTMLSelectElement | null;
+    const isikSecim = document.getElementById('studyo-isik-secim') as HTMLSelectElement | null;
+    const cozunurlukSecim = document.getElementById('studyo-cozunurluk-secim') as HTMLSelectElement | null;
+    const zeminTemizleChk = document.getElementById('studyo-zemin-temizle') as HTMLInputElement | null;
+    const esikKapsayici = document.getElementById('studyo-esik-kapsayici');
+    const esikGirdi = document.getElementById('studyo-esik-girdi') as HTMLInputElement | null;
+    const esikDeger = document.getElementById('studyo-esik-deger');
+    const yerelUretBtn = document.getElementById('studyo-yerel-uret-btn') as HTMLButtonElement | null;
+    const bffUretBtn = document.getElementById('studyo-bff-uret-btn') as HTMLButtonElement | null;
+    const durumKutu = document.getElementById('studyo-durum-kutu');
+    const aktifBaslik = document.getElementById('studyo-aktif-baslik');
+    const aktifOlcu = document.getElementById('studyo-aktif-olcu');
+    const aktifAciklama = document.getElementById('studyo-aktif-aciklama');
+    const bosMesaj = document.getElementById('studyo-bos-mesaj');
+    const onizlemeImg = document.getElementById('studyo-onizleme-img') as HTMLImageElement | null;
+    const panoIndirBtn = document.getElementById('studyo-pano-indir-btn') as HTMLButtonElement | null;
+    const galeriIzgara = document.getElementById('studyo-galeri-izgara');
+
+    const yetenek = motorYetenekleriniAlgila();
+    if (motorMetin) {
+      motorMetin.textContent = yetenek.etiket;
+    }
+
+    let aktifKaynak: HTMLImageElement | HTMLCanvasElement | null = null;
+    let aktifDosyaBlob: Blob | null = null;
+    let uretilenCiktilar: UretilenAciCiktisi[] = [];
+    let bffEkUrlListesi: string[] = [];
+    let aktifBffAbort: AbortController | null = null;
+
+    function durumYaz(metin: string, tip: 'bilgi' | 'basari' | 'uyari' | 'hata' = 'bilgi') {
+      if (!durumKutu) return;
+      durumKutu.textContent = metin;
+      durumKutu.className =
+        'p-3.5 text-xs sm:text-sm leading-relaxed min-h-[48px] border ';
+      if (tip === 'hata') {
+        durumKutu.className += 'border-red-800 bg-red-50 text-red-950';
+      } else if (tip === 'uyari') {
+        durumKutu.className += 'border-amber-700 bg-amber-50 text-amber-950';
+      } else if (tip === 'basari') {
+        durumKutu.className += 'border-emerald-800 bg-emerald-50 text-emerald-950';
+      } else {
+        durumKutu.className += 'border-slate-300 bg-white text-slate-800';
+      }
+    }
+
+    function ciktiUrlleriniTemizle() {
+      for (const c of uretilenCiktilar) {
+        URL.revokeObjectURL(c.url);
+      }
+      for (const u of bffEkUrlListesi) {
+        if (u.startsWith('blob:')) URL.revokeObjectURL(u);
+      }
+      uretilenCiktilar = [];
+      bffEkUrlListesi = [];
+    }
+
+    function dugmeDurumlariniGuncelle(mesgul: boolean) {
+      const hazir = Boolean(aktifKaynak) && !mesgul;
+      if (yerelUretBtn) yerelUretBtn.disabled = !hazir;
+      if (bffUretBtn) bffUretBtn.disabled = !hazir;
+      if (panoIndirBtn) panoIndirBtn.disabled = uretilenCiktilar.length === 0 || mesgul;
+    }
+
+    function ayarlariOku(): StudyoAyarlari {
+      return {
+        zemin: (zeminSecim?.value as ZeminTemasi) || 'saf-beyaz',
+        isik: (isikSecim?.value as IsikProfili) || 'yumusak-gun',
+        cozunurluk: cozunurlukSecim?.value === '1600' ? 1600 : 1024,
+        acikZeminiTemizle: Boolean(zeminTemizleChk?.checked),
+        zeminEsigi: Number(esikGirdi?.value || 28),
+      };
+    }
+
+    function buyukOnizlemeGoster(url: string, baslik: string, olcu: string, aciklama: string) {
+      if (onizlemeImg) {
+        onizlemeImg.src = url;
+        onizlemeImg.classList.remove('hidden');
+      }
+      if (bosMesaj) bosMesaj.classList.add('hidden');
+      if (aktifBaslik) aktifBaslik.textContent = baslik;
+      if (aktifOlcu) aktifOlcu.textContent = olcu;
+      if (aktifAciklama) aktifAciklama.textContent = aciklama;
+    }
+
+    function ciktiHazirOlayiTetikle() {
+      window.dispatchEvent(
+        new CustomEvent('gonet:arac-cikti-hazir', {
+          detail: { slug: 'cok-acili-urun-studyosu' },
+        })
+      );
+    }
+
+    function galeriyiCiz(ciktilar: readonly UretilenAciCiktisi[]) {
+      if (!galeriIzgara) return;
+      galeriIzgara.textContent = '';
+
+      ciktilar.forEach((cikti, idx) => {
+        const kart = document.createElement('article');
+        kart.className = 'border border-slate-300 bg-white p-2.5 flex flex-col gap-2 min-w-0';
+
+        const secBtn = document.createElement('button');
+        secBtn.type = 'button';
+        secBtn.className =
+          'w-full aspect-square bg-slate-100 border border-slate-200 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black';
+        secBtn.setAttribute('aria-label', `${cikti.ad} açısını büyüt`);
+        secBtn.addEventListener('click', () => {
+          buyukOnizlemeGoster(
+            cikti.url,
+            cikti.ad,
+            `${cikti.genislik} × ${cikti.yukseklik} px`,
+            cikti.kisaAciklama
+          );
+        });
+
+        const img = document.createElement('img');
+        img.src = cikti.url;
+        img.alt = `${cikti.ad} ürün stüdyosu çıktısı`;
+        img.className = 'w-full h-full object-contain';
+        img.loading = 'lazy';
+        secBtn.appendChild(img);
+
+        const baslikP = document.createElement('p');
+        baslikP.className = 'text-xs font-semibold text-black truncate';
+        baslikP.textContent = `${idx + 1}. ${cikti.ad}`;
+
+        const indirLink = document.createElement('a');
+        indirLink.href = cikti.url;
+        indirLink.download = `gonet-urun-${cikti.kod}-${cikti.genislik}.png`;
+        indirLink.setAttribute('data-arac-indir', 'true');
+        indirLink.className =
+          'inline-flex items-center justify-center min-h-[44px] px-3 py-2 border border-black bg-slate-50 text-black text-xs font-semibold hover:bg-black hover:text-white transition text-center';
+        indirLink.textContent = 'PNG İndir';
+        indirLink.addEventListener('click', () => {
+          ciktiHazirOlayiTetikle();
+        });
+
+        kart.appendChild(secBtn);
+        kart.appendChild(baslikP);
+        kart.appendChild(indirLink);
+        galeriIzgara.appendChild(kart);
+      });
+    }
+
+    async function yerel5AciUret() {
+      if (!aktifKaynak) return;
+      dugmeDurumlariniGuncelle(true);
+      ciktiUrlleriniTemizle();
+
+      try {
+        const ayarlar = ayarlariOku();
+        const ciktilar = await cokAciliPaketUret(
+          aktifKaynak,
+          ayarlar,
+          (tamamlanan, toplam, aciAdi) => {
+            if (tamamlanan < toplam) {
+              durumYaz(
+                `Tarayıcı içi stüdyo işliyor (${tamamlanan + 1}/${toplam}): ${aciAdi}… (0 bayt sunucu aktarımı)`,
+                'bilgi'
+              );
+            }
+          }
+        );
+
+        uretilenCiktilar = ciktilar;
+        galeriyiCiz(ciktilar);
+        if (ciktilar.length > 0) {
+          const ilk = ciktilar[0];
+          buyukOnizlemeGoster(
+            ilk.url,
+            ilk.ad,
+            `${ilk.genislik} × ${ilk.yukseklik} px`,
+            ilk.kisaAciklama
+          );
+        }
+        const motorAd = ciktilar[0]?.motor === 'webgl2' ? 'WebGL2 3B Perspektif' : 'Canvas 2D Perspektif';
+        durumYaz(
+          `${ciktilar.length} farklı kamera açısı (${motorAd}) cihazınızda üretildi. Her açıyı tek tek veya iletişim panosu olarak indirebilirsiniz.`,
+          'basari'
+        );
+        ciktiHazirOlayiTetikle();
+      } catch (hata) {
+        const mesaj = hata instanceof Error ? hata.message : 'Bilinmeyen stüdyo hatası.';
+        durumYaz(`Görsel üretimi tamamlanamadı: ${mesaj}`, 'hata');
+      } finally {
+        dugmeDurumlariniGuncelle(false);
+      }
+    }
+
+    async function kaynakDosyayiYukle(dosya: File) {
+      if (!/^image\/(png|jpeg|webp)$/i.test(dosya.type)) {
+        durumYaz('Lütfen yalnızca PNG, JPG veya WebP biçiminde bir ürün fotoğrafı seçin.', 'hata');
+        return;
+      }
+      if (dosya.size > 12 * 1024 * 1024) {
+        durumYaz('Dosya boyutu 12 MB sınırını aşıyor. Lütfen daha küçük bir görsel seçin.', 'hata');
+        return;
+      }
+
+      const nesneUrl = URL.createObjectURL(dosya);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(nesneUrl);
+        aktifKaynak = img;
+        aktifDosyaBlob = dosya;
+        const onizlemeTuval = document.createElement('canvas');
+        onizlemeTuval.width = img.naturalWidth;
+        onizlemeTuval.height = img.naturalHeight;
+        onizlemeTuval.getContext('2d')?.drawImage(img, 0, 0);
+        buyukOnizlemeGoster(
+          onizlemeTuval.toDataURL('image/png'),
+          'Yüklenen Kaynak Görsel',
+          `${img.naturalWidth} × ${img.naturalHeight} px`,
+          'Ayarları seçip «5 Açıyı Tarayıcıda Üret» düğmesine tıklayın.'
+        );
+        dugmeDurumlariniGuncelle(false);
+        durumYaz(
+          `«${dosya.name}» cihazınıza yüklendi (0 bayt sunucu aktarımı). Üretime başlamak için düğmeye tıklayın.`,
+          'bilgi'
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(nesneUrl);
+        durumYaz('Seçilen görsel dosyası okunamadı. Lütfen farklı bir PNG/JPG deneyin.', 'hata');
+      };
+      img.src = nesneUrl;
+    }
+
+    async function ornekYukle(tur: OrnekUrunTuru) {
+      const tuval = ornekUrunGorseliUret(tur);
+      aktifKaynak = tuval;
+      aktifDosyaBlob = await new Promise<Blob | null>((resolve) =>
+        tuval.toBlob((b) => resolve(b), 'image/png')
+      );
+      if (zeminTemizleChk) {
+        zeminTemizleChk.checked = false;
+        esikKapsayici?.classList.add('hidden');
+      }
+      dugmeDurumlariniGuncelle(false);
+      await yerel5AciUret();
+    }
+
+    // Olay Dinleyicileri
+    dosyaGirdi?.addEventListener('change', () => {
+      const dosya = dosyaGirdi.files?.[0];
+      if (dosya) void kaynakDosyayiYukle(dosya);
+    });
+
+    birakmaAlani?.addEventListener('dragover', (ev) => {
+      ev.preventDefault();
+      birakmaAlani.classList.add('bg-slate-100');
+    });
+    birakmaAlani?.addEventListener('dragleave', () => {
+      birakmaAlani.classList.remove('bg-slate-100');
+    });
+    birakmaAlani?.addEventListener('drop', (ev) => {
+      ev.preventDefault();
+      birakmaAlani.classList.remove('bg-slate-100');
+      const dosya = ev.dataTransfer?.files?.[0];
+      if (dosya) void kaynakDosyayiYukle(dosya);
+    });
+
+    ornekDugmeler.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tur = btn.dataset.ornekUrun as OrnekUrunTuru | undefined;
+        if (tur) void ornekYukle(tur);
+      });
+    });
+
+    zeminTemizleChk?.addEventListener('change', () => {
+      if (zeminTemizleChk.checked) {
+        esikKapsayici?.classList.remove('hidden');
+      } else {
+        esikKapsayici?.classList.add('hidden');
+      }
+    });
+
+    esikGirdi?.addEventListener('input', () => {
+      if (esikDeger) esikDeger.textContent = esikGirdi.value;
+    });
+
+    yerelUretBtn?.addEventListener('click', () => {
+      void yerel5AciUret();
+    });
+
+    bffUretBtn?.addEventListener('click', async () => {
+      if (!aktifKaynak) return;
+      if (!aktifDosyaBlob && aktifKaynak instanceof HTMLCanvasElement) {
+        aktifDosyaBlob = await new Promise<Blob | null>((resolve) =>
+          (aktifKaynak as HTMLCanvasElement).toBlob((b) => resolve(b), 'image/png')
+        );
+      }
+      if (!aktifDosyaBlob) return;
+
+      aktifBffAbort?.abort();
+      aktifBffAbort = new AbortController();
+      dugmeDurumlariniGuncelle(true);
+      durumYaz('Ortak BFF vekil ucuna sıfır-saklama stüdyo isteği gönderiliyor…', 'bilgi');
+
+      try {
+        const ayarlar = ayarlariOku();
+        const sonuc = await bffCokAciliUret(
+          {
+            dosya: aktifDosyaBlob,
+            zemin: ayarlar.zemin,
+            isik: ayarlar.isik,
+            cozunurluk: ayarlar.cozunurluk,
+          },
+          aktifBffAbort.signal
+        );
+
+        if (sonuc.ok && sonuc.acilar && sonuc.acilar.length > 0) {
+          for (const a of sonuc.acilar) {
+            if (a.url.startsWith('blob:')) bffEkUrlListesi.push(a.url);
+          }
+          const ilk = sonuc.acilar[0];
+          buyukOnizlemeGoster(
+            ilk.url,
+            ilk.ad,
+            `${ayarlar.cozunurluk} × ${ayarlar.cozunurluk} px`,
+            'Sunucu BFF vekil ucu üzerinden sıfır-saklama ile üretildi.'
+          );
+          durumYaz(sonuc.mesaj, 'basari');
+          ciktiHazirOlayiTetikle();
+        } else {
+          durumYaz(sonuc.mesaj, 'uyari');
+        }
+      } finally {
+        dugmeDurumlariniGuncelle(false);
+      }
+    });
+
+    panoIndirBtn?.addEventListener('click', async () => {
+      if (uretilenCiktilar.length === 0) return;
+      dugmeDurumlariniGuncelle(true);
+      try {
+        const panoBlob = await iletisimPanosuOlustur(
+          uretilenCiktilar,
+          (zeminSecim?.value as ZeminTemasi) || 'saf-beyaz'
+        );
+        const url = URL.createObjectURL(panoBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'gonet-cok-acili-urun-studyosu-panosu.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+        durumYaz('5 açılık stüdyo iletişim panosu (.PNG) indirildi.', 'basari');
+        ciktiHazirOlayiTetikle();
+      } catch {
+        durumYaz('İletişim panosu oluşturulamadı. Tekil açıları aşağıdan indirebilirsiniz.', 'hata');
+      } finally {
+        dugmeDurumlariniGuncelle(false);
+      }
+    });
+
+    window.addEventListener('pagehide', ciktiUrlleriniTemizle);
+  }
+</script>
