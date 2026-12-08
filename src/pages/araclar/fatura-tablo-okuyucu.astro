@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaturaOkuyucuApp from '../../components/araclar/fatura-tablo-okuyucu/FaturaOkuyucuApp.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Fatura ve Tablo Okuyucu — Tarayıcıda WebGPU | Gonet';
+const description =
+  'Fatura görsellerinden ve belgelerden satır kalemlerini cihaz içi WebGPU (granite-docling-258M-ONNX) veya Gonet BFF yedeğiyle okuyun, düzenleyin ve Excel uyumlu CSV veya JSON olarak indirin.';
+const url = `${SITE_URL}/araclar/fatura-tablo-okuyucu`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Fatura ve Tablo Okuyucu', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Fatura ve Tablo Okuyucu',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const sssMaddeleri = [
+  {
+    question: 'Fatura görsellerim sunucuya yükleniyor mu ve model eğitimine giriyor mu?',
+    answer:
+      'Tarayıcı içi WebGPU modunda seçtiğiniz fatura görseli cihazınızdan dışarı çıkmaz; tüm okuma ve tablo çıkarımı tarayıcı belleğinde yürütülür ve hiçbir yapay zekâ modelinin eğitimine aktarılmaz. WebGPU bulunmayan cihazlarda isteğe bağlı olarak Gonet BFF yedek ucu (/api/araclar/tablo-oku) kullanılabilir; bu yolda da belgeler kalıcı olarak saklanmaz ve model eğitiminde kullanılmaz.',
+  },
+  {
+    question: 'Sayfa açıldığında büyük bir yapay zekâ modeli otomatik indirilir mi?',
+    answer:
+      'Hayır. Sayfa açılışında yalnızca tarayıcının WebGPU yeteneği denetlenir ve ağ üzerinden model ağırlığı indirilmez. Apache-2.0 lisanslı onnx-community/granite-docling-258M-ONNX (fp16, yaklaşık 609 MiB) yalnızca siz bir belge seçip «Belgeyi Oku (WebGPU)» düğmesine bastığınızda indirilir ve tarayıcı önbelleğinde saklanır.',
+  },
+  {
+    question: 'İndirme yapmadan aracı nasıl deneyebilirim?',
+    answer:
+      '«Örnek Faturayı Yükle ve Dene» düğmesiyle gerçek kişi veya kurum verisi içermeyen sentetik Türkçe test faturasını (Göksu Dijital Tasarım ve Stüdyo A.Ş. · HFR-2026-008) model indirmeden yükleyebilir, tablo hücrelerini düzenleyebilir ve CSV/JSON çıktılarını test edebilirsiniz.',
+  },
+  {
+    question: 'Çıktı aldığım CSV dosyası Türkçe Excel’de karakter bozulması yapar mı?',
+    answer:
+      'Hayır. İndirilen CSV dosyaları UTF-8 BOM (\\uFEFF) başlığı ve Türkçe Excel bölgesel ayarlarıyla uyumlu noktalı virgül (;) ayırıcıyla oluşturulur; ğ, ş, ı, İ, ö, ü, ç karakterleri doğrudan doğru görünür.',
+  },
+  {
+    question: 'Kurumsal muhasebe veya ERP sistemimize özel toplu belge okuma entegrasyonu yaptırabilir miyiz?',
+    answer:
+      'Evet. Gonet Labs üzerinden kurumsal belge akışlarınıza uygun otomatik fatura, irsaliye ve tablo okuma boru hatları için /teklif-al sayfasından proje talebi iletebilir veya mevcut müşteri panelimizden (panel.gonet.com.tr) destek alabilirsiniz.',
+  },
+];
+
+const faqs = faqSchema(sssMaddeleri);
+
+const graph = [pageSchema, appSchema, faqs];
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: 'Cihaz İçi WebGPU (fp16)',
+    aciklama:
+      'Apache-2.0 lisanslı granite-docling-258M-ONNX modeli fp16 hassasiyetiyle (~609 MiB) çalışır; fp32 (1.1 GiB) seçeneğine kıyasla yaklaşık %45 daha az bellek kullanır.',
+  },
+  {
+    no: '02',
+    baslik: 'Gonet BFF Yedek Ucu',
+    aciklama:
+      'WebGPU desteklemeyen cihazlarda veya PDF belgelerde /api/araclar/tablo-oku sunucu sözleşmesine güvenli geçiş imkânı sunar.',
+  },
+  {
+    no: '03',
+    baslik: 'Düzenlenebilir Kalem Tablosu',
+    aciklama:
+      'Ayıklanan fatura üst alanlarını ve satır kalemlerini dışa aktarmadan önce doğrudan tarayıcıda düzeltebilir, satır ekleyip çıkarabilirsiniz.',
+  },
+  {
+    no: '04',
+    baslik: 'Excel UTF-8 BOM CSV & JSON',
+    aciklama:
+      'Türkçe Excel ile uyumlu UTF-8 BOM CSV ve geliştirici dostu yapılandırılmış JSON çıktısını tek tıkla cihazınıza indirebilirsiniz.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={graph}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:8%;--rule-top-w:44%;--rule-bot-x:36%;--rule-bot-w:30%"
+  >
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <nav class="text-sm text-slate-600 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-black font-medium" aria-current="page">Fatura ve Tablo Okuyucu</li>
+        </ol>
+      </nav>
+
+      <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-accent-aa mb-4">
+        Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-7xl leading-[0.95] mb-6 text-black">
+        Fatura ve tabloları<br />
+        <span class="text-accent-aa">cihazınızda okuyun.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-10">
+        Fatura görsellerindeki üst bilgileri ve kalem satırlarını tarayıcınızın WebGPU donanımıyla veya
+        Gonet sunucu yedek ucuyla yapılandırılmış tabloya dönüştürün; düzenleyip Excel uyumlu CSV ya da
+        JSON olarak indirin.
+      </p>
+
+      <FaturaOkuyucuApp />
+    </div>
+  </section>
+
+  <!-- KVKK Sıfır-Saklama & Teknik Şeffaflık -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="bg-white border border-slate-300 p-6 sm:p-8 space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent-aa">
+            KVKK Sıfır-Saklama Beyanı
+          </p>
+          <h2 class="text-2xl font-medium text-black">
+            Belgeleriniz cihazınızdan çıkmaz
+          </h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Yerel WebGPU modunda seçtiğiniz fatura görseli yalnızca kendi tarayıcınızın belleğinde işlenir;
+            üçüncü taraf sunuculara gönderilmez, kalıcı depolamaya yazılmaz ve yapay zekâ model eğitimine
+            kesinlikle girmez. WebGPU bulunmayan ortamlarda isteğe bağlı kullanılan Gonet BFF yedek ucunda
+            da belgeler işleme sonrasında kalıcı olarak tutulmaz ve model eğitiminde kullanılmaz.
+          </p>
+        </article>
+
+        <article class="bg-white border border-slate-300 p-6 sm:p-8 space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent-aa">
+            Açık Kaynak Model & Kaynak Kullanımı
+          </p>
+          <h2 class="text-2xl font-medium text-black">
+            İsteğe bağlı yükleme, önbellekli kullanım
+          </h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Araç, Apache-2.0 lisanslı <strong>onnx-community/granite-docling-258M-ONNX</strong> modelini
+            <code class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 text-xs">dtype: fp16</code>
+            profiliyle (~609 MiB) kullanır. Sayfa ziyaret edildiğinde otomatik indirme yapılmaz; yalnızca
+            siz okumayı başlattığınızda indirilir ve tarayıcı önbelleğinden tekrar kullanılır.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kapsam & Yetenekler -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-accent-aa mb-4">
+        Özellikler
+      </p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95] text-black">
+        Görselden düzenlenebilir<br />tabloya 4 adım.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-slate-50 border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-4xl mb-3 text-accent-aa">{k.no}</p>
+            <h3 class="text-xl font-medium mb-2 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Dönüşüm Kancası -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="border-2 border-black bg-white p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-accent-aa">
+            Kurumsal Belge Otomasyonu · Gonet Labs
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-black">
+            Muhasebe veya ERP akışınıza özel belge okuyucu mu gerekiyor?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Yüksek hacimli fatura, irsaliye ve PDF tablo işleme süreçlerinizi KVKK uyumlu kendi
+            sunucularınızda çalıştırmak için kurumsal teklif alabilir veya müşteri panelimizden
+            projelerinizi yönetebilirsiniz.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a
+            href="/teklif-al"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-[#c20000] text-white text-sm font-semibold hover:bg-black transition"
+          >
+            Kurumsal Teklif Al →
+          </a>
+          <a
+            href="https://panel.gonet.com.tr/giris"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border-2 border-black bg-white text-black text-sm font-semibold hover:bg-black hover:text-white transition"
+          >
+            Müşteri Paneli →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-accent-aa mb-4">
+        Sıkça Sorulan Sorular
+      </p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95] text-black">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {sssMaddeleri.map((sss, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer text-black hover:text-accent-aa min-h-[44px] flex items-center">
+              {sss.question}
+            </summary>
+            <p class="mt-3 text-slate-700 leading-relaxed text-sm sm:text-base">
+              {sss.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

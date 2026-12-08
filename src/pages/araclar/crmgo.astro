@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'CRMgo, MetriGO & RızaGo — Gonet One B2B Büyüme ve KVKK Uyum Platformu | Gonet';
+const description =
+  'Gerçek müşteri taleplerini bot ve testlerden ayıran CRMgo, sunucu kanıtlı reklam denetçisi MetriGO ve Reddet-sonrası kaçak çerez yakalayıcı RızaGo tek panelde.';
+const url = `${SITE_URL}/araclar/crmgo`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url: `${SITE_URL}/araclar` },
+    { name: 'CRMgo & Gonet One', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'CRMgo — Gonet One Talep, Reklam Doğrulama ve KVKK Uyum Platformu',
+  alternateName: ['CRMgo', 'MetriGO', 'RızaGo', 'Gonet One'],
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  featureList: [
+    'CRMgo: Gerçek müşteri taleplerini bot ve test trafikten ayıran kanal doğrulama',
+    'MetriGO: GA4 ve sunucu verisini eşleyen gerçek CPA ve ajans rapor denetimi',
+    'RızaGo: Reddet seçeneği sonrası kaçak piksel taraması ve Avukat SHA-256 onay mührü',
+    'Gonet One: 4 modül tek panelde ve __Host-panel_oturum güvenli oturum kapısı',
+  ],
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Free — Ön Tarama & Teşhis',
+      price: '0',
+      priceCurrency: 'TRY',
+      url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=free',
+    },
+    {
+      '@type': 'Offer',
+      name: 'CRMgo + MetriGO Pro',
+      price: '3900',
+      priceCurrency: 'TRY',
+      url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=pro',
+    },
+    {
+      '@type': 'Offer',
+      name: 'CRMgo + MetriGO Business',
+      price: '8900',
+      priceCurrency: 'TRY',
+      url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=business',
+    },
+    {
+      '@type': 'Offer',
+      name: 'CRMgo + MetriGO Business+',
+      price: '17500',
+      priceCurrency: 'TRY',
+      url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=business_plus',
+    },
+  ],
+  provider: { '@id': ORG_ID },
+};
+
+const faqs = faqSchema([
+  {
+    question: 'CRMgo ve MetriGO klasik reklam veya CRM panellerinden neyi farklı yapar?',
+    answer:
+      'Klasik paneller reklam platformunun bildirdiği dönüşüm sayısını sorgulamadan kabul eder. CRMgo ve MetriGO; gelen form taleplerini ekip testlerinden, botlardan ve yinelenen kayıtlardan ayırır, GA4 ile sunucu kayıtlarını eşleyerek gerçek müşteri edinme maliyetini (CPA) kanıtlar.',
+  },
+  {
+    question: 'Ücretsiz ön taramada teknik verilerim herkese açık görünür mü?',
+    answer:
+      'Hayır. Ücretsiz ön tarama yalnızca Ölçüm Güvenilirlik Skoru ve ticari risk başlıklarını gösterir. Etiket kimlikleri, kırık tetikleyici koordinatları ve onarım reçeteleri yalnızca kendi izole müşteri panelinizde (Pro ve üstü) açılır.',
+  },
+  {
+    question: 'RızaGo avukat onay koltuğu hukuki mütalaa yerine geçer mi?',
+    answer:
+      'Hayır. 1136 sayılı Avukatlık Kanunu madde 35 uyarınca yazılım hukuki danışmanlık vermez; şirketinizin kendi avukatını Hukuk Denetçisi rolüyle panele davet ederek çerez envanterini ve aydınlatma metinlerini SHA-256 zaman damgasıyla mühürlemenizi sağlar.',
+  },
+  {
+    question: 'Oturum ve müşteri verileri hangi alan adında korunur?',
+    answer:
+      'Tüm oturumlar ve kiracı verileri panel.gonet.com.tr altında __Host-panel_oturum güvenlik politikasıyla korunur. Ürün inceleme ve modül tanıtımları gonet.com.tr/araclar/crmgo sayfasında sunulur ve buradan doğrudan aynı tek güvenli müşteri paneli kapısına yönlendirilirsiniz.',
+  },
+]);
+
+const schemas = [pageSchema, appSchema, faqs];
+
+const moduller = [
+  {
+    id: 'crmgo',
+    no: '01',
+    ad: 'CRMgo',
+    altBaslik: 'Gerçek Talep & Kanal Doğrulama',
+    aciklama:
+      'Gelen her form, telefon ve WhatsApp temasını tekil talep koduyla kaydeder; ekip testlerini, yinelenen başvuruları ve bot denemelerini otomatik eleyerek gerçek satış fırsatlarını ayırır.',
+    maddeler: [
+      'Bot, honeypot ve dahili test trafiği ayrıştırma',
+      'Organik, Google Ads ve Meta kanal atıf zaman çizelgesi',
+      'Kırık teşekkür sayfası ve eksik dönüşüm sinyali uyarısı',
+    ],
+  },
+  {
+    id: 'metrikgo',
+    no: '02',
+    ad: 'MetriGO',
+    altBaslik: 'Kanıta Dayalı Reklam Performans Denetçisi',
+    aciklama:
+      'Reklam raporlarındaki iddia edilen dönüşümler ile sunucunuzda gerçekten oluşan müşteri taleplerini yan yana koyar. Ajans PDF ve Excel raporlarını gerçek veriyle saniyeler içinde kıyaslar.',
+    maddeler: [
+      'GA4 Data API ve sunucu verisiyle gerçek CPA hesabı',
+      'Ajans raporu yükle / yapıştır ile sapma analizi',
+      'Günlük, haftalık ve aylık yönetici kanıt raporları',
+    ],
+  },
+  {
+    id: 'rizago',
+    no: '03',
+    ad: 'RızaGo',
+    altBaslik: 'KVKK Çerez Uyumu & Avukat Onay Mühürü',
+    aciklama:
+      'Ziyaretçi "Reddet" düğmesine bastıktan sonra bile arka planda kaçak çerez yazan veya form PII verisi toplayan etiketleri adli taramayla tespit eder ve şirket avukatınızın onayına sunar.',
+    maddeler: [
+      'Reddet-sonrası sentetik tarama ve Consent Mode v2 kontrolü',
+      'GTM üzerinden izinsiz eklenen piksellere karşı onay alarmı',
+      'Şirket avukatı için Hukuk Denetçisi rolü ve SHA-256 mühür',
+    ],
+  },
+];
+
+const paketSatirlari = [
+  {
+    urun: 'CRMgo + MetriGO',
+    free: '0 TL/ay (Teşhis & Örnek Demo)',
+    pro: '3.900 TL/ay (3 kullanıcı, gerçek CPA)',
+    business: '8.900 TL/ay (10 kullanıcı, 15 AI denetim)',
+    businessPlus: '17.500 TL/ay (25 kullanıcı, Ajans Co-op)',
+  },
+  {
+    urun: 'RızaGo (KVKK & Çerez)',
+    free: '0 TL/ay (Ayda 1 özet tarama)',
+    pro: '1.950 TL/ay (1 domain, Consent Mode v2)',
+    business: '4.900 TL/ay (3 domain, 1 Avukat koltuğu)',
+    businessPlus: '11.500 TL/ay (10 domain, 7/24 piksel nöbetçisi)',
+  },
+  {
+    urun: 'Görünürlük (AEO / GEO)',
+    free: '0 TL/ay (1 teknik bot/şema taraması)',
+    pro: '4.500 TL/ay (Başlangıç · 3 AI motoru)',
+    business: '9.500 TL/ay (Standart · 4 AI motoru)',
+    businessPlus: '18.000 TL/ay (Kurumsal · 30 soru/haftalık)',
+  },
+  {
+    urun: 'Gonet One Çatı Paket (4 Modül)',
+    free: '0 TL/ay (Tek tarama, 4 modül kancası)',
+    pro: '7.500 TL/ay (Tekil 10.350 TL yerine)',
+    business: '16.900 TL/ay (Tekil 23.300 TL yerine)',
+    businessPlus: '32.900 TL/ay (Tekil 47.000 TL yerine)',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={schemas}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-5xl mx-auto px-6 py-20">
+      <nav class="text-sm text-slate-500 mb-10" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/araclar" class="hover:text-black">Araçlar</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-slate-700" aria-current="page">CRMgo &amp; Gonet One</li>
+        </ol>
+      </nav>
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-8">
+        Gonet One · CRMgo · MetriGO · RızaGo
+      </p>
+      <h1 class="editorial-display text-[10vw] lg:text-[5.5vw] xl:text-[82px] leading-[0.95] mb-10">
+        Raporlanan dönüşüm değil,<br />
+        <span style="color:#ff0000">gerçek müşteri kanıtı.</span>
+      </h1>
+      <p class="text-xl text-slate-700 leading-relaxed max-w-3xl mb-10">
+        Reklam bütçenizin ne kadarının kırık dönüşüm etiketleri, bot şişirmeleri veya KVKK uyumu
+        dışındaki takip kodları nedeniyle boşa gittiğini görün. <strong>CRMgo</strong>,{' '}
+        <strong>MetriGO</strong> ve <strong>RızaGo</strong> tek müşteri panelinde çalışır.
+      </p>
+      <div class="flex flex-wrap gap-4 items-center">
+        <a
+          href="https://panel.gonet.com.tr/giris?urun=crmgo&paket=free"
+          class="inline-flex items-center justify-center min-h-[48px] px-8 py-3 text-white font-medium transition"
+          style="background-color:#c40000"
+        >
+          Ücretsiz Ön Tarama Başlat →
+        </a>
+        <a
+          href="/teklif-al"
+          class="inline-flex items-center justify-center min-h-[44px] px-7 py-3 border border-black bg-white text-black font-medium hover:bg-black hover:text-white transition"
+        >
+          Kurumsal Demo İste
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-700">
+        Tek mimari ürün vitrini: <code>gonet.com.tr/araclar/crmgo</code> · Tek güvenli giriş kapısı:{' '}
+        <code>panel.gonet.com.tr</code> (<code>__Host-panel_oturum</code> korumalı).
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-6 py-20">
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Üç Çekirdek Modül</p>
+      <h2 class="editorial-display text-4xl md:text-5xl mb-14 leading-[0.95]">
+        Talep, ölçüm ve KVKK aynı yerde.
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        {moduller.map((m) => (
+          <article id={m.id} class="bg-white border border-slate-300 p-8">
+            <p class="editorial-display text-4xl mb-2" style="color:#ff0000">{m.no}</p>
+            <h3 class="text-2xl font-medium mb-1">{m.ad}</h3>
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-500 mb-4">
+              {m.altBaslik}
+            </p>
+            <p class="text-slate-700 text-sm mb-5 leading-relaxed">{m.aciklama}</p>
+            <ul class="space-y-2 text-sm text-slate-800">
+              {m.maddeler.map((madde) => (
+                <li>• {madde}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-6 py-20">
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">4 Kademeli Paketleme</p>
+      <h2 class="editorial-display text-4xl md:text-5xl mb-6 leading-[0.95]">
+        Şeffaf modüler fiyatlandırma
+      </h2>
+      <p class="text-slate-700 max-w-2xl mb-10">
+        Tekil modüllerle başlayabilir veya 4 modülü içeren Gonet One çatı paketiyle yaklaşık %28–30
+        avantaj elde edebilirsiniz. Tüm tutarlara KDV hariçtir.
+      </p>
+      <div class="overflow-x-auto border border-slate-300">
+        <table class="w-full text-left border-collapse text-sm">
+          <caption class="sr-only">
+            Gonet One ve CRMgo, MetriGO, RızaGo, Görünürlük 4 kademeli paket tablosu
+          </caption>
+          <thead class="bg-slate-100 border-b border-slate-300">
+            <tr>
+              <th scope="col" class="p-4 font-medium">Ürün / Modül</th>
+              <th scope="col" class="p-4 font-medium">Free</th>
+              <th scope="col" class="p-4 font-medium">Pro</th>
+              <th scope="col" class="p-4 font-medium">Business</th>
+              <th scope="col" class="p-4 font-medium">Business+</th>
+            </tr>
+          </thead>
+          <tbody>
+            {paketSatirlari.map((s) => (
+              <tr class="border-b border-slate-200 last:border-b-0">
+                <th scope="row" class="p-4 font-medium text-black bg-slate-50">{s.urun}</th>
+                <td class="p-4 text-slate-700">{s.free}</td>
+                <td class="p-4 text-slate-700">{s.pro}</td>
+                <td class="p-4 text-slate-700">{s.business}</td>
+                <td class="p-4 text-slate-700">{s.businessPlus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="https://panel.gonet.com.tr/giris?urun=crmgo&paket=free"
+          class="inline-flex items-center justify-center min-h-[48px] px-8 py-3 text-white font-medium transition"
+          style="background-color:#c40000"
+        >
+          Free İle Hemen Başla →
+        </a>
+        <a
+          href="https://panel.gonet.com.tr/giris?urun=crmgo&paket=pro"
+          class="inline-flex items-center justify-center min-h-[44px] px-7 py-3 border border-black bg-white text-black font-medium hover:bg-black hover:text-white transition"
+        >
+          Pro Sürüm Girişi
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 border-t border-slate-200" aria-labelledby="crmgo-sss-baslik">
+    <div class="max-w-4xl mx-auto px-6 py-20">
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Sıkça Sorulan Sorular</p>
+      <h2 id="crmgo-sss-baslik" class="editorial-display text-4xl md:text-5xl mb-12 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        <details class="border-b border-slate-300 pb-6" open>
+          <summary class="text-xl font-medium cursor-pointer hover:text-black">
+            CRMgo ve MetriGO klasik reklam veya CRM panellerinden neyi farklı yapar?
+          </summary>
+          <p class="mt-4 text-slate-700 leading-relaxed">
+            Klasik paneller reklam platformunun bildirdiği dönüşüm sayısını sorgulamadan kabul
+            eder. CRMgo ve MetriGO; gelen form taleplerini ekip testlerinden, botlardan ve
+            yinelenen kayıtlardan ayırır, GA4 ile sunucu kayıtlarını eşleyerek gerçek müşteri edinme
+            maliyetini (CPA) kanıtlar.
+          </p>
+        </details>
+        <details class="border-b border-slate-300 pb-6">
+          <summary class="text-xl font-medium cursor-pointer hover:text-black">
+            Ücretsiz ön taramada teknik verilerim herkese açık görünür mü?
+          </summary>
+          <p class="mt-4 text-slate-700 leading-relaxed">
+            Hayır. Ücretsiz ön tarama yalnızca Ölçüm Güvenilirlik Skoru ve ticari risk başlıklarını
+            gösterir. Etiket kimlikleri, kırık tetikleyici koordinatları ve onarım reçeteleri
+            yalnızca kendi izole müşteri panelinizde (Pro ve üstü) açılır.
+          </p>
+        </details>
+        <details class="border-b border-slate-300 pb-6">
+          <summary class="text-xl font-medium cursor-pointer hover:text-black">
+            RızaGo avukat onay koltuğu hukuki mütalaa yerine geçer mi?
+          </summary>
+          <p class="mt-4 text-slate-700 leading-relaxed">
+            Hayır. 1136 sayılı Avukatlık Kanunu madde 35 uyarınca yazılım hukuki danışmanlık vermez;
+            şirketinizin kendi avukatını Hukuk Denetçisi rolüyle panele davet ederek çerez
+            envanterini ve aydınlatma metinlerini SHA-256 zaman damgasıyla mühürlemenizi sağlar.
+          </p>
+        </details>
+        <details class="pb-6">
+          <summary class="text-xl font-medium cursor-pointer hover:text-black">
+            Oturum ve müşteri verileri hangi alan adında korunur?
+          </summary>
+          <p class="mt-4 text-slate-700 leading-relaxed">
+            Tüm oturumlar ve kiracı verileri <a href="https://panel.gonet.com.tr/giris?urun=crmgo" class="underline">panel.gonet.com.tr</a> altında
+            <code>__Host-panel_oturum</code> güvenlik politikasıyla korunur. Ürün inceleme ve modül
+            tanıtımları <code>gonet.com.tr/araclar/crmgo</code> sayfasında sunulur ve buradan
+            doğrudan aynı tek güvenli müşteri paneli kapısına yönlendirilirsiniz.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
