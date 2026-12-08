@@ -287,7 +287,15 @@
       indirBaglanti?.classList.add('hidden');
     }
 
+    const IZINLI_MIME_TIPLERI = new Set(['image/png', 'image/jpeg', 'image/webp']);
+
     async function dosyadanOku(dosya: File) {
+      if (!IZINLI_MIME_TIPLERI.has(dosya.type)) {
+        if (durumMesaj) {
+          durumMesaj.textContent = 'Desteklenmeyen dosya türü. Lütfen yalnızca PNG, JPEG veya WebP ürün görseli yükleyin.';
+        }
+        return;
+      }
       if (dosya.size > 10 * 1024 * 1024) {
         if (durumMesaj) durumMesaj.textContent = 'Dosya boyutu 10 MB sınırını aşıyor. Lütfen daha küçük bir görsel seçin.';
         return;
