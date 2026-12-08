@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SesDesifreAraci from '../../components/araclar/ses-desifre-srt/SesDesifreAraci.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Ses Deşifre ve SRT Altyazı Üretici — Tarayıcı İçi Whisper | Gonet';
+const description =
+  'Ses ve video dosyalarınızı sunucuya 0 bayt veri göndermeden doğrudan tarayıcınızda (WebGPU / WASM Whisper) Türkçe deşifre edin, zaman damgalarını düzenleyip .SRT, .VTT ve .TXT indirin.';
+const url = `${SITE_URL}/araclar/ses-desifre-srt`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url },
+    { name: 'Ses Deşifre ve SRT Altyazı', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Ses Deşifre ve SRT Altyazı Üretici',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  license: 'https://opensource.org/licenses/MIT',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const faqMaddeleri = [
+  {
+    question: 'Yüklediğim ses ve video dosyaları sunucuya gönderiliyor mu?',
+    answer:
+      'Hayır. Varsayılan modda ses ve video dosyalarınız WebGPU veya WebAssembly (WASM) aracılığıyla tamamen kendi tarayıcınızda 16 kHz PCM formatına çözülür ve deşifre edilir. Gonet veya üçüncü taraf sunuculara 0 bayt medya aktarılır; KVKK kapsamında hiçbir kayıt saklanmaz.',
+  },
+  {
+    question: 'Hangi açık kaynaklı yapay zekâ modelleri kullanılıyor?',
+    answer:
+      'Ticari kullanıma açık MIT lisanslı OpenAI Whisper tabanlı onnx-community/whisper-base_timestamped (Hızlı Kademe) ve isteğe bağlı onnx-community/whisper-large-v3-turbo (Yüksek Doğruluk Pro, q4f16 niceleme) modelleri kullanılır. WebGPU desteklenmiyorsa sistem otomatik olarak WASM CPU q8 yedeğine geçer.',
+  },
+  {
+    question: 'Hangi medya biçimlerini yükleyip hangi altyazı formatlarını indirebilirim?',
+    answer:
+      'MP3, WAV, M4A, OGG, FLAC, WebM, MP4 ve MOV dosyalarını yükleyebilirsiniz. Üretilen zaman damgalı altyazı satırlarını doğrudan tarayıcıda düzenleyip oynatıcıyla senkron kontrol ettikten sonra .SRT, .VTT ve .TXT biçimlerinde indirebilirsiniz.',
+  },
+  {
+    question: 'Kurumsal video arşivimiz veya sürekli Reels altyazı üretimimiz için destek alabilir miyiz?',
+    answer:
+      'Evet. Tarayıcı içi araç tekli ve hızlı deşifreler için ücretsizdir. Çok dilli kurumsal video altyazılama, Reels/Shorts kurgu otomasyonu ve özel marka iş akışları için /teklif-al sayfasından veya müşteri panelimizden bizimle iletişime geçebilirsiniz.',
+  },
+];
+
+const faqs = faqSchema(faqMaddeleri);
+const graph = [pageSchema, appSchema, faqs];
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: 'KVKK Sıfır-Saklama Garantisi',
+    aciklama:
+      'Ses kayıtlarınız, toplantı notlarınız ve ham videolarınız cihazınızın yerel belleğinden dışarı çıkmaz. Sunucuya 0 bayt aktarım yapılır ve kayıtlar model eğitiminde kullanılmaz.',
+  },
+  {
+    no: '02',
+    baslik: 'MIT Lisanslı İki Kademeli Whisper Motoru',
+    aciklama:
+      'Varsayılan hızlı kademede whisper-base_timestamped (~78 MB WASM / ~201 MB WebGPU), masaüstü Pro anahtarında ise whisper-large-v3-turbo q4f16 (~542 MB) çalışır.',
+  },
+  {
+    no: '03',
+    baslik: 'Zaman Damgalı Düzenleyici & .SRT / .VTT / .TXT',
+    aciklama:
+      'Deşifre sonrası her satırın başlangıç ve bitiş zaman damgasını milisaniye hassasiyetinde düzenleyin, ses oynatıcıyla ilgili saniyeye atlayıp .SRT, .VTT veya .TXT olarak indirin.',
+  },
+  {
+    no: '04',
+    baslik: 'Reels & Kurumsal Prodüksiyon Desteği',
+    aciklama:
+      'Sosyal medya dikey videoları, eğitim içerikleri ve çok dilli kurumsal kurgu süreçleriniz için Gonet Creative AI prodüksiyon ve otomasyon ekibinden destek alın.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={graph}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <nav class="text-sm text-slate-600 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li>Araçlar</li>
+          <li aria-hidden="true">/</li>
+          <li class="text-black font-medium" aria-current="page">Ses Deşifre ve SRT Altyazı</li>
+        </ol>
+      </nav>
+
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-6">
+        Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[76px] leading-[0.95] mb-8 break-words">
+        Ses ve videoyu<br />
+        <span style="color:var(--accent-text)">cihazınızda çözün.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
+        Türkçe ve çok dilli ses/video kayıtlarınızı saniyeler içinde zaman damgalı metne çevirin,
+        satırları düzenleyip <strong>.SRT, .VTT ve .TXT</strong> olarak indirin.
+        <strong>WebGPU / WASM</strong> motoru doğrudan tarayıcınızda çalışır.
+      </p>
+
+      <!-- Şeffaf KVKK Sıfır-Saklama Beyanı -->
+      <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <strong class="text-black">KVKK Sıfır-Saklama Beyanı:</strong> Seçtiğiniz ses ve video dosyaları Gonet veya
+        üçüncü taraf sunuculara aktarılmaz (0 bayt yükleme), saklanmaz ve yapay zekâ eğitiminde kullanılmaz. Detaylar için{' '}
+        <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
+      </div>
+
+      <SesDesifreAraci />
+    </div>
+  </section>
+
+  <!-- Teknik Mimari ve Avantajlar -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari & Gizlilik</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+        Tarayıcıda çalışan<br />sıfır-sunucu deşifre.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-white border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-3xl sm:text-4xl mb-3" style="color:var(--accent-text)">
+              {k.no}
+            </p>
+            <h3 class="text-xl sm:text-2xl font-medium mb-3 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dönüşüm Kancası (/teklif-al + Müşteri Paneli) -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
+            Reels Kurgu & Kurumsal Video Prodüksiyonu
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
+            Sosyal medya ve kurumsal video üretiminizi ölçekleyelim
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
+            Markanıza özel çok dilli altyazı, Reels kurgu otomasyonu ve Creative AI video üretim hattı için teklif alın.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <a
+            href="/teklif-al"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
+            style="background-color:#c80000"
+          >
+            Video Prodüksiyon Teklifi Al →
+          </a>
+          <a
+            href="https://panel.gonet.com.tr/giris"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
+          >
+            Müşteri Paneli →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
