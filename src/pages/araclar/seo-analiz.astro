@@ -14,7 +14,7 @@ const pageSchema = webpageSchema({
   type: 'WebPage',
   breadcrumb: [
     { name: 'Ana sayfa', url: `${SITE_URL}/` },
-    { name: 'Araçlar', url },
+    { name: 'Araçlar', url: `${SITE_URL}/araclar` },
     { name: 'Ücretsiz SEO & AEO Analizi', url },
   ],
 });
@@ -58,7 +58,7 @@ const faqs = faqSchema([
   },
 ]);
 
-const graph = [pageSchema, appSchema, faqs];
+const schemas = [pageSchema, appSchema, faqs];
 
 const kategoriler = [
   {
@@ -121,13 +121,15 @@ const kategoriler = [
 ];
 ---
 
-<BaseLayout title={title} description={description} canonical={url} schema={graph}>
+<BaseLayout title={title} description={description} canonical={url} schemas={schemas}>
   <section class="editorial-section bg-white"
     style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%">
     <div class="max-w-4xl mx-auto px-6 py-20">
       <nav class="text-sm text-slate-500 mb-10" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap">
           <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/araclar" class="hover:text-black">Araçlar</a></li>
           <li aria-hidden="true">/</li>
           <li class="text-slate-700" aria-current="page">Ücretsiz SEO & AEO Analizi</li>
         </ol>
