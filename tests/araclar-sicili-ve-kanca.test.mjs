@@ -48,15 +48,21 @@ test('CEOYNG1-053: Araç sicili 5 aracı, <= 41 kelime ve 0 ünlem mikro-kopya k
 test('CEOYNG1-053: /araclar/index dinamik kırık link kalkanı ve /araclar/seo-analiz dönüşüm kancası', () => {
   const indexHtml = sayfa('/araclar');
   assert.ok(indexHtml, 'dist/araclar/index.html üretilmiş olmalı');
-  assert.ok(indexHtml.includes('href="/araclar/seo-analiz"'), 'Mevcut seo-analiz aracı doğrudan linklenmeli');
-  assert.ok(indexHtml.includes('Dalga 1 · Yayın Sırasında'), 'Henüz dalda olmayan araçlar Yayın Sırasında rozeti taşımalı');
+  for (const slug of [
+    'seo-analiz',
+    'vektor-logo-donusturucu',
+    'urun-arka-plan-silici',
+    'fatura-tablo-okuyucu',
+    'ses-desifre-srt',
+  ]) {
+    assert.ok(indexHtml.includes(`href="/araclar/${slug}"`), `Yayındaki ${slug} aracı doğrudan linklenmeli`);
+  }
+
+  const indexKaynak = oku('src/pages/araclar/index.astro');
+  assert.ok(indexKaynak.includes('Dalga 1 · Yayın Sırasında'), 'Dinamik kırık link kalkanı rozeti kaynak kodda korunmalı');
   assert.ok(
-    indexHtml.includes('href="/teklif-al?kaynak=arac_vektor-logo-donusturucu"'),
-    'Henüz dosyası olmayan araçlar /teklif-al?kaynak=arac_<slug> hedefine yönlenmeli',
-  );
-  assert.ok(
-    !indexHtml.includes('href="/araclar/vektor-logo-donusturucu"'),
-    'Dosyası olmayan araca kırık href basılmamalı',
+    indexKaynak.includes('`/teklif-al?kaynak=arac_${arac.slug}`'),
+    'Dinamik kırık link kalkanı yedek yönlendirmesi kaynak kodda korunmalı',
   );
 
   const seoHtml = sayfa('/araclar/seo-analiz');
