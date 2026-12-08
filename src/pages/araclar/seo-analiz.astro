@@ -1,39 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
+import { ARACLAR_SICILI, aracJsonLdUret, aracSicilGetir } from '../../data/araclar-sicili';
+import { webpageSchema, faqSchema, SITE_URL } from '../../lib/schema';
 
 const title = 'Ücretsiz SEO & AEO Analizi — 25 Noktada Yapay Zekâ Uyumu | Gonet';
 const description =
   'Web sitenizin ChatGPT, Perplexity, Claude ve Google AI motorlarına ne kadar uyumlu olduğunu 25 teknik, yapısal ve içerik kontrolüyle ücretsiz ölçün.';
 const url = `${SITE_URL}/araclar/seo-analiz`;
+const seoAracKaydi = aracSicilGetir('seo-analiz') ?? ARACLAR_SICILI[0];
 
 const pageSchema = webpageSchema({
   title,
   description,
   url,
   type: 'WebPage',
-  breadcrumb: [
-    { name: 'Ana sayfa', url: `${SITE_URL}/` },
-    { name: 'Araçlar', url },
-    { name: 'Ücretsiz SEO & AEO Analizi', url },
-  ],
 });
 
-const appSchema = {
-  '@type': 'SoftwareApplication',
-  '@id': `${url}#app`,
-  name: 'Gonet Ücretsiz SEO & AEO Analiz Aracı',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
-  url,
-  description,
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'TRY',
-  },
-  provider: { '@id': ORG_ID },
-};
+const aracSemalari = aracJsonLdUret(seoAracKaydi);
 
 const faqs = faqSchema([
   {
@@ -58,7 +42,7 @@ const faqs = faqSchema([
   },
 ]);
 
-const graph = [pageSchema, appSchema, faqs];
+const schemas = [pageSchema, ...aracSemalari, faqs];
 
 const kategoriler = [
   {
@@ -121,13 +105,15 @@ const kategoriler = [
 ];
 ---
 
-<BaseLayout title={title} description={description} canonical={url} schema={graph}>
+<BaseLayout title={title} description={description} canonical={url} schemas={schemas}>
   <section class="editorial-section bg-white"
     style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%">
     <div class="max-w-4xl mx-auto px-6 py-20">
       <nav class="text-sm text-slate-500 mb-10" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap">
           <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/araclar" class="hover:text-black">Araçlar</a></li>
           <li aria-hidden="true">/</li>
           <li class="text-slate-700" aria-current="page">Ücretsiz SEO & AEO Analizi</li>
         </ol>
@@ -160,8 +146,8 @@ const kategoriler = [
           />
           <button
             type="submit"
-            class="px-8 py-4 text-white font-medium transition cursor-pointer"
-            style="background-color:#ff0000"
+            class="min-h-[48px] px-8 py-4 text-white font-medium transition cursor-pointer"
+            style="background-color:#c40000"
           >
             Ücretsiz Analiz Et →
           </button>
@@ -203,6 +189,8 @@ const kategoriler = [
       </div>
     </div>
   </section>
+
+  <AracDonusumKancasi toolSlug="seo-analiz" arsivAcik={true} />
 
   <section class="bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-6 py-20">
