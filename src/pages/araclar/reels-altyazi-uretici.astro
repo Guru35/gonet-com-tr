@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReelsAltyaziAraci from '../../components/araclar/reels-altyazi-uretici/ReelsAltyaziAraci.astro';
+import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const title = 'Ücretsiz Reels ve Dikey Video Altyazı Üretici — 9:16 Kelime Vurgulu .ASS / .SRT | Gonet';
+const description =
+  'Reels, Shorts ve TikTok dikey videolarınız için kelime vurgulu Türkçe altyazı üretin. Qwen3-ASR BFF veya tarayıcı içi MIT Whisper yedeğiyle 9:16 önizleme yapıp .ASS ve .SRT indirin.';
+const url = `${SITE_URL}/araclar/reels-altyazi-uretici`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url },
+    { name: 'Reels ve Video Altyazı Üretici', url },
+  ],
+});
+
+const appSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: 'Gonet Ücretsiz Reels ve Dikey Video Altyazı Üretici',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web',
+  url,
+  description,
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+  provider: { '@id': ORG_ID },
+};
+
+const faqMaddeleri = [
+  {
+    question: 'Reels ve video dosyalarım sunucuda saklanıyor mu veya model eğitimine giriyor mu?',
+    answer:
+      'Hayır. Birincil Gonet BFF (/api/araclar/reels-altyazi) yolunda dosyalar yalnızca sunucu belleğinde anlık işlenir ve yanıt dönüldüğü anda silinir; kalıcı disk kaydı tutulmaz ve model eğitimine aktarılmaz. Tarayıcı İçi Yerel Modda (WebGPU/WASM) ise medya dosyanız cihazınızdan hiç çıkmaz (0 bayt dış aktarım).',
+  },
+  {
+    question: 'Çift motorlu altyazı mimarisi nasıl çalışıyor ve günlük ücretsiz sınır nedir?',
+    answer:
+      'Birincil motor olarak Apache-2.0 lisanslı Qwen3-ASR uyumlu hız sınırlı Gonet BFF vekili çalışır (iç testlerde 16/16 Türkçe kelime doğruluğu gözlenmiştir) ve kayıt olmadan günlük 3 ücretsiz işlem sunar. Günlük limit dolduğunda ücretsiz üyelikle (panel.gonet.com.tr/giris) devam edebilir ya da sınırsız çalışan tarayıcı içi MIT onnx-community/whisper-base_timestamped yedeğine geçebilirsiniz.',
+  },
+  {
+    question: 'Sayfa açıldığında cihazıma büyük bir yapay zekâ modeli otomatik indiriliyor mu?',
+    answer:
+      'Hayır. Sayfa açılışında arka planda hiçbir model ağırlığı indirilmez. Tarayıcı içi yerel model yalnızca siz Yerel Modu seçip bir dosya başlattığınızda veya BFF yedeği gerektiğinde indirilir. Model indirmeden test etmek için «Sentetik Örnek Dikey Klip Yükle ve Dene» düğmesini kullanabilirsiniz.',
+  },
+  {
+    question: '.ASS (9:16 Dikey) ve .SRT çıktıları arasındaki fark nedir?',
+    answer:
+      '.SRT tüm video düzenleyicilerle uyumlu evrensel zaman damgalı metin biçimidir. .ASS (Advanced SubStation Alpha) ise 1080×1920 dikey 9:16 çözünürlük ayarlarını (PlayResX: 1080, PlayResY: 1920), seçtiğiniz renk/kontur stilini ve Karaoke modunda kelime bazlı \\kf zamanlama etiketlerini dosyanın içine gömer.',
+  },
+  {
+    question: 'Markamızın sürekli Reels ve Shorts içerik üretimi için toplu destek alabilir miyiz?',
+    answer:
+      'Evet. Tekli dikey videolar için bu araç ücretsizdir. Kurumsal sosyal medya kanallarınız için otomatik Reels kurgu, marka tipografisi ve çok dilli altyazı üretim hatları için /teklif-al sayfasından teklif isteyebilir veya müşteri panelimizden (panel.gonet.com.tr) destek alabilirsiniz.',
+  },
+];
+
+const faqs = faqSchema(faqMaddeleri);
+const graph = [pageSchema, appSchema, faqs];
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: '9:16 Dikey Sahne ve 3 Hazır Stil',
+    aciklama:
+      'Kurumsal Sade, Yüksek Kontrast (WCAG dostu) ve Karaoke Kelime Vurgusu stilleri arasında anında geçiş yaparak dikey videonuzu yayın öncesi doğrulayın.',
+  },
+  {
+    no: '02',
+    baslik: 'Qwen3-ASR BFF + Yerel Whisper Yedeği',
+    aciklama:
+      'Qwen3-ASR (16/16 Türkçe kelime doğruluğu) uyumlu günlük 3 ücretsiz BFF vekili; hata veya limit aşımında tarayıcı içi MIT whisper-base_timestamped yedeğine geçer.',
+  },
+  {
+    no: '03',
+    baslik: 'Karaoke \\kf Gömülü 9:16 .ASS ve .SRT',
+    aciklama:
+      'Satırları ve zaman damgalarını düzenleyin, saniyeye atlayın; 1080×1920 PlayRes tanımlı .ASS veya evrensel .SRT olarak UTF-8 formatında indirin.',
+  },
+  {
+    no: '04',
+    baslik: 'KVKK Sıfır-Saklama & Sentetik Demo',
+    aciklama:
+      'Dosyalar eğitim için tutulmaz; sayfa açılışında otomatik model indirilmez. Tek tıkla sentetik 9:16 dikey klip yükleyerek tüm stüdyoyu anında deneyebilirsiniz.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={graph}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <nav class="text-sm text-slate-700 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li>Araçlar</li>
+          <li aria-hidden="true">/</li>
+          <li class="text-black font-medium" aria-current="page">Reels ve Video Altyazı Üretici</li>
+        </ol>
+      </nav>
+
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-6">
+        Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[74px] leading-[0.95] mb-8 break-words">
+        Dikey videolar için<br />
+        <span style="color:var(--accent-text)">kelime vurgulu altyazı.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-800 leading-relaxed max-w-3xl mb-8">
+        Reels, Shorts ve TikTok videolarınızı 9:16 sahnede canlı kelime vurgusuyla önizleyin,
+        zaman damgalarını düzenleyip <strong>.ASS (1080×1920)</strong> ve <strong>.SRT</strong> olarak indirin.
+      </p>
+
+      <!-- Şeffaf KVKK Sıfır-Saklama Beyanı -->
+      <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-800 leading-relaxed">
+        <strong class="text-black">KVKK Sıfır-Saklama Güvencesi:</strong> Tarayıcı İçi Yerel Modda cihazınızdan
+        0 bayt veri çıkar; Gonet BFF yolunda ise dosyalar sunucu belleğinde anlık işlenip silinir, kalıcı
+        saklanmaz ve yapay zekâ eğitiminde kullanılmaz. Ayrıntılar için{' '}
+        <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
+      </div>
+
+      <ReelsAltyaziAraci />
+    </div>
+  </section>
+
+  <!-- Teknik Mimari ve Avantajlar -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari & Gizlilik</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+        Çift motorlu dikey<br />altyazı stüdyosu.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-white border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-3xl sm:text-4xl mb-3" style="color:var(--accent-text)">
+              {k.no}
+            </p>
+            <h3 class="text-xl sm:text-2xl font-medium mb-3 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Dönüşüm Kancası (/teklif-al + Müşteri Paneli) -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
+            Reels Kurgu & Creative AI Video Prodüksiyonu
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
+            Sosyal medya dikey video üretiminizi ölçekleyelim
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
+            Markanıza özel tipografi şablonları, çok dilli Reels altyazılama ve otomatik video üretim hattı için teklif alın veya ücretsiz üye olun.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <a
+            href="/teklif-al"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
+            style="background-color:#c80000"
+          >
+            Video Prodüksiyon Teklifi Al →
+          </a>
+          <a
+            href="https://panel.gonet.com.tr/giris"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
+          >
+            Ücretsiz Üyelik / Müşteri Paneli →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black min-h-[44px] flex items-center">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
