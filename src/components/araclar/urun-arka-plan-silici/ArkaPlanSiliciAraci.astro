@@ -1,0 +1,660 @@
+---
+/**
+ * Gonet Labs — Ürün Arka Plan Silici İstemci Bileşeni
+ * Tamamen tarayıcı içinde (WebGPU / WASM ESM WebWorker, Xenova/modnet Apache-2.0) çalışır.
+ * Sunucuya 0 bayt görsel gönderilir.
+ */
+---
+
+<div
+  id="arac-dekupe-kapsayici"
+  class="border-2 border-black bg-slate-50 p-4 sm:p-6 md:p-8"
+  data-arac="urun-arka-plan-silici"
+>
+  <!-- Üst Bilgi & Çalışma Ortamı Rozeti -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-300">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">
+        Tarayıcı İçi Çıkarım · 0 Bayt Aktarım
+      </p>
+      <p class="text-sm text-slate-700 mt-1">
+        Görseliniz cihazınızdan çıkmaz; ilk kullanımda açık kaynaklı
+        <strong class="font-semibold text-black">Xenova/modnet</strong>
+        (Apache-2.0) ağırlığı tarayıcı önbelleğine alınır.
+      </p>
+    </div>
+    <div class="shrink-0">
+      <span
+        id="dekupe-motor-rozet"
+        class="inline-flex items-center gap-2 px-3 py-2 border border-black bg-white text-xs font-medium text-black"
+      >
+        <span class="inline-block w-2 h-2 bg-slate-400" id="dekupe-motor-nokta" aria-hidden="true"></span>
+        <span id="dekupe-motor-metin">Beklemede (Talep Üzerine Yüklenir)</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Dosya Yükleme ve Örnek Görsel Alanı -->
+  <div class="mt-6">
+    <div
+      id="dekupe-birakma-alani"
+      class="border-2 border-dashed border-slate-400 bg-white p-6 sm:p-10 text-center transition-colors"
+    >
+      <input
+        id="dekupe-dosya-girdisi"
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        class="sr-only"
+      />
+      <p class="text-base sm:text-lg font-medium text-black">
+        Ürün fotoğrafınızı buraya sürükleyip bırakın veya cihazınızdan seçin
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2">
+        PNG, JPG veya WebP · Tekli yüksek çözünürlüklü ürün görselleri desteklenir
+      </p>
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <label
+          for="dekupe-dosya-girdisi"
+          class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-6 py-3 bg-black text-white text-sm font-medium cursor-pointer hover:opacity-90 transition"
+        >
+          Ürün Fotoğrafı Seç
+        </label>
+        <button
+          id="dekupe-ornek-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer"
+        >
+          Örnek Ürünle Hemen Dene
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- İlerleme ve Durum Bildirimi -->
+  <div id="dekupe-ilerleme-kutusu" class="hidden mt-6 border border-slate-300 bg-white p-4 sm:p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+      <label for="dekupe-ilerleme-cubugu" id="dekupe-durum-etiket" class="text-sm font-medium text-black">
+        Model hazırlanıyor...
+      </label>
+      <span id="dekupe-yuzde-metin" class="text-xs font-mono text-slate-700"></span>
+    </div>
+    <progress id="dekupe-ilerleme-cubugu" max="100" class="dekupe-progress w-full block"></progress>
+  </div>
+
+  <p
+    id="dekupe-ekran-okuyucu"
+    role="status"
+    aria-live="polite"
+    class="mt-3 text-xs sm:text-sm text-slate-700 min-h-[1.25rem]"
+  ></p>
+
+  <!-- Hata Kutusu -->
+  <div
+    id="dekupe-hata-kutusu"
+    hidden
+    role="alert"
+    class="mt-4 border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+  ></div>
+
+  <!-- Öncesi / Sonrası Karşılaştırma ve İndirme Alanı -->
+  <div id="dekupe-sonuc-alani" hidden class="mt-6 border-t border-slate-300 pt-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-medium text-black">
+          Öncesi / Sonrası Karşılaştırma
+        </h2>
+        <p id="dekupe-olcu-bilgisi" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+      </div>
+
+      <!-- Arka Plan Önizleme Modu -->
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Önizleme zemini seçimi">
+        <span class="text-xs uppercase tracking-wider text-slate-600 mr-1">Zemin:</span>
+        <button
+          type="button"
+          data-zemin-sec="damali"
+          aria-pressed="true"
+          class="dekupe-zemin-btn min-h-[44px] px-3 py-2 border border-black bg-black text-white text-xs font-medium cursor-pointer"
+        >
+          Şeffaf (Damalı)
+        </button>
+        <button
+          type="button"
+          data-zemin-sec="beyaz"
+          aria-pressed="false"
+          class="dekupe-zemin-btn min-h-[44px] px-3 py-2 border border-black bg-white text-black text-xs font-medium cursor-pointer"
+        >
+          Saf Beyaz
+        </button>
+        <button
+          type="button"
+          data-zemin-sec="koyu"
+          aria-pressed="false"
+          class="dekupe-zemin-btn min-h-[44px] px-3 py-2 border border-black bg-white text-black text-xs font-medium cursor-pointer"
+        >
+          Koyu Vitrin
+        </button>
+      </div>
+    </div>
+
+    <!-- Karşılaştırma Sahnesi -->
+    <div
+      id="dekupe-karsilastirma-sahne"
+      class="relative w-full overflow-hidden border border-black bg-white select-none"
+      style="--split: 50;"
+      data-zemin="damali"
+    >
+      <!-- Alt Katman: Arka Planı Silinmiş Şeffaf PNG (Tam genişlik belirleyici) -->
+      <div class="dekupe-damali-zemin relative w-full flex items-center justify-center min-h-[260px] max-h-[540px]">
+        <img
+          id="dekupe-sonra-img"
+          alt="Arka planı silinmiş şeffaf PNG ürün önizlemesi"
+          class="block max-w-full max-h-[540px] w-auto h-auto mx-auto object-contain"
+        />
+      </div>
+
+      <!-- Üst Katman: Orijinal Görsel (soldan %split kadar görünür) -->
+      <div
+        id="dekupe-once-katman"
+        class="absolute inset-0 flex items-center justify-center bg-white pointer-events-none"
+        style="clip-path: inset(0 calc(100% - var(--split) * 1%) 0 0);"
+      >
+        <img
+          id="dekupe-once-img"
+          alt="Yüklenen orijinal ürün fotoğrafı"
+          class="block max-w-full max-h-[540px] w-auto h-auto mx-auto object-contain"
+        />
+      </div>
+
+      <!-- Bölme Çizgisi -->
+      <div
+        id="dekupe-ayirici-cizgi"
+        aria-hidden="true"
+        class="absolute top-0 bottom-0 w-0.5 bg-black pointer-events-none"
+        style="left: calc(var(--split) * 1%);"
+      >
+        <span
+          class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-1 bg-black text-white text-[11px] font-mono"
+        >
+          ↔
+        </span>
+      </div>
+
+      <!-- Köşe Etiketleri -->
+      <span
+        class="absolute top-3 left-3 px-2.5 py-1 bg-black text-white text-[11px] font-medium uppercase tracking-wider pointer-events-none"
+      >
+        Önce (Orijinal)
+      </span>
+      <span
+        class="absolute top-3 right-3 px-2.5 py-1 bg-black text-white text-[11px] font-medium uppercase tracking-wider pointer-events-none"
+      >
+        Sonra (Şeffaf PNG)
+      </span>
+    </div>
+
+    <!-- Native Erişilebilir Karşılaştırma Kaydırıcısı -->
+    <div class="mt-4">
+      <div class="flex items-center justify-between text-xs text-slate-700 mb-1">
+        <label for="dekupe-kaydirici" class="font-medium">
+          Önce / Sonra Karşılaştırma Kaydırıcısı
+        </label>
+        <span id="dekupe-kaydirici-deger" class="font-mono">%50</span>
+      </div>
+      <input
+        id="dekupe-kaydirici"
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        value="50"
+        aria-valuetext="%50 orijinal, %50 şeffaf sonuç"
+        class="dekupe-range w-full"
+      />
+    </div>
+
+    <!-- İndirme ve Yeniden Başlatma Butonları -->
+    <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          id="dekupe-indir-link"
+          href="#"
+          download="urun-seffaf.png"
+          class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
+          style="background-color:#c80000"
+        >
+          Şeffaf PNG İndir ↓
+        </a>
+        <label
+          for="dekupe-dosya-girdisi"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer text-center"
+        >
+          Yeni Fotoğraf Seç
+        </label>
+      </div>
+      <p class="text-xs text-slate-600">
+        İndirilen dosya her zaman gerçek alfa kanallı (şeffaf) PNG biçimindedir.
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Şeffaf önizleme damalı zemini */
+  #dekupe-karsilastirma-sahne[data-zemin="damali"] .dekupe-damali-zemin {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+      linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  :global([data-theme="dark"]) #dekupe-karsilastirma-sahne[data-zemin="damali"] .dekupe-damali-zemin {
+    background-color: #161616;
+    background-image:
+      linear-gradient(45deg, #262626 25%, transparent 25%),
+      linear-gradient(-45deg, #262626 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #262626 75%),
+      linear-gradient(-45deg, transparent 75%, #262626 75%);
+  }
+  #dekupe-karsilastirma-sahne[data-zemin="beyaz"] .dekupe-damali-zemin {
+    background-color: #ffffff;
+    background-image: none;
+  }
+  #dekupe-karsilastirma-sahne[data-zemin="koyu"] .dekupe-damali-zemin {
+    background-color: #0a0a0a;
+    background-image: none;
+  }
+
+  /* Native progress çubuğu (Modern Web Guidance uyumlu ayrı vendor kuralları) */
+  .dekupe-progress {
+    appearance: none;
+    height: 10px;
+    border: 1px solid #000000;
+    background: #e2e8f0;
+    overflow: clip;
+    container-type: inline-size;
+    --progress-bar-indeterminate-size: 30%;
+    --progress-bar-indeterminate-animation-duration: 1.5s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dekupe-progress {
+      --progress-bar-indeterminate-animation-duration: 10s;
+    }
+  }
+  .dekupe-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+  .dekupe-progress::-webkit-progress-value {
+    background: #c80000;
+    transition: inline-size 0.2s ease;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+  .dekupe-progress::-moz-progress-bar {
+    background: #c80000;
+    transition: inline-size 0.2s ease;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+  .dekupe-progress:indeterminate {
+    --progress-bar-animation: dekupe-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear;
+  }
+  @keyframes dekupe-indeterminate {
+    from, to {
+      inline-size: var(--progress-bar-indeterminate-size);
+      margin-right: auto;
+    }
+    from { translate: -100%; }
+    to { translate: 100cqi; }
+  }
+
+  /* Native range slider (WebKit ve Firefox kuralları ayrı bloklarda) */
+  .dekupe-range {
+    --slider-track-size: 0.5rem;
+    --slider-thumb-size: 1.5rem;
+    --slider-track-color: #cbd5e1;
+    --slider-fill-color: #000000;
+    --slider-thumb-color: #c80000;
+    --attr-min: 0;
+    --attr-max: 100;
+    --control-value: 50;
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+    appearance: none;
+    inline-size: 100%;
+    block-size: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .dekupe-range:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 4px;
+  }
+  :global([data-theme="dark"]) .dekupe-range {
+    --slider-track-color: #334155;
+    --slider-fill-color: #e6e6e6;
+  }
+  :global([data-theme="dark"]) .dekupe-range:focus-visible {
+    outline-color: #e6e6e6;
+  }
+  .dekupe-range::-webkit-slider-runnable-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    background: linear-gradient(
+      to right,
+      var(--slider-fill-color) var(--slider-progress),
+      var(--slider-track-color) var(--slider-progress)
+    );
+  }
+  .dekupe-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+    border: 2px solid #ffffff;
+    background: var(--slider-thumb-color);
+  }
+  .dekupe-range::-moz-range-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    background: var(--slider-track-color);
+  }
+  .dekupe-range::-moz-range-progress {
+    block-size: var(--slider-track-size);
+    background: var(--slider-fill-color);
+  }
+  .dekupe-range::-moz-range-thumb {
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    border: 2px solid #ffffff;
+    border-radius: 0;
+    background: var(--slider-thumb-color);
+  }
+</style>
+
+<script>
+  const dosyaGirdisi = document.getElementById('dekupe-dosya-girdisi') as HTMLInputElement | null;
+  const birakmaAlani = document.getElementById('dekupe-birakma-alani');
+  const ornekBtn = document.getElementById('dekupe-ornek-btn') as HTMLButtonElement | null;
+  const ilerlemeKutusu = document.getElementById('dekupe-ilerleme-kutusu');
+  const ilerlemeCubugu = document.getElementById('dekupe-ilerleme-cubugu') as HTMLProgressElement | null;
+  const durumEtiket = document.getElementById('dekupe-durum-etiket');
+  const yuzdeMetin = document.getElementById('dekupe-yuzde-metin');
+  const ekranOkuyucu = document.getElementById('dekupe-ekran-okuyucu');
+  const hataKutusu = document.getElementById('dekupe-hata-kutusu');
+  const sonucAlani = document.getElementById('dekupe-sonuc-alani');
+  const onceImg = document.getElementById('dekupe-once-img') as HTMLImageElement | null;
+  const sonraImg = document.getElementById('dekupe-sonra-img') as HTMLImageElement | null;
+  const sahne = document.getElementById('dekupe-karsilastirma-sahne');
+  const kaydirici = document.getElementById('dekupe-kaydirici') as HTMLInputElement | null;
+  const kaydiriciDeger = document.getElementById('dekupe-kaydirici-deger');
+  const indirLink = document.getElementById('dekupe-indir-link') as HTMLAnchorElement | null;
+  const olcuBilgisi = document.getElementById('dekupe-olcu-bilgisi');
+  const motorNokta = document.getElementById('dekupe-motor-nokta');
+  const motorMetin = document.getElementById('dekupe-motor-metin');
+
+  let worker: Worker | null = null;
+  let onceUrl: string | null = null;
+  let sonraUrl: string | null = null;
+  let aktifDosyaAdi = 'urun';
+  let islemSayaci = 0;
+
+  function bildirimYaz(metin: string) {
+    if (ekranOkuyucu) ekranOkuyucu.textContent = metin;
+  }
+
+  function hataGoster(metin: string) {
+    if (!hataKutusu) return;
+    hataKutusu.textContent = metin;
+    hataKutusu.hidden = false;
+    if (ilerlemeKutusu) ilerlemeKutusu.classList.add('hidden');
+    bildirimYaz(metin);
+  }
+
+  function hatayiTemizle() {
+    if (!hataKutusu) return;
+    hataKutusu.textContent = '';
+    hataKutusu.hidden = true;
+  }
+
+  function rozetGuncelle(backend: string, dtype: string, durum: 'hazir' | 'calisiyor') {
+    if (motorMetin) {
+      const ad = backend === 'webgpu' ? `WebGPU (${dtype})` : `WASM CPU (${dtype})`;
+      motorMetin.textContent = durum === 'calisiyor' ? `${ad} · İşleniyor` : `${ad} · Hazır`;
+    }
+    if (motorNokta) {
+      motorNokta.className =
+        durum === 'calisiyor'
+          ? 'inline-block w-2 h-2 bg-amber-500'
+          : 'inline-block w-2 h-2 bg-emerald-600';
+    }
+  }
+
+  function kaydiriciyiSenkronizeEt(deger: number) {
+    const guvenli = Math.max(0, Math.min(100, Math.round(deger)));
+    if (sahne) sahne.style.setProperty('--split', String(guvenli));
+    if (kaydirici) {
+      kaydirici.style.setProperty('--control-value', String(guvenli));
+      kaydirici.setAttribute('aria-valuetext', `%${guvenli} orijinal, %${100 - guvenli} şeffaf sonuç`);
+    }
+    if (kaydiriciDeger) kaydiriciDeger.textContent = `%${guvenli}`;
+  }
+
+  function dosyaAdiTemizle(ad: string): string {
+    const kok = ad.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+    return (kok || 'urun').toLowerCase() + '-seffaf.png';
+  }
+
+  function workerAl(): Worker {
+    if (worker) return worker;
+    worker = new Worker(new URL('./dekupeWorker.ts', import.meta.url), { type: 'module' });
+
+    worker.addEventListener('message', async (ev: MessageEvent) => {
+      const msg = ev.data;
+      if (!msg) return;
+
+      if (msg.type === 'STATUS') {
+        rozetGuncelle(msg.backend || 'wasm', msg.dtype || 'q8', 'calisiyor');
+        if (ilerlemeKutusu) ilerlemeKutusu.classList.remove('hidden');
+        if (msg.stage === 'loading') {
+          if (durumEtiket) {
+            durumEtiket.textContent = `Xenova/modnet modeli tarayıcıya indiriliyor (${msg.backend === 'webgpu' ? 'WebGPU' : 'WASM'})...`;
+          }
+          if (ilerlemeCubugu && ilerlemeCubugu.hasAttribute('value')) {
+            ilerlemeCubugu.removeAttribute('value');
+          }
+        } else if (msg.stage === 'inferring') {
+          if (durumEtiket) durumEtiket.textContent = 'Ürün arka planı cihazınızda ayrıştırılıyor...';
+          if (ilerlemeCubugu) ilerlemeCubugu.removeAttribute('value');
+          if (yuzdeMetin) yuzdeMetin.textContent = '';
+        }
+      } else if (msg.type === 'PROGRESS') {
+        if (typeof msg.progress === 'number' && ilerlemeCubugu) {
+          ilerlemeCubugu.value = Math.round(msg.progress);
+          if (yuzdeMetin) yuzdeMetin.textContent = `%${Math.round(msg.progress)}`;
+        }
+      } else if (msg.type === 'RESULT') {
+        const { width, height, rgbaBuffer, backend, dtype, durationMs } = msg;
+        const tuval = document.createElement('canvas');
+        tuval.width = width;
+        tuval.height = height;
+        const ctx = tuval.getContext('2d');
+        if (!ctx) {
+          hataGoster('Tarayıcı 2B tuval (canvas) bağlamı oluşturulamadı.');
+          return;
+        }
+        const imgData = new ImageData(new Uint8ClampedArray(rgbaBuffer), width, height);
+        ctx.putImageData(imgData, 0, 0);
+
+        const pngBlob = await new Promise<Blob | null>((resolve) =>
+          tuval.toBlob((b) => resolve(b), 'image/png')
+        );
+        if (!pngBlob) {
+          hataGoster('Şeffaf PNG çıktısı üretilemedi.');
+          return;
+        }
+
+        if (sonraUrl) URL.revokeObjectURL(sonraUrl);
+        sonraUrl = URL.createObjectURL(pngBlob);
+
+        if (sonraImg) sonraImg.src = sonraUrl;
+        if (indirLink) {
+          indirLink.href = sonraUrl;
+          indirLink.download = dosyaAdiTemizle(aktifDosyaAdi);
+        }
+        if (olcuBilgisi) {
+          const kb = (pngBlob.size / 1024).toFixed(0);
+          const sn = (durationMs / 1000).toFixed(2);
+          olcuBilgisi.textContent = `${width} × ${height} px · ${kb} KB PNG · ${sn} sn (${backend.toUpperCase()} / ${dtype})`;
+        }
+
+        rozetGuncelle(backend, dtype, 'hazir');
+        if (ilerlemeKutusu) ilerlemeKutusu.classList.add('hidden');
+        if (sonucAlani) sonucAlani.hidden = false;
+        kaydiriciyiSenkronizeEt(50);
+        bildirimYaz(`Arka plan temizlendi (${width}×${height} piksel, ${(durationMs / 1000).toFixed(2)} saniye). Şeffaf PNG indirmeye hazır.`);
+      } else if (msg.type === 'ERROR') {
+        hataGoster(msg.message || 'Görsel işlenirken bir hata oluştu.');
+      }
+    });
+
+    worker.addEventListener('error', () => {
+      hataGoster('Tarayıcı Web Worker başlatılırken hata oluştu. Lütfen sayfayı yenileyip tekrar deneyin.');
+    });
+
+    return worker;
+  }
+
+  function gorseliBaslat(blob: Blob, dosyaAdi: string) {
+    hatayiTemizle();
+    if (!blob.type.startsWith('image/')) {
+      hataGoster('Lütfen geçerli bir görsel dosyası (PNG, JPG veya WebP) seçin.');
+      return;
+    }
+
+    aktifDosyaAdi = dosyaAdi;
+    if (onceUrl) URL.revokeObjectURL(onceUrl);
+    onceUrl = URL.createObjectURL(blob);
+    if (onceImg) onceImg.src = onceUrl;
+
+    if (ilerlemeKutusu) ilerlemeKutusu.classList.remove('hidden');
+    if (ilerlemeCubugu) ilerlemeCubugu.removeAttribute('value');
+    if (durumEtiket) durumEtiket.textContent = 'Görsel cihazınızda hazırlanıyor...';
+    if (yuzdeMetin) yuzdeMetin.textContent = '';
+    bildirimYaz('Görsel işleme kuyruğuna alındı.');
+
+    islemSayaci += 1;
+    workerAl().postMessage({ type: 'PROCESS', id: String(islemSayaci), blob });
+  }
+
+  async function ornekUrunOlusturVeCalistir() {
+    const c = document.createElement('canvas');
+    c.width = 768;
+    c.height = 768;
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+
+    // Stüdyo masa arka planı (gradyan + doku çizgileri)
+    const grad = ctx.createLinearGradient(0, 0, 768, 768);
+    grad.addColorStop(0, '#cbd5e1');
+    grad.addColorStop(0.65, '#94a3b8');
+    grad.addColorStop(1, '#475569');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 768, 768);
+
+    // Masa ufuk çizgisi
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(0, 560, 768, 208);
+
+    // Zemin gölgesi
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(384, 595, 165, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Örnek ürün: Minimalist kozmetik/kahve şişesi
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(274, 245, 220, 345);
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(344, 155, 80, 90);
+    ctx.fillStyle = '#c80000';
+    ctx.fillRect(334, 130, 100, 32);
+
+    // Ürün etiketi
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(298, 315, 172, 165);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('GONET LABS', 384, 378);
+    ctx.font = '18px sans-serif';
+    ctx.fillStyle = '#475569';
+    ctx.fillText('ÖRNEK ÜRÜN', 384, 412);
+    ctx.fillStyle = '#c80000';
+    ctx.fillRect(344, 434, 80, 6);
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      c.toBlob((b) => resolve(b), 'image/png')
+    );
+    if (blob) {
+      gorseliBaslat(blob, 'ornek-urun-gonet.png');
+    }
+  }
+
+  dosyaGirdisi?.addEventListener('change', () => {
+    const dosya = dosyaGirdisi.files?.[0];
+    if (dosya) gorseliBaslat(dosya, dosya.name);
+  });
+
+  ornekBtn?.addEventListener('click', () => {
+    ornekUrunOlusturVeCalistir();
+  });
+
+  if (birakmaAlani) {
+    ['dragenter', 'dragover'].forEach((olay) => {
+      birakmaAlani.addEventListener(olay, (e) => {
+        e.preventDefault();
+        birakmaAlani.classList.add('border-black', 'bg-slate-100');
+      });
+    });
+    ['dragleave', 'drop'].forEach((olay) => {
+      birakmaAlani.addEventListener(olay, (e) => {
+        e.preventDefault();
+        birakmaAlani.classList.remove('border-black', 'bg-slate-100');
+      });
+    });
+    birakmaAlani.addEventListener('drop', (e) => {
+      const dt = (e as DragEvent).dataTransfer;
+      const dosya = dt?.files?.[0];
+      if (dosya) gorseliBaslat(dosya, dosya.name);
+    });
+  }
+
+  kaydirici?.addEventListener('input', () => {
+    kaydiriciyiSenkronizeEt(Number(kaydirici.value));
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-zemin-sec]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const secim = btn.getAttribute('data-zemin-sec') || 'damali';
+      if (sahne) sahne.setAttribute('data-zemin', secim);
+      document.querySelectorAll<HTMLButtonElement>('[data-zemin-sec]').forEach((diger) => {
+        const aktif = diger === btn;
+        diger.setAttribute('aria-pressed', String(aktif));
+        diger.classList.toggle('bg-black', aktif);
+        diger.classList.toggle('text-white', aktif);
+        diger.classList.toggle('bg-white', !aktif);
+        diger.classList.toggle('text-black', !aktif);
+      });
+    });
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (onceUrl) URL.revokeObjectURL(onceUrl);
+    if (sonraUrl) URL.revokeObjectURL(sonraUrl);
+    worker?.terminate();
+  });
+</script>
