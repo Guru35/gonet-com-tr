@@ -1,0 +1,398 @@
+---
+import {
+  ARACLAR_SICILI,
+  RIZAGO_GUVEN_TERS_KANCASI,
+  SEFFAF_AI_ARAC_SERIDI,
+  aracSicilGetir,
+} from '../../data/araclar-sicili';
+
+interface Props {
+  /** Sicildeki araç kısa kodu (örn. "vektor-logo-donusturucu", "seo-analiz") */
+  toolSlug: string;
+  /** true verildiğinde dönüşüm kartı indirme olayını beklemeden açık gelir */
+  arsivAcik?: boolean;
+  /** Modüler monolit CRMgo aday kapısı uç noktası */
+  leadEndpoint?: string;
+}
+
+const {
+  toolSlug,
+  arsivAcik = false,
+  leadEndpoint = 'https://panel.gonet.com.tr/api/halka-acik/arac-lead',
+} = Astro.props;
+
+const temizSlug = toolSlug.trim().replace(/[^a-z0-9_-]/gi, '').slice(0, 48) || 'genel';
+const arac = aracSicilGetir(temizSlug) ?? ARACLAR_SICILI[0];
+
+const kaynakEtiketi = `arac_${temizSlug}`;
+const panelCrmgoHref = `https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/${temizSlug}`;
+const teklifHref = `/teklif-al?kaynak=${kaynakEtiketi}`;
+
+const bilesenKokId = `arac-kanca-${temizSlug}`;
+const kartBaslikId = `arac-kopru-baslik-${temizSlug}`;
+const formBaslikId = `arac-aday-form-baslik-${temizSlug}`;
+const epostaInputId = `arac-aday-eposta-${temizSlug}`;
+const epostaYardimId = `arac-aday-eposta-yardim-${temizSlug}`;
+const kvkkInputId = `arac-aday-kvkk-${temizSlug}`;
+const kvkkAciklamaId = `arac-aday-kvkk-aciklama-${temizSlug}`;
+const durumKutuId = `arac-aday-durum-${temizSlug}`;
+---
+
+<div
+  id={bilesenKokId}
+  data-arac-kanca-kok
+  data-tool-slug={temizSlug}
+  data-kaynak-etiketi={kaynakEtiketi}
+  data-lead-endpoint={leadEndpoint}
+  data-panel-href={panelCrmgoHref}
+  data-teklif-href={teklifHref}
+  class="bg-white border-t border-slate-300"
+>
+  <div class="max-w-5xl mx-auto px-6 py-12 space-y-8">
+    <!-- Bağlamsal Gonet One / CRMgo Dönüşüm Kartı: İlk çıktı indirildikten sonra veya arsivAcik=true ile açılır -->
+    <div
+      data-arac-kopru-karti
+      hidden={!arsivAcik}
+      aria-labelledby={kartBaslikId}
+      class="border-2 border-black bg-slate-50 p-6 md:p-8"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">
+          {arac.kopru.birincilUrunEtiketi}
+        </p>
+        <span class="inline-flex items-center px-3 py-1 border border-slate-400 bg-white text-xs font-medium text-slate-800">
+          Sonraki Kurumsal Adım
+        </span>
+      </div>
+
+      <h2 id={kartBaslikId} class="text-2xl md:text-3xl font-semibold text-black leading-snug mb-3">
+        {arac.kopru.baslik}
+      </h2>
+
+      <p class="text-base text-slate-800 leading-relaxed max-w-3xl mb-6">
+        {arac.kopru.mikroKopya}
+      </p>
+
+      <!-- Modüler Monolit CRMgo 0-PII / İsteğe Bağlı Açık Rızalı Aday Kapısı -->
+      <form
+        data-arac-crmgo-form
+        action={leadEndpoint}
+        method="POST"
+        aria-labelledby={formBaslikId}
+        novalidate
+        class="border border-slate-300 bg-white p-5 md:p-6 mb-6 space-y-4"
+      >
+        <p id={formBaslikId} class="text-sm font-semibold text-black">
+          Hızlı Ön Tarama ve Çalışma Alanı Geçişi
+        </p>
+
+        <input type="hidden" name="kaynak" value={kaynakEtiketi} />
+
+        <div>
+          <label for={epostaInputId} class="block text-xs font-semibold uppercase tracking-[0.16em] text-slate-800 mb-1.5">
+            Kurumsal E-posta Adresiniz (İsteğe Bağlı)
+          </label>
+          <p id={epostaYardimId} class="text-xs text-slate-700 mb-2 leading-relaxed">
+            E-posta yazmadan doğrudan sıfır kişisel veriyle ücretsiz ön taramaya geçebilir veya özet bağlantısı için iş e-postanızı bırakabilirsiniz.
+          </p>
+          <input
+            id={epostaInputId}
+            name="eposta"
+            type="email"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="done"
+            aria-describedby={epostaYardimId}
+            placeholder="ornek@sirketiniz.com.tr"
+            class="w-full min-h-[48px] px-4 py-3 border border-slate-500 bg-white text-black text-base focus:outline-none focus:ring-2 focus:ring-black"
+          />
+        </div>
+
+        <div class="flex items-start gap-3 pt-1">
+          <input
+            id={kvkkInputId}
+            name="kvkkAcikRiza"
+            type="checkbox"
+            value="true"
+            aria-describedby={kvkkAciklamaId}
+            class="mt-1 h-5 w-5 shrink-0 border border-black accent-black cursor-pointer"
+          />
+          <label for={kvkkInputId} id={kvkkAciklamaId} class="text-xs text-slate-800 leading-relaxed cursor-pointer">
+            E-posta paylaştıysam, ön tarama ve teklif bilgilendirmesi kapsamında işlenmesine ilişkin{' '}
+            <a href="/kvkk" class="underline font-semibold text-black">KVKK Aydınlatma Metni</a>{' '}
+            kapsamında açık rıza veriyorum. (Boş bırakıp e-postasız devam edebilirsiniz.)
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            type="submit"
+            data-arac-aday-gonder
+            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-black text-white text-sm font-semibold hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition cursor-pointer"
+          >
+            {arac.kopru.birincilCtaMetni}
+          </button>
+
+          <a
+            href={panelCrmgoHref}
+            data-arac-panel-link
+            class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition"
+          >
+            CRMgo Müşteri Paneline Geç →
+          </a>
+
+          <a
+            href={teklifHref}
+            data-arac-teklif-link
+            class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 border border-slate-400 bg-slate-50 text-black text-sm font-medium hover:border-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition"
+          >
+            {arac.kopru.teklifCtaMetni}
+          </a>
+        </div>
+
+        <div
+          id={durumKutuId}
+          data-arac-aday-durum
+          role="status"
+          aria-live="polite"
+          class="hidden p-4 border text-sm leading-relaxed"
+        ></div>
+      </form>
+    </div>
+
+    <!-- Sabit RızaGo KVKK Güven Ters-Kancası ve Gonet Labs Şeffaf AI Şeridi (<details> KULLANILMAZ) -->
+    <aside
+      aria-label="KVKK ve Şeffaf Yapay Zekâ Güvencesi"
+      class="border border-slate-300 bg-slate-50 p-6 md:p-8"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-300">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-black">
+          {SEFFAF_AI_ARAC_SERIDI}
+        </p>
+        <span class="inline-flex items-center px-3 py-1 border border-slate-400 bg-white text-xs font-medium text-slate-800">
+          {arac.kvkkRozeti}
+        </span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-start">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-700 mb-2">
+            Sıfır Eğitim Saklaması ve Veri Gizliliği
+          </p>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            {RIZAGO_GUVEN_TERS_KANCASI.gizlilikBeyani}
+          </p>
+        </div>
+
+        <div class="md:border-l md:border-slate-300 md:pl-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-700 mb-2">
+            RızaGo · KVKK Çerez ve Sızıntı Kontrolü
+          </p>
+          <p class="text-sm text-slate-800 leading-relaxed mb-4">
+            {RIZAGO_GUVEN_TERS_KANCASI.soruVeCagri}
+          </p>
+          <a
+            href={RIZAGO_GUVEN_TERS_KANCASI.hedefHref}
+            class="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition"
+          >
+            {RIZAGO_GUVEN_TERS_KANCASI.ctaMetni}
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script is:inline define:vars={{ bilesenKokId, temizSlug, kaynakEtiketi }}>
+  (function () {
+    var KAMPANYA_ANAHTARI = 'gonet_kampanya_etiketi';
+    var EPOSTA_DESENI = /^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$/;
+
+    function kaynakSakla(deger) {
+      try {
+        if (/^[a-z0-9_-]{1,64}$/i.test(deger)) {
+          window.sessionStorage.setItem(KAMPANYA_ANAHTARI, deger);
+        }
+      } catch (e) {
+        // Oturum depolaması kapalıysa sessizce devam et
+      }
+    }
+
+    // Çerezsiz sekme-içi kaynak hafızası kaydı
+    kaynakSakla('arac_' + temizSlug);
+
+    var kok = document.getElementById(bilesenKokId);
+    if (!kok) return;
+
+    var kopruKarti = kok.querySelector('[data-arac-kopru-karti]');
+    var form = kok.querySelector('[data-arac-crmgo-form]');
+    var epostaInput = form ? form.querySelector('input[name="eposta"]') : null;
+    var kvkkInput = form ? form.querySelector('input[name="kvkkAcikRiza"]') : null;
+    var gonderBtn = form ? form.querySelector('[data-arac-aday-gonder]') : null;
+    var durumKutusu = form ? form.querySelector('[data-arac-aday-durum]') : null;
+
+    var leadEndpoint = kok.getAttribute('data-lead-endpoint') || 'https://panel.gonet.com.tr/api/halka-acik/arac-lead';
+    var panelHref = kok.getAttribute('data-panel-href') || 'https://panel.gonet.com.tr/giris?urun=crmgo';
+    var teklifHref = kok.getAttribute('data-teklif-href') || '/teklif-al';
+
+    function kopruKartiniAc() {
+      if (!kopruKarti) return;
+      if (kopruKarti.hasAttribute('hidden')) {
+        kopruKarti.removeAttribute('hidden');
+      }
+      kaynakSakla(kaynakEtiketi);
+    }
+
+    // Araç sayfalarından gelen çıktı indirme / tamamlanma olaylarını dinle
+    window.addEventListener('gonet:arac-cikti-hazir', function (ev) {
+      var hedefSlug = ev && ev.detail && ev.detail.slug;
+      if (!hedefSlug || hedefSlug === temizSlug) {
+        kopruKartiniAc();
+      }
+    });
+    window.addEventListener('gonet:arac-indirildi', function () {
+      kopruKartiniAc();
+    });
+
+    document.addEventListener('click', function (ev) {
+      var hedef = ev.target && ev.target.closest
+        ? ev.target.closest('a[download], [data-arac-indir], [data-output-download]')
+        : null;
+      if (hedef) {
+        kopruKartiniAc();
+      }
+    });
+
+    function durumGoster(tip, metin, yedekBaglantilarGoster) {
+      if (!durumKutusu) return;
+      durumKutusu.className = 'p-4 border text-sm leading-relaxed ';
+      if (tip === 'hata') {
+        durumKutusu.className += 'border-red-800 bg-red-50 text-red-950';
+      } else if (tip === 'basari') {
+        durumKutusu.className += 'border-green-800 bg-green-50 text-green-950';
+      } else {
+        durumKutusu.className += 'border-black bg-slate-50 text-black';
+      }
+
+      durumKutusu.textContent = '';
+      var p = document.createElement('p');
+      p.textContent = metin;
+      durumKutusu.appendChild(p);
+
+      if (yedekBaglantilarGoster) {
+        var aksiyonDiv = document.createElement('div');
+        aksiyonDiv.className = 'mt-3 flex flex-wrap gap-3';
+
+        var panelLink = document.createElement('a');
+        panelLink.href = panelHref;
+        panelLink.className = 'underline font-semibold text-black';
+        panelLink.textContent = 'CRMgo Müşteri Paneline Devam Edin →';
+
+        var teklifLink = document.createElement('a');
+        teklifLink.href = teklifHref;
+        teklifLink.className = 'underline font-semibold text-black';
+        teklifLink.textContent = 'Teklif Formuna Geçin →';
+
+        aksiyonDiv.appendChild(panelLink);
+        aksiyonDiv.appendChild(teklifLink);
+        durumKutusu.appendChild(aksiyonDiv);
+      }
+    }
+
+    if (epostaInput) {
+      epostaInput.addEventListener('input', function () {
+        epostaInput.removeAttribute('aria-invalid');
+      });
+    }
+    if (kvkkInput) {
+      kvkkInput.addEventListener('change', function () {
+        kvkkInput.removeAttribute('aria-invalid');
+      });
+    }
+
+    if (form && gonderBtn) {
+      var varsayilanBtnMetni = gonderBtn.textContent || 'Ücretsiz Alan Adı Taramasını Başlatın →';
+
+      form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        kaynakSakla(kaynakEtiketi);
+
+        var eposta = epostaInput ? epostaInput.value.trim() : '';
+        var kvkkAcikRiza = kvkkInput ? Boolean(kvkkInput.checked) : false;
+
+        if (eposta.length > 0 && !EPOSTA_DESENI.test(eposta)) {
+          if (epostaInput) {
+            epostaInput.setAttribute('aria-invalid', 'true');
+            epostaInput.focus();
+          }
+          durumGoster('hata', 'Lütfen geçerli bir kurumsal e-posta adresi girin veya e-postasız devam etmek için alanı boş bırakın.', false);
+          return;
+        }
+
+        if (eposta.length > 0 && !kvkkAcikRiza) {
+          if (kvkkInput) {
+            kvkkInput.setAttribute('aria-invalid', 'true');
+            kvkkInput.focus();
+          }
+          durumGoster('hata', 'E-posta adresinizle kayıt oluşturmak için KVKK açık rıza kutusunu işaretleyin veya alanı boş bırakıp sıfır kişisel veriyle devam edin.', false);
+          return;
+        }
+
+        gonderBtn.disabled = true;
+        gonderBtn.textContent = 'Yönlendiriliyor…';
+
+        var govde = {
+          kaynak: kaynakEtiketi,
+          aracSlug: temizSlug,
+          kvkkAcikRiza: eposta.length > 0 ? kvkkAcikRiza : false,
+          eposta: eposta.length > 0 ? eposta : undefined,
+          istemciZamani: new Date().toISOString(),
+        };
+
+        try {
+          var yanit = await fetch(leadEndpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(govde),
+          });
+
+          if (yanit.ok) {
+            durumGoster(
+              'basari',
+              eposta.length > 0
+                ? 'Talebiniz CRMgo aday kapısına kaydedildi. Çalışma alanınıza veya yazılı teklif özetine aşağıdan hemen geçebilirsiniz.'
+                : 'Ücretsiz araç kaynak bilginiz oturumunuzda korundu. Müşteri panelinden 15 saniyelik alan adı taramanızı başlatabilirsiniz.',
+              true
+            );
+            if (eposta.length === 0) {
+              window.location.assign(panelHref);
+            } else {
+              form.reset();
+            }
+          } else {
+            durumGoster(
+              'bilgi',
+              'Kaynak bilginiz tarayıcı oturumunuzda güvenle saklandı. Aşağıdaki doğrudan bağlantılarla CRMgo paneline veya teklif sayfasına hemen geçebilirsiniz.',
+              true
+            );
+          }
+        } catch (err) {
+          // Ağ hatasında veya statik önizleme ortamında zarif geri dönüş
+          durumGoster(
+            'bilgi',
+            'Kaynak bilginiz tarayıcı oturumunuzda güvenle saklandı. Doğrudan CRMgo müşteri paneli veya kurumsal teklif sayfası üzerinden kesintisiz devam edebilirsiniz.',
+            true
+          );
+        } finally {
+          gonderBtn.disabled = false;
+          gonderBtn.textContent = varsayilanBtnMetni;
+        }
+      });
+    }
+  })();
+</script>
