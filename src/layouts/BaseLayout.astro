@@ -36,6 +36,11 @@ const {
 
 // Cloudflare Web Analytics site jetonu (derleme ortamından; panelde: Web Analytics → site → Manage site). Boşsa servis kutuda listelenir ama yükleme yapılmaz.
 const CF_BEACON_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? '';
+// Cloudflare Turnstile kamu site anahtarı (gizli anahtar değildir; derleme ortamında PUBLIC_TURNSTILE_SITE_KEY / NEXT_PUBLIC_TURNSTILE_SITE_KEY yoksa Gonet kamu site anahtarı kullanılır).
+const TURNSTILE_SITE_KEY =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ||
+  import.meta.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+  '0x4AAAAAAGSPNi5GvDpHXVf4';
 
 const SITE_URL = 'https://gonet.com.tr';
 
@@ -580,7 +585,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
     </style>
 
     <!-- Feedback Chatbox Lightbox — Gonet editöryel UI dili (siyah/beyaz/kırmızı, no rounded, hairline) -->
-    <div id="feedback-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <div id="feedback-lightbox" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
       <div class="bg-white w-full max-w-2xl max-h-[92vh] flex flex-col border border-black">
         <header class="flex items-start justify-between px-6 py-5 border-b border-black/15 shrink-0">
           <div>
@@ -598,6 +603,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
         <div id="feedback-images" class="px-6 flex flex-wrap gap-2"></div>
 
         <footer class="border-t border-black/15 px-6 py-4 shrink-0 bg-white">
+          <div id="feedback-turnstile" data-sitekey={TURNSTILE_SITE_KEY} class="empty:hidden mb-2"></div>
           <div id="feedback-status" class="text-[10px] uppercase tracking-[0.2em] text-black/60 mb-2 hidden"></div>
 
           <p id="feedback-kvkk-bilgi" class="mb-2 text-[10px] leading-relaxed text-black/60">
@@ -698,8 +704,98 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
         const finalBtn = document.getElementById('feedback-finalize');
         const copyBtn = document.getElementById('feedback-copy');
         const skipBtn = document.getElementById('feedback-skip-email');
+        const turnstileEl = document.getElementById('feedback-turnstile');
+        const TURNSTILE_SITE_KEY = (turnstileEl && turnstileEl.getAttribute('data-sitekey')) || '';
 
         let sessionId = '', sourceUrl = '', sourceTitle = '', intent = 'error_report', messages = [], images = [], ended = false;
+        let turnstileScriptPromise = null, turnstileWidgetId = null, resolveTurnstileToken = null;
+
+        function settleTurnstileToken(token) {
+          if (resolveTurnstileToken) {
+            const fn = resolveTurnstileToken;
+            resolveTurnstileToken = null;
+            fn(token || '');
+          }
+        }
+
+        function ensureTurnstileScript() {
+          if (window.turnstile && typeof window.turnstile.render === 'function') {
+            return Promise.resolve(window.turnstile);
+          }
+          if (turnstileScriptPromise) return turnstileScriptPromise;
+          turnstileScriptPromise = new Promise((resolve) => {
+            const s = document.createElement('script');
+            const timer = setTimeout(() => {
+              turnstileScriptPromise = null;
+              resolve(window.turnstile || null);
+            }, 8000);
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            s.async = true;
+            s.defer = true;
+            s.onload = () => {
+              clearTimeout(timer);
+              resolve(window.turnstile || null);
+            };
+            s.onerror = () => {
+              clearTimeout(timer);
+              turnstileScriptPromise = null;
+              resolve(null);
+            };
+            document.head.appendChild(s);
+          });
+          return turnstileScriptPromise;
+        }
+
+        async function ensureTurnstileWidget() {
+          if (!TURNSTILE_SITE_KEY || !turnstileEl) return null;
+          const ts = await ensureTurnstileScript();
+          if (!ts || typeof ts.render !== 'function') return null;
+          if (turnstileWidgetId === null) {
+            try {
+              turnstileEl.innerHTML = '';
+              turnstileWidgetId = ts.render(turnstileEl, {
+                sitekey: TURNSTILE_SITE_KEY,
+                action: 'feedback_chat',
+                execution: 'execute',
+                appearance: 'interaction-only',
+                callback: (token) => settleTurnstileToken(token),
+                'error-callback': () => settleTurnstileToken(''),
+                'expired-callback': () => settleTurnstileToken(''),
+              });
+            } catch (e) {
+              turnstileWidgetId = null;
+              return null;
+            }
+          }
+          return ts;
+        }
+
+        async function getFreshTurnstileToken() {
+          const ts = await ensureTurnstileWidget();
+          if (!ts || turnstileWidgetId === null) return '';
+          settleTurnstileToken('');
+          return new Promise((resolve) => {
+            const timer = setTimeout(() => {
+              if (resolveTurnstileToken === done) {
+                resolveTurnstileToken = null;
+                resolve('');
+              }
+            }, 12000);
+            function done(token) {
+              clearTimeout(timer);
+              resolve(token || '');
+            }
+            resolveTurnstileToken = done;
+            try {
+              ts.reset(turnstileWidgetId);
+              ts.execute(turnstileWidgetId);
+            } catch (e) {
+              clearTimeout(timer);
+              if (resolveTurnstileToken === done) resolveTurnstileToken = null;
+              resolve('');
+            }
+          });
+        }
         const titleEl = document.getElementById('feedback-title');
         const eyebrowEl = document.getElementById('feedback-eyebrow');
         const consentWrap = document.getElementById('feedback-consent-wrap');
@@ -862,13 +958,15 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           lb.classList.remove('hidden');
           lb.classList.add('flex');
           document.body.style.overflow = 'hidden';
-          // Yavaş yavaş başlat: welcome (varsa) → AI cevabı
-          if (overrideWelcome) {
-            setTimeout(function () { renderSystemMessage(overrideWelcome); }, 280);
-            setTimeout(function () { requestAi(); }, 1150);
-          } else {
-            requestAi();
-          }
+          // Pencere açılışında görünmez Turnstile bileşenini tembel yükle (sayfa yüklemesini yavaşlatmaz).
+          ensureTurnstileWidget();
+          // Açılışta boş messages: [] ile sunucuya gidip 422 almamak için karşılama metnini istemcide göster.
+          var welcomeText = overrideWelcome || (
+            intent === 'discussion'
+              ? 'Merhaba. Bu yazı hakkındaki görüşünüzü veya sorunuzu aşağıya yazabilirsiniz.'
+              : 'Merhaba. Bu sayfada fark ettiğiniz hatayı kısaca yazabilir veya ekran görüntüsü ekleyebilirsiniz.'
+          );
+          renderSystemMessage(welcomeText);
         }
 
         function close() {
@@ -881,6 +979,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           showStatus('Yazıyor…');
           sendBtn.disabled = true;
           try {
+            const turnstileToken = await getFreshTurnstileToken();
             const r = await fetch(ENGINE + '/api/feedback/chat', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -891,21 +990,23 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
                 intent: intent,
                 messages: messages,
                 images: images,
+                turnstile_jeton: turnstileToken,
               }),
             });
             const data = await r.json();
-            if (data.ok && data.message) {
-              const m = { role: 'assistant', content: data.message };
+            const replyText = data.reply || data.message;
+            if (data.ok && replyText) {
+              const m = { role: 'assistant', content: replyText };
               messages.push(m);
               renderMessage(m);
               // Sohbet bitiş işareti yakala (her iki intent için)
-              if (/e-posta adresinizi vermek ister/i.test(data.message) ||
-                  /sohbetin kopyas[ıi]n[ıi]/i.test(data.message) ||
-                  /mail kopyas[ıi]\s*ister/i.test(data.message) ||
-                  /kaydedip ekibe ilett/i.test(data.message) ||
-                  /kaydediyorum[\.,]\s*sohbet kopyas/i.test(data.message) ||
-                  /talebinizi.*ekibimiz/i.test(data.message) ||
-                  /ekibimiz.*size geri d[oö]n/i.test(data.message)) {
+              if (/e-posta adresinizi vermek ister/i.test(replyText) ||
+                  /sohbetin kopyas[ıi]n[ıi]/i.test(replyText) ||
+                  /mail kopyas[ıi]\s*ister/i.test(replyText) ||
+                  /kaydedip ekibe ilett/i.test(replyText) ||
+                  /kaydediyorum[\.,]\s*sohbet kopyas/i.test(replyText) ||
+                  /talebinizi.*ekibimiz/i.test(replyText) ||
+                  /ekibimiz.*size geri d[oö]n/i.test(replyText)) {
                 ended = true;
                 inputRow.classList.add('hidden');
                 endBlock.classList.remove('hidden');
@@ -953,7 +1054,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
             const r = await fetch(ENGINE + '/api/feedback/upload', { method: 'POST', body: fd });
             const data = await r.json();
             if (data.ok) {
-              images.push({ path: data.path, mime: data.mime, size: data.size });
+              images.push({ path: data.path || data.id, mime: data.mime, size: data.size });
               const chip = document.createElement('div');
               chip.className = 'inline-flex items-center gap-2 text-xs bg-white border border-black/10 px-2.5 py-1';
               chip.innerHTML = `<span>📎 Görsel ${images.length}</span>`;
@@ -979,13 +1080,19 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                session_id: sessionId, source_url: sourceUrl, source_title: sourceTitle,
+                session_id: sessionId,
+                page_url: sourceUrl,
+                source_url: sourceUrl,
+                source_title: sourceTitle,
                 intent: intent,
                 content_improvement_consent: intent === 'discussion'
                   ? !!(consentEl && consentEl.checked)
                   : null,
                 pii_consent: piiConsentValue(),
-                messages: messages, images: images, user_email: email || null,
+                messages: messages,
+                images: images,
+                email: email || null,
+                user_email: email || null,
               }),
             });
             const data = await r.json();
