@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SesTemizleyiciAraci from '../../components/araclar/ses-temizleyici/SesTemizleyiciAraci.astro';
+import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
+import {
+  ARACLAR_SICILI,
+  aracJsonLdUret,
+  aracSicilGetir,
+} from '../../data/araclar-sicili';
+import { webpageSchema, faqSchema, SITE_URL } from '../../lib/schema';
+
+const aracKaydi = aracSicilGetir('ses-temizleyici') ?? ARACLAR_SICILI[0];
+
+const title = 'Ücretsiz Ses Temizleyici (Gürültü & Yankı Silici) — Tarayıcı İçi | Gonet';
+const description =
+  'Ses ve video kayıtlarınızdaki arka plan gürültüsü, klima uğultusu ve oda yankısını sunucuya 0 bayt veri göndermeden doğrudan tarayıcınızda temizleyin; Önce/Sonra dinleyip WAV indirin.';
+const url = `${SITE_URL}/araclar/ses-temizleyici`;
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Araçlar', url: `${SITE_URL}/araclar` },
+    { name: 'Ses Temizleyici', url },
+  ],
+});
+
+const faqMaddeleri = [
+  {
+    question: 'Yüklediğim ses veya video dosyaları sunucuya gönderiliyor mu?',
+    answer:
+      'Hayır. Ses çözümleme, gürültü giderme ve WAV kodlama adımlarının tamamı Web Worker içinde doğrudan kendi tarayıcınızda çalışır. Gonet veya üçüncü taraf sunuculara 0 bayt medya aktarılır; KVKK kapsamında hiçbir kayıt saklanmaz.',
+  },
+  {
+    question: 'Hızlı Mobil (16 kHz) ve Masaüstü Stüdyo Pro (48 kHz) kademeleri arasındaki fark nedir?',
+    answer:
+      'Hızlı Mobil / Genel kademesi 16 kHz örnekleme hızıyla düşük bellek tüketimi ve hızlı temizleme sunar. Masaüstü Stüdyo Pro kademesi ise WebGPU yetenek kontrolüyle 48 kHz stüdyo örnekleme hızında Reels, podcast ve tanıtım videoları için yüksek frekanslı netlik sağlar.',
+  },
+  {
+    question: 'Türkçe konuşma netliği ve Ş, ç, s, z harfleri neden boğuklaşmıyor?',
+    answer:
+      'Gürültü bastırma maskesi 80 Hz altındaki klima ve fan uğultusunu temizlerken, 3.5–8 kHz arasındaki Türkçe sürtünmeli ünsüz (Ş, ş, ç, s, z) bandında koruma tabanı uygular. Böylece arka plan sessizleşirken konuşma doğallığı korunur.',
+  },
+  {
+    question: 'Kurumsal podcast, Reels prodüksiyonu veya sürekli medya iş akışları için destek alabilir miyiz?',
+    answer:
+      'Evet. Tarayıcı aracı tekli kayıtları temizlemek için ücretsizdir. Çok kanallı video prodüksiyonu, otomatik altyazı ve kurumsal Creative AI içerik hatları için /teklif-al sayfasından veya müşteri panelimizden bizimle iletişime geçebilirsiniz.',
+  },
+];
+
+const faqs = faqSchema(faqMaddeleri);
+const graph = [pageSchema, ...aracJsonLdUret(aracKaydi), faqs];
+
+const ozellikKartlari = [
+  {
+    no: '01',
+    baslik: 'KVKK Sıfır-Saklama Garantisi',
+    aciklama:
+      'Toplantı kayıtlarınız, müşteri görüşmeleriniz ve ham videolarınız cihazınızın yerel belleğinden dışarı çıkmaz. Sunucuya 0 bayt aktarım yapılır ve kayıtlar eğitimde kullanılmaz.',
+  },
+  {
+    no: '02',
+    baslik: 'İki Kademeli Yerel İşleme Motoru',
+    aciklama:
+      'Mobil uyumlu 16 kHz WASM/STFT profili ve masaüstü 48 kHz WebGPU/STFT Pro profiliyle cihaz donanımınıza göre otomatik uyum sağlar; WebGPU yoksa kesintisiz yedekle çalışır.',
+  },
+  {
+    no: '03',
+    baslik: 'Türkçe Sürtünmeli Ünsüz Koruması',
+    aciklama:
+      '80 Hz yüksek geçiren süzgeç uğultuyu keserken, 3.5–8 kHz bandındaki koruma kalkanı Türkçe Ş, ş, ç, s ve z seslerinin keskinliğini korur ve -16 dBFS dengeli çıktı üretir.',
+  },
+  {
+    no: '04',
+    baslik: 'Anında A-B Dinleme ve Temiz WAV',
+    aciklama:
+      'Orijinal ve temizlenmiş kaydı yan yana oynatıcıda karşılaştırın, ölçülen gürültü tabanı ve SNR kazancını görün ve 16-bit PCM WAV olarak filigransız indirin.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={graph}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <nav class="text-sm text-slate-600 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/araclar" class="hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-black font-medium" aria-current="page">Ses Temizleyici</li>
+        </ol>
+      </nav>
+
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-6">
+        Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+      </p>
+
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[76px] leading-[0.95] mb-8 break-words">
+        Sesteki gürültüyü<br />
+        <span style="color:var(--accent-text)">cihazınızda silin.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
+        Reels, podcast ve toplantı kayıtlarınızdaki arka plan gürültüsünü ve klima uğultusunu
+        sunucuya yüklemeden temizleyin. Türkçe konuşma netliğini koruyan yerel
+        <strong class="text-black">WASM / WebGPU</strong> motoru doğrudan tarayıcınızda çalışır.
+      </p>
+
+      <!-- Şeffaf KVKK Sıfır-Saklama Beyanı -->
+      <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <strong class="text-black">KVKK Sıfır-Saklama Beyanı:</strong> Seçtiğiniz ses ve video dosyaları Gonet veya
+        üçüncü taraf sunuculara aktarılmaz (0 bayt yükleme), saklanmaz ve yapay zekâ eğitiminde kullanılmaz. Detaylar için{' '}
+        <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
+      </div>
+
+      <SesTemizleyiciAraci />
+    </div>
+  </section>
+
+  <!-- Teknik Mimari ve Avantajlar -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari &amp; Gizlilik</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+        Tarayıcıda çalışan<br />sıfır-sunucu ses stüdyosu.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        {ozellikKartlari.map((k) => (
+          <article class="bg-white border border-slate-300 p-6 sm:p-8">
+            <p class="editorial-display text-3xl sm:text-4xl mb-3" style="color:var(--accent-text)">
+              {k.no}
+            </p>
+            <h3 class="text-xl sm:text-2xl font-medium mb-3 text-black">{k.baslik}</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{k.aciklama}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <AracDonusumKancasi toolSlug="ses-temizleyici" arsivAcik={true} />
+
+  <!-- Sıkça Sorulan Sorular -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6" open={idx === 0}>
+            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
