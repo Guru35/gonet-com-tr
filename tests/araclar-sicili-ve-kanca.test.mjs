@@ -24,7 +24,7 @@ test('PLAN-012 & CEOYNG1-053: /araclar/crmgo ve kaynaklarda crmgo.gonet.com.tr v
   assert.ok(crmgoHtml.includes('gonet.com.tr/araclar/crmgo'), 'Modüler monolit rotası görünür olmalı');
 });
 
-test('CEOYNG1-053: Araç sicili 5 aracı, <= 41 kelime ve 0 ünlem mikro-kopya kilidiyle barındırır', () => {
+test('CEOYNG1-053: Araç sicili 6 aracı, <= 41 kelime ve 0 ünlem mikro-kopya kilidiyle barındırır', () => {
   const sicilKaynak = oku('src/data/araclar-sicili.ts');
   for (const slug of [
     'seo-analiz',
@@ -32,12 +32,13 @@ test('CEOYNG1-053: Araç sicili 5 aracı, <= 41 kelime ve 0 ünlem mikro-kopya k
     'urun-arka-plan-silici',
     'fatura-tablo-okuyucu',
     'ses-desifre-srt',
+    'ses-temizleyici',
   ]) {
     assert.ok(sicilKaynak.includes(`slug: '${slug}'`), `Sicilde ${slug} kaydı bulunmalı`);
   }
 
   const mikroKopyalar = [...sicilKaynak.matchAll(/mikroKopya:\s*\n?\s*'([^']+)'/g)].map((m) => m[1]);
-  assert.equal(mikroKopyalar.length, 5, '5 araç için mikro-kopya tanımlı olmalı');
+  assert.equal(mikroKopyalar.length, 6, '6 araç için mikro-kopya tanımlı olmalı');
   for (const metin of mikroKopyalar) {
     assert.ok(!metin.includes('!'), `Mikro-kopyada ünlem olmamalı: ${metin}`);
     const kelimeSayisi = metin.trim().split(/\s+/).length;
@@ -54,6 +55,7 @@ test('CEOYNG1-053: /araclar/index dinamik kırık link kalkanı ve /araclar/seo-
     'urun-arka-plan-silici',
     'fatura-tablo-okuyucu',
     'ses-desifre-srt',
+    'ses-temizleyici',
   ]) {
     assert.ok(indexHtml.includes(`href="/araclar/${slug}"`), `Yayındaki ${slug} aracı doğrudan linklenmeli`);
   }

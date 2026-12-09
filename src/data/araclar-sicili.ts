@@ -205,6 +205,34 @@ export const ARACLAR_SICILI: readonly AracSicilKaydi[] = [
       teklifCtaMetni: 'Kurumsal İş Akışı Teklifi Alın',
     },
   },
+  {
+    slug: 'ses-temizleyici',
+    siraNo: '06',
+    dalga: 'dalga-1',
+    kategoriEtiketi: 'Yeşil AI · Dalga 1 · Ses & Stüdyo',
+    baslik: 'Ses Temizleyici (Gürültü & Yankı Silici)',
+    kisaOzet:
+      'Podcast, Reels ve toplantı ses kayıtlarınızdaki arka plan gürültüsü ile klima uğultusunu sunucuya 0 bayt veri göndermeden doğrudan tarayıcınızda temizleyin.',
+    ozellikler: [
+      'Hızlı Mobil (16 kHz WASM) ve Masaüstü Stüdyo Pro (48 kHz WebGPU) kademeleri',
+      '3.5–8 kHz Türkçe sürtünmeli ünsüz (Ş, ş, ç, s, z) koruma ve -16 dBFS dengeleme',
+      '0 bayt sunucu aktarımı ile Önce/Sonra karşılaştırma ve anında WAV indirme',
+    ],
+    islemeModu: 'tarayici-ici-sifir-aktarim',
+    kvkkRozeti: '0 Bayt Sunucu Aktarımı · Yerel WASM / WebGPU Temizleme',
+    seffafAiBeyani: SEFFAF_AI_ARAC_SERIDI,
+    vitrinCtaMetni: 'Ses Temizleyiciyi Aç →',
+    applicationCategory: 'MultimediaApplication',
+    kopru: {
+      birincilUrunEtiketi: 'Gonet One · CRMgo & İçerik İş Akışları',
+      baslik: 'İçerik ve video üretiminizin gerçek müşteri dönüşümünü ölçün',
+      mikroKopya:
+        'Ses kaydınız tarayıcınızda yerel olarak temizlendi. Video, podcast ve kurumsal içerik üretim akışlarınızda reklam dönüşümlerinizi sunucu kanıtıyla ölçmek için alan adınızı 15 saniyede ücretsiz tarayabilirsiniz.',
+      panelUrunKodu: 'crmgo',
+      birincilCtaMetni: 'Ücretsiz Alan Adı Taramasını Başlatın →',
+      teklifCtaMetni: 'Kurumsal İş Akışı Teklifi Alın',
+    },
+  },
 ] as const;
 
 export function aracSicilGetir(slug: string): AracSicilKaydi | undefined {
