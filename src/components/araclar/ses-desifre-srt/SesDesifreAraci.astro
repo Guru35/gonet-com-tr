@@ -635,7 +635,7 @@
     }
   }
 
-  async function dosyayiBaslat(dosya: File | Blob, dosyaAdi: string) {
+  async function dosyayiBaslat(dosya: File | Blob, dosyaAdi: string, fallbackNedeni?: string) {
     hatayiTemizle();
     if (bffKancasi) bffKancasi.hidden = true;
 
@@ -658,9 +658,13 @@
 
     if (ilerlemeKutusu) ilerlemeKutusu.classList.remove('hidden');
     if (ilerlemeCubugu) ilerlemeCubugu.removeAttribute('value');
-    if (durumEtiket) durumEtiket.textContent = 'Ses izi tarayıcı içinde 16 kHz PCM formatına çözülüyor...';
+    if (durumEtiket) {
+      durumEtiket.textContent = fallbackNedeni
+        ? `${fallbackNedeni} Ses izi tarayıcı içinde 16 kHz PCM formatına çözülüyor...`
+        : 'Ses izi tarayıcı içinde 16 kHz PCM formatına çözülüyor...';
+    }
     if (yuzdeMetin) yuzdeMetin.textContent = '';
-    bildirimYaz('Ses dosyası tarayıcı içinde hazırlanıyor.');
+    bildirimYaz(fallbackNedeni || 'Ses dosyası tarayıcı içinde hazırlanıyor.');
 
     try {
       const { pcm, durationSec } = await sesi16kMonoCoz(dosya);
@@ -772,6 +776,22 @@
         method: 'POST',
         body: formData,
       });
+
+      if (yanit.status === 429) {
+        hataGoster(
+          'Sunucu BFF hız sınırına (HTTP 429) ulaşıldı. Lütfen kısa bir süre sonra tekrar deneyin veya dosyanızı doğrudan tarayıcı içi yerel Whisper (WebGPU / WASM) moduyla işleyin.'
+        );
+        return;
+      }
+
+      if (yanit.status === 502 || yanit.status === 503 || yanit.status === 504) {
+        await dosyayiBaslat(
+          aktifDosya,
+          aktifDosyaAdi,
+          `Sunucu BFF geçici yanıt vermedi (HTTP ${yanit.status}); tarayıcı içi yerel Whisper (WebGPU / WASM) yedeğine geçildi.`
+        );
+        return;
+      }
 
       if (!yanit.ok) {
         throw new Error(

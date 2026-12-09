@@ -635,7 +635,7 @@ import { STIL_SECENEKLERI } from './altyaziBicimlendirici';
 
   function gunlukKullanimiOku(): number {
     try {
-      const ham = window.localStorage.getItem(KOTA_ANAHTARI);
+      const ham = window.sessionStorage.getItem(KOTA_ANAHTARI);
       if (!ham) return 0;
       const veri = JSON.parse(ham);
       if (veri?.tarih === bugunAnahtari() && typeof veri.sayi === 'number') {
@@ -650,7 +650,7 @@ import { STIL_SECENEKLERI } from './altyaziBicimlendirici';
   function gunlukKullanimiArtir(zorlaSayi?: number) {
     const yeniSayi = typeof zorlaSayi === 'number' ? zorlaSayi : gunlukKullanimiOku() + 1;
     try {
-      window.localStorage.setItem(
+      window.sessionStorage.setItem(
         KOTA_ANAHTARI,
         JSON.stringify({ tarih: bugunAnahtari(), sayi: yeniSayi })
       );
@@ -664,10 +664,23 @@ import { STIL_SECENEKLERI } from './altyaziBicimlendirici';
     if (!kotaMetin) return;
     const kullanilan = gunlukKullanimiOku();
     const kalan = Math.max(0, GUNLUK_BFF_LIMITI - kullanilan);
+    const strong = document.createElement('strong');
+    strong.className = 'text-black';
+
     if (kalan > 0) {
-      kotaMetin.innerHTML = `Bugünkü ücretsiz BFF hakkınız: <strong class="text-black">${kalan} / ${GUNLUK_BFF_LIMITI} kalan</strong> · Tarayıcı İçi Yerel Mod sınırsızdır.`;
+      strong.textContent = `${kalan} / ${GUNLUK_BFF_LIMITI} kalan`;
+      kotaMetin.replaceChildren(
+        document.createTextNode('Bugünkü ücretsiz BFF hakkınız: '),
+        strong,
+        document.createTextNode(' · Tarayıcı İçi Yerel Mod sınırsızdır.')
+      );
     } else {
-      kotaMetin.innerHTML = `Günlük ${GUNLUK_BFF_LIMITI} ücretsiz BFF işleminiz doldu. <strong class="text-black">Ücretsiz üyelikle</strong> devam edebilir veya Tarayıcı İçi Yerel Modu kullanabilirsiniz.`;
+      strong.textContent = 'Ücretsiz üyelikle';
+      kotaMetin.replaceChildren(
+        document.createTextNode(`Günlük ${GUNLUK_BFF_LIMITI} ücretsiz BFF işleminiz doldu. `),
+        strong,
+        document.createTextNode(' devam edebilir veya Tarayıcı İçi Yerel Modu kullanabilirsiniz.')
+      );
     }
   }
 

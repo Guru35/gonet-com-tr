@@ -32,12 +32,16 @@ function icHedefVarMi(yolMetni) {
   return adaylar.some((aday) => fs.existsSync(aday));
 }
 
-if (!fs.existsSync(DIST_DIZIN)) {
+if (!fs.existsSync(DIST_DIZIN) || !fs.statSync(DIST_DIZIN).isDirectory()) {
   console.error(`[HATA] dist/ dizini bulunamadı: ${DIST_DIZIN}`);
   process.exit(1);
 }
 
 const htmlDosyalari = htmlDosyalariTopla(DIST_DIZIN);
+if (htmlDosyalari.length === 0) {
+  console.error(`[HATA] dist/ içinde taranacak HTML dosyası bulunamadı: ${DIST_DIZIN}`);
+  process.exit(1);
+}
 const kirikLinkler = [];
 const kvkkBulgulari = [];
 
