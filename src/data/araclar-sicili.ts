@@ -205,6 +205,146 @@ export const ARACLAR_SICILI: readonly AracSicilKaydi[] = [
       teklifCtaMetni: 'Kurumsal İş Akışı Teklifi Alın',
     },
   },
+  {
+    slug: 'urun-gorsel-netlestirici',
+    siraNo: '06',
+    dalga: 'dalga-2',
+    kategoriEtiketi: 'Yeşil AI · Dalga 2 · E-Ticaret & Görsel',
+    baslik: 'Ürün Görsel Netleştirici',
+    kisaOzet:
+      'E-ticaret ve katalog ürün fotoğraflarını creativity = 0 kilidiyle marka yazısını ve etiketi bozmadan 2x veya 4x netleştirin.',
+    ozellikler: [
+      'Etiket ve tipografi korumalı 2x / 4x çözünürlük büyütme',
+      'Öncesi ve sonrası karşılaştırma sürgüsü ile anlık denetim',
+      'KVKK sıfır-saklama güvencesiyle kalıcı kayıt olmadan indirme',
+    ],
+    islemeModu: 'tarayici-ici-ve-sifir-saklama-bff',
+    kvkkRozeti: 'Sıfır-Saklama Güvencesi · Etiket Korumalı Netleştirme',
+    seffafAiBeyani: SEFFAF_AI_ARAC_SERIDI,
+    vitrinCtaMetni: 'Ürün Görsel Netleştiriciyi Aç →',
+    applicationCategory: 'MultimediaApplication',
+    kopru: {
+      birincilUrunEtiketi: 'Gonet One · CRMgo & MetriGO',
+      baslik: 'Netleşen ürün vitrininizin reklam dönüşümünü doğrulayın',
+      mikroKopya:
+        'Netleştirilen ürün görsellerinizin e-ticaret ve reklam kampanyalarında gerçek satışa dönüşümünü ölçmek ve sahte tıklamaları ayıklamak için alan adınızı CRMgo ile 15 saniyede ücretsiz tarayabilirsiniz.',
+      panelUrunKodu: 'crmgo',
+      birincilCtaMetni: 'Ücretsiz Alan Adı Taramasını Başlatın →',
+      teklifCtaMetni: 'Paket Kapsamlarını İnceleyin',
+    },
+  },
+  {
+    slug: 'cok-acili-urun-studyosu',
+    siraNo: '07',
+    dalga: 'dalga-3',
+    kategoriEtiketi: 'Yeşil AI · Dalga 3 · E-Ticaret & Stüdyo',
+    baslik: 'Çok Açılı Ürün Stüdyosu',
+    kisaOzet:
+      'Tek ürün fotoğrafından tarayıcı içinde WebGL2 ve Canvas ile 5 farklı kamera açısı üretin; beyaz, krem veya şeffaf PNG indirin.',
+    ozellikler: [
+      'Ön 0°, Sağ/Sol 45°, Üst İzometrik ve Ayna Yansımalı 5 kare',
+      '0 bayt sunucu aktarımı ile tarayıcı içi WebGL2 / Canvas stüdyo',
+      'Pazaryeri uyumlu yüksek çözünürlüklü PNG ve iletişim panosu',
+    ],
+    islemeModu: 'tarayici-ici-ve-sifir-saklama-bff',
+    kvkkRozeti: '0 Bayt Yerel Öncelikli · Sıfır-Saklama BFF Yedeği',
+    seffafAiBeyani: SEFFAF_AI_ARAC_SERIDI,
+    vitrinCtaMetni: 'Çok Açılı Stüdyoyu Aç →',
+    applicationCategory: 'MultimediaApplication',
+    kopru: {
+      birincilUrunEtiketi: 'Gonet One · CRMgo & E-Ticaret',
+      baslik: 'Pazaryeri ve katalog kampanyalarınızın gerçek talebini ölçün',
+      mikroKopya:
+        'Çok açılı ürün görselleriniz hazır. Pazaryeri ve reklam vitrinlerinizden gelen taleplerin sunucu kanıtlı gerçek müşterilere dönüştüğünü doğrulamak için alan adınızı CRMgo ile ücretsiz tarayabilirsiniz.',
+      panelUrunKodu: 'crmgo',
+      birincilCtaMetni: 'Ücretsiz Alan Adı Taramasını Başlatın →',
+      teklifCtaMetni: 'Stüdyo & Katalog Teklifi Alın',
+    },
+  },
+  {
+    slug: 'telifsiz-reklam-muzigi-sfx',
+    siraNo: '08',
+    dalga: 'dalga-3',
+    kategoriEtiketi: 'Yeşil AI · Dalga 3 · Ses & Prodüksiyon',
+    baslik: 'Telifsiz Reklam Müziği ve SFX Üretici',
+    kisaOzet:
+      'Reklam, Reels ve tanıtım videolarınız için tarayıcı içi WebAudio veya sıfır-saklama BFF ile telifsiz müzik ve SFX .WAV üretin.',
+    ozellikler: [
+      '44.1 kHz stereo .WAV müzik döngüleri ve 5 hazır SFX efekti',
+      'MIT / Apache-2.0 / BSD-3 yeşil lisanslı ticari kullanım güvencesi',
+      'Tarayıcı içi WebAudio sentezinde 0 bayt dış veri aktarımı',
+    ],
+    islemeModu: 'tarayici-ici-ve-sifir-saklama-bff',
+    kvkkRozeti: '0 Bayt Yerel Sentez · Telifsiz Ticari .WAV Çıktı',
+    seffafAiBeyani: SEFFAF_AI_ARAC_SERIDI,
+    vitrinCtaMetni: 'Müzik ve SFX Stüdyosunu Aç →',
+    applicationCategory: 'MultimediaApplication',
+    kopru: {
+      birincilUrunEtiketi: 'Gonet One · MetriGO & CRMgo',
+      baslik: 'Video ve reklam prodüksiyonunuzun gerçek CPA değerini görün',
+      mikroKopya:
+        'Telifsiz reklam müziğiniz hazır. Video ve sosyal medya kampanyalarınızdan gelen gerçek dönüşüm maliyetini sunucu kayıtlarıyla kanıtlamak için MetriGO ve CRMgo ön taramasını ücretsiz başlatabilirsiniz.',
+      panelUrunKodu: 'crmgo',
+      birincilCtaMetni: 'Ücretsiz Alan Adı Taramasını Başlatın →',
+      teklifCtaMetni: 'Prodüksiyon Teklifi Alın',
+    },
+  },
+  {
+    slug: 'konusan-urun-sunucusu',
+    siraNo: '09',
+    dalga: 'dalga-3',
+    kategoriEtiketi: 'Yeşil AI · Dalga 3 · Video & Sunum',
+    baslik: 'Konuşan Ürün Sunucusu',
+    kisaOzet:
+      'Gerçek insan yüzü ve ses klonlama olmadan 3 sabit sentetik karakterle dudak-senkronlu ürün tanıtım sahnesi ve .WAV ses üretin.',
+    ozellikler: [
+      'Deepfake kalkanlı 3 sabit sentetik karakter (Elif, Demir, Lara)',
+      'Tarayıcı içi 16:9 Canvas dudak-senkron sahnesi ve WebAudio sentez',
+      'KVKK sıfır-saklama ve şeffaf sentetik içerik kimlik beyanı',
+    ],
+    islemeModu: 'tarayici-ici-ve-sifir-saklama-bff',
+    kvkkRozeti: 'Deepfake Kalkanlı · 0 Bayt Yerel Önizleme',
+    seffafAiBeyani: SEFFAF_AI_ARAC_SERIDI,
+    vitrinCtaMetni: 'Konuşan Ürün Sunucusunu Aç →',
+    applicationCategory: 'MultimediaApplication',
+    kopru: {
+      birincilUrunEtiketi: 'Gonet One · CRMgo & RızaGo',
+      baslik: 'Ürün tanıtım videolarınızın dönüşüm hunisini güvenceye alın',
+      mikroKopya:
+        'Sentetik ürün sunumunuz hazır. Tanıtım videolarınızdan web sitenize gelen ziyaretçilerin gerçek müşteri talebine dönüşüm oranını CRMgo ve RızaGo ile kayıpsız izleyebilirsiniz.',
+      panelUrunKodu: 'crmgo',
+      birincilCtaMetni: 'Ücretsiz Alan Adı Taramasını Başlatın →',
+      teklifCtaMetni: 'Kurumsal Teklif Alın',
+    },
+  },
+  {
+    slug: 'reels-altyazi-uretici',
+    siraNo: '10',
+    dalga: 'dalga-2',
+    kategoriEtiketi: 'Yeşil AI · Dalga 2 · Video & Altyazı',
+    baslik: 'Reels ve Video Altyazı Üretici',
+    kisaOzet:
+      'Reels, Shorts ve TikTok dikey videolarınız için 9:16 sahnede kelime vurgulu altyazı üretin; .ASS (1080×1920) ve .SRT indirin.',
+    ozellikler: [
+      'Karaoke kelime vurgulu 9:16 dikey sahne ve 3 hazır tipografi stili',
+      'Qwen3-ASR BFF + tarayıcı içi yerel Whisper (MIT) çift motorlu yapı',
+      '1080×1920 PlayRes tanımlı .ASS ve evrensel .SRT anında indirme',
+    ],
+    islemeModu: 'tarayici-ici-ve-sifir-saklama-bff',
+    kvkkRozeti: 'Tarayıcı İçi Yerel Seçenekli · Sıfır-Saklama Güvencesi',
+    seffafAiBeyani: SEFFAF_AI_ARAC_SERIDI,
+    vitrinCtaMetni: 'Reels Altyazı Üreticiyi Aç →',
+    applicationCategory: 'MultimediaApplication',
+    kopru: {
+      birincilUrunEtiketi: 'Gonet One · CRMgo & Sosyal Medya',
+      baslik: 'Dikey video kampanyalarınızın gerçek satış katkısını doğrulayın',
+      mikroKopya:
+        'Kelime vurgulu dikey video altyazılarınız indirildi. Sosyal medya ve Reels kampanyalarınızdan gelen trafiğin gerçek satış performansını CRMgo ve MetriGO ile ücretsiz ölçebilirsiniz.',
+      panelUrunKodu: 'crmgo',
+      birincilCtaMetni: 'Ücretsiz Alan Adı Taramasını Başlatın →',
+      teklifCtaMetni: 'Video Prodüksiyon Teklifi Alın',
+    },
+  },
 ] as const;
 
 export function aracSicilGetir(slug: string): AracSicilKaydi | undefined {

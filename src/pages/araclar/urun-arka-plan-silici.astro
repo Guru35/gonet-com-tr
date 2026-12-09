@@ -15,7 +15,7 @@ const pageSchema = webpageSchema({
   type: 'WebPage',
   breadcrumb: [
     { name: 'Ana sayfa', url: `${SITE_URL}/` },
-    { name: 'Araçlar', url },
+    { name: 'Araçlar', url: `${SITE_URL}/araclar` },
     { name: 'Ürün Arka Plan Silici', url },
   ],
 });
@@ -28,6 +28,7 @@ const appSchema = {
   operatingSystem: 'Web',
   url,
   description,
+  isAccessibleForFree: true,
   license: 'https://www.apache.org/licenses/LICENSE-2.0',
   offers: {
     '@type': 'Offer',
