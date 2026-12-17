@@ -19,6 +19,22 @@ const SAYFALAR = [
   "/en/ai-culture",
   "/otomasyon-senaryolari",
   "/otomasyon-senaryolari/n8n-ile-haftalik-ai-gorunurluk-izleme",
+  "/otomasyon-senaryolari/21-ai-bot-ve-llms-txt-otomatik-saglik-kontrolu",
+  "/otomasyon-senaryolari/marka-bahsi-ve-hayalet-atif-alarm-akisi",
+  "/araclar",
+  "/araclar/crmgo",
+  "/araclar/seo-analiz",
+  "/araclar/vektor-logo-donusturucu",
+  "/araclar/urun-arka-plan-silici",
+  "/araclar/fatura-tablo-okuyucu",
+  "/araclar/ses-desifre-srt",
+  "/araclar/urun-gorsel-netlestirici",
+  "/araclar/cok-acili-urun-studyosu",
+  "/araclar/telifsiz-reklam-muzigi-sfx",
+  "/araclar/konusan-urun-sunucusu",
+  "/araclar/reels-altyazi-uretici",
+  "/araclar/ses-temizleyici",
+  "/araclar/kvkk-denetim",
 ];
 const GENISLIKLER = [320, 375, 1440];
 
@@ -98,7 +114,11 @@ try {
     const sayfa = await baglam.newPage();
 
     for (const yol of SAYFALAR) {
-      await sayfa.goto(`${tabanUrl}${yol}`, { waitUntil: "networkidle" });
+      const yanit = await sayfa.goto(`${tabanUrl}${yol}`, { waitUntil: "networkidle" });
+      if (!yanit || yanit.status() >= 400) {
+        ihlaller.push(`${yol} @ ${genislik}px -> HTTP ${yanit ? yanit.status() : "YOK"} (sayfa yüklenemedi)`);
+        continue;
+      }
       const sonuc = await sayfa.evaluate((vw) => {
         const sorunlar = [];
         if (document.documentElement.scrollWidth > window.innerWidth + 2) {
