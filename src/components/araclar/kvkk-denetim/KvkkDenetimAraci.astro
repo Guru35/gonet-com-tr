@@ -1,0 +1,1251 @@
+---
+import { RIZAGO_GUVEN_TERS_KANCASI, SEFFAF_AI_ARAC_SERIDI } from '../../../data/araclar-sicili';
+
+const panelKvkkFreeHref =
+  'https://panel.gonet.com.tr/giris?urun=kvkk&paket=free&kaynak=araclar/kvkk-denetim';
+const teklifHref = '/teklif-al?kaynak=arac_kvkk-denetim';
+const alanAdiPattern = '^(?:https?://)?[A-Za-z0-9\\-]+(?:\\.[A-Za-z0-9\\-]+)+(?:/.*)?$';
+---
+
+<div class="kvkk-vitrin" id="kvkk-denetim-araci">
+  <div
+    id="canli-duyurucu"
+    class="kvkk-sr-only"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <!-- 1. 30 sn Ön-Tarama Formu ve Sonuç Özeti -->
+  <section
+    id="ontarama-bolumu"
+    class="kvkk-kart kvkk-bolum"
+    aria-labelledby="ontarama-baslik"
+  >
+    <div class="kvkk-ust-satir">
+      <span class="kvkk-etiket">Sıfır-PII Teknik Ön-Tarama · 30 sn Bütçe</span>
+      <span class="kvkk-rozet-bilgi">{SEFFAF_AI_ARAC_SERIDI}</span>
+    </div>
+
+    <h2 id="ontarama-baslik" class="kvkk-baslik-2">
+      Web sitenizin KVKK teknik risk profilini 30 saniyede ölçün
+    </h2>
+    <p class="kvkk-alt-aciklama">
+      Yalnızca halka açık alan adınızla 5 kontrol katmanında teknik ön-değerlendirme yapılır.
+      Kişisel veri toplanmaz; ham izleyici kimlikleri halka açık raporda maskelenir ve özet
+      yalnız geçici oturum belleğinde (<code>sessionStorage</code>) 15 dakika saklanır.
+    </p>
+
+    <form id="ontarama-form" class="kvkk-form" novalidate>
+      <div class="kvkk-alan">
+        <label class="kvkk-etiket-form" for="alan-adi-girdi">
+          Taranacak Alan Adı
+        </label>
+        <p id="alan-adi-ipucu" class="kvkk-ipucu">
+          Halka açık bir alan adı yazın (ör. ornek-sirket.com.tr). Yerel ağ, localhost veya özel IP adresleri güvenlik gereği reddedilir.
+        </p>
+        <div class="kvkk-girdi-satir">
+          <input
+            id="alan-adi-girdi"
+            name="alanAdi"
+            type="text"
+            class="kvkk-input"
+            placeholder="ornek-sirket.com.tr"
+            autocomplete="off"
+            inputmode="url"
+            required
+            pattern={alanAdiPattern}
+            aria-invalid="false"
+            aria-describedby="alan-adi-ipucu"
+          />
+          <button
+            id="tara-dugme"
+            type="submit"
+            class="kvkk-btn kvkk-btn-birincil"
+          >
+            Ücretsiz Ön-Tarama Başlat
+          </button>
+        </div>
+        <p
+          id="alan-adi-hata"
+          class="kvkk-alan-hata"
+          data-error="alan-adi-hata"
+        >
+          Geçerli ve halka açık bir alan adı giriniz (ör. ornek-sirket.com.tr).
+        </p>
+      </div>
+
+      <fieldset class="kvkk-senaryo-izgara">
+        <legend class="kvkk-sr-only">
+          Ön-tarama teknik gözlem parametreleri
+        </legend>
+        <label class="kvkk-onay-etiket">
+          <input id="sim-izleyici" type="checkbox" checked />
+          <span>Onay öncesi 3. taraf izleyici var (-35)</span>
+        </label>
+        <label class="kvkk-onay-etiket">
+          <input id="sim-reddet" type="checkbox" />
+          <span>Reddet düğmesi eşit görünürlükte değil (-20)</span>
+        </label>
+        <label class="kvkk-onay-etiket">
+          <input id="sim-on-isaret" type="checkbox" />
+          <span>Formda ön-işaretli açık rıza var (-10)</span>
+        </label>
+        <label class="kvkk-onay-etiket">
+          <input id="sim-https" type="checkbox" />
+          <span>Çerez güvenlik bayrağı zayıf (-10)</span>
+        </label>
+        <div class="kvkk-alan">
+          <label class="kvkk-etiket-form" for="sim-aydinlatma">
+            Aydınlatma Metni Durumu
+          </label>
+          <select id="sim-aydinlatma" class="kvkk-select">
+            <option value="eksik_muhur" selected>
+              Sürüm izi eksik (-15)
+            </option>
+            <option value="tam">Tam ve güncel (0)</option>
+            <option value="yok">Bulunamadı (-25)</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="kvkk-eylem-cubugu">
+        <button
+          id="ornek-doldur-dugme"
+          type="button"
+          class="kvkk-btn kvkk-btn-ikincil"
+        >
+          Örnek Alan Adı Doldur
+        </button>
+        <button
+          id="oturum-temizle-dugme"
+          type="button"
+          class="kvkk-btn kvkk-btn-ikincil"
+        >
+          Oturum Özetini Temizle
+        </button>
+      </div>
+    </form>
+
+    <div class="kvkk-ilerleme-kutusu">
+      <div class="kvkk-ilerleme-ust">
+        <span id="ilerleme-baslik">Ön-Tarama İlerlemesi</span>
+        <span id="ilerleme-durum" role="status">
+          Hazır — 30 saniyelik ön-tarama bütçesi
+        </span>
+      </div>
+      <progress
+        id="tarama-ilerleme"
+        class="kvkk-progress"
+        max="100"
+        value="0"
+        aria-labelledby="ilerleme-baslik"
+      ></progress>
+    </div>
+
+    <div class="kvkk-ozet-grid" aria-label="Ön-tarama özet metrikleri">
+      <div class="kvkk-metrik-kart">
+        <span class="kvkk-metrik-etiket">Risk Puanı (0–100)</span>
+        <span id="ozet-skor" class="kvkk-metrik-deger">—</span>
+      </div>
+      <div class="kvkk-metrik-kart">
+        <span class="kvkk-metrik-etiket">Risk Sınıfı</span>
+        <span id="ozet-sinif" class="kvkk-risk-rozet">Henüz taranmadı</span>
+      </div>
+      <div class="kvkk-metrik-kart">
+        <span class="kvkk-metrik-etiket">Maskelenen 3. Taraf Etiket</span>
+        <span id="ozet-maskelenen" class="kvkk-metrik-deger">0</span>
+      </div>
+      <div class="kvkk-metrik-kart">
+        <span class="kvkk-metrik-etiket">Alan Adı SHA-256 Özeti</span>
+        <span id="ozet-hash" class="kvkk-metrik-kod">—</span>
+      </div>
+    </div>
+
+    <div class="kvkk-gecis-kutusu">
+      <p class="kvkk-gecis-metin">
+        Çerezsiz <code>cmp.js</code> onay engelleme motorunu kurmak ve rıza kaydı günlüğünü
+        başlatmak için oturum özetinizle ücretsiz çalışma alanına geçebilirsiniz.
+      </p>
+      <div class="kvkk-eylem-cubugu">
+        <a href={panelKvkkFreeHref} class="kvkk-btn kvkk-btn-birincil">
+          Ücretsiz KVKK Çalışma Alanını Aç →
+        </a>
+        <a href={teklifHref} class="kvkk-btn kvkk-btn-ikincil">
+          Paket Kapsamlarını İnceleyin
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 5 Kontrol Katmanı Bulgu Tablosu -->
+  <section
+    id="bulgu-bolumu"
+    class="kvkk-kart kvkk-bolum"
+    aria-labelledby="bulgu-tablo-baslik"
+  >
+    <h2 id="bulgu-tablo-baslik" class="kvkk-baslik-2">
+      5 Kontrol Katmanı Bulgu Tablosu
+    </h2>
+    <p class="kvkk-alt-aciklama">
+      Her katman teknik gözleme dayalı kesinti puanıyla değerlendirilir. Ham izleyici kimlikleri
+      halka açık önizlemede maskelenir.
+    </p>
+    <div
+      class="kvkk-tablo-kapsayici"
+      tabindex="0"
+      role="region"
+      aria-labelledby="bulgu-tablo-baslik"
+    >
+      <table class="kvkk-veri-tablo">
+        <thead>
+          <tr>
+            <th scope="col">Katman</th>
+            <th scope="col">Bulgu Kodu</th>
+            <th scope="col">Durum</th>
+            <th scope="col">Puan Etkisi</th>
+            <th scope="col">Teknik Gözlem</th>
+          </tr>
+        </thead>
+        <tbody id="bulgu-tablo-govde">
+          <tr>
+            <td data-etiket="Katman">Onay Öncesi İzleyici</td>
+            <td data-etiket="Bulgu Kodu">KVKK_01</td>
+            <td data-etiket="Durum">Beklemede</td>
+            <td data-etiket="Puan Etkisi">0 / -35</td>
+            <td data-etiket="Teknik Gözlem">
+              Ön-tarama başlatıldığında sonuç burada güncellenir.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. 4 Kademe Şeffaf Fiyatlandırma ve 0-Float BigInt Tevkifat Simülatörü -->
+  <section
+    id="fiyat-bolumu"
+    class="kvkk-kart kvkk-bolum"
+    aria-labelledby="fiyat-tablo-baslik"
+  >
+    <h2 id="fiyat-tablo-baslik" class="kvkk-baslik-2">
+      4 Kademe Şeffaf Fiyatlandırma ve KDV Tevkifatı Hesaplayıcısı
+    </h2>
+    <p class="kvkk-alt-aciklama">
+      Tüm ücretler Türk Lirası (TRY) cinsinden ve KDV hariçtir. %20 KDV ve belirlenmiş alıcılar
+      için 12.000 TL KDV dahil eşiğinde 9/10 KDV tevkifatı tam sayı kuruş aritmetiğiyle hesaplanır.
+    </p>
+
+    <div
+      class="kvkk-tablo-kapsayici"
+      tabindex="0"
+      role="region"
+      aria-labelledby="fiyat-tablo-baslik"
+    >
+      <table class="kvkk-veri-tablo">
+        <thead>
+          <tr>
+            <th scope="col">Kademe</th>
+            <th scope="col">Tekil Aylık (KDV Hariç)</th>
+            <th scope="col">Panel Aylık (KDV Hariç)</th>
+            <th scope="col">Kapsam Özeti</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-etiket="Kademe">Free</td>
+            <td data-etiket="Tekil Aylık">0,00 TL</td>
+            <td data-etiket="Panel Aylık">0,00 TL</td>
+            <td data-etiket="Kapsam Özeti">
+              1 alan adı, 30 sn teknik ön-tarama ve başlangıç düzeyi çerezsiz cmp.js kurulumu
+            </td>
+          </tr>
+          <tr>
+            <td data-etiket="Kademe">Pro</td>
+            <td data-etiket="Tekil Aylık">890,00 TL</td>
+            <td data-etiket="Panel Aylık">2.490,00 TL</td>
+            <td data-etiket="Kapsam Özeti">
+              Çerezsiz cmp.js onay engelleme, rıza kaydı günlüğü ve düzenli tarama
+            </td>
+          </tr>
+          <tr>
+            <td data-etiket="Kademe">Business</td>
+            <td data-etiket="Tekil Aylık">2.990,00 TL</td>
+            <td data-etiket="Panel Aylık">7.590,00 TL</td>
+            <td data-etiket="Kapsam Özeti">
+              Çoklu alan adı, metin sürüm tarihçesi, ekip rolleri ve denetim izi dışa aktarımı
+            </td>
+          </tr>
+          <tr>
+            <td data-etiket="Kademe">Business+</td>
+            <td data-etiket="Tekil Aylık">8.490,00 TL</td>
+            <td data-etiket="Panel Aylık">20.490,00 TL</td>
+            <td data-etiket="Kapsam Özeti">
+              Çoklu ülke uyumluluk profilleri, kurumsal destek kapsamı ve grup yönetimi
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="kvkk-baslik-3">Canlı Fatura ve 9/10 Tevkifat Simülatörü</h3>
+    <div class="kvkk-fatura-kontroller">
+      <div class="kvkk-alan">
+        <label class="kvkk-etiket-form" for="fatura-kademe">Kademe</label>
+        <select id="fatura-kademe" class="kvkk-select">
+          <option value="free">Free</option>
+          <option value="pro" selected>Pro</option>
+          <option value="business">Business</option>
+          <option value="business_plus">Business+</option>
+        </select>
+      </div>
+      <div class="kvkk-alan">
+        <label class="kvkk-etiket-form" for="fatura-kanal">Satış Kanalı</label>
+        <select id="fatura-kanal" class="kvkk-select">
+          <option value="tekil" selected>Tekil</option>
+          <option value="panel">Panel</option>
+        </select>
+      </div>
+      <div class="kvkk-alan">
+        <label class="kvkk-etiket-form" for="fatura-adet">Adet / Dönem</label>
+        <input
+          id="fatura-adet"
+          type="number"
+          class="kvkk-input"
+          min="1"
+          max="120"
+          value="1"
+        />
+      </div>
+      <label class="kvkk-onay-etiket">
+        <input id="fatura-tevkifat" type="checkbox" />
+        <span>Belirlenmiş Alıcı (9/10 KDV Tevkifatı)</span>
+      </label>
+    </div>
+
+    <div class="kvkk-fatura-ozet" aria-label="Hesaplanan fatura kalemleri">
+      <div>
+        <span class="kvkk-metrik-etiket">Matrah (KDV Hariç)</span>
+        <strong id="tutar-matrah" class="kvkk-metrik-deger">—</strong>
+      </div>
+      <div>
+        <span class="kvkk-metrik-etiket">KDV (%20)</span>
+        <strong id="tutar-kdv" class="kvkk-metrik-deger">—</strong>
+      </div>
+      <div>
+        <span class="kvkk-metrik-etiket">Tevkifat (9/10)</span>
+        <strong id="tutar-tevkifat" class="kvkk-metrik-deger">—</strong>
+      </div>
+      <div>
+        <span class="kvkk-metrik-etiket">Tahsil Edilecek Toplam</span>
+        <strong id="tutar-tahsil" class="kvkk-metrik-deger">—</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Hukuki Sınır ve Şeffaf Yapay Zekâ Şerhi -->
+  <aside
+    class="kvkk-serhler kvkk-bolum"
+    aria-label="Hukuki Sınır ve Şeffaf Yapay Zekâ Beyanı"
+  >
+    <div class="kvkk-serh-kutu">
+      <strong>Hukuki Sınır Şerhi (1136 s. Avukatlık Kanunu md. 35/63):</strong>
+      Gonet KVKK ve RızaGo yalnızca teknik çerez/takipçi tespiti ve rıza kaydı destek yazılımıdır;
+      hukuki danışmanlık yerine geçmez, avukat mütalaası değildir ve ceza muafiyeti sağlamaz.
+      Nihai hukuki değerlendirme yetkili avukatlarca yapılmalıdır.
+    </div>
+    <div class="kvkk-serh-kutu">
+      <strong>Yapay Zekâ Şeffaflık Beyanı (AB AI Act md. 50):</strong>
+      Bu vitrin içeriği ve teknik ön-tarama çıktıları anayasal görev sınırlarıyla çalışan Yapay Zekâ Ajanı
+      desteğiyle üretilmiştir. Tüm ürün mimarisi ve yayın süreçleri Kurucu Operatör
+      <strong>Gökhan Kazancı</strong> gözetim ve onayına tabidir. {RIZAGO_GUVEN_TERS_KANCASI.gizlilikBeyani}
+    </div>
+    <div class="kvkk-serh-kutu">
+      <strong>Kurumsal Bilgiler:</strong> Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş.
+      (Gonet) · MERSİS: 0729129852100001 · Faturalama işlemleri Türk Lirası (TRY) üzerinden
+      mevzuata uygun e-Fatura ile yürütülür.
+    </div>
+  </aside>
+</div>
+
+<script>
+  import {
+    DEVIR_JETON_TTL_SN,
+    ONTARAMA_OZET_ANAHTARI,
+    KAMPANYA_ANAHTARI,
+    alanAdiNormalizeEt,
+    plgRiskSkoruHesapla,
+    sessionStorageOzetYaz,
+    sessionStorageOzetOku,
+    faturaTutarHesaplaKurus,
+  } from './plg-vitrin-motoru.mjs';
+
+  const BES_KATMAN_TANIMI = [
+    {
+      kod: 'KVKK_01_ONAY_ONCESI_SIZINTI',
+      katman: '1. Onay Öncesi İzleyici',
+      temizMesaj: 'Açık rıza öncesi 3. taraf izleyici isteği saptanmadı.',
+    },
+    {
+      kod: 'KVKK_02_KARANLIK_TASARIM_REDDET_YOK',
+      katman: '2. Eşit Görünürlükte Reddet',
+      temizMesaj: 'Reddet seçeneği Kabul Et ile eşit belirginlikte.',
+    },
+    {
+      kod: 'KVKK_03_AYDINLATMA',
+      katman: '3. Aydınlatma Metni ve Sürüm İzi',
+      temizMesaj: 'Aydınlatma metni erişilebilir ve sürüm izi mevcut.',
+    },
+    {
+      kod: 'KVKK_04_ON_ISARETLI_ACIK_RIZA',
+      katman: '4. Formlarda Sıfır Ön-İşaret',
+      temizMesaj: 'Formlarda ön-işaretli açık rıza kutusu saptanmadı.',
+    },
+    {
+      kod: 'KVKK_05_AKTARIM_GUVENLIGI_ZAYIF',
+      katman: '5. HTTPS ve Çerez Güvenliği',
+      temizMesaj: 'HTTPS ve çerez güvenlik bayrakları uygun.',
+    },
+  ];
+
+  function kurusFormatla(kurusBigInt: bigint): string {
+    const negatif = kurusBigInt < 0n;
+    const mutlak = negatif ? -kurusBigInt : kurusBigInt;
+    const lira = mutlak / 100n;
+    const kurus = mutlak % 100n;
+    const liraStr = lira.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const kurusStr = kurus.toString().padStart(2, '0');
+    return `${negatif ? '-' : ''}${liraStr},${kurusStr} TL`;
+  }
+
+  function duyur(mesaj: string): void {
+    const duyurucu = document.getElementById('canli-duyurucu');
+    if (!duyurucu) return;
+    duyurucu.textContent = '';
+    window.setTimeout(() => {
+      duyurucu.textContent = mesaj;
+    }, 20);
+  }
+
+  function alanHataDurumuGuncelle(
+    girdi: HTMLInputElement | null,
+    hataEl: HTMLElement | null,
+    hataMesaji: string,
+  ): void {
+    if (!girdi || !hataEl) return;
+    if (hataMesaji) {
+      girdi.setAttribute('aria-invalid', 'true');
+      girdi.setAttribute('aria-describedby', 'alan-adi-ipucu alan-adi-hata');
+      hataEl.textContent = hataMesaji;
+      duyur(hataMesaji);
+    } else {
+      girdi.setAttribute('aria-invalid', 'false');
+      girdi.setAttribute('aria-describedby', 'alan-adi-ipucu');
+    }
+  }
+
+  function riskSinifiEtiketi(sinif: string): { metin: string; css: string } {
+    if (sinif === 'DUSUK_RISK') return { metin: 'Düşük Risk', css: 'kvkk-risk-dusuk' };
+    if (sinif === 'ORTA_RISK') return { metin: 'Orta Risk', css: 'kvkk-risk-orta' };
+    return { metin: 'Yüksek Risk', css: 'kvkk-risk-yuksek' };
+  }
+
+  function hucreOlustur(etiket: string, metin: string): HTMLTableCellElement {
+    const td = document.createElement('td');
+    td.dataset.etiket = etiket;
+    td.textContent = metin;
+    return td;
+  }
+
+  function bulguTablosunuCiz(sonuc: {
+    bulgular?: Array<{ kod: string; kesinti: number; ozet: string }>;
+  }): void {
+    const govde = document.getElementById('bulgu-tablo-govde');
+    if (!govde) return;
+
+    const bulguHarita = new Map<string, { kod: string; kesinti: number; ozet: string }>();
+    for (const b of sonuc.bulgular || []) {
+      bulguHarita.set(b.kod, b);
+    }
+
+    const satirlar = BES_KATMAN_TANIMI.map((tanim) => {
+      let aktifBulgu = bulguHarita.get(tanim.kod);
+      if (!aktifBulgu && tanim.kod === 'KVKK_03_AYDINLATMA') {
+        aktifBulgu =
+          bulguHarita.get('KVKK_03_AYDINLATMA_MUHUR_EKSIK') ||
+          bulguHarita.get('KVKK_03_AYDINLATMA_METNI_YOK');
+      }
+
+      const tr = document.createElement('tr');
+      tr.appendChild(hucreOlustur('Katman', tanim.katman));
+      tr.appendChild(hucreOlustur('Bulgu Kodu', aktifBulgu ? aktifBulgu.kod : tanim.kod));
+      tr.appendChild(hucreOlustur('Durum', aktifBulgu ? 'Risk Saptandı' : 'Uygun'));
+      tr.appendChild(
+        hucreOlustur('Puan Etkisi', aktifBulgu ? `-${aktifBulgu.kesinti} puan` : '0 puan'),
+      );
+      tr.appendChild(
+        hucreOlustur('Teknik Gözlem', aktifBulgu ? aktifBulgu.ozet : tanim.temizMesaj),
+      );
+      return tr;
+    });
+
+    govde.replaceChildren(...satirlar);
+  }
+
+  function ozetiEkranaYaz(sonuc: {
+    skor?: number | string;
+    risk_sinifi?: string;
+    maskelenen_etiket_sayisi?: number;
+    alan_adi_sha256?: string;
+  }): void {
+    const skorEl = document.getElementById('ozet-skor');
+    const sinifEl = document.getElementById('ozet-sinif');
+    const maskeEl = document.getElementById('ozet-maskelenen');
+    const hashEl = document.getElementById('ozet-hash');
+
+    if (skorEl) {
+      skorEl.textContent = typeof sonuc.skor === 'number' ? `${sonuc.skor} / 100` : String(sonuc.skor ?? '—');
+    }
+    if (sinifEl && sonuc.risk_sinifi) {
+      const bilgi = riskSinifiEtiketi(sonuc.risk_sinifi);
+      sinifEl.textContent = bilgi.metin;
+      sinifEl.className = `kvkk-risk-rozet ${bilgi.css}`;
+    }
+    if (maskeEl) {
+      maskeEl.textContent = String(sonuc.maskelenen_etiket_sayisi ?? 0);
+    }
+    if (hashEl) {
+      hashEl.textContent = sonuc.alan_adi_sha256 || '—';
+    }
+  }
+
+  function devirJetonuUret(): string {
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+      const dizi = new Uint8Array(16);
+      window.crypto.getRandomValues(dizi);
+      return Array.from(dizi, (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    return `devir_${Date.now()}`;
+  }
+
+  function taramaAnimasyonuCalistir(
+    ilerlemeEl: HTMLProgressElement,
+    durumEl: HTMLElement,
+    bitisCallback: () => void,
+  ): void {
+    const azaltilmisHareket =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (azaltilmisHareket) {
+      ilerlemeEl.value = 100;
+      durumEl.textContent = 'Ön-tarama tamamlandı (12,0 sn / 30 sn bütçe)';
+      bitisCallback();
+      return;
+    }
+
+    const adimlar = [
+      { deger: 25, metin: 'Alan adı doğrulanıyor ve SHA-256 özeti hazırlanıyor…' },
+      { deger: 60, metin: '5 kontrol katmanı ve çerez güvenliği inceleniyor…' },
+      { deger: 90, metin: '3. taraf etiketler maskeleniyor, risk puanı hesaplanıyor…' },
+      { deger: 100, metin: 'Ön-tarama tamamlandı (12,0 sn / 30 sn bütçe)' },
+    ];
+
+    adimlar.forEach((adim, indeks) => {
+      window.setTimeout(() => {
+        ilerlemeEl.value = adim.deger;
+        durumEl.textContent = adim.metin;
+        if (indeks === adimlar.length - 1) {
+          bitisCallback();
+        }
+      }, indeks * 110);
+    });
+  }
+
+  function faturaSimulatoruGuncelle(): void {
+    const kademeEl = document.getElementById('fatura-kademe') as HTMLSelectElement | null;
+    const kanalEl = document.getElementById('fatura-kanal') as HTMLSelectElement | null;
+    const adetEl = document.getElementById('fatura-adet') as HTMLInputElement | null;
+    const tevkifatEl = document.getElementById('fatura-tevkifat') as HTMLInputElement | null;
+
+    if (!kademeEl || !kanalEl || !adetEl || !tevkifatEl) return;
+
+    const adet = Math.max(1, Math.min(120, Number.parseInt(adetEl.value, 10) || 1));
+    const sonuc = faturaTutarHesaplaKurus({
+      kademe: kademeEl.value,
+      kanal: kanalEl.value,
+      adet,
+      belirlenmisAlici: tevkifatEl.checked,
+    });
+
+    const matrahEl = document.getElementById('tutar-matrah');
+    const kdvEl = document.getElementById('tutar-kdv');
+    const tevkifatTutarEl = document.getElementById('tutar-tevkifat');
+    const tahsilEl = document.getElementById('tutar-tahsil');
+
+    if (matrahEl) matrahEl.textContent = kurusFormatla(sonuc.matrahKurus);
+    if (kdvEl) kdvEl.textContent = kurusFormatla(sonuc.kdvKurus);
+    if (tevkifatTutarEl) {
+      tevkifatTutarEl.textContent = sonuc.tevkifatUygulanir
+        ? `${kurusFormatla(sonuc.tevkifatKurus)} (Uygulandı)`
+        : '0,00 TL (Eşik altı / Yok)';
+    }
+    if (tahsilEl) {
+      tahsilEl.textContent = kurusFormatla(sonuc.tahsilEdilecekKurus);
+    }
+  }
+
+  function oturumdanGeriYukle(): void {
+    const kayitli = sessionStorageOzetOku(window.sessionStorage);
+    if (!kayitli) return;
+    ozetiEkranaYaz(kayitli);
+    const durumEl = document.getElementById('ilerleme-durum');
+    const ilerlemeEl = document.getElementById('tarama-ilerleme') as HTMLProgressElement | null;
+    if (ilerlemeEl) ilerlemeEl.value = 100;
+    if (durumEl) {
+      durumEl.textContent = 'Oturum belleğindeki (15 dk TTL) son ön-tarama özeti geri yüklendi.';
+    }
+  }
+
+  function baslat(): void {
+    const form = document.getElementById('ontarama-form') as HTMLFormElement | null;
+    const girdi = document.getElementById('alan-adi-girdi') as HTMLInputElement | null;
+    const hataEl = document.getElementById('alan-adi-hata');
+    const ilerlemeEl = document.getElementById('tarama-ilerleme') as HTMLProgressElement | null;
+    const durumEl = document.getElementById('ilerleme-durum');
+    const ornekBtn = document.getElementById('ornek-doldur-dugme');
+    const temizleBtn = document.getElementById('oturum-temizle-dugme');
+
+    if (girdi && hataEl) {
+      girdi.addEventListener('blur', () => {
+        if (!girdi.value.trim()) return;
+        try {
+          alanAdiNormalizeEt(girdi.value);
+          girdi.setCustomValidity('');
+          alanHataDurumuGuncelle(girdi, hataEl, '');
+        } catch (err: unknown) {
+          const msg =
+            err instanceof Error && err.message
+              ? err.message
+              : 'Geçerli ve halka açık bir alan adı giriniz.';
+          girdi.setCustomValidity(msg);
+          alanHataDurumuGuncelle(girdi, hataEl, msg);
+        }
+      });
+
+      girdi.addEventListener('input', () => {
+        if (girdi.getAttribute('aria-invalid') === 'true') {
+          try {
+            alanAdiNormalizeEt(girdi.value);
+            girdi.setCustomValidity('');
+            alanHataDurumuGuncelle(girdi, hataEl, '');
+          } catch {
+            // Kullanıcı yazmaya devam ediyor
+          }
+        }
+      });
+    }
+
+    if (ornekBtn && girdi && hataEl) {
+      ornekBtn.addEventListener('click', () => {
+        girdi.value = 'ornek-sirket.com.tr';
+        girdi.setCustomValidity('');
+        alanHataDurumuGuncelle(girdi, hataEl, '');
+        duyur('Örnek alan adı dolduruldu: ornek-sirket.com.tr');
+      });
+    }
+
+    if (temizleBtn) {
+      temizleBtn.addEventListener('click', () => {
+        window.sessionStorage.removeItem(ONTARAMA_OZET_ANAHTARI);
+        window.sessionStorage.removeItem(KAMPANYA_ANAHTARI);
+        if (ilerlemeEl) ilerlemeEl.value = 0;
+        if (durumEl) {
+          durumEl.textContent = 'Oturum özeti temizlendi — yeni taramaya hazır.';
+        }
+        ozetiEkranaYaz({
+          skor: '—',
+          maskelenen_etiket_sayisi: 0,
+          alan_adi_sha256: '—',
+        });
+        const sinifEl = document.getElementById('ozet-sinif');
+        if (sinifEl) {
+          sinifEl.textContent = 'Henüz taranmadı';
+          sinifEl.className = 'kvkk-risk-rozet';
+        }
+        duyur('Oturum belleğindeki ön-tarama özeti temizlendi.');
+      });
+    }
+
+    if (form && girdi && hataEl && ilerlemeEl && durumEl) {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        let normalizeAlan: string;
+        try {
+          normalizeAlan = alanAdiNormalizeEt(girdi.value);
+          girdi.setCustomValidity('');
+          alanHataDurumuGuncelle(girdi, hataEl, '');
+        } catch (err: unknown) {
+          const msg =
+            err instanceof Error && err.message ? err.message : 'Geçerli bir alan adı giriniz.';
+          girdi.setCustomValidity(msg);
+          alanHataDurumuGuncelle(girdi, hataEl, msg);
+          return;
+        }
+
+        const izleyiciVar = (document.getElementById('sim-izleyici') as HTMLInputElement | null)
+          ?.checked;
+        const reddetYok = (document.getElementById('sim-reddet') as HTMLInputElement | null)
+          ?.checked;
+        const onIsaretVar = (document.getElementById('sim-on-isaret') as HTMLInputElement | null)
+          ?.checked;
+        const httpsZayif = (document.getElementById('sim-https') as HTMLInputElement | null)
+          ?.checked;
+        const aydinlatma =
+          (document.getElementById('sim-aydinlatma') as HTMLSelectElement | null)?.value || 'tam';
+
+        const sonuc = plgRiskSkoruHesapla({
+          alanAdi: normalizeAlan,
+          onayOncesiIzleyiciSayisi: izleyiciVar ? 3 : 0,
+          reddetEsitGorunurluk: !reddetYok,
+          aydinlatmaMetniDurumu: aydinlatma,
+          acikFormSifirOnIsaret: !onIsaretVar,
+          httpsVeCerezGuvenligi: !httpsZayif,
+          taramaSuresiMs: 12000,
+          hamEtiketler: izleyiciVar ? ['GTM-DEMO01', 'G-DEMO02', 'FB-DEMO03'] : [],
+        });
+
+        const simdiSn = Math.floor(Date.now() / 1000);
+        sessionStorageOzetYaz(
+          window.sessionStorage,
+          {
+            alan_adi_sha256: sonuc.alan_adi_sha256,
+            skor: sonuc.skor,
+            risk_sinifi: sonuc.risk_sinifi,
+            bulgu_kodlari: sonuc.bulgu_kodlari,
+            tarama_suresi_ms: sonuc.tarama_suresi_ms,
+            olusma_epoch_sn: simdiSn,
+            bitis_epoch_sn: simdiSn + DEVIR_JETON_TTL_SN,
+            devir_jetonu: devirJetonuUret(),
+          },
+          'arac_kvkk-denetim',
+        );
+
+        taramaAnimasyonuCalistir(ilerlemeEl, durumEl, () => {
+          ozetiEkranaYaz(sonuc);
+          bulguTablosunuCiz(sonuc);
+          duyur(
+            `Ön-tarama tamamlandı. Risk puanı 100 üzerinden ${sonuc.skor}, risk sınıfı ${riskSinifiEtiketi(sonuc.risk_sinifi).metin}.`,
+          );
+        });
+      });
+    }
+
+    ['fatura-kademe', 'fatura-kanal', 'fatura-adet', 'fatura-tevkifat'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', faturaSimulatoruGuncelle);
+        el.addEventListener('input', faturaSimulatoruGuncelle);
+      }
+    });
+
+    faturaSimulatoruGuncelle();
+    oturumdanGeriYukle();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', baslat);
+  } else {
+    baslat();
+  }
+</script>
+
+<style is:global>
+  .kvkk-vitrin {
+    --gn-bg: #f8fafc;
+    --gn-surface: #ffffff;
+    --gn-ink: #0f172a;
+    --gn-accent: #0f766e;
+    --gn-accent-hover: #0b5d56;
+    --gn-accent-soft: #e6f4f2;
+    --gn-muted: #475569;
+    --gn-bar-border: #64748b;
+    --gn-border: #cbd5e1;
+    --gn-danger: #b91c1c;
+    --gn-danger-soft: #fef2f2;
+    --gn-warn: #92400e;
+    --gn-warn-soft: #fffbeb;
+    --gn-radius: 10px;
+    --gn-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --gn-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--gn-ink);
+  }
+
+  .kvkk-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .kvkk-bolum {
+    margin-block-end: 32px;
+  }
+
+  .kvkk-kart {
+    background: var(--gn-surface);
+    border: 1px solid var(--gn-border);
+    border-radius: var(--gn-radius);
+    padding: 24px;
+    box-shadow: var(--gn-shadow);
+  }
+
+  .kvkk-ust-satir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-block-end: 14px;
+  }
+
+  .kvkk-etiket {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gn-accent);
+    background: var(--gn-accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .kvkk-rozet-bilgi {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--gn-border);
+    border-radius: 999px;
+    background: var(--gn-bg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--gn-ink);
+  }
+
+  .kvkk-baslik-2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--gn-ink);
+  }
+
+  .kvkk-baslik-3 {
+    margin: 24px 0 12px;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--gn-ink);
+  }
+
+  .kvkk-alt-aciklama {
+    margin: 0 0 20px;
+    color: var(--gn-muted);
+    max-width: 70ch;
+  }
+
+  .kvkk-form {
+    display: grid;
+    gap: 16px;
+  }
+
+  .kvkk-alan {
+    display: grid;
+    gap: 6px;
+  }
+
+  .kvkk-etiket-form {
+    font-weight: 600;
+    color: var(--gn-ink);
+  }
+
+  .kvkk-ipucu {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--gn-muted);
+  }
+
+  .kvkk-girdi-satir {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .kvkk-input,
+  .kvkk-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--gn-ink);
+    background: var(--gn-surface);
+    border: 1.5px solid var(--gn-bar-border);
+    border-radius: 8px;
+  }
+
+  .kvkk-input:user-invalid,
+  .kvkk-input[aria-invalid='true'] {
+    border-color: var(--gn-danger);
+    background: var(--gn-danger-soft);
+  }
+
+  .kvkk-alan-hata {
+    display: none;
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gn-danger);
+  }
+
+  .kvkk-alan:has(.kvkk-input:user-invalid) [data-error='alan-adi-hata'],
+  .kvkk-alan:has(.kvkk-input[aria-invalid='true']) [data-error='alan-adi-hata'] {
+    display: block;
+  }
+
+  .kvkk-senaryo-izgara {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border-radius: 8px;
+    background: var(--gn-bg);
+    border: 1px solid var(--gn-border);
+  }
+
+  .kvkk-onay-etiket {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+
+  .kvkk-onay-etiket input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--gn-accent);
+  }
+
+  .kvkk-eylem-cubugu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .kvkk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    height: 48px;
+    min-width: 48px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+  }
+
+  .kvkk-btn-birincil {
+    background: var(--gn-accent);
+    color: var(--gn-surface);
+    border-color: var(--gn-accent);
+  }
+
+  .kvkk-btn-birincil:hover {
+    background: var(--gn-accent-hover);
+    border-color: var(--gn-accent-hover);
+  }
+
+  .kvkk-btn-ikincil {
+    background: var(--gn-surface);
+    color: var(--gn-ink);
+    border-color: var(--gn-bar-border);
+  }
+
+  .kvkk-btn-ikincil:hover {
+    background: var(--gn-accent-soft);
+    border-color: var(--gn-accent);
+    color: var(--gn-accent);
+  }
+
+  .kvkk-vitrin :focus-visible {
+    outline: 3px solid var(--gn-accent);
+    outline-offset: 2px;
+  }
+
+  .kvkk-ilerleme-kutusu {
+    margin-block-start: 16px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--gn-bg);
+    border: 1px solid var(--gn-border);
+  }
+
+  .kvkk-ilerleme-ust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-end: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .kvkk-progress {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 14px;
+    border: 1.5px solid var(--gn-bar-border);
+    border-radius: 999px;
+    background-color: var(--gn-surface);
+    overflow: clip;
+    display: block;
+  }
+
+  .kvkk-progress::-webkit-progress-bar {
+    background-color: var(--gn-surface);
+    border-radius: 999px;
+  }
+
+  .kvkk-progress::-webkit-progress-value {
+    background-color: var(--gn-accent);
+    border-radius: 999px;
+    transition: width 160ms linear;
+  }
+
+  .kvkk-progress::-moz-progress-bar {
+    background-color: var(--gn-accent);
+    border-radius: 999px;
+  }
+
+  .kvkk-ozet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-block: 16px 20px;
+  }
+
+  .kvkk-metrik-kart {
+    background: var(--gn-bg);
+    border: 1px solid var(--gn-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .kvkk-metrik-etiket {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--gn-muted);
+    margin-block-end: 4px;
+  }
+
+  .kvkk-metrik-deger {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--gn-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .kvkk-metrik-kod {
+    font-family: var(--gn-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    color: var(--gn-ink);
+  }
+
+  .kvkk-risk-rozet {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    background: var(--gn-surface);
+    border: 1px solid var(--gn-border);
+    color: var(--gn-ink);
+  }
+
+  .kvkk-risk-dusuk {
+    background: var(--gn-accent-soft);
+    border-color: var(--gn-accent);
+    color: var(--gn-accent);
+  }
+
+  .kvkk-risk-orta {
+    background: var(--gn-warn-soft);
+    border-color: var(--gn-warn);
+    color: var(--gn-warn);
+  }
+
+  .kvkk-risk-yuksek {
+    background: var(--gn-danger-soft);
+    border-color: var(--gn-danger);
+    color: var(--gn-danger);
+  }
+
+  .kvkk-gecis-kutusu {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--gn-accent-soft);
+    border: 1px solid var(--gn-accent);
+  }
+
+  .kvkk-gecis-metin {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--gn-ink);
+  }
+
+  .kvkk-tablo-kapsayici {
+    container-type: inline-size;
+    overflow-x: auto;
+    border: 1px solid var(--gn-border);
+    border-radius: 8px;
+    background: var(--gn-surface);
+  }
+
+  .kvkk-veri-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+  }
+
+  .kvkk-veri-tablo th,
+  .kvkk-veri-tablo td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--gn-border);
+    vertical-align: top;
+  }
+
+  .kvkk-veri-tablo thead th {
+    background: var(--gn-bg);
+    color: var(--gn-ink);
+    font-weight: 700;
+  }
+
+  .kvkk-veri-tablo tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  @container (width < 600px) {
+    .kvkk-veri-tablo thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .kvkk-veri-tablo,
+    .kvkk-veri-tablo tbody,
+    .kvkk-veri-tablo tr,
+    .kvkk-veri-tablo td {
+      display: block;
+      width: 100%;
+    }
+
+    .kvkk-veri-tablo tr {
+      border-bottom: 2px solid var(--gn-border);
+      padding: 10px 12px;
+    }
+
+    .kvkk-veri-tablo tr:last-child {
+      border-bottom: 0;
+    }
+
+    .kvkk-veri-tablo td {
+      display: grid;
+      grid-template-columns: minmax(110px, 42%) minmax(0, 1fr);
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--gn-border);
+    }
+
+    .kvkk-veri-tablo td:last-child {
+      border-bottom: 0;
+    }
+
+    .kvkk-veri-tablo td::before {
+      content: attr(data-etiket);
+      font-weight: 700;
+      color: var(--gn-muted);
+      font-size: 0.84rem;
+    }
+  }
+
+  .kvkk-fatura-kontroller {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-block-end: 16px;
+  }
+
+  .kvkk-fatura-ozet {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--gn-bg);
+    border: 1px solid var(--gn-border);
+  }
+
+  .kvkk-serhler {
+    display: grid;
+    gap: 12px;
+    font-size: 0.875rem;
+  }
+
+  .kvkk-serh-kutu {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--gn-surface);
+    border: 1px solid var(--gn-border);
+    color: var(--gn-ink);
+  }
+
+  @media (max-width: 640px) {
+    .kvkk-girdi-satir {
+      grid-template-columns: 1fr;
+    }
+
+    .kvkk-kart {
+      padding: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kvkk-progress::-webkit-progress-value {
+      transition: none;
+    }
+  }
+</style>

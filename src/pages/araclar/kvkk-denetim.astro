@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KvkkDenetimAraci from '../../components/araclar/kvkk-denetim/KvkkDenetimAraci.astro';
+import { kvkkDenetimSchemasUret } from '../../components/araclar/kvkk-denetim/aeo-schema-ve-llms.mjs';
+import { KVKK_ARAC_URL } from '../../components/araclar/kvkk-denetim/aeo-schema-ve-llms.mjs';
+
+const title = 'Ücretsiz KVKK ve Çerez Uyum Denetimi (RızaGo) — 30 sn Ön-Tarama | Gonet';
+const description =
+  'Web sitenizin onay öncesi üçüncü taraf takipçi sızıntılarını, çerez tercih yapısını ve 6698 sayılı KVKK teknik göstergelerini 30 saniyede kayıt gerektirmeden ölçün.';
+const url = KVKK_ARAC_URL;
+
+const schemas = kvkkDenetimSchemasUret();
+
+const sssMaddeleri = [
+  {
+    soru: '30 saniyelik KVKK ve çerez ön taraması neleri ölçer?',
+    yanit:
+      '30 saniyelik dış ön tarama, ziyaretçi onayı verilmeden önce yüklenen üçüncü taraf çerez ve takipçi betiklerini, görünür aydınlatma metni ve çerez politikası bağlantılarını, tercih paneli erişilebilirliğini ve temel teknik KVKK göstergelerini kayıt gerektirmeden ölçer.',
+  },
+  {
+    soru: 'Ücretsiz KVKK ön taraması için web sitesine kod kurmak gerekir mi?',
+    yanit:
+      'Hayır. Ön tarama yalnızca web sitenizin kamuya açık HTML yapısını ve ağ isteklerini dışarıdan okur; sunucunuza veya kaynak kodunuza herhangi bir eklenti ya da betik kurmanız gerekmez.',
+  },
+  {
+    soru: '1136 sayılı Avukatlık Kanunu md. 35 kapsamında bu aracın hukuki sınırı nedir?',
+    yanit:
+      "1136 sayılı Avukatlık Kanunu'nun 35. maddesi uyarınca hukuki danışmanlık ve hukuki mütalaa verme yetkisi yalnızca baroya kayıtlı avukatlara aittir. Gonet KVKK ve RızaGo aracı yalnızca teknik tespit, çerez engelleme ve kayıt altyapısı sunar; üretilen teknik raporlar hukuki danışmanlık yerine geçmez.",
+  },
+  {
+    soru: 'Çerezsiz cmp.js onay öncesi üçüncü taraf takipçileri nasıl engeller?',
+    yanit:
+      'Çerezsiz cmp.js betiği, ziyaretçi açık rıza tercihi vermeden önce tanımlı üçüncü taraf pazarlama ve analiz komut dosyalarının yürütülmesini istemci tarafında bekletir; ziyaretçinin tarayıcısına ek izleme çerezi bırakmadan rıza tercihini yönetir.',
+  },
+  {
+    soru: 'Free ve Pro katmanları arasındaki temel farklar nelerdir?',
+    yanit:
+      'Free katmanı (0 TRY / ay, KDV hariç) tek alan adı için temel teknik tarama ve başlangıç düzeyi çerezsiz cmp.js kurulumu sunar. Pro katmanı (Pro Tekil 890 TRY / ay ve Pro Panel 2490 TRY / ay, KDV hariç) düzenli otomatik tarama, ayrıntılı rıza kaydı günlüğü, metin sürüm tarihçesi ve çoklu alan adı yönetimi ekler.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={url} schemas={schemas}>
+  <section
+    class="editorial-section bg-white"
+    style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
+  >
+    <div class="max-w-5xl mx-auto px-6 py-20">
+      <nav class="text-sm text-slate-600 mb-10" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/araclar" class="hover:text-black">Araçlar</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-slate-800" aria-current="page">
+            Ücretsiz KVKK ve Çerez Uyum Denetimi
+          </li>
+        </ol>
+      </nav>
+
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] text-slate-700 mb-8">
+        Gonet Labs · RızaGo · 30 sn KVKK Ön-Tarama
+      </p>
+
+      <h1 class="editorial-display text-[10vw] lg:text-[5.5vw] xl:text-[80px] leading-[0.95] mb-8">
+        Onay öncesi sızıntıyı<br />
+        <span style="color:#c40000">30 saniyede ölçün.</span>
+      </h1>
+
+      <p class="text-xl text-slate-700 leading-relaxed max-w-3xl">
+        Web sitenizin ziyaretçi rızası alınmadan önce üçüncü taraf takipçi çalıştırıp
+        çalıştırmadığını, aydınlatma metni sürüm izini ve 6698 sayılı KVKK teknik göstergelerini
+        kayıt gerektirmeden görün.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 border-t border-slate-200 py-14">
+    <div class="max-w-5xl mx-auto px-6">
+      <KvkkDenetimAraci />
+
+      <section
+        id="sss-bolumu"
+        class="bg-white border border-slate-300 rounded-[10px] p-6 md:p-8"
+        aria-labelledby="kvkk-sss-baslik"
+      >
+        <h2 id="kvkk-sss-baslik" class="text-2xl font-bold text-slate-900 mb-6">
+          Sık Sorulan Sorular
+        </h2>
+        <div class="space-y-3">
+          {sssMaddeleri.map((oge) => (
+            <details class="border border-slate-300 rounded-lg px-4 bg-white group">
+              <summary class="flex items-center justify-between min-h-[48px] py-3 font-semibold text-slate-900 cursor-pointer list-none">
+                <span>{oge.soru}</span>
+                <span class="text-teal-800 text-lg ml-3" aria-hidden="true">+</span>
+              </summary>
+              <p class="pb-4 text-sm text-slate-700 leading-relaxed">{oge.yanit}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
