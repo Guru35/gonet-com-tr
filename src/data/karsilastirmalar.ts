@@ -42,7 +42,7 @@ export const GONET_GORUNURLUK_PAKET_OFFERS = [
     '@type': 'Offer',
     name: 'Gonet Görünürlük — Başlangıç Paketi',
     description:
-      '15 soru kotası, ayda 2 ölçüm (15 günde 1), 3 AI motoru (ChatGPT, Gemini, Perplexity). Aylık 4.500 TL + %20 KDV hariç izleme ve raporlama paketi.',
+      '15 soru kotası, ayda 2 ölçüm (15 günde 1), 3 AI motoru (ChatGPT, Gemini, Perplexity). Aylık 4.500 TL + %20 KDV izleme ve raporlama paketi.',
     price: '4500',
     priceCurrency: 'TRY',
     availability: 'https://schema.org/InStock',
@@ -60,7 +60,7 @@ export const GONET_GORUNURLUK_PAKET_OFFERS = [
     '@type': 'Offer',
     name: 'Gonet Görünürlük — Standart Paketi',
     description:
-      '15 soru kotası, haftalık ölçüm, 4 AI motoru (ChatGPT, Gemini, Perplexity, Claude). Aylık 9.500 TL + %20 KDV hariç izleme ve raporlama paketi.',
+      '15 soru kotası, haftalık ölçüm, 4 AI motoru (ChatGPT, Gemini, Perplexity, Claude). Aylık 9.500 TL + %20 KDV izleme ve raporlama paketi.',
     price: '9500',
     priceCurrency: 'TRY',
     availability: 'https://schema.org/InStock',
@@ -78,7 +78,7 @@ export const GONET_GORUNURLUK_PAKET_OFFERS = [
     '@type': 'Offer',
     name: 'Gonet Görünürlük — Kurumsal Paketi',
     description:
-      '30 soru kotası, haftalık ölçüm, 4 AI motoru (ChatGPT, Gemini, Perplexity, Claude). Aylık 18.000 TL + %20 KDV hariç izleme ve raporlama paketi.',
+      '30 soru kotası, haftalık ölçüm, 4 AI motoru (ChatGPT, Gemini, Perplexity, Claude). Aylık 18.000 TL + %20 KDV izleme ve raporlama paketi.',
     price: '18000',
     priceCurrency: 'TRY',
     availability: 'https://schema.org/InStock',
@@ -263,7 +263,7 @@ export const KARSILASTIRMA_SAYFALARI: readonly KarsilastirmaSayfasi[] = [
       'Genel amaçlı klasik SEO yazılımları anahtar kelime ve bağlantı veritabanlarına odaklanır; koltuk başına döviz maliyeti oluşturur. Gonet, koltuk ücreti olmadan şeffaf TL paketleriyle yapay zekâ yanıtlarındaki marka atıflarını, 21 AI bot erişimini ve yapısal veri sağlığını odaklı biçimde izler.',
     yayinTarihi: '2026-12-18',
     odakEtiketi: 'Klasik SEO Paketleri vs Odaklı AEO/GEO',
-    ctaVaryant: 'eticaret',
+    ctaVaryant: 'varsayilan',
     tabloBaslik: 'Klasik SEO Yazılımları ile Odaklı AEO/GEO Modelinin Karşılaştırması',
     tabloSutunlar: ['Ölçüt', 'Çok Modüllü Klasik SEO Yazılımları', 'Gonet (panel.gonet.com.tr)'],
     tabloSatirlar: [
@@ -335,7 +335,7 @@ export const KARSILASTIRMA_SAYFALARI: readonly KarsilastirmaSayfasi[] = [
       'Kurumsal SEO platformlarındaki ek marka radarı modülleri ana aboneliğin üzerine yapay zekâ motoru başına ayrı döviz maliyeti ekler. Gonet ise Standart ve Kurumsal TL paketlerinde 4 yapay zekâ motorunu ve Türkiye dikey dış mecra atıf analizini birleştirir.',
     yayinTarihi: '2026-12-18',
     odakEtiketi: 'Ek Ücretli Modüller vs Şeffaf TL Paketler',
-    ctaVaryant: 'saglik',
+    ctaVaryant: 'b2b',
     tabloBaslik: 'Ek Ücretli Marka Radarı Modülleri ile Gonet Paket Yapısı',
     tabloSutunlar: ['Ölçüt', 'Ek Ücretli Marka Radarı Modülleri', 'Gonet (panel.gonet.com.tr)'],
     tabloSatirlar: [
