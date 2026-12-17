@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { oku, sayfa } from './yardimci.mjs';
 import { OTOMASYON_SENARYOLARI } from '../src/data/otomasyon-senaryolari.ts';
+import { KARSILASTIRMA_SAYFALARI } from '../src/data/karsilastirmalar.ts';
 
 function araclarSiciliSluglariniOku() {
   const kaynak = oku('src/data/araclar-sicili.ts');
@@ -41,6 +42,14 @@ test('GW-Q11 rota kapsamı: tüm src/pages/araclar/*.astro sayfaları SAYFALAR l
     const html = sayfa(rota);
     assert.ok(html && html.length > 0, `Derlenmiş dist çıktısı eksik: ${rota}`);
   }
+
+  assert.ok(gwQ11Rotalari.has('/karsilastirma'), 'GW-Q11 listesinde /karsilastirma kök rotası yok');
+  for (const karsilastirma of KARSILASTIRMA_SAYFALARI) {
+    const rota = `/karsilastirma/${karsilastirma.slug}`;
+    assert.ok(gwQ11Rotalari.has(rota), `KARSILASTIRMA_SAYFALARI kaydı GW-Q11 listesinde yok: ${rota}`);
+    const html = sayfa(rota);
+    assert.ok(html && html.length > 0, `Derlenmiş dist çıktısı eksik: ${rota}`);
+  }
 });
 
 test('GW-Q11 rota kapsamı: ARACLAR_SICILI ve OTOMASYON_SENARYOLARI tüm slug kayıtları kapsanır', () => {
@@ -57,6 +66,14 @@ test('GW-Q11 rota kapsamı: ARACLAR_SICILI ve OTOMASYON_SENARYOLARI tüm slug ka
   for (const senaryo of OTOMASYON_SENARYOLARI) {
     const rota = `/otomasyon-senaryolari/${senaryo.slug}`;
     assert.ok(gwQ11Rotalari.has(rota), `OTOMASYON_SENARYOLARI kaydı GW-Q11 listesinde yok: ${rota}`);
+    const html = sayfa(rota);
+    assert.ok(html && html.length > 0, `Derlenmiş dist çıktısı eksik: ${rota}`);
+  }
+
+  assert.ok(gwQ11Rotalari.has('/karsilastirma'), 'GW-Q11 listesinde /karsilastirma kök rotası yok');
+  for (const karsilastirma of KARSILASTIRMA_SAYFALARI) {
+    const rota = `/karsilastirma/${karsilastirma.slug}`;
+    assert.ok(gwQ11Rotalari.has(rota), `KARSILASTIRMA_SAYFALARI kaydı GW-Q11 listesinde yok: ${rota}`);
     const html = sayfa(rota);
     assert.ok(html && html.length > 0, `Derlenmiş dist çıktısı eksik: ${rota}`);
   }
