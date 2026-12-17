@@ -109,7 +109,7 @@ test('Şeffaf AI & Operatör imza kilidi: tüm /araclar/* sayfalarında açık g
     assert.match(gorunur, /Yapay Zek[aâ]/, `${rota}: açık görünür metinde Yapay Zekâ şeffaflık beyanı eksik`);
   }
 
-  for (const zorunluRota of ['/araclar', '/araclar/crmgo', '/araclar/seo-analiz']) {
+  for (const zorunluRota of rotalar) {
     const html = sayfa(zorunluRota);
     assert.ok(
       html.includes('data-seffaf-ai-operator-beyani="true"'),

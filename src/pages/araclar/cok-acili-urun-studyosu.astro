@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CokAciliUrunStudyosuAraci from '../../components/araclar/cok-acili-urun-studyosu/CokAciliUrunStudyosuAraci.astro';
+import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
 const title = 'Ücretsiz Çok Açılı Ürün Stüdyosu — Tarayıcı İçi 5 Açı | Gonet';
@@ -100,9 +101,9 @@ const ozellikKartlari = [
     <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14">
       <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-700 mb-6">
         <ol class="flex items-center gap-2 flex-wrap">
-          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li><a href="/" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
           <li aria-hidden="true">/</li>
-          <li><a href="/araclar" class="hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
+          <li><a href="/araclar" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
           <li aria-hidden="true">/</li>
           <li class="text-black font-medium" aria-current="page">Çok Açılı Ürün Stüdyosu</li>
         </ol>
@@ -115,7 +116,7 @@ const ozellikKartlari = [
         Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
       </p>
 
-      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[72px] leading-[0.95] mb-8 break-words">
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[72px] mb-8 break-words" style="line-height: 1.05;">
         Çok açılı ürün<br />
         <span style="color:var(--accent-text)">stüdyosu cihazınızda.</span>
       </h1>
@@ -142,7 +143,7 @@ const ozellikKartlari = [
   <section class="bg-slate-50 border-t border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari &amp; Gizlilik</p>
-      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12" style="line-height: 1.05;">
         Tek kareden 5 açı,<br />sıfır-saklama güvencesi.
       </h2>
       <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
@@ -159,51 +160,19 @@ const ozellikKartlari = [
     </div>
   </section>
 
-  <!-- Alt Dönüşüm Kancası (/teklif-al + CRMgo Müşteri Paneli) -->
-  <section class="bg-white border-t border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
-            B2B E-Ticaret &amp; Creative AI Stüdyo Hattı
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
-            Tüm ürün kataloğunuz için çok açılı stüdyo ve reklam dönüşümü kurun
-          </h2>
-          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
-            Markanıza özel toplu ürün görsel üretimi, pazaryeri uyumlu paketleme ve CRMgo dönüşüm takibi için hemen teklif alın veya müşteri paneline geçin.
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
-          <a
-            href="/teklif-al"
-            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
-            style="background-color:#c80000"
-          >
-            Stüdyo &amp; Katalog Teklifi Al →
-          </a>
-          <a
-            href="https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/cok-acili-urun-studyosu"
-            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
-          >
-            CRMgo Müşteri Paneli →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <AracDonusumKancasi toolSlug="cok-acili-urun-studyosu" arsivAcik={true} />
 
   <!-- Sıkça Sorulan Sorular -->
   <section class="bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
-      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10" style="line-height: 1.05;">
         Merak edilenler
       </h2>
       <div class="space-y-6">
         {faqMaddeleri.map((madde, idx) => (
           <details class="border-b border-slate-300 pb-6" open={idx === 0}>
-            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+            <summary class="min-h-[44px] flex items-center text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
               {madde.question}
             </summary>
             <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>

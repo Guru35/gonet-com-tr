@@ -1,6 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { oku, sayfa, jsonLd } from './yardimci.mjs';
+import { oku, sayfa, jsonLd, coz } from './yardimci.mjs';
+
+function acikGorunurMetin(html) {
+  let temiz = html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ')
+    .replace(/<template\b[\s\S]*?<\/template\s*>/gi, ' ');
+  let onceki;
+  do {
+    onceki = temiz;
+    temiz = temiz.replace(/<details\b[^>]*>(?:(?!<details\b)[\s\S])*?<\/details\s*>/gi, ' ');
+  } while (temiz !== onceki);
+  temiz = temiz.replace(/<([a-z0-9]+)\b[^>]*\bhidden(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
+  return coz(temiz.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 import {
   alanAdiNormalizeEt,
   alanAdiSha256,
@@ -77,9 +94,11 @@ test('KVKKSG1-010 AEO ve canlı HTML: 6 düğüm, 0 HTML entity, Chromium /v pat
   const html = sayfa('/araclar/kvkk-denetim');
   assert.ok(html, 'dist/araclar/kvkk-denetim/index.html üretilmiş olmalı');
   assert.ok(html.includes('pattern="^(?:https?://)?[A-Za-z0-9\\-]+(?:\\.[A-Za-z0-9\\-]+)+(?:/.*)?$"'), 'Chromium /v uyumlu pattern korunmalı');
-  assert.ok(html.includes('1136'), '1136 sayılı Avukatlık Kanunu şerhi görünür olmalı');
-  assert.ok(html.includes('0729129852100001'), 'MERSİS numarası görünür olmalı');
-  assert.ok(html.includes('Gökhan Kazancı'), 'Operatör onay bağı görünür olmalı');
+  const gorunur = acikGorunurMetin(html);
+  assert.ok(gorunur.includes('1136'), '1136 sayılı Avukatlık Kanunu şerhi açık görünür metinde olmalı');
+  assert.ok(gorunur.includes('0729129852100001'), 'MERSİS numarası açık görünür metinde olmalı');
+  assert.ok(gorunur.includes('Gökhan Kazancı'), 'Operatör onay bağı açık görünür metinde olmalı');
+  assert.ok(html.includes('data-seffaf-ai-operator-beyani="true"'), 'Semantik şeffaf AI ve Operatör <aside> kutusu bulunmalı');
 
   const dugumler = jsonLd(html);
   const app = dugumler.find((d) => d['@id'] === 'https://gonet.com.tr/araclar/kvkk-denetim#app');

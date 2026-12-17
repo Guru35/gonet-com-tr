@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaturaOkuyucuApp from '../../components/araclar/fatura-tablo-okuyucu/FaturaOkuyucuApp.astro';
+import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
 const title = 'Ücretsiz Fatura ve Tablo Okuyucu — Tarayıcıda WebGPU | Gonet';
@@ -105,9 +106,9 @@ const ozellikKartlari = [
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
       <nav class="text-sm text-slate-600 mb-8" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap">
-          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li><a href="/" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
           <li aria-hidden="true">/</li>
-          <li><a href="/araclar" class="hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
+          <li><a href="/araclar" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
           <li aria-hidden="true">/</li>
           <li class="text-black font-medium" aria-current="page">Fatura ve Tablo Okuyucu</li>
         </ol>
@@ -117,7 +118,7 @@ const ozellikKartlari = [
         Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
       </p>
 
-      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-7xl leading-[0.95] mb-6 text-black">
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-7xl mb-6 text-black" style="line-height: 1.05;">
         Fatura ve tabloları<br />
         <span class="text-accent-aa">cihazınızda okuyun.</span>
       </h1>
@@ -175,7 +176,7 @@ const ozellikKartlari = [
       <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-accent-aa mb-4">
         Özellikler
       </p>
-      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95] text-black">
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 text-black" style="line-height: 1.05;">
         Görselden düzenlenebilir<br />tabloya 4 adım.
       </h2>
       <div class="grid md:grid-cols-2 gap-6">
@@ -190,40 +191,7 @@ const ozellikKartlari = [
     </div>
   </section>
 
-  <!-- B2B Dönüşüm Kancası -->
-  <section class="bg-slate-50 border-t border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-      <div class="border-2 border-black bg-white p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-accent-aa">
-            Kurumsal Belge Otomasyonu · Gonet Labs
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-medium text-black">
-            Muhasebe veya ERP akışınıza özel belge okuyucu mu gerekiyor?
-          </h2>
-          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-            Yüksek hacimli fatura, irsaliye ve PDF tablo işleme süreçlerinizi KVKK uyumlu kendi
-            sunucularınızda çalıştırmak için kurumsal teklif alabilir veya müşteri panelimizden
-            projelerinizi yönetebilirsiniz.
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-          <a
-            href="/teklif-al"
-            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-[#c20000] text-white text-sm font-semibold hover:bg-black transition"
-          >
-            Kurumsal Teklif Al →
-          </a>
-          <a
-            href="https://panel.gonet.com.tr/giris"
-            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border-2 border-black bg-white text-black text-sm font-semibold hover:bg-black hover:text-white transition"
-          >
-            Müşteri Paneli →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <AracDonusumKancasi toolSlug="fatura-tablo-okuyucu" arsivAcik={true} />
 
   <!-- Sıkça Sorulan Sorular -->
   <section class="bg-white border-t border-slate-200">
@@ -231,7 +199,7 @@ const ozellikKartlari = [
       <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-accent-aa mb-4">
         Sıkça Sorulan Sorular
       </p>
-      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95] text-black">
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 text-black" style="line-height: 1.05;">
         Merak edilenler
       </h2>
       <div class="space-y-6">
