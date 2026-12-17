@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import UrunGorselNetlestiriciAraci from '../../components/araclar/urun-gorsel-netlestirici/UrunGorselNetlestiriciAraci.astro';
+import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
 const title = 'Ücretsiz Ürün Görsel Netleştirici — Etiket Korumalı 2x / 4x Büyütme | Gonet';
@@ -70,17 +71,17 @@ const graph = [pageSchema, appSchema, faqs];
     style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%"
   >
     <div class="max-w-5xl mx-auto px-6 py-16 md:py-20">
-      <nav class="text-sm text-slate-500 mb-8" aria-label="Breadcrumb">
+      <nav class="text-sm text-slate-600 mb-8" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap">
-          <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
+          <li><a href="/" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
           <li aria-hidden="true">/</li>
-          <li class="text-slate-600">Araçlar</li>
+          <li><a href="/araclar" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
           <li aria-hidden="true">/</li>
           <li class="text-slate-900 font-medium" aria-current="page">Ürün Görsel Netleştirici</li>
         </ol>
       </nav>
 
-      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6 text-slate-600">
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6 text-slate-700">
         Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı) · Kandinsky-ImageSR-2.0 (MIT) · creativity = 0
       </p>
 
@@ -99,7 +100,7 @@ const graph = [pageSchema, appSchema, faqs];
 
       <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="border border-slate-300 p-5 bg-white">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">01 · Etiket Koruması</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">01 · Etiket Koruması</p>
           <h2 class="text-base font-bold text-slate-900 mb-2">Sıfır Yaratıcı Sapma (creativity=0)</h2>
           <p class="text-sm text-slate-700 leading-relaxed">
             Üretken modellerdeki gibi marka adını bozmaz; yalnızca mevcut piksel kenarlarını ve
@@ -108,7 +109,7 @@ const graph = [pageSchema, appSchema, faqs];
         </div>
 
         <div class="border border-slate-300 p-5 bg-white">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">02 · KVKK Sıfır-Saklama</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">02 · KVKK Sıfır-Saklama</p>
           <h2 class="text-base font-bold text-slate-900 mb-2">Eğitimde Kullanılmaz</h2>
           <p class="text-sm text-slate-700 leading-relaxed">
             Ürün görselleriniz yalnızca sizin oturumunuz için işlenir; kalıcı sunucu diskine yazılmaz
@@ -117,7 +118,7 @@ const graph = [pageSchema, appSchema, faqs];
         </div>
 
         <div class="border border-slate-300 p-5 bg-white">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">03 · BFF Hız Sınırı</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">03 · BFF Hız Sınırı</p>
           <h2 class="text-base font-bold text-slate-900 mb-2">Ortak Modüler Monolit Hattı</h2>
           <p class="text-sm text-slate-700 leading-relaxed">
             Sunucu isteği yalnızca Gonet ortak BFF kapısı üzerinden geçer; erişim olmadığında cihaz
@@ -125,38 +126,42 @@ const graph = [pageSchema, appSchema, faqs];
           </p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <section class="mt-14 border-t border-slate-300 pt-10" aria-labelledby="sss-baslik">
-        <h2 id="sss-baslik" class="text-2xl font-bold text-slate-900 mb-6">
-          Sık Sorulan Sorular
-        </h2>
-        <dl class="space-y-5">
-          <div class="border border-slate-200 p-5 bg-slate-50">
-            <dt class="font-semibold text-slate-900">Ürün üzerindeki marka yazısı veya içerik etiketi bozulur mu?</dt>
-            <dd class="mt-1.5 text-sm text-slate-700">
-              Hayır. Araç <code>creativity = 0</code> kilidiyle çalışır; ürün üzerinde hayali harf veya şekil üretmez, yalnız kenar ve yazı netliğini artırır.
-            </dd>
-          </div>
-          <div class="border border-slate-200 p-5 bg-slate-50">
-            <dt class="font-semibold text-slate-900">Yüklediğim ürün fotoğrafları sunucuda saklanır mı?</dt>
-            <dd class="mt-1.5 text-sm text-slate-700">
-              Hayır. KVKK sıfır-saklama ilkesi gereği görseller veritabanına kaydedilmez ve işlem bitiminde bellekten temizlenir.
-            </dd>
-          </div>
-          <div class="border border-slate-200 p-5 bg-slate-50">
-            <dt class="font-semibold text-slate-900">Hangi dosya formatları desteklenir?</dt>
-            <dd class="mt-1.5 text-sm text-slate-700">
-              PNG, JPEG ve WebP formatlarında en fazla 10 MB boyutundaki ürün görsellerini yükleyebilir veya hiç dosya seçmeden «Örnek Ürün Görseliyle Dene» düğmesiyle test edebilirsiniz.
-            </dd>
-          </div>
-          <div class="border border-slate-200 p-5 bg-slate-50">
-            <dt class="font-semibold text-slate-900">2x ile 4x ölçek arasında ne fark vardır?</dt>
-            <dd class="mt-1.5 text-sm text-slate-700">
-              2x ölçek e-ticaret ürün sayfaları ve sosyal medya vitrinleri için hızlı ve dengeli sonuç verir. 4x ölçek ise düşük çözünürlüklü ürün görsellerini katalog, broşür ve yakın plan detay görsellerine hazırlamak için uygundur.
-            </dd>
-          </div>
-        </dl>
-      </section>
+  <AracDonusumKancasi toolSlug="urun-gorsel-netlestirici" arsivAcik={true} />
+
+  <section class="bg-white border-t border-slate-200" aria-labelledby="sss-baslik">
+    <div class="max-w-5xl mx-auto px-6 py-16">
+      <h2 id="sss-baslik" class="text-2xl font-bold text-slate-900 mb-6">
+        Sık Sorulan Sorular
+      </h2>
+      <dl class="space-y-5">
+        <div class="border border-slate-200 p-5 bg-slate-50">
+          <dt class="font-semibold text-slate-900">Ürün üzerindeki marka yazısı veya içerik etiketi bozulur mu?</dt>
+          <dd class="mt-1.5 text-sm text-slate-700">
+            Hayır. Araç <code>creativity = 0</code> kilidiyle çalışır; ürün üzerinde hayali harf veya şekil üretmez, yalnız kenar ve yazı netliğini artırır.
+          </dd>
+        </div>
+        <div class="border border-slate-200 p-5 bg-slate-50">
+          <dt class="font-semibold text-slate-900">Yüklediğim ürün fotoğrafları sunucuda saklanır mı?</dt>
+          <dd class="mt-1.5 text-sm text-slate-700">
+            Hayır. KVKK sıfır-saklama ilkesi gereği görseller veritabanına kaydedilmez ve işlem bitiminde bellekten temizlenir.
+          </dd>
+        </div>
+        <div class="border border-slate-200 p-5 bg-slate-50">
+          <dt class="font-semibold text-slate-900">Hangi dosya formatları desteklenir?</dt>
+          <dd class="mt-1.5 text-sm text-slate-700">
+            PNG, JPEG ve WebP formatlarında en fazla 10 MB boyutundaki ürün görsellerini yükleyebilir veya hiç dosya seçmeden «Örnek Ürün Görseliyle Dene» düğmesiyle test edebilirsiniz.
+          </dd>
+        </div>
+        <div class="border border-slate-200 p-5 bg-slate-50">
+          <dt class="font-semibold text-slate-900">2x ile 4x ölçek arasında ne fark vardır?</dt>
+          <dd class="mt-1.5 text-sm text-slate-700">
+            2x ölçek e-ticaret ürün sayfaları ve sosyal medya vitrinleri için hızlı ve dengeli sonuç verir. 4x ölçek ise düşük çözünürlüklü ürün görsellerini katalog, broşür ve yakın plan detay görsellerine hazırlamak için uygundur.
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 </BaseLayout>

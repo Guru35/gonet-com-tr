@@ -43,7 +43,7 @@ function araclarSiciliSluglariniOku() {
   return sluglar;
 }
 
-function acikGorunurMetin(html) {
+function gizliBloklariSoy(html) {
   let temiz = html
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
@@ -55,12 +55,26 @@ function acikGorunurMetin(html) {
   do {
     onceki = temiz;
     temiz = temiz.replace(/<details\b[^>]*>(?:(?!<details\b)[\s\S])*?<\/details\s*>/gi, ' ');
+    temiz = temiz.replace(
+      /<([a-z0-9]+)\b[^>]*(?:(?<![a-z0-9-])hidden(?=\s*=|\s|>|\/)|class\s*=\s*["'][^"']*\bhidden\b[^"']*["']|style\s*=\s*["'][^"']*display\s*:\s*none[^"']*["']|aria-hidden\s*=\s*["']true["'])[^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1\s*>/gi,
+      ' ',
+    );
   } while (temiz !== onceki);
 
-  // Gizli (hidden öznitelikli) basit konteynerleri soy
-  temiz = temiz.replace(/<([a-z0-9]+)\b[^>]*\bhidden(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
+  return temiz;
+}
 
-  return coz(temiz.replace(/<[^>]+>/g, ' '))
+function acikGorunurMetin(html) {
+  return coz(gizliBloklariSoy(html).replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function seffafBeyanAsideMetni(html) {
+  const soyulmus = gizliBloklariSoy(html);
+  const eslesme = /<aside\b[^>]*\bdata-seffaf-ai-operator-beyani=["']true["'][^>]*>([\s\S]*?)<\/aside\s*>/i.exec(soyulmus);
+  if (!eslesme) return '';
+  return coz(eslesme[1].replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -109,16 +123,24 @@ test('Şeffaf AI & Operatör imza kilidi: tüm /araclar/* sayfalarında açık g
     assert.match(gorunur, /Yapay Zek[aâ]/, `${rota}: açık görünür metinde Yapay Zekâ şeffaflık beyanı eksik`);
   }
 
-  for (const zorunluRota of ['/araclar', '/araclar/crmgo', '/araclar/seo-analiz']) {
+  for (const zorunluRota of rotalar) {
     const html = sayfa(zorunluRota);
+    const asideMetni = seffafBeyanAsideMetni(html);
     assert.ok(
-      html.includes('data-seffaf-ai-operator-beyani="true"'),
-      `${zorunluRota}: semantik şeffaf AI ve Operatör beyan <aside> kutusu eksik`,
+      asideMetni.length > 0,
+      `${zorunluRota}: görünür semantik şeffaf AI ve Operatör beyan <aside> kutusu eksik veya gizli`,
     );
-    const gorunur = acikGorunurMetin(html);
     assert.ok(
-      gorunur.includes('Yapay Zekâ Ajanı'),
-      `${zorunluRota}: açık görünür metinde "Yapay Zekâ Ajanı" ifadesi bulunmalı`,
+      asideMetni.includes('Gökhan Kazancı'),
+      `${zorunluRota}: <aside> beyanı içinde "Gökhan Kazancı" imzası bulunmalı`,
+    );
+    assert.ok(
+      asideMetni.includes('Operatör'),
+      `${zorunluRota}: <aside> beyanı içinde "Operatör" unvanı bulunmalı`,
+    );
+    assert.ok(
+      asideMetni.includes('Yapay Zekâ Ajanı'),
+      `${zorunluRota}: <aside> beyanı içinde "Yapay Zekâ Ajanı" ifadesi bulunmalı`,
     );
   }
 });

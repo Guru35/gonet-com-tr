@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import VektorLogoDonusturucuAraci from '../../components/araclar/vektor-logo-donusturucu/VektorLogoDonusturucuAraci.astro';
+import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
 const title = 'Ücretsiz Vektör Logo Dönüştürücü (PNG/JPG → SVG) — Tarayıcı İçi VTracer | Gonet';
@@ -67,7 +68,7 @@ const graph = [pageSchema, appSchema, faqs];
 const ozellikKartlari = [
   {
     no: '01',
-    baslik: 'KVKK Sıfır-Saklama Garantisi',
+    baslik: 'KVKK Sıfır-Saklama Güvencesi',
     aciklama:
       'Marka logolarınız ve taslak çizimleriniz cihazınızın yerel belleğinden dışarı çıkmaz. Sunucuya 0 bayt aktarım yapılır ve görselleriniz model eğitiminde kullanılmaz.',
   },
@@ -100,9 +101,9 @@ const ozellikKartlari = [
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <nav class="text-sm text-slate-600 mb-8" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap">
-          <li><a href="/" class="hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li><a href="/" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
           <li aria-hidden="true">/</li>
-          <li>Araçlar</li>
+          <li><a href="/araclar" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
           <li aria-hidden="true">/</li>
           <li class="text-black font-medium" aria-current="page">Vektör Logo Dönüştürücü</li>
         </ol>
@@ -112,7 +113,7 @@ const ozellikKartlari = [
         Şeffaf Yapay Zekâ ve WebAssembly Aracı (Gonet Labs · Operatör: Gökhan Kazancı)
       </p>
 
-      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[76px] leading-[0.95] mb-8 break-words">
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[76px] mb-8 break-words" style="line-height: 1.05;">
         Logonuzu cihazınızda<br />
         <span style="color:var(--accent-text)">keskin SVG yapın.</span>
       </h1>
@@ -140,7 +141,7 @@ const ozellikKartlari = [
   <section class="bg-slate-50 border-t border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari &amp; Tipografi Koruması</p>
-      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12" style="line-height: 1.05;">
         Tarayıcıda çalışan<br />Türkçe uyumlu vektör motoru.
       </h2>
       <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
@@ -157,52 +158,19 @@ const ozellikKartlari = [
     </div>
   </section>
 
-  <!-- Dönüşüm Kancası (CRMgo + /teklif-al) -->
-  <section class="bg-white border-t border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
-            Marka Kimliği &amp; CRMgo Dijital Varlık Yönetimi
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
-            Kurumsal marka paketi veya elle vektör revizyonu mu gerekiyor?
-          </h2>
-          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
-            Baskıya hazır CMYK/Pantone vektör çizimleri, çok dilli marka kılavuzu ve müşteri adaylarınızı yönettiğiniz
-            CRMgo panel entegrasyonu için hemen harekete geçin.
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
-          <a
-            href="/teklif-al"
-            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
-            style="background-color:#c80000"
-          >
-            Kurumsal Vektör Teklifi Al →
-          </a>
-          <a
-            href="https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/vektor-logo-donusturucu"
-            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
-          >
-            CRMgo Müşteri Paneli →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <AracDonusumKancasi toolSlug="vektor-logo-donusturucu" arsivAcik={true} />
 
   <!-- Sıkça Sorulan Sorular -->
   <section class="bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
-      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10" style="line-height: 1.05;">
         Merak edilenler
       </h2>
       <div class="space-y-6">
         {faqMaddeleri.map((madde, idx) => (
           <details class="border-b border-slate-300 pb-6" open={idx === 0}>
-            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+            <summary class="min-h-[44px] flex items-center text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
               {madde.question}
             </summary>
             <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>

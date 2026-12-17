@@ -19,7 +19,7 @@ const pageSchema = webpageSchema({
 
 const aracSemalari = aracJsonLdUret(seoAracKaydi);
 
-const faqs = faqSchema([
+const faqMaddeleri = [
   {
     question: 'Bu ücretsiz SEO ve AEO analizi neleri ölçer?',
     answer: 'Web sitenizi yapay zekâ bot erişimi (OAI-SearchBot, PerplexityBot, ClaudeBot), Schema.org yapısal veri, teknik SEO sağlığı (canonical, sitemap, llms.txt) ve alıntılanabilir içerik yapısı olmak üzere 4 ana kategoride 25 farklı noktadan denetler.',
@@ -40,7 +40,9 @@ const faqs = faqSchema([
     question: 'Analiz sonrasında markam için yapay zekâ görünürlüğü takibi açabilir miyim?',
     answer: 'Evet. Canlı müşteri panelimiz (panel.gonet.com.tr) üzerinden ChatGPT, Claude, Gemini ve Perplexity yanıtlarında markanızın anılma oranını ve rakip kıyasını sürekli izleyebilirsiniz.',
   },
-]);
+];
+
+const faqs = faqSchema(faqMaddeleri);
 
 const schemas = [pageSchema, ...aracSemalari, faqs];
 
@@ -109,19 +111,19 @@ const kategoriler = [
   <section class="editorial-section bg-white"
     style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:35%;--rule-bot-w:28%">
     <div class="max-w-4xl mx-auto px-6 py-20">
-      <nav class="text-sm text-slate-500 mb-10" aria-label="Breadcrumb">
+      <nav class="text-sm text-slate-600 mb-10" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap">
-          <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
+          <li><a href="/" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
           <li aria-hidden="true">/</li>
-          <li><a href="/araclar" class="hover:text-black">Araçlar</a></li>
+          <li><a href="/araclar" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
           <li aria-hidden="true">/</li>
-          <li class="text-slate-700" aria-current="page">Ücretsiz SEO & AEO Analizi</li>
+          <li class="text-slate-800 font-medium" aria-current="page">Ücretsiz SEO &amp; AEO Analizi</li>
         </ol>
       </nav>
-      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-8">
-        Ücretsiz Araç · 25 Nokta Denetimi
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] text-slate-700 mb-8">
+        Ücretsiz Araç · 25 Nokta Denetimi · Operatör: Gökhan Kazancı
       </p>
-      <h1 class="editorial-display text-[11vw] lg:text-[6vw] xl:text-[88px] leading-[0.95] mb-10">
+      <h1 class="editorial-display text-[11vw] lg:text-[6vw] xl:text-[88px] mb-10" style="line-height: 1.05;">
         Siteniz yapay zekâya<br/>
         <span style="color:#ff0000">ne kadar hazır?</span>
       </h1>
@@ -142,7 +144,7 @@ const kategoriler = [
             type="url"
             required
             placeholder="https://ornekmarka.com.tr"
-            class="flex-1 px-4 py-4 border border-slate-400 bg-white text-black text-base"
+            class="flex-1 min-h-[48px] px-4 py-4 border border-slate-500 bg-white text-black text-base"
           />
           <button
             type="submit"
@@ -153,7 +155,7 @@ const kategoriler = [
           </button>
         </div>
         <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p class="text-xs text-slate-600">
+          <p class="text-xs text-slate-700">
             Kayıt gerekmez. Marka görünürlüğü takibi için müşteri panelimizden devam edebilirsiniz.
           </p>
           <a
@@ -170,7 +172,7 @@ const kategoriler = [
   <section class="bg-slate-50 border-t border-slate-200">
     <div class="max-w-5xl mx-auto px-6 py-20">
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Kapsam</p>
-      <h2 class="editorial-display text-4xl md:text-6xl mb-14 leading-[0.95]">
+      <h2 class="editorial-display text-4xl md:text-6xl mb-14" style="line-height: 1.05;">
         25 kontrol noktası,<br/>4 temel katman.
       </h2>
       <div class="grid md:grid-cols-2 gap-8">
@@ -195,48 +197,20 @@ const kategoriler = [
   <section class="bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-6 py-20">
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Sıkça Sorulan Sorular</p>
-      <h2 class="editorial-display text-4xl md:text-5xl mb-12 leading-[0.95]">
+      <h2 class="editorial-display text-4xl md:text-5xl mb-12" style="line-height: 1.05;">
         Merak edilenler
       </h2>
       <div class="space-y-6">
-        <details class="border-b border-slate-300 pb-6" open>
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Bu ücretsiz SEO ve AEO analizi neleri ölçer?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Web sitenizi yapay zekâ bot erişimi (OAI-SearchBot, PerplexityBot, ClaudeBot), Schema.org
-            yapısal veri, teknik SEO sağlığı ve alıntılanabilir içerik yapısı olmak üzere 4 ana
-            kategoride 25 farklı noktadan denetler.
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Analiz için siteye bir kod veya eklenti kurmam gerekir mi?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Hayır. Yalnızca herkese açık web adresinizi girmeniz yeterlidir; motorumuz sitenizi
-            dışarıdan bir ziyaretçi ve yapay zekâ botu gözüyle tarar.
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Klasik SEO araçlarından farkı nedir?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Klasik araçlar yalnızca Google sıralama sinyallerine bakar. Gonet analiz aracı ise yapay
-            zekâ yanıt motorlarının sitenizi okuyup kaynak gösterebilmesi için gereken AEO ve GEO
-            sinyallerini de ölçer.
-          </p>
-        </details>
-        <details class="pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Markamın ChatGPT ve Perplexity yanıtlarındaki yerini sürekli izleyebilir miyim?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Evet. <a href="https://panel.gonet.com.tr/giris" class="underline">panel.gonet.com.tr</a>
-            üzerinden markanız için haftalık otomatik ölçüm ve rakip karşılaştırması başlatabilirsiniz.
-          </p>
-        </details>
+        {faqMaddeleri.map((oge, idx) => (
+          <details class={idx < faqMaddeleri.length - 1 ? 'border-b border-slate-300 pb-6' : 'pb-6'} open={idx === 0}>
+            <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
+              {oge.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">
+              {oge.answer}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

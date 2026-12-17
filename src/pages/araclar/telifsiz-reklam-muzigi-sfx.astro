@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReklamMuzigiSfxAraci from '../../components/araclar/telifsiz-reklam-muzigi-sfx/ReklamMuzigiSfxAraci.astro';
+import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
 const title = 'Ücretsiz Telifsiz Reklam Müziği ve SFX Üretici — WebAudio & BFF | Gonet';
@@ -94,22 +95,24 @@ const ozellikKartlari = [
 <BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, appSchema, faqs]}>
   <section class="bg-white text-black">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14">
-      <nav aria-label="Sayfa yolu" class="text-xs uppercase tracking-[0.2em] text-slate-600 mb-4">
-        <a href="/" class="hover:underline">Ana sayfa</a>
-        <span class="mx-2">/</span>
-        <a href="/araclar" class="hover:underline">Araçlar</a>
-        <span class="mx-2">/</span>
-        <span class="text-black font-medium">Telifsiz Reklam Müziği ve SFX</span>
+      <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-600 mb-6">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/araclar" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-black font-medium" aria-current="page">Telifsiz Reklam Müziği ve SFX</li>
+        </ol>
       </nav>
 
-      <!-- Şeffaf Yapay Zeka Beyanı -->
+      <!-- Şeffaf Yapay Zekâ Beyanı -->
       <p
         class="inline-block border border-black bg-slate-50 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-black mb-6"
       >
-        Yapay Zeka Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
+        Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs · Operatör: Gökhan Kazancı)
       </p>
 
-      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[74px] leading-[0.95] mb-8 break-words">
+      <h1 class="editorial-display text-4xl sm:text-6xl lg:text-[74px] mb-8 break-words" style="line-height: 1.05;">
         Telifsiz reklam müziği<br />
         <span style="color:var(--accent-text)">ve SFX stüdyosu.</span>
       </h1>
@@ -136,7 +139,7 @@ const ozellikKartlari = [
   <section class="bg-slate-50 border-t border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Mimari &amp; Lisans</p>
-      <h2 class="editorial-display text-3xl sm:text-5xl mb-12 leading-[0.95]">
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-12" style="line-height: 1.05;">
         Telifsiz ticari kullanım,<br />sıfır-saklama güvencesi.
       </h2>
       <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
@@ -153,51 +156,19 @@ const ozellikKartlari = [
     </div>
   </section>
 
-  <!-- Alt Dönüşüm Kancası (/teklif-al + CRMGO Paneli) -->
-  <section class="bg-white border-t border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-      <div class="border-2 border-black p-6 sm:p-10 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-700 mb-2">
-            Marka Ses Kimliği &amp; Reklam Prodüksiyonu
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-medium text-black leading-tight">
-            Reklam ve sosyal medya içerik üretiminizi hızlandırın
-          </h2>
-          <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-xl">
-            Markanıza özel ses kimliği, sürekli kampanya kurgusu ve CRMGO müşteri portalı entegrasyonu için hemen iletişime geçin.
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
-          <a
-            href="/teklif-al"
-            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center"
-            style="background-color:#c80000"
-          >
-            Prodüksiyon Teklifi Al →
-          </a>
-          <a
-            href="https://panel.gonet.com.tr/giris?urun=crmgo&kaynak=araclar/telifsiz-reklam-muzigi-sfx"
-            class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition text-center"
-          >
-            CRMGO Paneli →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <AracDonusumKancasi toolSlug="telifsiz-reklam-muzigi-sfx" arsivAcik={true} />
 
   <!-- Sıkça Sorulan Sorular -->
   <section class="bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <p class="text-xs font-medium uppercase tracking-[0.28em] text-slate-700 mb-4">Sıkça Sorulan Sorular</p>
-      <h2 class="editorial-display text-3xl sm:text-5xl mb-10 leading-[0.95]">
+      <h2 class="editorial-display text-3xl sm:text-5xl mb-10" style="line-height: 1.05;">
         Merak edilenler
       </h2>
       <div class="space-y-6">
         {faqMaddeleri.map((madde, idx) => (
           <details class="border-b border-slate-300 pb-6" open={idx === 0}>
-            <summary class="text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
+            <summary class="min-h-[44px] flex items-center text-lg sm:text-xl font-medium cursor-pointer hover:text-black">
               {madde.question}
             </summary>
             <p class="mt-4 text-slate-700 leading-relaxed">{madde.answer}</p>
