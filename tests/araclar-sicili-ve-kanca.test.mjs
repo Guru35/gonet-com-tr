@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { oku, sayfa, jsonLd } from './yardimci.mjs';
 
 test('PLAN-012 & CEOYNG1-053: /araclar/crmgo ve kaynaklarda crmgo.gonet.com.tr ve /dogrula linki 0 adet', () => {
@@ -24,7 +28,7 @@ test('PLAN-012 & CEOYNG1-053: /araclar/crmgo ve kaynaklarda crmgo.gonet.com.tr v
   assert.ok(crmgoHtml.includes('gonet.com.tr/araclar/crmgo'), 'Modüler monolit rotası görünür olmalı');
 });
 
-test('CEOYNG1-053: Araç sicili 5 aracı, <= 41 kelime ve 0 ünlem mikro-kopya kilidiyle barındırır', () => {
+test('CEOYNG1-053 & CEOYNG1-078: Araç sicili 10 aracı, <= 41 kelime ve 0 ünlem mikro-kopya kilidiyle barındırır', () => {
   const sicilKaynak = oku('src/data/araclar-sicili.ts');
   for (const slug of [
     'seo-analiz',
@@ -32,12 +36,17 @@ test('CEOYNG1-053: Araç sicili 5 aracı, <= 41 kelime ve 0 ünlem mikro-kopya k
     'urun-arka-plan-silici',
     'fatura-tablo-okuyucu',
     'ses-desifre-srt',
+    'urun-gorsel-netlestirici',
+    'cok-acili-urun-studyosu',
+    'telifsiz-reklam-muzigi-sfx',
+    'konusan-urun-sunucusu',
+    'reels-altyazi-uretici',
   ]) {
     assert.ok(sicilKaynak.includes(`slug: '${slug}'`), `Sicilde ${slug} kaydı bulunmalı`);
   }
 
   const mikroKopyalar = [...sicilKaynak.matchAll(/mikroKopya:\s*\n?\s*'([^']+)'/g)].map((m) => m[1]);
-  assert.equal(mikroKopyalar.length, 5, '5 araç için mikro-kopya tanımlı olmalı');
+  assert.equal(mikroKopyalar.length, 10, '10 araç için mikro-kopya tanımlı olmalı');
   for (const metin of mikroKopyalar) {
     assert.ok(!metin.includes('!'), `Mikro-kopyada ünlem olmamalı: ${metin}`);
     const kelimeSayisi = metin.trim().split(/\s+/).length;
@@ -45,17 +54,32 @@ test('CEOYNG1-053: Araç sicili 5 aracı, <= 41 kelime ve 0 ünlem mikro-kopya k
   }
 });
 
-test('CEOYNG1-053: /araclar/index dinamik kırık link kalkanı ve /araclar/seo-analiz dönüşüm kancası', () => {
+test('CEOYNG1-053 & CEOYNG1-078: /araclar/index 10 aracı vitrin + ItemList JSON-LD ile sunar ve /araclar/seo-analiz dönüşüm kancası korunur', () => {
   const indexHtml = sayfa('/araclar');
   assert.ok(indexHtml, 'dist/araclar/index.html üretilmiş olmalı');
-  for (const slug of [
+  const beklenenSlugs = [
     'seo-analiz',
     'vektor-logo-donusturucu',
     'urun-arka-plan-silici',
     'fatura-tablo-okuyucu',
     'ses-desifre-srt',
-  ]) {
+    'urun-gorsel-netlestirici',
+    'cok-acili-urun-studyosu',
+    'telifsiz-reklam-muzigi-sfx',
+    'konusan-urun-sunucusu',
+    'reels-altyazi-uretici',
+  ];
+  for (const slug of beklenenSlugs) {
     assert.ok(indexHtml.includes(`href="/araclar/${slug}"`), `Yayındaki ${slug} aracı doğrudan linklenmeli`);
+  }
+
+  const indexDugumler = jsonLd(indexHtml);
+  const itemList = indexDugumler.find((d) => d['@type'] === 'ItemList' && d['@id']?.includes('/araclar#araclar-listesi'));
+  assert.ok(itemList, '/araclar ItemList JSON-LD düğümü bulunmalı');
+  assert.equal(itemList.numberOfItems, 13, 'ItemList içinde 10 ücretsiz araç + 3 Gonet One modülü yer almalı');
+  for (const slug of beklenenSlugs) {
+    const eslesme = itemList.itemListElement?.some((li) => li.item?.url === `https://gonet.com.tr/araclar/${slug}`);
+    assert.ok(eslesme, `ItemList JSON-LD içinde ${slug} URL bulunmalı`);
   }
 
   const indexKaynak = oku('src/pages/araclar/index.astro');
@@ -98,4 +122,81 @@ test('CEOYNG1-053: /araclar/index dinamik kırık link kalkanı ve /araclar/seo-
   assert.ok(bc, 'aracJsonLdUret BreadcrumbList şeması üretmeli');
   assert.equal(bc.itemListElement?.[1]?.position, 2, 'Breadcrumb 2. adım position=2 olmalı');
   assert.equal(bc.itemListElement?.[1]?.item, 'https://gonet.com.tr/araclar', 'Breadcrumb 2. adım URL tam olarak https://gonet.com.tr/araclar olmalı');
+});
+
+test('CEOYNG1-078: Tüm 10 ücretsiz araçta BreadcrumbList Araçlar URL ve isAccessibleForFree: true tutarlıdır', () => {
+  const ucretsizAraclar = [
+    'seo-analiz',
+    'vektor-logo-donusturucu',
+    'urun-arka-plan-silici',
+    'fatura-tablo-okuyucu',
+    'ses-desifre-srt',
+    'urun-gorsel-netlestirici',
+    'cok-acili-urun-studyosu',
+    'telifsiz-reklam-muzigi-sfx',
+    'konusan-urun-sunucusu',
+    'reels-altyazi-uretici',
+  ];
+
+  for (const slug of ucretsizAraclar) {
+    const html = sayfa(`/araclar/${slug}`);
+    assert.ok(html, `dist/araclar/${slug}/index.html üretilmiş olmalı`);
+    const dugumler = jsonLd(html);
+
+    const webPage = dugumler.find((d) => d['@type'] === 'WebPage' && d.breadcrumb);
+    const bagimsizBc = dugumler.find((d) => d['@type'] === 'BreadcrumbList');
+    const bc = webPage?.breadcrumb ?? bagimsizBc;
+    assert.ok(bc, `${slug}: BreadcrumbList bulunmalı`);
+    assert.equal(bc.itemListElement?.length, 3, `${slug}: BreadcrumbList 3 adımlı olmalı`);
+    assert.equal(bc.itemListElement?.[1]?.name, 'Araçlar', `${slug}: 2. adım Araçlar olmalı`);
+    assert.equal(
+      bc.itemListElement?.[1]?.item,
+      'https://gonet.com.tr/araclar',
+      `${slug}: 2. adım URL https://gonet.com.tr/araclar olmalı`,
+    );
+
+    const swApp = dugumler.find((d) => d['@type'] === 'SoftwareApplication');
+    assert.ok(swApp, `${slug}: SoftwareApplication düğümü bulunmalı`);
+    assert.equal(swApp.isAccessibleForFree, true, `${slug}: isAccessibleForFree: true olmalı`);
+  }
+});
+
+test('CEOYNG1-078: SesDesifreAraci BFF 502/503/504 yerel fallback + 429 mesajı ve ReelsAltyaziAraci güvenli DOM/sessionStorage', () => {
+  const sesKaynak = oku('src/components/araclar/ses-desifre-srt/SesDesifreAraci.astro');
+  assert.ok(sesKaynak.includes('yanit.status === 429'), 'SesDesifreAraci 429 kontrolü içermeli');
+  assert.ok(
+    sesKaynak.includes('yanit.status === 502') &&
+      sesKaynak.includes('yanit.status === 503') &&
+      sesKaynak.includes('yanit.status === 504'),
+    'SesDesifreAraci 502/503/504 durumlarını ele almalı',
+  );
+  assert.ok(
+    sesKaynak.includes('await dosyayiBaslat('),
+    'SesDesifreAraci BFF 502/503/504 sonrası yerel dosyayiBaslat fallback akışına düşmeli',
+  );
+
+  const reelsKaynak = oku('src/components/araclar/reels-altyazi-uretici/ReelsAltyaziAraci.astro');
+  assert.ok(!reelsKaynak.includes('localStorage'), 'ReelsAltyaziAraci içinde localStorage kalmamalı');
+  assert.ok(!reelsKaynak.includes('innerHTML'), 'ReelsAltyaziAraci içinde innerHTML kalmamalı');
+  assert.ok(reelsKaynak.includes('sessionStorage'), 'ReelsAltyaziAraci sessionStorage kullanmalı');
+  assert.ok(reelsKaynak.includes('replaceChildren('), 'ReelsAltyaziAraci güvenli DOM API kullanmalı');
+});
+
+test('CEOYNG1-078: kirik-link-ve-kvkk-tara.mjs dist/ yokken veya 0 HTML varken exit(1) döner', () => {
+  const betikYolu = path.resolve(process.cwd(), 'scripts/kirik-link-ve-kvkk-tara.mjs');
+  const geciciKok = fs.mkdtempSync(path.join(os.tmpdir(), 'gonet-link-test-'));
+  try {
+    const distYok = spawnSync(process.execPath, [betikYolu], { cwd: geciciKok, encoding: 'utf8' });
+    assert.equal(distYok.status, 1, 'dist/ yokken exit code 1 dönmeli');
+
+    fs.mkdirSync(path.join(geciciKok, 'dist'));
+    const bosDist = spawnSync(process.execPath, [betikYolu], { cwd: geciciKok, encoding: 'utf8' });
+    assert.equal(bosDist.status, 1, '0 HTML dosyası varken exit code 1 dönmeli');
+    assert.ok(
+      bosDist.stderr.includes('taranacak HTML dosyası bulunamadı'),
+      '0 HTML durumunda açıklayıcı hata mesajı yazılmalı',
+    );
+  } finally {
+    fs.rmSync(geciciKok, { recursive: true, force: true });
+  }
 });
