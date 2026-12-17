@@ -77,6 +77,12 @@
 - [2/N Pet & E-Ticaret](https://gonet.com.tr/arastirma/turkiye-pet-eticaret-ai-gorunurluk-endeksi-2026): 84 canlı ölçüm, 1.009 URL atfı, %84,4 hayalet atıf oranı.
 - [3/N B2B Yazılım & Kurumsal Hizmetler](https://gonet.com.tr/arastirma/turkiye-b2b-yazilim-kurumsal-ai-gorunurluk-endeksi-2026): 73 canlı ölçüm, 860 URL atfı, %96,0 hayalet atıf oranı.
 
+## Otomasyon Senaryoları (Örnek n8n AEO Mimarileri)
+- [AEO & Görünürlük Otomasyon Senaryoları (Tüm Rehberler)](https://gonet.com.tr/otomasyon-senaryolari): Haftalık AI görünürlük takibi, 21 AI bot sağlık kontrolü ve Hayalet Atıf alarm akışı için temsili n8n iş akışı mimarileri.
+- [n8n ile Haftalık AI Görünürlük İzleme](https://gonet.com.tr/otomasyon-senaryolari/n8n-ile-haftalik-ai-gorunurluk-izleme): ChatGPT, Perplexity, Gemini ve Claude yanıtlarını düzenli izlemek için 4 adımlı temsili kurulum akışı ve panel.gonet.com.tr paket kapsamları.
+- [21 AI Botu ve llms.txt Otomatik Sağlık Kontrolü](https://gonet.com.tr/otomasyon-senaryolari/21-ai-bot-ve-llms-txt-otomatik-saglik-kontrolu): Yayın sonrası robots.txt, /llms.txt ve JSON-LD denetimi için temsili n8n akışı ve seo.gonet.com.tr/ucretsiz-araclar/ canlı test köprüsü.
+- [Marka Bahsi ve Hayalet Atıf Alarm Akışı](https://gonet.com.tr/otomasyon-senaryolari/marka-bahsi-ve-hayalet-atif-alarm-akisi): Hayalet Atıf sinyallerini ve dış otorite boşluklarını izlemek için temsili n8n otomasyon mimarisi.
+
 ## Blog & Yayınlar
 - [Editöryel Blog](https://gonet.com.tr/blog): Stratejik yazılar — AEO/GEO, SEO, dijital pazarlama analizleri
 - [Beş motorun atıf haritası](https://gonet.com.tr/blog/ai-motorlari-farkli-alinti-yapiyor): Perplexity, Google AI Overviews, Bing Copilot, ChatGPT ve Gemini'nin farklı kaynak tercihleri — atıf oranları, sebepleri ve Türkiye pazarına özel çıkarımlar. Kategori: AEO/GEO.
