@@ -15,7 +15,7 @@ export interface AracDonusumKopruBilgisi {
   /** CMO-G2 onaylı bağlamsal mikro-kopya (<= 41 kelime, 0 ünlem, FK-01..05 fiyat kilidi uyumlu) */
   mikroKopya: string;
   /** Panel yönlendirmesinde kullanılacak modül kodu */
-  panelUrunKodu: 'crmgo' | 'gorunurluk' | 'gonet-one';
+  panelUrunKodu: 'crmgo' | 'gorunurluk' | 'gonet-one' | 'kvkk';
   /** Birincil eylem çağrısı (sabit TL fiyatı içermez) */
   birincilCtaMetni: string;
   /** İkincil kurumsal teklif eylem çağrısı */
@@ -343,6 +343,62 @@ export const ARACLAR_SICILI: readonly AracSicilKaydi[] = [
       panelUrunKodu: 'crmgo',
       birincilCtaMetni: 'Ücretsiz Alan Adı Taramasını Başlatın →',
       teklifCtaMetni: 'Video Prodüksiyon Teklifi Alın',
+    },
+  },
+  {
+    slug: 'ses-temizleyici',
+    siraNo: '11',
+    dalga: 'dalga-1',
+    kategoriEtiketi: 'Yeşil AI · Dalga 1 · Ses & Stüdyo',
+    baslik: 'Ses Temizleyici (Gürültü & Yankı Silici)',
+    kisaOzet:
+      'Podcast, Reels ve toplantı ses kayıtlarınızdaki arka plan gürültüsü ile klima uğultusunu sunucuya 0 bayt veri göndermeden doğrudan tarayıcınızda temizleyin.',
+    ozellikler: [
+      'Hızlı Mobil (16 kHz WASM) ve Masaüstü Stüdyo Pro (48 kHz WebGPU) kademeleri',
+      '3.5–8 kHz Türkçe sürtünmeli ünsüz (Ş, ş, ç, s, z) koruma ve -16 dBFS dengeleme',
+      '0 bayt sunucu aktarımı ile Önce/Sonra karşılaştırma ve anında WAV indirme',
+    ],
+    islemeModu: 'tarayici-ici-sifir-aktarim',
+    kvkkRozeti: '0 Bayt Sunucu Aktarımı · Yerel WASM / WebGPU Temizleme',
+    seffafAiBeyani: SEFFAF_AI_ARAC_SERIDI,
+    vitrinCtaMetni: 'Ses Temizleyiciyi Aç →',
+    applicationCategory: 'MultimediaApplication',
+    kopru: {
+      birincilUrunEtiketi: 'Gonet One · CRMgo & İçerik İş Akışları',
+      baslik: 'İçerik ve video üretiminizin gerçek müşteri dönüşümünü ölçün',
+      mikroKopya:
+        'Ses kaydınız tarayıcınızda yerel olarak temizlendi. Video, podcast ve kurumsal içerik üretim akışlarınızda reklam dönüşümlerinizi sunucu kanıtıyla ölçmek için alan adınızı 15 saniyede ücretsiz tarayabilirsiniz.',
+      panelUrunKodu: 'crmgo',
+      birincilCtaMetni: 'Ücretsiz Alan Adı Taramasını Başlatın →',
+      teklifCtaMetni: 'Kurumsal İş Akışı Teklifi Alın',
+    },
+  },
+  {
+    slug: 'kvkk-denetim',
+    siraNo: '13',
+    dalga: 'dalga-2',
+    kategoriEtiketi: 'Ücretsiz Teknik Denetim · KVKK & Çerez Uyumu',
+    baslik: 'Ücretsiz KVKK ve Çerez Uyum Denetimi',
+    kisaOzet:
+      'Web sitenizin onay öncesi üçüncü taraf takipçi sızıntılarını, çerez tercih yapısını ve 6698 sayılı KVKK teknik göstergelerini 30 saniyede kayıt gerektirmeden ölçün.',
+    ozellikler: [
+      'Onay öncesi üçüncü taraf çerez ve takipçi sızıntı kontrolü',
+      'Aydınlatma metni, çerez politikası ve tercih paneli teknik göstergeleri',
+      'Sıfır-PII (kişisel veri saklamayan) 30 saniyelik anlık dış ön tarama',
+    ],
+    islemeModu: 'dis-on-tarama-sifir-saklama',
+    kvkkRozeti: 'Kayıtsız Anlık Ön Tarama · Sıfır-PII · Eğitim İçin Saklanmaz',
+    seffafAiBeyani: SEFFAF_AI_ARAC_SERIDI,
+    vitrinCtaMetni: 'KVKK Uyum Denetimini Aç →',
+    applicationCategory: 'BusinessApplication',
+    kopru: {
+      birincilUrunEtiketi: 'Gonet One · KVKK & RızaGo',
+      baslik: 'Web sitenizin çerez ve aydınlatma uyumunu düzenli izleyin',
+      mikroKopya:
+        'Teknik ön taramanız tamamlandı. Çerezsiz cmp.js onay engelleme motoru, rıza kaydı günlüğü ve düzenli tarama takibi için ücretsiz Gonet KVKK çalışma alanınızı açabilirsiniz. Teknik bulgular hukuki danışmanlık yerine geçmez.',
+      panelUrunKodu: 'kvkk',
+      birincilCtaMetni: 'Ücretsiz KVKK Çalışma Alanını Aç →',
+      teklifCtaMetni: 'Paket Kapsamlarını İnceleyin',
     },
   },
 ] as const;

@@ -275,6 +275,11 @@ const TR_KOKLER: readonly NavKok[] = [
             aciklama: 'Türkiye Yapay Zekâ Görünürlük Endeksi 2026 raporları',
           },
           {
+            href: '/otomasyon-senaryolari',
+            label: 'Otomasyon Senaryoları',
+            aciklama: 'Örnek n8n AEO izleme ve sağlık kontrolü akışları',
+          },
+          {
             href: '/blog',
             label: 'Blog',
             aciklama: 'Strateji, SEO ve AI yazıları',
@@ -604,6 +609,7 @@ export const NAVIGASYON_PAKETLERI: Record<Dil, DilNavigasyonPaketi> = {
       '/ik',
       '/kurumsal-kimlik',
       '/arastirma',
+      '/otomasyon-senaryolari',
       '/blog',
       '/sss',
       '/iletisim',

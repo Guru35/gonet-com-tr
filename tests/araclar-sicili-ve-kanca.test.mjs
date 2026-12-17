@@ -28,7 +28,7 @@ test('PLAN-012 & CEOYNG1-053: /araclar/crmgo ve kaynaklarda crmgo.gonet.com.tr v
   assert.ok(crmgoHtml.includes('gonet.com.tr/araclar/crmgo'), 'Modüler monolit rotası görünür olmalı');
 });
 
-test('CEOYNG1-053 & CEOYNG1-078: Araç sicili 10 aracı, <= 41 kelime ve 0 ünlem mikro-kopya kilidiyle barındırır', () => {
+test('CEOYNG1-053, CEOYNG1-078 & KVKKSG1-010: Araç sicili 12 aracı, <= 41 kelime ve 0 ünlem mikro-kopya kilidiyle barındırır', () => {
   const sicilKaynak = oku('src/data/araclar-sicili.ts');
   for (const slug of [
     'seo-analiz',
@@ -41,12 +41,14 @@ test('CEOYNG1-053 & CEOYNG1-078: Araç sicili 10 aracı, <= 41 kelime ve 0 ünle
     'telifsiz-reklam-muzigi-sfx',
     'konusan-urun-sunucusu',
     'reels-altyazi-uretici',
+    'ses-temizleyici',
+    'kvkk-denetim',
   ]) {
     assert.ok(sicilKaynak.includes(`slug: '${slug}'`), `Sicilde ${slug} kaydı bulunmalı`);
   }
 
   const mikroKopyalar = [...sicilKaynak.matchAll(/mikroKopya:\s*\n?\s*'([^']+)'/g)].map((m) => m[1]);
-  assert.equal(mikroKopyalar.length, 10, '10 araç için mikro-kopya tanımlı olmalı');
+  assert.equal(mikroKopyalar.length, 12, '12 araç için mikro-kopya tanımlı olmalı');
   for (const metin of mikroKopyalar) {
     assert.ok(!metin.includes('!'), `Mikro-kopyada ünlem olmamalı: ${metin}`);
     const kelimeSayisi = metin.trim().split(/\s+/).length;
@@ -54,7 +56,7 @@ test('CEOYNG1-053 & CEOYNG1-078: Araç sicili 10 aracı, <= 41 kelime ve 0 ünle
   }
 });
 
-test('CEOYNG1-053 & CEOYNG1-078: /araclar/index 10 aracı vitrin + ItemList JSON-LD ile sunar ve /araclar/seo-analiz dönüşüm kancası korunur', () => {
+test('CEOYNG1-053, CEOYNG1-078 & KVKKSG1-010: /araclar/index 12 aracı vitrin + ItemList JSON-LD ile sunar ve /araclar/seo-analiz dönüşüm kancası korunur', () => {
   const indexHtml = sayfa('/araclar');
   assert.ok(indexHtml, 'dist/araclar/index.html üretilmiş olmalı');
   const beklenenSlugs = [
@@ -68,6 +70,8 @@ test('CEOYNG1-053 & CEOYNG1-078: /araclar/index 10 aracı vitrin + ItemList JSON
     'telifsiz-reklam-muzigi-sfx',
     'konusan-urun-sunucusu',
     'reels-altyazi-uretici',
+    'ses-temizleyici',
+    'kvkk-denetim',
   ];
   for (const slug of beklenenSlugs) {
     assert.ok(indexHtml.includes(`href="/araclar/${slug}"`), `Yayındaki ${slug} aracı doğrudan linklenmeli`);
@@ -76,7 +80,7 @@ test('CEOYNG1-053 & CEOYNG1-078: /araclar/index 10 aracı vitrin + ItemList JSON
   const indexDugumler = jsonLd(indexHtml);
   const itemList = indexDugumler.find((d) => d['@type'] === 'ItemList' && d['@id']?.includes('/araclar#araclar-listesi'));
   assert.ok(itemList, '/araclar ItemList JSON-LD düğümü bulunmalı');
-  assert.equal(itemList.numberOfItems, 13, 'ItemList içinde 10 ücretsiz araç + 3 Gonet One modülü yer almalı');
+  assert.equal(itemList.numberOfItems, 15, 'ItemList içinde 12 ücretsiz araç + 3 Gonet One modülü yer almalı');
   for (const slug of beklenenSlugs) {
     const eslesme = itemList.itemListElement?.some((li) => li.item?.url === `https://gonet.com.tr/araclar/${slug}`);
     assert.ok(eslesme, `ItemList JSON-LD içinde ${slug} URL bulunmalı`);
@@ -124,7 +128,7 @@ test('CEOYNG1-053 & CEOYNG1-078: /araclar/index 10 aracı vitrin + ItemList JSON
   assert.equal(bc.itemListElement?.[1]?.item, 'https://gonet.com.tr/araclar', 'Breadcrumb 2. adım URL tam olarak https://gonet.com.tr/araclar olmalı');
 });
 
-test('CEOYNG1-078: Tüm 10 ücretsiz araçta BreadcrumbList Araçlar URL ve isAccessibleForFree: true tutarlıdır', () => {
+test('CEOYNG1-078 & KVKKSG1-010: Tüm 12 ücretsiz araçta BreadcrumbList Araçlar URL ve isAccessibleForFree: true tutarlıdır', () => {
   const ucretsizAraclar = [
     'seo-analiz',
     'vektor-logo-donusturucu',
@@ -136,6 +140,8 @@ test('CEOYNG1-078: Tüm 10 ücretsiz araçta BreadcrumbList Araçlar URL ve isAc
     'telifsiz-reklam-muzigi-sfx',
     'konusan-urun-sunucusu',
     'reels-altyazi-uretici',
+    'ses-temizleyici',
+    'kvkk-denetim',
   ];
 
   for (const slug of ucretsizAraclar) {
@@ -145,7 +151,8 @@ test('CEOYNG1-078: Tüm 10 ücretsiz araçta BreadcrumbList Araçlar URL ve isAc
 
     const webPage = dugumler.find((d) => d['@type'] === 'WebPage' && d.breadcrumb);
     const bagimsizBc = dugumler.find((d) => d['@type'] === 'BreadcrumbList');
-    const bc = webPage?.breadcrumb ?? bagimsizBc;
+    const gomuluBc = webPage?.breadcrumb?.itemListElement ? webPage.breadcrumb : null;
+    const bc = gomuluBc ?? bagimsizBc;
     assert.ok(bc, `${slug}: BreadcrumbList bulunmalı`);
     assert.equal(bc.itemListElement?.length, 3, `${slug}: BreadcrumbList 3 adımlı olmalı`);
     assert.equal(bc.itemListElement?.[1]?.name, 'Araçlar', `${slug}: 2. adım Araçlar olmalı`);

@@ -538,6 +538,32 @@ export function faqSchema(items: { question: string; answer: string }[]) {
   };
 }
 
+// HowTo schema (örnek otomasyon ve kurulum rehberleri için)
+export function howToSchema(opts: {
+  name: string;
+  description: string;
+  url: string;
+  steps: { name: string; text: string; anchorId?: string }[];
+}) {
+  return {
+    '@type': 'HowTo',
+    '@id': `${opts.url}#howto`,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    inLanguage: 'tr',
+    isPartOf: { '@id': SITE_ID },
+    publisher: { '@id': ORG_ID },
+    step: opts.steps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.name,
+      text: s.text,
+      url: `${opts.url}#${s.anchorId || `adim-${idx + 1}`}`,
+    })),
+  };
+}
+
 export interface LokalMetin {
   tr: string;
   en: string;
