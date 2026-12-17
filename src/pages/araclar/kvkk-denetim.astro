@@ -48,11 +48,11 @@ const sssMaddeleri = [
     <div class="max-w-5xl mx-auto px-6 py-20">
       <nav class="text-sm text-slate-600 mb-10" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap">
-          <li><a href="/" class="hover:text-black">Ana sayfa</a></li>
+          <li><a href="/" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Ana sayfa</a></li>
           <li aria-hidden="true">/</li>
-          <li><a href="/araclar" class="hover:text-black">Araçlar</a></li>
+          <li><a href="/araclar" class="inline-flex items-center min-h-[44px] hover:text-black underline-offset-4 hover:underline">Araçlar</a></li>
           <li aria-hidden="true">/</li>
-          <li class="text-slate-800" aria-current="page">
+          <li class="text-slate-800 font-medium" aria-current="page">
             Ücretsiz KVKK ve Çerez Uyum Denetimi
           </li>
         </ol>
@@ -62,9 +62,9 @@ const sssMaddeleri = [
         Gonet Labs · RızaGo · 30 sn KVKK Ön-Tarama
       </p>
 
-      <h1 class="editorial-display text-[10vw] lg:text-[5.5vw] xl:text-[80px] leading-[0.95] mb-8">
+      <h1 class="editorial-display text-[10vw] lg:text-[5.5vw] xl:text-[80px] mb-8" style="line-height: 1.05;">
         Onay öncesi sızıntıyı<br />
-        <span style="color:#c40000">30 saniyede ölçün.</span>
+        <span style="color:var(--accent-text)">30 saniyede ölçün.</span>
       </h1>
 
       <p class="text-xl text-slate-700 leading-relaxed max-w-3xl">
@@ -92,13 +92,29 @@ const sssMaddeleri = [
             <details class="border border-slate-300 rounded-lg px-4 bg-white group">
               <summary class="flex items-center justify-between min-h-[48px] py-3 font-semibold text-slate-900 cursor-pointer list-none">
                 <span>{oge.soru}</span>
-                <span class="text-teal-800 text-lg ml-3" aria-hidden="true">+</span>
+                <span class="text-black text-lg ml-3" aria-hidden="true">+</span>
               </summary>
               <p class="pb-4 text-sm text-slate-700 leading-relaxed">{oge.yanit}</p>
             </details>
           ))}
         </div>
       </section>
+
+      <aside
+        aria-label="Şeffaf Yapay Zekâ ve Operatör Onay Beyanı"
+        data-seffaf-ai-operator-beyani="true"
+        class="mt-8 border border-slate-300 bg-white rounded-[10px] p-6"
+      >
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-black mb-2">
+          Şeffaf Yapay Zekâ ve Operatör Onay Beyanı
+        </p>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          Bu ücretsiz KVKK ve çerez ön-tarama vitrini <strong>Yapay Zekâ Ajanı</strong> destekli
+          üretim mimarisiyle hazırlanmış, Kurucu Operatör <strong>Gökhan Kazancı</strong> gözetim
+          ve onay bağıyla yayımlanmıştır. 1136 sayılı Avukatlık Kanunu md. 35 gereği sunulan teknik
+          göstergeler hukuki danışmanlık veya avukat mütalaası yerine geçmez.
+        </p>
+      </aside>
     </div>
   </section>
 </BaseLayout>

@@ -6,13 +6,24 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { oku, sayfa, jsonLd } from './yardimci.mjs';
 
-test('PLAN-012 & CEOYNG1-053: /araclar/crmgo ve kaynaklarda crmgo.gonet.com.tr ve /dogrula linki 0 adet', () => {
+test('PLAN-012 & CEOYNG1-053: /araclar/* ve kaynaklarda crmgo.gonet.com.tr ve /dogrula linki 0 adet', () => {
   const kontrolDosyalari = [
     'src/data/araclar-sicili.ts',
     'src/components/araclar/AracDonusumKancasi.astro',
     'src/pages/araclar/index.astro',
     'src/pages/araclar/crmgo.astro',
     'src/pages/araclar/seo-analiz.astro',
+    'src/pages/araclar/vektor-logo-donusturucu.astro',
+    'src/pages/araclar/urun-arka-plan-silici.astro',
+    'src/pages/araclar/fatura-tablo-okuyucu.astro',
+    'src/pages/araclar/ses-desifre-srt.astro',
+    'src/pages/araclar/urun-gorsel-netlestirici.astro',
+    'src/pages/araclar/cok-acili-urun-studyosu.astro',
+    'src/pages/araclar/telifsiz-reklam-muzigi-sfx.astro',
+    'src/pages/araclar/konusan-urun-sunucusu.astro',
+    'src/pages/araclar/reels-altyazi-uretici.astro',
+    'src/pages/araclar/ses-temizleyici.astro',
+    'src/pages/araclar/kvkk-denetim.astro',
     'public/llms.txt',
   ];
 
@@ -99,9 +110,13 @@ test('CEOYNG1-053, CEOYNG1-078 & KVKKSG1-010: /araclar/index 12 aracı vitrin + 
     seoHtml.includes('aria-label="KVKK ve Şeffaf Yapay Zekâ Güvencesi"'),
     'RızaGo KVKK ters-kancası semantik aside olarak bulunmalı',
   );
+  const seoGorunurHtml = seoHtml
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ');
   assert.ok(
-    seoHtml.includes('Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs)'),
-    'Gonet Labs şeffaf AI şeridi görünür olmalı',
+    seoGorunurHtml.includes('Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs)'),
+    'Gonet Labs şeffaf AI şeridi JSON-LD dışı görünür HTML içinde olmalı',
   );
   assert.ok(
     seoHtml.includes('https://panel.gonet.com.tr/api/halka-acik/arac-lead'),
@@ -205,5 +220,78 @@ test('CEOYNG1-078: kirik-link-ve-kvkk-tara.mjs dist/ yokken veya 0 HTML varken e
     );
   } finally {
     fs.rmSync(geciciKok, { recursive: true, force: true });
+  }
+});
+
+test('AracDonusumKancasi 11/11 ücretsiz araç entegrasyonu ve 14/14 /araclar/* >= 44px dokunma hedefi kilidi', () => {
+  const kancaAraclari = [
+    'seo-analiz',
+    'vektor-logo-donusturucu',
+    'urun-arka-plan-silici',
+    'fatura-tablo-okuyucu',
+    'ses-desifre-srt',
+    'urun-gorsel-netlestirici',
+    'cok-acili-urun-studyosu',
+    'telifsiz-reklam-muzigi-sfx',
+    'konusan-urun-sunucusu',
+    'reels-altyazi-uretici',
+    'ses-temizleyici',
+  ];
+
+  for (const slug of kancaAraclari) {
+    const html = sayfa(`/araclar/${slug}`);
+    assert.ok(html, `dist/araclar/${slug}/index.html üretilmiş olmalı`);
+    assert.ok(html.includes('data-arac-kanca-kok'), `${slug}: data-arac-kanca-kok bulunmalı`);
+    assert.ok(html.includes(`data-tool-slug="${slug}"`), `${slug}: data-tool-slug="${slug}" bulunmalı`);
+    assert.ok(
+      html.includes('https://panel.gonet.com.tr/api/halka-acik/arac-lead'),
+      `${slug}: CRMgo halka açık aday kapısı uç noktası bulunmalı`,
+    );
+    assert.ok(html.includes(`value="arac_${slug}"`), `${slug}: gizli kaynak="arac_${slug}" alanı bulunmalı`);
+    assert.ok(
+      html.includes('aria-label="KVKK ve Şeffaf Yapay Zekâ Güvencesi"'),
+      `${slug}: RızaGo KVKK ters-kancası bulunmalı`,
+    );
+    const soyulmusHtml = html
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
+      .replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ');
+    assert.match(
+      soyulmusHtml,
+      /<aside\b[^>]*\bdata-seffaf-ai-operator-beyani=["']true["'][^>]*>/i,
+      `${slug}: semantik şeffaf AI ve Operatör beyanı yorum/script dışı <aside> olarak bulunmalı`,
+    );
+    const kopruAcikMi = /<div\b[^>]*data-arac-kopru-karti[^>]*>/i.exec(html);
+    assert.ok(kopruAcikMi, `${slug}: data-arac-kopru-karti bulunmalı`);
+    assert.equal(
+      /\bhidden\b/i.test(kopruAcikMi[0]),
+      false,
+      `${slug}: arsivAcik=true nedeniyle data-arac-kopru-karti hidden olmamalı`,
+    );
+  }
+
+  const tumRotalar = ['/araclar', '/araclar/crmgo', '/araclar/kvkk-denetim', ...kancaAraclari.map((s) => `/araclar/${s}`)];
+  for (const rota of tumRotalar) {
+    const html = sayfa(rota);
+    assert.ok(html, `dist çıktısı bulunmalı: ${rota}`);
+
+    const navEslesme = /<nav\b[^>]*aria-label="(?:Breadcrumb|Sayfa yolu)"[^>]*>[\s\S]*?<\/nav>/i.exec(html);
+    assert.ok(navEslesme, `${rota}: Breadcrumb <nav> bulunmalı`);
+    const breadcrumbLinkleri = [...navEslesme[0].matchAll(/<a\b[^>]*>/gi)].map((m) => m[0]);
+    assert.ok(breadcrumbLinkleri.length >= 1, `${rota}: Breadcrumb içinde en az 1 bağlantı bulunmalı`);
+    for (const linkEtiketi of breadcrumbLinkleri) {
+      assert.ok(
+        linkEtiketi.includes('min-h-[44px]') || linkEtiketi.includes('min-h-[48px]'),
+        `${rota}: Breadcrumb bağlantısı >= 44px dokunma hedefine sahip olmalı: ${linkEtiketi}`,
+      );
+    }
+
+    const summaryEtiketleri = [...html.matchAll(/<summary\b[^>]*>/gi)].map((m) => m[0]);
+    for (const summaryEtiketi of summaryEtiketleri) {
+      assert.ok(
+        summaryEtiketi.includes('min-h-[44px]') || summaryEtiketi.includes('min-h-[48px]'),
+        `${rota}: <summary> etiketi >= 44px dokunma hedefine sahip olmalı: ${summaryEtiketi}`,
+      );
+    }
   }
 });
