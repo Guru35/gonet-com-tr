@@ -97,6 +97,13 @@
 - [21 AI Botu ve llms.txt Otomatik Sağlık Kontrolü](https://gonet.com.tr/otomasyon-senaryolari/21-ai-bot-ve-llms-txt-otomatik-saglik-kontrolu): Yayın sonrası robots.txt, /llms.txt ve JSON-LD denetimi için temsili n8n akışı ve seo.gonet.com.tr/ucretsiz-araclar/ canlı test köprüsü.
 - [Marka Bahsi ve Hayalet Atıf Alarm Akışı](https://gonet.com.tr/otomasyon-senaryolari/marka-bahsi-ve-hayalet-atif-alarm-akisi): Hayalet Atıf sinyallerini ve dış otorite boşluklarını izlemek için temsili n8n otomasyon mimarisi.
 
+## Karşılaştırma Rehberleri (AEO Yazılımları, Klasik SEO ve Ajans Modeli)
+- [AEO ve GEO Karşılaştırma Rehberleri (Tüm Rehberler)](https://gonet.com.tr/karsilastirma): Self-serve AEO yazılımları, ham veri platformları, klasik SEO paketleri ve ek ücretli marka radarı modülleri ile şeffaf TL paketli Gonet modelinin tarafsız kategori karşılaştırmaları.
+- [Self-Serve AEO Yazılımları vs Gonet](https://gonet.com.tr/karsilastirma/self-serve-aeo-araclari-vs-anahtar-teslim-ajans): Döviz bazlı self-serve izleme panelleri ile şeffaf TL paketli ölçüm ve panelden onaylı ek teknik uygulama sunan Gonet modelinin karşılaştırması.
+- [Ham Veri AEO Platformları vs Gonet](https://gonet.com.tr/karsilastirma/ham-veri-aeo-platformlari-vs-guven-aralikli-raporlama): Geliştirici odaklı veri panelleri ile Wilson yüzde 95 güven aralıklı Hayalet Atıf raporu ve Türkçe yönetici özeti sunan Gonet yaklaşımının karşılaştırması.
+- [Klasik SEO Yazılımları vs Gonet](https://gonet.com.tr/karsilastirma/klasik-seo-yazilimlari-vs-odakli-aeo-geo-izleme): Koltuk bazlı çok modüllü klasik SEO yazılımları ile 21 AI bot erişimi ve yapay zekâ yanıt izlemeye odaklı Gonet paketlerinin karşılaştırması.
+- [Ek Ücretli Marka Radarı Modülleri vs Gonet](https://gonet.com.tr/karsilastirma/ek-ucretli-marka-radari-modulleri-vs-sabit-tl-paketler): Motor başına ek döviz modülü gerektiren kurumsal kurgular ile 4 motoru Standart ve Kurumsal TL paketlerinde sunan Gonet yapısının karşılaştırması.
+
 ## Blog & Yayınlar
 - [Editöryel Blog](https://gonet.com.tr/blog): Stratejik yazılar — AEO/GEO, SEO, dijital pazarlama analizleri
 - [Beş motorun atıf haritası](https://gonet.com.tr/blog/ai-motorlari-farkli-alinti-yapiyor): Perplexity, Google AI Overviews, Bing Copilot, ChatGPT ve Gemini'nin farklı kaynak tercihleri — atıf oranları, sebepleri ve Türkiye pazarına özel çıkarımlar. Kategori: AEO/GEO.
