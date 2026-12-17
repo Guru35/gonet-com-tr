@@ -54,6 +54,20 @@
 - [Sağlık Turizmi Performans Pazarlama ve AEO/GEO](https://gonet.com.tr/saglik-turizmi-performans-pazarlama): Klinikler ve hastaneler için uluslararası hasta kazanımı, çok dilli Google Ads / Meta performans pazarlaması, şube-izoleli CRM (KVKK / UK GDPR) ve yapay zekâ motorlarında (AEO/GEO) doğrulanabilir görünürlük.
 - [Yapay Zekâ Entegrasyonlu Dijital Performans Ajansı](https://gonet.com.tr/yapay-zeka-dijital-ajans): 26 yıllık ajans deneyimini Creative AI (İNSAN × AI) yaklaşımıyla birleştiren performans pazarlaması, AEO/GEO mühendisliği, AI iş akışları ve `panel.gonet.com.tr` üzerinden canlı ölçüm.
 
+## Ücretsiz Yeşil AI Araçları (Gonet Labs — Sıfır-Saklama ve Tarayıcı İçi)
+> Gonet Labs ücretsiz araçları, anayasal görev sınırlarıyla çalışan Yapay Zekâ Ajanı destekli mimari ve Kurucu Operatör Gökhan Kazancı onay bağıyla sunulur. Tarayıcı içi çalışan araçlarda dosyalar cihazdan dışarı çıkmaz; hiçbir dosya model eğitimi amacıyla saklanmaz.
+- [Ücretsiz SEO ve AEO Analizi](https://gonet.com.tr/araclar/seo-analiz): 25 kontrol noktasında yapay zekâ bot erişimi, Schema.org JSON-LD, canonical ve llms.txt teknik ön taraması.
+- [Vektör Logo Dönüştürücü](https://gonet.com.tr/araclar/vektor-logo-donusturucu): PNG ve JPG kurumsal logoları tarayıcı içinde 0 bayt sunucu aktarımıyla ölçeklenebilir SVG vektöre dönüştürme.
+- [Ürün Arka Plan Silici](https://gonet.com.tr/araclar/urun-arka-plan-silici): WebGPU ve WASM hızlandırmasıyla tarayıcı içinde 0 bayt sunucu aktarımıyla şeffaf PNG ürün dekupe.
+- [Fatura ve Tablo Okuyucu](https://gonet.com.tr/araclar/fatura-tablo-okuyucu): PDF veya görsel fatura ve rapor tablolarını Türkçe karakter uyumuyla CSV ve Excel verisine ayrıştırma, sıfır-saklama güvencesi.
+- [Ses Deşifre ve SRT Altyazı Üretici](https://gonet.com.tr/araclar/ses-desifre-srt): Toplantı ve video kayıtlarını tarayıcı içi WebGPU/WASM ile zaman kodlu Türkçe `.SRT` ve `.VTT` altyazıya dönüştürme.
+- [Ürün Görsel Netleştirici](https://gonet.com.tr/araclar/urun-gorsel-netlestirici): `creativity = 0` kilidiyle marka yazısını ve etiketi bozmadan 2x veya 4x ürün fotoğrafı büyütme, KVKK sıfır-saklama güvencesi.
+- [Çok Açılı Ürün Stüdyosu](https://gonet.com.tr/araclar/cok-acili-urun-studyosu): Tek ürün fotoğrafından tarayıcı içi WebGL2 ve Canvas ile 5 farklı kamera açısı ve yüksek çözünürlüklü PNG üretimi.
+- [Telifsiz Reklam Müziği ve SFX Üretici](https://gonet.com.tr/araclar/telifsiz-reklam-muzigi-sfx): Tarayıcı içi WebAudio ve sıfır-saklama BFF ile yeşil lisanslı ticari 44.1 kHz `.WAV` müzik döngüleri ve ses efektleri.
+- [Konuşan Ürün Sunucusu](https://gonet.com.tr/araclar/konusan-urun-sunucusu): Deepfake kalkanlı 3 sentetik karakterle 16:9 Canvas dudak-senkronlu ürün tanıtım sahnesi ve `.WAV` ses sentezi.
+- [Reels ve Video Altyazı Üretici](https://gonet.com.tr/araclar/reels-altyazi-uretici): 9:16 dikey videolar için kelime vurgulu altyazı, 1080×1920 `.ASS` ve `.SRT` indirme, sıfır-saklama güvencesi.
+- [Ses Temizleyici: Gürültü ve Yankı Silici](https://gonet.com.tr/araclar/ses-temizleyici): 16 kHz WASM ve 48 kHz WebGPU kademeleriyle Türkçe ünsüz korumalı yerel ses temizleme, 0 bayt sunucu aktarımı.
+
 ## Labs (Yan & Araştırma Projeleri)
 - [Gonet Labs](https://gonet.com.tr/labs): Gonet sadece müşteri hizmeti vermez, kendi yan projelerini yürütür. 3 aktif: Sosyalmedya.org.tr + Dupia + YBF. "Yapan ajansın" laboratuvarı konumlanması.
 - [Sosyalmedya.org.tr](https://gonet.com.tr/labs/sosyalmedya-org-tr): Tam otonom AI haber yayını — AI × Sosyal Medya kesişimi. Pazartesi 09:00 cron otonom içerik üretimi. AEO Content Engine'in canlı vitrini. 4+ yıllık üretim.
