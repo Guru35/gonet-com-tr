@@ -1,0 +1,505 @@
+---
+/**
+ * Gonet Sıfır-Sunucu Ses Temizleyici Etkileşimli Bileşen
+ * - 0 bayt sunucu aktarımı: AudioContext decode + Web Worker STFT DSP + PCM16 WAV
+ * - İki kademe: Hızlı Mobil / Genel (16 kHz WASM) ve Masaüstü Stüdyo Pro (48 kHz WebGPU)
+ */
+---
+
+<div
+  id="ses-temizleyici-kok"
+  data-arac="ses-temizleyici"
+  class="border-2 border-black bg-white p-5 sm:p-8"
+>
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 mb-6 border-b border-slate-200">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-600">
+        Tarayıcı İçi Ses Stüdyosu · 0 Bayt Yükleme
+      </p>
+      <h2 class="text-xl sm:text-2xl font-medium text-black mt-1">
+        Gürültüyü, klima uğultusunu ve yankıyı temizleyin
+      </h2>
+    </div>
+    <button
+      id="ses-ornek-btn"
+      type="button"
+      class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 border border-black bg-slate-50 hover:bg-black hover:text-white text-black text-xs sm:text-sm font-medium transition cursor-pointer shrink-0"
+    >
+      Örnek Gürültülü Sesle Dene
+    </button>
+  </div>
+
+  <!-- Dosya Sürükle-Bırak Alanı -->
+  <div
+    id="ses-birakma-alani"
+    class="border-2 border-dashed border-slate-400 bg-slate-50 p-6 sm:p-8 text-center transition"
+  >
+    <input
+      id="ses-dosya-girdisi"
+      type="file"
+      accept="audio/*,video/mp4,video/webm,video/quicktime"
+      class="sr-only"
+    />
+    <p class="text-base sm:text-lg font-medium text-black mb-2">
+      Ses veya video dosyanızı buraya bırakın ya da seçin
+    </p>
+    <p class="text-xs sm:text-sm text-slate-600 mb-5">
+      Desteklenen biçimler: MP3, WAV, M4A, OGG, FLAC, MP4, WebM, MOV (Önerilen üst sınır: 100 MB)
+    </p>
+    <label
+      for="ses-dosya-girdisi"
+      class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-black text-white text-sm font-medium hover:bg-slate-800 transition cursor-pointer"
+    >
+      Cihazdan Dosya Seç
+    </label>
+    <p id="ses-secili-dosya-bilgi" class="mt-4 text-xs sm:text-sm text-slate-700 font-medium hidden"></p>
+  </div>
+
+  <!-- Ayarlar Izgarası -->
+  <div class="grid sm:grid-cols-3 gap-4 mt-6">
+    <div class="border border-slate-300 p-4 bg-white">
+      <label for="ses-kademe-secim" class="block text-xs font-semibold uppercase tracking-[0.18em] text-slate-700 mb-2">
+        İşleme Kademesi
+      </label>
+      <select
+        id="ses-kademe-secim"
+        class="w-full min-h-[44px] border border-black bg-white px-3 py-2 text-sm text-black"
+      >
+        <option value="hizli">Hızlı Mobil / Genel (16 kHz WASM)</option>
+        <option value="pro" selected>Masaüstü Stüdyo Pro (48 kHz WebGPU)</option>
+      </select>
+    </div>
+
+    <div class="border border-slate-300 p-4 bg-white">
+      <label for="ses-siddet-secim" class="block text-xs font-semibold uppercase tracking-[0.18em] text-slate-700 mb-2">
+        Temizleme Şiddeti
+      </label>
+      <select
+        id="ses-siddet-secim"
+        class="w-full min-h-[44px] border border-black bg-white px-3 py-2 text-sm text-black"
+      >
+        <option value="hafif">Hafif (Doğal Oda Tonu)</option>
+        <option value="dengeli" selected>Dengeli (Konuşma &amp; Reels)</option>
+        <option value="guclu">Güçlü (Yoğun Uğultu / Klima)</option>
+      </select>
+    </div>
+
+    <div class="border border-slate-300 p-4 bg-white flex flex-col justify-between">
+      <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-slate-700 mb-2">
+        Ses Seviyesi Dengeleme
+      </span>
+      <label class="inline-flex items-center gap-3 min-h-[44px] cursor-pointer text-sm text-black">
+        <input
+          id="ses-normalize-onay"
+          type="checkbox"
+          checked
+          class="w-5 h-5 accent-black"
+        />
+        <span>-16 dBFS Stüdyo Dengeleme</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Çalıştır Butonu ve İlerleme -->
+  <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
+    <button
+      id="ses-baslat-btn"
+      type="button"
+      disabled
+      class="inline-flex items-center justify-center min-h-[44px] px-7 py-3 text-white font-medium text-sm transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+      style="background-color:#c80000"
+    >
+      Sesi Tarayıcıda Temizle
+    </button>
+    <p
+      id="ses-durum-mesaj"
+      role="status"
+      aria-live="polite"
+      class="text-xs sm:text-sm text-slate-700"
+    >
+      Başlamak için bir ses/video dosyası seçin veya örnek sesi yükleyin.
+    </p>
+  </div>
+
+  <div id="ses-ilerleme-kapsayici" class="mt-4 hidden">
+    <progress
+      id="ses-ilerleme"
+      max="100"
+      value="0"
+      aria-label="Ses temizleme ilerleme durumu"
+      class="ses-ilerleme-cubugu w-full h-3"
+    ></progress>
+  </div>
+
+  <!-- Hata Kutusu -->
+  <div
+    id="ses-hata-kutusu"
+    role="alert"
+    class="mt-4 border border-red-700 bg-red-50 text-red-900 px-4 py-3 text-sm hidden"
+  ></div>
+
+  <!-- Sonuç ve Önce/Sonra A-B Karşılaştırma -->
+  <div id="ses-sonuc-alani" class="mt-8 pt-6 border-t-2 border-black hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em]" style="color:var(--accent-text)">
+          Temizleme Tamamlandı · Yerel Çıktı
+        </p>
+        <p id="ses-motor-etiketi" class="text-xs sm:text-sm text-slate-700 mt-1"></p>
+      </div>
+      <a
+        id="ses-indir-btn"
+        href="#"
+        download="gonet-temiz-ses.wav"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-white font-medium text-sm transition text-center shrink-0"
+        style="background-color:#c80000"
+      >
+        Temiz WAV İndir →
+      </a>
+    </div>
+
+    <!-- Akustik Metrik Kartları -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div class="border border-slate-300 bg-slate-50 p-3.5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-slate-600">Gürültü Tabanı</p>
+        <p id="metrik-gurultu" class="text-lg sm:text-xl font-semibold text-black mt-1">—</p>
+      </div>
+      <div class="border border-slate-300 bg-slate-50 p-3.5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-slate-600">Tahmini SNR Kazancı</p>
+        <p id="metrik-snr" class="text-lg sm:text-xl font-semibold text-black mt-1">—</p>
+      </div>
+      <div class="border border-slate-300 bg-slate-50 p-3.5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-slate-600">Örnekleme &amp; Süre</p>
+        <p id="metrik-ornekleme" class="text-lg sm:text-xl font-semibold text-black mt-1">—</p>
+      </div>
+      <div class="border border-slate-300 bg-slate-50 p-3.5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-slate-600">İşlem Süresi</p>
+        <p id="metrik-sure" class="text-lg sm:text-xl font-semibold text-black mt-1">—</p>
+      </div>
+    </div>
+
+    <!-- A-B Oynatıcılar -->
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+      <div class="border border-slate-300 p-4 bg-white">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 mb-2">
+          1. Orijinal Kayıt (Önce)
+        </p>
+        <audio id="ses-orijinal-oynatici" controls class="w-full"></audio>
+      </div>
+      <div class="border-2 border-black p-4 bg-slate-50">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] mb-2" style="color:var(--accent-text)">
+          2. Temizlenmiş Kayıt (Sonra)
+        </p>
+        <audio id="ses-temiz-oynatici" controls class="w-full"></audio>
+      </div>
+    </div>
+
+    <!-- Dalga Formu Karşılaştırma -->
+    <div class="border border-slate-300 p-4 bg-white">
+      <div class="flex items-center justify-between text-xs text-slate-600 mb-2">
+        <span>Dalga Formu Karşılaştırması (Üst: Orijinal · Alt: Temizlenmiş)</span>
+        <span>0 bayt sunucu aktarımı</span>
+      </div>
+      <canvas id="ses-dalga-tuval" width="760" height="150" class="w-full h-[150px] block bg-slate-50"></canvas>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ses-ilerleme-cubugu {
+    appearance: none;
+    border: 1px solid #000000;
+    overflow: clip;
+    background: #f1f5f9;
+  }
+
+  .ses-ilerleme-cubugu::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .ses-ilerleme-cubugu::-webkit-progress-value {
+    background: #c80000;
+    transition: inline-size 0.25s ease;
+  }
+
+  .ses-ilerleme-cubugu::-moz-progress-bar {
+    background: #c80000;
+    transition: inline-size 0.25s ease;
+  }
+</style>
+
+<script>
+  import { pcm16WavOlustur } from './wavKodlayici';
+
+  const kok = document.getElementById('ses-temizleyici-kok');
+  if (kok) {
+    const dosyaGirdisi = document.getElementById('ses-dosya-girdisi') as HTMLInputElement | null;
+    const birakmaAlani = document.getElementById('ses-birakma-alani');
+    const seciliDosyaBilgi = document.getElementById('ses-secili-dosya-bilgi');
+    const ornekBtn = document.getElementById('ses-ornek-btn') as HTMLButtonElement | null;
+    const kademeSecim = document.getElementById('ses-kademe-secim') as HTMLSelectElement | null;
+    const siddetSecim = document.getElementById('ses-siddet-secim') as HTMLSelectElement | null;
+    const normalizeOnay = document.getElementById('ses-normalize-onay') as HTMLInputElement | null;
+    const baslatBtn = document.getElementById('ses-baslat-btn') as HTMLButtonElement | null;
+    const durumMesaj = document.getElementById('ses-durum-mesaj');
+    const ilerlemeKapsayici = document.getElementById('ses-ilerleme-kapsayici');
+    const ilerlemeCubugu = document.getElementById('ses-ilerleme') as HTMLProgressElement | null;
+    const hataKutusu = document.getElementById('ses-hata-kutusu');
+    const sonucAlani = document.getElementById('ses-sonuc-alani');
+    const motorEtiketiEl = document.getElementById('ses-motor-etiketi');
+    const indirBtn = document.getElementById('ses-indir-btn') as HTMLAnchorElement | null;
+    const orijinalOynatici = document.getElementById('ses-orijinal-oynatici') as HTMLAudioElement | null;
+    const temizOynatici = document.getElementById('ses-temiz-oynatici') as HTMLAudioElement | null;
+    const dalgaTuval = document.getElementById('ses-dalga-tuval') as HTMLCanvasElement | null;
+
+    const metrikGurultu = document.getElementById('metrik-gurultu');
+    const metrikSnr = document.getElementById('metrik-snr');
+    const metrikOrnekleme = document.getElementById('metrik-ornekleme');
+    const metrikSure = document.getElementById('metrik-sure');
+
+    let mevcutPcm: Float32Array | null = null;
+    let mevcutKaynakHz = 16000;
+    let mevcutDosyaAdi = 'ses-kaydi';
+    let orijinalUrl: string | null = null;
+    let temizUrl: string | null = null;
+    let worker: Worker | null = null;
+
+    function hataGoster(metin: string) {
+      if (!hataKutusu) return;
+      hataKutusu.textContent = metin;
+      hataKutusu.classList.remove('hidden');
+    }
+
+    function hataGizle() {
+      hataKutusu?.classList.add('hidden');
+    }
+
+    function durumGuncelle(metin: string) {
+      if (durumMesaj) durumMesaj.textContent = metin;
+    }
+
+    function dalgaFormuCiz(orijinal: Float32Array, temiz: Float32Array) {
+      if (!dalgaTuval) return;
+      const ctx = dalgaTuval.getContext('2d');
+      if (!ctx) return;
+
+      const w = dalgaTuval.width;
+      const h = dalgaTuval.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+
+      const seritCiz = (veri: Float32Array, yMerkez: number, renk: string) => {
+        ctx.fillStyle = renk;
+        const adim = Math.max(1, Math.floor(veri.length / w));
+        const maxYari = h * 0.21;
+        for (let x = 0; x < w; x++) {
+          const bas = x * adim;
+          let pik = 0;
+          for (let j = 0; j < adim && bas + j < veri.length; j++) {
+            const v = Math.abs(veri[bas + j]);
+            if (v > pik) pik = v;
+          }
+          const barH = Math.max(1, pik * maxYari * 2);
+          ctx.fillRect(x, yMerkez - barH / 2, 1, barH);
+        }
+      };
+
+      seritCiz(orijinal, h * 0.25, '#64748b');
+      seritCiz(temiz, h * 0.75, '#c80000');
+    }
+
+    function monoPcmCikar(audioBuffer: AudioBuffer): Float32Array {
+      const uzunluk = audioBuffer.length;
+      const kanalSayisi = audioBuffer.numberOfChannels;
+      const mono = new Float32Array(uzunluk);
+      for (let k = 0; k < kanalSayisi; k++) {
+        const kanal = audioBuffer.getChannelData(k);
+        for (let i = 0; i < uzunluk; i++) {
+          mono[i] += kanal[i] / kanalSayisi;
+        }
+      }
+      return mono;
+    }
+
+    function orijinalSesBagla(pcm: Float32Array, hz: number) {
+      if (orijinalUrl) URL.revokeObjectURL(orijinalUrl);
+      const wav = pcm16WavOlustur(pcm, hz);
+      orijinalUrl = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+      if (orijinalOynatici) orijinalOynatici.src = orijinalUrl;
+    }
+
+    async function dosyaYukle(dosya: File) {
+      hataGizle();
+      sonucAlani?.classList.add('hidden');
+      if (dosya.size > 100 * 1024 * 1024) {
+        hataGoster('Dosya boyutu 100 MB sınırını aşıyor. Lütfen daha kısa bir kayıt seçin.');
+        return;
+      }
+
+      durumGuncelle('Ses dosyası tarayıcıda çözümleniyor...');
+      try {
+        const arrayBuf = await dosya.arrayBuffer();
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        const decoded = await audioCtx.decodeAudioData(arrayBuf);
+        await audioCtx.close();
+
+        mevcutPcm = monoPcmCikar(decoded);
+        mevcutKaynakHz = decoded.sampleRate;
+        mevcutDosyaAdi = dosya.name.replace(/\.[^.]+$/, '') || 'ses-kaydi';
+
+        orijinalSesBagla(mevcutPcm, mevcutKaynakHz);
+
+        if (seciliDosyaBilgi) {
+          seciliDosyaBilgi.textContent = `${dosya.name} · ${decoded.duration.toFixed(1)} sn · ${mevcutKaynakHz} Hz`;
+          seciliDosyaBilgi.classList.remove('hidden');
+        }
+        if (baslatBtn) baslatBtn.disabled = false;
+        durumGuncelle('Hazır. Ayarları seçip "Sesi Tarayıcıda Temizle" düğmesine basın.');
+      } catch {
+        hataGoster('Seçilen dosya tarayıcıda ses olarak çözümlenemedi. Lütfen geçerli bir MP3, WAV, M4A veya MP4 seçin.');
+        durumGuncelle('Dosya çözümlenemedi.');
+      }
+    }
+
+    ornekBtn?.addEventListener('click', () => {
+      hataGizle();
+      sonucAlani?.classList.add('hidden');
+      const hz = 16000;
+      const sureSn = 4;
+      const toplam = hz * sureSn;
+      const ornek = new Float32Array(toplam);
+
+      for (let i = 0; i < toplam; i++) {
+        const t = i / hz;
+        // 0.6 sn baslangic ve son sessizlikte yalniz klima ugultusu + beyaz gurultu
+        const gurultu =
+          0.035 * Math.sin(2 * Math.PI * 55 * t) +
+          0.02 * Math.sin(2 * Math.PI * 110 * t) +
+          (Math.random() * 2 - 1) * 0.035;
+        const konusmaZarf = t > 0.6 && t < 3.4 ? Math.max(0, Math.sin(2 * Math.PI * 2.2 * t)) : 0;
+        const konusma =
+          konusmaZarf *
+          (0.24 * Math.sin(2 * Math.PI * 190 * t) +
+            0.14 * Math.sin(2 * Math.PI * 420 * t) +
+            0.07 * Math.sin(2 * Math.PI * 4200 * t));
+        ornek[i] = gurultu + konusma;
+      }
+
+      mevcutPcm = ornek;
+      mevcutKaynakHz = hz;
+      mevcutDosyaAdi = 'ornek-gurultulu-kayit';
+      orijinalSesBagla(mevcutPcm, mevcutKaynakHz);
+
+      if (seciliDosyaBilgi) {
+        seciliDosyaBilgi.textContent = 'Örnek Gürültülü Kayıt · 4.0 sn · 16000 Hz (Sentetik Kanarya)';
+        seciliDosyaBilgi.classList.remove('hidden');
+      }
+      if (baslatBtn) baslatBtn.disabled = false;
+      durumGuncelle('Örnek gürültülü ses yüklendi. Temizlemeyi başlatabilirsiniz.');
+    });
+
+    dosyaGirdisi?.addEventListener('change', () => {
+      const f = dosyaGirdisi.files?.[0];
+      if (f) void dosyaYukle(f);
+    });
+
+    birakmaAlani?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      birakmaAlani.classList.add('border-black', 'bg-slate-100');
+    });
+
+    birakmaAlani?.addEventListener('dragleave', () => {
+      birakmaAlani.classList.remove('border-black', 'bg-slate-100');
+    });
+
+    birakmaAlani?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      birakmaAlani.classList.remove('border-black', 'bg-slate-100');
+      const f = e.dataTransfer?.files?.[0];
+      if (f) void dosyaYukle(f);
+    });
+
+    function workerGetir(): Worker {
+      if (!worker) {
+        worker = new Worker(new URL('./sesTemizleyiciWorker.ts', import.meta.url), { type: 'module' });
+        worker.addEventListener('message', (ev) => {
+          const d = ev.data;
+          if (!d) return;
+          if (d.tur === 'ilerleme') {
+            if (ilerlemeCubugu) ilerlemeCubugu.value = d.yuzde;
+            durumGuncelle(d.mesaj);
+          } else if (d.tur === 'hata') {
+            if (baslatBtn) baslatBtn.disabled = false;
+            ilerlemeKapsayici?.classList.add('hidden');
+            hataGoster(d.mesaj || 'Ses temizlenirken hata oluştu.');
+          } else if (d.tur === 'sonuc') {
+            if (baslatBtn) baslatBtn.disabled = false;
+            if (ilerlemeCubugu) ilerlemeCubugu.value = 100;
+
+            if (temizUrl) URL.revokeObjectURL(temizUrl);
+            temizUrl = URL.createObjectURL(new Blob([d.wavBuffer], { type: 'audio/wav' }));
+            if (temizOynatici) temizOynatici.src = temizUrl;
+            if (indirBtn) {
+              indirBtn.href = temizUrl;
+              indirBtn.download = `${mevcutDosyaAdi}-temiz.wav`;
+            }
+
+            if (motorEtiketiEl) motorEtiketiEl.textContent = d.motorEtiketi;
+            const gurultuFark = d.onceMetrik.gurultuTabaniDbfs - d.sonraMetrik.gurultuTabaniDbfs;
+            const snrFark = d.sonraMetrik.tahminiSnrDb - d.onceMetrik.tahminiSnrDb;
+
+            if (metrikGurultu) {
+              metrikGurultu.textContent = `${d.sonraMetrik.gurultuTabaniDbfs.toFixed(1)} dBFS (${gurultuFark >= 0 ? '-' : '+'}${Math.abs(gurultuFark).toFixed(1)} dB)`;
+            }
+            if (metrikSnr) {
+              metrikSnr.textContent = `${snrFark >= 0 ? '+' : ''}${snrFark.toFixed(1)} dB`;
+            }
+            if (metrikOrnekleme) {
+              metrikOrnekleme.textContent = `${(d.orneklemeHz / 1000).toFixed(0)} kHz · ${d.sonraMetrik.sureSn.toFixed(1)} sn`;
+            }
+            if (metrikSure) {
+              metrikSure.textContent = `${(d.sureMs / 1000).toFixed(2)} sn`;
+            }
+
+            if (mevcutPcm) {
+              dalgaFormuCiz(mevcutPcm, new Float32Array(d.temizPcmBuffer));
+            }
+
+            sonucAlani?.classList.remove('hidden');
+            durumGuncelle('Ses temizleme tamamlandı. Önce/Sonra oynatıcıdan dinleyebilir veya WAV indirebilirsiniz.');
+          }
+        });
+      }
+      return worker;
+    }
+
+    baslatBtn?.addEventListener('click', () => {
+      if (!mevcutPcm) return;
+      hataGizle();
+      baslatBtn.disabled = true;
+      ilerlemeKapsayici?.classList.remove('hidden');
+      if (ilerlemeCubugu) ilerlemeCubugu.value = 5;
+      durumGuncelle('Web Worker başlatılıyor...');
+
+      const kopya = new Float32Array(mevcutPcm);
+      const w = workerGetir();
+      w.postMessage(
+        {
+          tur: 'temizle',
+          pcmBuffer: kopya.buffer,
+          kaynakHz: mevcutKaynakHz,
+          kademe: kademeSecim?.value === 'hizli' ? 'hizli' : 'pro',
+          siddet: (siddetSecim?.value as 'hafif' | 'dengeli' | 'guclu') || 'dengeli',
+          normalize: Boolean(normalizeOnay?.checked),
+        },
+        [kopya.buffer],
+      );
+    });
+  }
+</script>
