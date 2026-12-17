@@ -52,6 +52,7 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
     <!-- Bağlamsal Gonet One / CRMgo Dönüşüm Kartı: İlk çıktı indirildikten sonra veya arsivAcik=true ile açılır -->
     <div
       data-arac-kopru-karti
+      role="region"
       hidden={!arsivAcik}
       aria-labelledby={kartBaslikId}
       class="border-2 border-black bg-slate-50 p-6 md:p-8"
@@ -130,7 +131,7 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
           <button
             type="submit"
             data-arac-aday-gonder
-            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-black text-white text-sm font-semibold hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition cursor-pointer"
+            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-black text-white text-sm font-semibold hover:bg-[#b80000] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition cursor-pointer"
           >
             {arac.kopru.birincilCtaMetni}
           </button>
@@ -165,6 +166,7 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
     <!-- Sabit RızaGo KVKK Güven Ters-Kancası ve Gonet Labs Şeffaf AI Şeridi (<details> KULLANILMAZ) -->
     <aside
       aria-label="KVKK ve Şeffaf Yapay Zekâ Güvencesi"
+      data-seffaf-ai-operator-beyani="true"
       class="border border-slate-300 bg-slate-50 p-6 md:p-8"
     >
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-300">
@@ -183,6 +185,11 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
           </p>
           <p class="text-sm text-slate-800 leading-relaxed">
             {RIZAGO_GUVEN_TERS_KANCASI.gizlilikBeyani}
+          </p>
+          <p class="mt-2 text-xs text-slate-700 leading-relaxed">
+            Şeffaf Yapay Zekâ Beyanı: Bu araç ve içerik mimarisi <strong>Yapay Zekâ Ajanı</strong>{' '}
+            desteğiyle geliştirilmiş, Kurucu Operatör <strong>Gökhan Kazancı</strong> gözetim ve
+            onay bağıyla yayımlanmıştır.
           </p>
         </div>
 
@@ -269,9 +276,9 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
       if (!durumKutusu) return;
       durumKutusu.className = 'p-4 border text-sm leading-relaxed ';
       if (tip === 'hata') {
-        durumKutusu.className += 'border-red-800 bg-red-50 text-red-950';
+        durumKutusu.className += 'border-red-600 bg-red-50 text-red-700';
       } else if (tip === 'basari') {
-        durumKutusu.className += 'border-green-800 bg-green-50 text-green-950';
+        durumKutusu.className += 'border-green-800 bg-green-50 text-green-800';
       } else {
         durumKutusu.className += 'border-black bg-slate-50 text-black';
       }
@@ -287,12 +294,12 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
 
         var panelLink = document.createElement('a');
         panelLink.href = panelHref;
-        panelLink.className = 'underline font-semibold text-black';
+        panelLink.className = 'inline-flex items-center min-h-[44px] underline font-semibold text-black';
         panelLink.textContent = 'CRMgo Müşteri Paneline Devam Edin →';
 
         var teklifLink = document.createElement('a');
         teklifLink.href = teklifHref;
-        teklifLink.className = 'underline font-semibold text-black';
+        teklifLink.className = 'inline-flex items-center min-h-[44px] underline font-semibold text-black';
         teklifLink.textContent = 'Teklif Formuna Geçin →';
 
         aksiyonDiv.appendChild(panelLink);
