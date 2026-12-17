@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { oku, sayfa, jsonLd, coz } from './yardimci.mjs';
 
-function acikGorunurMetin(html) {
+function gizliBloklariSoy(html) {
   let temiz = html
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
@@ -12,9 +12,25 @@ function acikGorunurMetin(html) {
   do {
     onceki = temiz;
     temiz = temiz.replace(/<details\b[^>]*>(?:(?!<details\b)[\s\S])*?<\/details\s*>/gi, ' ');
+    temiz = temiz.replace(
+      /<([a-z0-9]+)\b[^>]*(?:(?<![a-z0-9-])hidden(?=\s*=|\s|>|\/)|class\s*=\s*["'][^"']*\bhidden\b[^"']*["']|style\s*=\s*["'][^"']*display\s*:\s*none[^"']*["']|aria-hidden\s*=\s*["']true["'])[^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1\s*>/gi,
+      ' ',
+    );
   } while (temiz !== onceki);
-  temiz = temiz.replace(/<([a-z0-9]+)\b[^>]*\bhidden(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
-  return coz(temiz.replace(/<[^>]+>/g, ' '))
+  return temiz;
+}
+
+function acikGorunurMetin(html) {
+  return coz(gizliBloklariSoy(html).replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function seffafBeyanAsideMetni(html) {
+  const soyulmus = gizliBloklariSoy(html);
+  const eslesme = /<aside\b[^>]*\bdata-seffaf-ai-operator-beyani=["']true["'][^>]*>([\s\S]*?)<\/aside\s*>/i.exec(soyulmus);
+  if (!eslesme) return '';
+  return coz(eslesme[1].replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -95,10 +111,11 @@ test('KVKKSG1-010 AEO ve canlı HTML: 6 düğüm, 0 HTML entity, Chromium /v pat
   assert.ok(html, 'dist/araclar/kvkk-denetim/index.html üretilmiş olmalı');
   assert.ok(html.includes('pattern="^(?:https?://)?[A-Za-z0-9\\-]+(?:\\.[A-Za-z0-9\\-]+)+(?:/.*)?$"'), 'Chromium /v uyumlu pattern korunmalı');
   const gorunur = acikGorunurMetin(html);
-  assert.ok(gorunur.includes('1136'), '1136 sayılı Avukatlık Kanunu şerhi açık görünür metinde olmalı');
+  const asideMetni = seffafBeyanAsideMetni(html);
+  assert.match(asideMetni, /\b1136\b/, '1136 sayılı Avukatlık Kanunu şerhi görünür <aside> içinde olmalı');
   assert.ok(gorunur.includes('0729129852100001'), 'MERSİS numarası açık görünür metinde olmalı');
-  assert.ok(gorunur.includes('Gökhan Kazancı'), 'Operatör onay bağı açık görünür metinde olmalı');
-  assert.ok(html.includes('data-seffaf-ai-operator-beyani="true"'), 'Semantik şeffaf AI ve Operatör <aside> kutusu bulunmalı');
+  assert.ok(asideMetni.includes('Gökhan Kazancı'), 'Operatör onay bağı görünür <aside> içinde olmalı');
+  assert.ok(asideMetni.includes('Yapay Zekâ Ajanı'), 'Yapay Zekâ Ajanı beyanı görünür <aside> içinde olmalı');
 
   const dugumler = jsonLd(html);
   const app = dugumler.find((d) => d['@id'] === 'https://gonet.com.tr/araclar/kvkk-denetim#app');

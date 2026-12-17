@@ -110,9 +110,13 @@ test('CEOYNG1-053, CEOYNG1-078 & KVKKSG1-010: /araclar/index 12 aracı vitrin + 
     seoHtml.includes('aria-label="KVKK ve Şeffaf Yapay Zekâ Güvencesi"'),
     'RızaGo KVKK ters-kancası semantik aside olarak bulunmalı',
   );
+  const seoGorunurHtml = seoHtml
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ');
   assert.ok(
-    seoHtml.includes('Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs)'),
-    'Gonet Labs şeffaf AI şeridi görünür olmalı',
+    seoGorunurHtml.includes('Yapay Zekâ Destekli Ücretsiz Araç (Gonet Labs)'),
+    'Gonet Labs şeffaf AI şeridi JSON-LD dışı görünür HTML içinde olmalı',
   );
   assert.ok(
     seoHtml.includes('https://panel.gonet.com.tr/api/halka-acik/arac-lead'),
@@ -248,9 +252,14 @@ test('AracDonusumKancasi 11/11 ücretsiz araç entegrasyonu ve 14/14 /araclar/* 
       html.includes('aria-label="KVKK ve Şeffaf Yapay Zekâ Güvencesi"'),
       `${slug}: RızaGo KVKK ters-kancası bulunmalı`,
     );
-    assert.ok(
-      html.includes('data-seffaf-ai-operator-beyani="true"'),
-      `${slug}: semantik şeffaf AI ve Operatör beyanı bulunmalı`,
+    const soyulmusHtml = html
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
+      .replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ');
+    assert.match(
+      soyulmusHtml,
+      /<aside\b[^>]*\bdata-seffaf-ai-operator-beyani=["']true["'][^>]*>/i,
+      `${slug}: semantik şeffaf AI ve Operatör beyanı yorum/script dışı <aside> olarak bulunmalı`,
     );
     const kopruAcikMi = /<div\b[^>]*data-arac-kopru-karti[^>]*>/i.exec(html);
     assert.ok(kopruAcikMi, `${slug}: data-arac-kopru-karti bulunmalı`);

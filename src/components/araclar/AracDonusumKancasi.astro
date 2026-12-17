@@ -131,7 +131,7 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
           <button
             type="submit"
             data-arac-aday-gonder
-            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-black text-white text-sm font-semibold hover:bg-[#b80000] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition cursor-pointer"
+            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-black text-white text-sm font-semibold hover:bg-[#b80000] hover:text-[#ffffff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition cursor-pointer"
           >
             {arac.kopru.birincilCtaMetni}
           </button>
@@ -278,7 +278,7 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
       if (tip === 'hata') {
         durumKutusu.className += 'border-red-600 bg-red-50 text-red-700';
       } else if (tip === 'basari') {
-        durumKutusu.className += 'border-green-800 bg-green-50 text-green-800';
+        durumKutusu.className += 'border-2 border-black bg-slate-50 text-black';
       } else {
         durumKutusu.className += 'border-black bg-slate-50 text-black';
       }
@@ -294,12 +294,12 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
 
         var panelLink = document.createElement('a');
         panelLink.href = panelHref;
-        panelLink.className = 'inline-flex items-center min-h-[44px] underline font-semibold text-black';
+        panelLink.className = 'inline-flex items-center min-h-[44px] underline font-semibold text-current';
         panelLink.textContent = 'CRMgo Müşteri Paneline Devam Edin →';
 
         var teklifLink = document.createElement('a');
         teklifLink.href = teklifHref;
-        teklifLink.className = 'inline-flex items-center min-h-[44px] underline font-semibold text-black';
+        teklifLink.className = 'inline-flex items-center min-h-[44px] underline font-semibold text-current';
         teklifLink.textContent = 'Teklif Formuna Geçin →';
 
         aksiyonDiv.appendChild(panelLink);
