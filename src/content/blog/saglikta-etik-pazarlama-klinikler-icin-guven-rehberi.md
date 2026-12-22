@@ -59,7 +59,7 @@ sss:
 
 Sağlık sektöründe agresif ve abartılı pazarlama dili kullanmak hastayı ikna etmez; tam aksine reklam hesaplarının kısıtlanmasına ve güven kaybına yol açar. Kalıcı hasta kazanımı, düzenleyici uyumu merkeze alan etik bir dil ile doğrulanabilir E-E-A-T (Deneyim, Uzmanlık, Otorite, Güven) kanıt mimarisinin birleşiminden doğar.
 
-Gonet olarak 2005 yılında [sağlık alanında arama reklamı çalışmalarımıza](/case-studies/saglik-2005-arama-reklami) başladığımızda sektörün önündeki en büyük engel buydu. Sağlık beyanları ve etik kurallar katıydı; kaba e-ticaret taktikleri sağlıkta ters tepiyordu. O dönem Google Ads'in Türkiye'deki ilk beta tester ajansı ve sertifikalı iş ortağı olmamız, politika değişikliklerini doğrudan kaynağından izleyip klinikleri risksiz büyütmemizi sağladı. Bugün aynı disiplini yapay zekâ arama motorlarının kurallarıyla birleştiriyoruz.
+Gonet olarak 2005 yılında [sağlık alanında arama reklamı çalışmalarımıza](/case-studies/saglik-2005-arama-reklami) başladığımızda sektörün önündeki en büyük engel buydu. Sağlık beyanları ve etik kurallar katıydı; kaba e-ticaret taktikleri sağlıkta ters tepiyordu. O dönem Google Ads'in Türkiye'deki erken dönem beta tester ajanslarından biri ve sertifikalı iş ortağı olmamız, politika değişikliklerini doğrudan izleyip klinikleri uyumlu biçimde büyütmemizi sağladı. Bugün aynı disiplini yapay zekâ arama motorlarının kurallarıyla birleştiriyoruz.
 
 ## Mit: "Dikkat Çekmek İçin İddialı Vaat Şart"
 

@@ -11,9 +11,9 @@ import { webpageSchema, faqSchema, SITE_URL } from '../../lib/schema';
 
 const aracKaydi = aracSicilGetir('ses-temizleyici') ?? ARACLAR_SICILI[0];
 
-const title = 'Ücretsiz Ses Temizleyici (Gürültü & Yankı Silici) — Tarayıcı İçi | Gonet';
+const title = 'Ücretsiz Ses ve Gürültü Temizleyici | Gonet';
 const description =
-  'Ses ve video kayıtlarınızdaki arka plan gürültüsü, klima uğultusu ve oda yankısını sunucuya 0 bayt veri göndermeden doğrudan tarayıcınızda temizleyin; Önce/Sonra dinleyip WAV indirin.';
+  'Ses ve videolardaki arka plan gürültüsü ile uğultuyu sunucuya yüklemeden tarayıcınızda temizleyin; öncesi/sonrası kıyaslayıp WAV indirin.';
 const url = `${SITE_URL}/araclar/ses-temizleyici`;
 
 const pageSchema = webpageSchema({
@@ -103,9 +103,11 @@ const ozellikKartlari = [
       </h1>
 
       <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
-        Reels, podcast ve toplantı kayıtlarınızdaki arka plan gürültüsünü ve klima uğultusunu
-        sunucuya yüklemeden temizleyin. Türkçe konuşma netliğini koruyan yerel
-        <strong class="text-black">WASM / WebGPU</strong> motoru doğrudan tarayıcınızda çalışır.
+        Reels, podcast ve toplantı kayıtlarınızdaki arka plan gürültüsü ile klima uğultusunu
+        sunucuya yüklemeden temizleyen ücretsiz tarayıcı içi ses aracıdır. Türkçe konuşma netliğini
+        koruyan yerel <strong class="text-black">WASM / WebGPU</strong> motoru doğrudan cihazınızda
+        çalışır; kayıt gerekmez, temizlenen ses dosyalarını öncesi ve sonrası kıyaslayarak anında
+        indirirsiniz.
       </p>
 
       <!-- Şeffaf KVKK Sıfır-Saklama Beyanı -->

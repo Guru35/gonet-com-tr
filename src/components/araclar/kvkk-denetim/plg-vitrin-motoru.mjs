@@ -616,7 +616,8 @@ export function sessionStorageOzetYaz(
 }
 
 /**
- * sessionStorage'daki ön-tarama özetini okur; süresi dolmuşsa null döner.
+ * sessionStorage'daki ön-tarama özetini şema ve PII doğrulamasından geçirerek okur;
+ * süresi dolmuşsa veya şema bozuksa kaydı temizleyip null döner.
  */
 export function sessionStorageOzetOku(
   storage,
@@ -625,26 +626,104 @@ export function sessionStorageOzetOku(
   const ham = storage.getItem(ONTARAMA_OZET_ANAHTARI);
   if (!ham) return null;
 
+  const temizle = () => {
+    if (typeof storage.removeItem === "function") {
+      storage.removeItem(ONTARAMA_OZET_ANAHTARI);
+    }
+    return null;
+  };
+
   try {
     const veri = JSON.parse(ham);
-    if (!veri || typeof veri !== "object") return null;
+    if (!veri || typeof veri !== "object" || Array.isArray(veri)) {
+      return temizle();
+    }
+
+    // Zorunlu alan ve tip doğrulaması (P3-8)
+    if (
+      typeof veri.alan_adi_sha256 !== "string" ||
+      !SHA256_HEX_DESEN.test(veri.alan_adi_sha256)
+    ) {
+      return temizle();
+    }
+    if (
+      typeof veri.skor !== "number" ||
+      !Number.isFinite(veri.skor) ||
+      veri.skor < 0 ||
+      veri.skor > 100
+    ) {
+      return temizle();
+    }
+    if (
+      veri.risk_sinifi !== "DUSUK_RISK" &&
+      veri.risk_sinifi !== "ORTA_RISK" &&
+      veri.risk_sinifi !== "YUKSEK_RISK"
+    ) {
+      return temizle();
+    }
+
+    // İzinli olmayan alanları reddet
+    const izinliSet = new Set(IZINLI_OZET_ALANLARI);
+    for (const anahtar of Object.keys(veri)) {
+      if (!izinliSet.has(anahtar)) {
+        return temizle();
+      }
+    }
+
+    if (
+      veri.bulgu_kodlari !== undefined &&
+      (!Array.isArray(veri.bulgu_kodlari) ||
+        veri.bulgu_kodlari.some((k) => typeof k !== "string"))
+    ) {
+      return temizle();
+    }
+    if (
+      veri.tarama_suresi_ms !== undefined &&
+      (typeof veri.tarama_suresi_ms !== "number" ||
+        !Number.isFinite(veri.tarama_suresi_ms) ||
+        veri.tarama_suresi_ms < 0)
+    ) {
+      return temizle();
+    }
+    if (
+      veri.olusma_epoch_sn !== undefined &&
+      (typeof veri.olusma_epoch_sn !== "number" ||
+        !Number.isFinite(veri.olusma_epoch_sn))
+    ) {
+      return temizle();
+    }
+    if (
+      veri.bitis_epoch_sn !== undefined &&
+      (typeof veri.bitis_epoch_sn !== "number" ||
+        !Number.isFinite(veri.bitis_epoch_sn))
+    ) {
+      return temizle();
+    }
+    if (
+      veri.devir_jetonu !== undefined &&
+      typeof veri.devir_jetonu !== "string"
+    ) {
+      return temizle();
+    }
+
     if (
       typeof veri.bitis_epoch_sn === "number" &&
       simdiEpochSn > veri.bitis_epoch_sn
     ) {
-      if (typeof storage.removeItem === "function") {
-        storage.removeItem(ONTARAMA_OZET_ANAHTARI);
-      }
-      return null;
+      return temizle();
     }
+
+    piiOnTaramaDogrula(veri);
     return veri;
   } catch {
-    return null;
+    return temizle();
   }
 }
 
 /**
  * 0-Float BigInt tam sayı kuruş fatura ve KDV tevkifatı (9/10) hesabı.
+ * Not: BigInt (ES2020+) gerektirir; kayan nokta yuvarlama hatasını sıfırlar.
+ * Destek: Chrome 67+, Safari 14+, Firefox 68+, Node 12+.
  */
 export function faturaTutarHesaplaKurus({
   kademe = "pro",

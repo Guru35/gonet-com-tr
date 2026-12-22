@@ -4,9 +4,9 @@ import VektorLogoDonusturucuAraci from '../../components/araclar/vektor-logo-don
 import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
-const title = 'Ücretsiz Vektör Logo Dönüştürücü (PNG/JPG → SVG) — Tarayıcı İçi VTracer | Gonet';
+const title = 'Ücretsiz Vektör Logo Dönüştürücü (SVG) | Gonet';
 const description =
-  'Logo ve ikon görsellerinizi sunucuya 0 bayt veri göndermeden doğrudan tarayıcınızda (VTracer MIT WASM) keskin SVG vektöre dönüştürün. Türkçe İ ve i noktalarını koruyan filter_speckle=0 kilidiyle ücretsiz indirin.';
+  'PNG/JPG logoları sunucuya veri göndermeden tarayıcınızda keskin SVG vektöre çevirin. Türkçe İ/i noktalarını koruyan VTracer WASM aracı.';
 const url = `${SITE_URL}/araclar/vektor-logo-donusturucu`;
 
 const pageSchema = webpageSchema({
@@ -119,9 +119,12 @@ const ozellikKartlari = [
       </h1>
 
       <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
-        PNG veya JPG marka logolarınızı sunucuya yüklemeden doğrudan tarayıcınızda ölçeklenebilir vektör
-        (<strong class="text-black">SVG</strong>) formatına dönüştürün. Türkçe <strong class="text-black">İ / i</strong>
-        noktalarını koruyan <code class="font-mono text-sm">filter_speckle=0</code> ayarıyla ücretsiz indirin.
+        PNG veya JPG marka logolarınızı sunucuya veri göndermeden doğrudan tarayıcınızda
+        ölçeklenebilir vektör (<strong class="text-black">SVG</strong>) formatına dönüştüren ücretsiz
+        araçtır. Türkçe <strong class="text-black">İ / i</strong> noktalarını koruyan{' '}
+        <code class="font-mono text-sm">filter_speckle=0</code> ayarıyla keskin çizgiler üretir;
+        tasarım ve ajans ekipleri kayıt olmadan temiz vektör dosyayı anında indirip baskıda ve web
+        arayüzlerinde güvenle kullanır.
       </p>
 
       <!-- Şeffaf Yapay Zekâ ve KVKK Sıfır-Saklama Beyanı -->

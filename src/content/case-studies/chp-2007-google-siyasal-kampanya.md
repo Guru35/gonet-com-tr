@@ -46,8 +46,8 @@ CHP 2007'nin başarısı sonrası **Türkiye'nin 4 büyük partisinin tamamıyla
 - MHP
 - İYİ Parti
 
-Bu, siyasi yelpazenin tamamıyla profesyonel düzeyde dijital iş yapan tek ajans olmamızı sağladı — partizan değil, profesyonel dijital pazarlama altyapısı sağlayıcısı.
+Bu, siyasi yelpazenin farklı partileriyle profesyonel düzeyde dijital altyapı çalışması yürüten sayılı ajanslardan biri olmamızı sağladı — partizan değil, profesyonel dijital pazarlama altyapısı sağlayıcısı.
 
 ## Neden Gonet?
 
-2007'de Türkiye'de Google Partner olan ajansların sayısı tek elin parmaklarını geçmiyordu. Gonet, **2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydı (bugünkü adıyla Google Partner)**. **Google Ads'in Türkiye'deki ilk beta tester ajansıydı**; hem teknik bilgi hem de Google ile birinci elden iletişim avantajına sahipti.
+2007'de Türkiye'de Google Partner olan ajansların sayısı tek elin parmaklarını geçmiyordu. Gonet, **2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydı (bugünkü adıyla Google Partner)** ve **Google Ads'in Türkiye'deki erken dönem beta tester ajanslarındandı**; hem teknik bilgi hem de Google ile doğrudan iletişim avantajına sahipti.

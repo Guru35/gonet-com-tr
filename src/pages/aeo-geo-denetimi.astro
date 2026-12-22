@@ -9,8 +9,7 @@ import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../lib/schema';
 
 const title = "AEO/GEO Denetim ve Görünürlük Paketleri — Gonet";
 const description =
-  "ChatGPT, Gemini, Perplexity ve Claude yanıtlarında marka görünürlüğü ölçümü ve 5 katmanlı AEO/GEO denetimi. " +
-  "Açık paketler: Başlangıç 4.500 TL/ay, Standart 9.500 TL/ay, Kurumsal 18.000 TL/ay (+ %20 KDV).";
+  "ChatGPT, Gemini, Perplexity ve Claude'da 5 katmanlı AEO/GEO görünürlük ölçümü. Açık paketler: 4.500 / 9.500 / 18.000 TL/ay (+ %20 KDV).";
 const url = `${SITE_URL}/aeo-geo-denetimi`;
 const enUrl = `${SITE_URL}/en/aeo-geo-audit`;
 const alternates = [
@@ -225,7 +224,7 @@ const faq = faqSchema(faqItems);
         Üç paket, açık TL fiyat.
       </h2>
       <p class="text-base text-slate-700 leading-relaxed max-w-3xl mb-14">
-        Tüm paketler <code>panel.gonet.com.tr</code> üzerinde Türkçe raporlanır. Satın almadan önce <code>seo.gonet.com.tr</code> adresinden 1 ücretsiz teknik site ön taraması başlatabilirsiniz.
+        Tüm paketler <a href="https://panel.gonet.com.tr" target="_blank" rel="noopener noreferrer" class="underline hover:text-black">panel.gonet.com.tr</a> üzerinde Türkçe raporlanır. Satın almadan önce <a href="https://seo.gonet.com.tr" target="_blank" rel="noopener noreferrer" class="underline hover:text-black">seo.gonet.com.tr</a> adresinden 1 ücretsiz teknik site ön taraması başlatabilirsiniz.
       </p>
 
       <div class="grid md:grid-cols-3 gap-8">
@@ -358,6 +357,18 @@ const faq = faqSchema(faqItems);
           </details>
         ))}
       </div>
+      <aside
+        aria-label="Şeffaf Yapay Zekâ ve Operatör Onay Beyanı"
+        data-seffaf-ai-operator-beyani="true"
+        class="mt-12 border border-slate-300 bg-slate-50 p-6"
+      >
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-black mb-2">
+          Şeffaf Yapay Zekâ ve Operatör Onay Beyanı
+        </p>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Bu sayfadaki denetim bulguları ve görünürlük raporlama akışları, anayasal sınırlarla çalışan <strong>Yapay Zekâ Ajanı</strong> desteğiyle üretilir. Müşteriye sunulan her denetim özeti, önceliklendirme ve teklif Kurucu Operatör <strong>Gökhan Kazancı</strong> inceleme ve onayından geçer.
+        </p>
+      </aside>
     </div>
   </section>
 

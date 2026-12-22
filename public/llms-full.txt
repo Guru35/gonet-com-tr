@@ -16,7 +16,33 @@
 26 yıllık operasyonel deneyim, 190+ marka portföyü, 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağı (bugünkü adıyla Google Partner).
 Hizmet hatları: SEO, SEM/Google Ads, AEO/GEO, Analitik & Veri, Web Geliştirme, İçerik, Sosyal Medya, Tasarım/UX, Strateji.
 
-İletişim: gonet@gonet.com.tr · https://gonet.com.tr/iletisim
+İletişim: gonet@gonet.com.tr · +90 232 465 00 15 · https://gonet.com.tr/iletisim
+Teklif ve paket kapsamları: https://gonet.com.tr/teklif-al
+Uzmanlık alanları (14 hizmet): https://gonet.com.tr/uzmanlik
+Çalışma ofisi: DEPARK BAMBU (Dokuz Eylül Teknopark), Adatepe Mah. DEÜ Tınaztepe Kampüsü, Buca / İzmir
+Resmî B2B profil (Edvido): https://www.edvido.com/tr/ajans/gonet
+
+### Vaka Çalışmaları (10 vaka)
+- Tüm çalışmalar: https://gonet.com.tr/case-studies
+- Nano Dental (2026): https://gonet.com.tr/case-studies/nano-dental-saglik-turizmi-ve-aeo-mimarisi (TR/UK çift dilli sağlık turizmi web mimarisi, ortak Directus CRM, -%77,2 WebP medya optimizasyonu, 0 CSP uyarısı)
+- DEÜ Uzaktan Eğitim (2020): https://gonet.com.tr/case-studies/deu-uzaktan-egitim
+- İZSU (2018): https://gonet.com.tr/case-studies/izsu-elimizi-suyun-altina-koyduk
+- MYvia (2010): https://gonet.com.tr/case-studies/myvia-insaat-2-yilda-ikinci
+- Sixt Rent A Car (2008–2014): https://gonet.com.tr/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya
+- Adepo.com (2008): https://gonet.com.tr/case-studies/adepo-turkiye-ilk-online-market
+- CHP (2007): https://gonet.com.tr/case-studies/chp-2007-google-siyasal-kampanya
+- Temiz Mama (2007): https://gonet.com.tr/case-studies/temiz-mama-ilk-d2c
+- Tatil Vitrini (2007): https://gonet.com.tr/case-studies/tatil-vitrini-ilk-online-tatil
+- Sağlık Sektörü (2005): https://gonet.com.tr/case-studies/saglik-2005-arama-reklami
+
+### English Pages (6 core EN pages + EN home)
+- https://gonet.com.tr/en — English home
+- https://gonet.com.tr/en/aeo-geo-audit — 5-layer AI Visibility & AEO/GEO Audit
+- https://gonet.com.tr/en/ai-digital-agency — AI-Integrated Digital Performance Agency
+- https://gonet.com.tr/en/medical-tourism-marketing — Medical Tourism Performance Marketing & AEO/GEO
+- https://gonet.com.tr/en/case-studies — Selected Case Studies (Nano Dental, DEÜ, Medical Park, Sixt)
+- https://gonet.com.tr/en/team — Hybrid Roster (1 human founder + 27 specialist AI agents)
+- https://gonet.com.tr/en/ai-culture — YBF AI Constitution & 0–3 Evidence Scale
 
 ---
 
@@ -75,7 +101,7 @@ Markaların citation yüzeyi olmadan GEO'da var olması mümkün değil. ChatGPT
 
 ## Gonet yaklaşımı
 
-Gonet, 2024'ün ikinci yarısından itibaren Türkiye'nin ilk GEO hizmet hattını kurarken citation surface engineering'i protokol haline getirdi. Her içerik için üç katmanlı citation yüzeyi tasarımı uyguluyoruz:
+Gonet, 2024'ün ikinci yarısından itibaren Türkiye'deki erken dönem GEO hizmet hatlarından birini kurarken citation surface engineering'i protokol haline getirdi. Her içerik için üç katmanlı citation yüzeyi tasarımı uyguluyoruz:
 
 **1. Statistics layer (istatistik katmanı):** İçeriğe özgün sayısal veri enjeksiyonu. Sektör raporları, kendi müşteri verilerimiz, açık kaynaklı araştırmalar (Statista, TUIK, sektör birlikleri) üzerinden doğrulanabilir rakamlar yerleştiriyoruz. Örnek: "E-ticaret dönüşüm oranları %2,3 sektör ortalamasındayken, Gonet müşterilerinde ortalama %4,1" gibi kanıtlanabilir iddialar.
 

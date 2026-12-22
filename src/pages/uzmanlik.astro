@@ -4,8 +4,7 @@ import { webpageSchema, serviceSchema, faqSchema } from '../lib/schema';
 
 const title = 'Uzmanlık Alanları — Gonet\'in 14 Dijital ve AI Hizmeti';
 const description =
-  'Gonet\'in 14 dijital ve AI hizmeti: Google Ads (2005–2017 arasında Google Partner), ' +
-  'SEO, AEO/GEO görünürlük denetimi, sosyal medya, web tasarım, sağlık turizmi, e-ticaret.';
+  "Gonet'in 14 dijital ve AI hizmeti: Google Ads, SEO, AEO/GEO denetimi, sosyal medya, web tasarım, sağlık turizmi ve e-ticaret.";
 const url = 'https://gonet.com.tr/uzmanlik';
 
 const pageSchema = webpageSchema({
@@ -412,7 +411,7 @@ const faq = faqSchema(faqItems);
               <div class="mt-8">
                 <a
                   href={s.link}
-                  class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] border-b border-current pb-1 hover:bg-black hover:text-white hover:px-2 transition-all"
+                  class="inline-flex items-center gap-2 min-h-[52px] py-2.5 text-xs font-semibold uppercase tracking-[0.25em] border-b border-current hover:bg-black hover:text-white hover:px-2 transition-all"
                 >
                   Detaylı incele <span aria-hidden="true">→</span>
                 </a>

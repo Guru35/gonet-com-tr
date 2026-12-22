@@ -52,4 +52,4 @@ Sağlık reklamcılığında üç şey aynı anda yapılmalıdır:
 2. **Hassas dil + güven** — kaba pazarlama mantığı bu sektörde geri tepiyor
 3. **Google ile birinci elden ilişki** — yeni sağlık reklamcılığı politikaları sürekli değişiyor, ajansın Google ile doğrudan iletişim hattı kritik
 
-Gonet, 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydı (bugünkü adıyla Google Partner) ve Google Ads'in Türkiye'deki ilk beta tester ajansıydı; bu, sağlık politikalarındaki değişiklikleri Google'dan doğrudan öğrenmesini sağladı.
+Gonet, 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydı (bugünkü adıyla Google Partner) ve Google Ads'in Türkiye'deki erken dönem beta tester ajanslarındandı; bu, sağlık politikalarındaki değişiklikleri doğrudan izlemesini sağladı.

@@ -103,7 +103,7 @@ Doğru cevap "ikisi de". Yeni kuruluşlar için SEM (hızlı sonuç), olgun mark
 B2C için aylık minimum **5.000-15.000 TL**, B2B için **15.000-50.000 TL** civarı. Daha az bütçe ile ciddi test/öğrenme yapmak zor.
 
 **Türkiye'de en yaygın SEM kanalı?**  
-Google Ads (#1 — pazarın ~%85'i), Yandex.Direkt (Rus turist segmentinde), Microsoft Advertising (Bing, sınırlı).
+Google Ads (Türkiye arama reklamları pazarının büyük bölümü), Yandex.Direkt (Rus turist segmentinde), Microsoft Advertising (Bing, sınırlı).
 
 **SEM = SEO mi?**  
 Hayır — **SEO, SEM'in bir alt kümesidir**. SEM çatı disiplini; SEO ücretsiz tarafı, PPC ücretli tarafıdır.
@@ -117,4 +117,4 @@ Hayır — **SEO, SEM'in bir alt kümesidir**. SEM çatı disiplini; SEO ücrets
 - Backlinko, "Google CTR Stats 2024", [backlinko.com/google-ctr-stats](https://backlinko.com/google-ctr-stats)
 - Aggarwal et al., "GEO: Generative Engine Optimization", KDD '24, [arXiv:2311.09735](https://arxiv.org/abs/2311.09735)
 
-*Gonet, 2003'ten beri Google Ads (eski adıyla AdWords) yöneten, 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağı olan (bugünkü adıyla Google Partner) bir ajanstır. Google Ads'in Türkiye'deki ilk beta tester ajansıydı; sağlık, inşaat, e-ticaret, siyaset ve otomotiv sektörlerinde 100+ markada SEM stratejisi uyguladı.*
+*Gonet, 2003'ten beri Google Ads (eski adıyla AdWords) yöneten, 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağı olan (bugünkü adıyla Google Partner) bir ajanstır. Google Ads'in Türkiye'deki erken dönem beta tester ajanslarındandı; sağlık, inşaat, e-ticaret, siyaset ve otomotiv sektörlerinde 100+ markada SEM stratejisi uyguladı.*

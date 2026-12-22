@@ -51,7 +51,7 @@ infografikler:
         etiket: "Kesintisiz yazılım, web ve performans pazarlama deneyimi"
         kaynak: "Gonet Kurumsal Geçmişi"
       - deger: "25.000"
-        etiket: "Anlık eşzamanlı kullanıcı — Avrupa'nın en büyüğü, 2 ayda kuruldu"
+        etiket: "Anlık eşzamanlı kullanıcı — 2 ayda kurulan canlı eğitim platformu"
         kaynak: "Dokuz Eylül Üniversitesi (DEÜ) 2020"
       - deger: "6 Yıl"
         etiket: "2008–2014 arası kesintisiz online büyüme ve kategori liderliği"
@@ -102,7 +102,7 @@ Mevcut bir kurumsal yapıyı tek günde sıfırdan değiştirmek yerine kontroll
 
 ## 26 Yıllık Saha Kanıtları: DEÜ, Sixt ve CHP
 
-Biz bu uçtan uca modeli yalnızca küçük kampanyalarda değil, Türkiye'nin en yüksek ölçekli ve en hassas projelerinde kanıtladık. Pandemi döneminde [Dokuz Eylül Üniversitesi uzaktan eğitim sistemini](/case-studies/deu-uzaktan-egitim) yalnızca 2 ayda kurduk; anlık 25.000 kullanıcıyı taşıyan bu yapı kurulduğunda Avrupa'nın en büyüğüydü.
+Biz bu uçtan uca modeli yalnızca küçük kampanyalarda değil, Türkiye'nin yüksek ölçekli ve hassas projelerinde kanıtladık. Pandemi döneminde [Dokuz Eylül Üniversitesi uzaktan eğitim sistemini](/case-studies/deu-uzaktan-egitim) yalnızca 2 ayda kurduk; bu yapı anlık 25.000 eşzamanlı kullanıcıyı kesintisiz taşıdı.
 
 Ticari tarafta [Sixt Rent A Car](/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya) ile 2008–2014 arasında 6 yıl boyunca kesintisiz çalışarak Google Ads, SEO ve sosyal medyayı tek rezervasyon hunisinde yönettik. Siyasi ve kurumsal alanda ise [CHP 2007](/case-studies/chp-2007-google-siyasal-kampanya) kampanyasından başlayarak Türkiye'nin dört büyük partisi ve İZSU gibi kamu kurumlarıyla çalıştık. Her birinde ortak nokta; strateji, yazılım ve performansın tek merkezden yönetilmesiydi.
 

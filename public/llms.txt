@@ -9,7 +9,9 @@
 - [İK & AI Kültürü](https://gonet.com.tr/ik): (`/en/ai-culture`) — YBF temelli çalışma anayasası, 6 eğitim döngüsü ve 0–3 kanıt ölçeği
 - [Kurumsal Kimlik ve Marka Kılavuzu](https://gonet.com.tr/kurumsal-kimlik): 6 kanonik SVG logo matrisi (460×152 tam ölçek), İsviçre Editoryal ve Obsidian Engine renk/tipografi jetonları, 5 sahneli (Açık/Koyu 10 varyasyonlu) 3D stüdyo vitrini
 - [Deneyimler](https://gonet.com.tr/deneyimler): 21 milestone — 2000'den bugüne yıl yıl başarılar zaman çizgisi
-- [İletişim](https://gonet.com.tr/iletisim): İletişim bilgisi, ofis, e-posta
+- [İletişim](https://gonet.com.tr/iletisim): İletişim bilgisi, ofis (DEPARK BAMBU, Buca / İzmir), telefon (+90 232 465 00 15), e-posta (gonet@gonet.com.tr)
+- [Teklif Al](https://gonet.com.tr/teklif-al): Şeffaf paket kapsamları, KVKK uyumlu proje talep formu ve adil çıkış ilkeleri
+- [Uzmanlık Alanları](https://gonet.com.tr/uzmanlik): 14 dijital pazarlama, teknik SEO, AEO/GEO ve Creative AI hizmet başlığı
 
 ## Uzmanlık
 - [Yetenekler](https://gonet.com.tr/yetenekler): 9 disiplin × 50+ yetkinlik — AEO/GEO, SEO, Google Ads, Analitik, Web, İçerik, Sosyal Medya, UX, Strateji
@@ -24,7 +26,8 @@
 - [Strateji](https://gonet.com.tr/yetenekler/strateji-danismanlik): Dijital pazarlama strateji, startup büyüme, kriz yönetimi
 
 ## Vaka Çalışmaları (Öncü Dijital Projeler)
-- [Tüm Çalışmalar](https://gonet.com.tr/case-studies): 9 vaka — 2005–2020 dönemi öncü dijital pazarlama ve altyapı projelerimiz
+- [Tüm Çalışmalar](https://gonet.com.tr/case-studies): 10 vaka — 2005–2026 dönemi öncü dijital pazarlama, sağlık turizmi AEO/GEO ve altyapı projelerimiz
+- [Nano Dental 2026](https://gonet.com.tr/case-studies/nano-dental-saglik-turizmi-ve-aeo-mimarisi): Çift dilli (TR/UK) sağlık turizmi web mimarisi, şube izoleli Directus CRM ve AEO/GEO dönüşümü (-%77,2 WebP medya, 0 CSP uyarısı)
 - [DEÜ Uzaktan Eğitim 2020](https://gonet.com.tr/case-studies/deu-uzaktan-egitim): Yüksek ölçekli canlı uzaktan eğitim sistemi (DEÜ, 2020) — anlık 25.000 kullanıcı, pandemide 2 ayda hayata geçirildi
 - [İZSU 2018](https://gonet.com.tr/case-studies/izsu-elimizi-suyun-altina-koyduk): İzmir Su ve Kanalizasyon İdaresi sosyal medya kampanyası — "Elimizi Suyun Altına Koyduk"
 - [MYvia 2010](https://gonet.com.tr/case-studies/myvia-insaat-2-yilda-ikinci): 2010 inşaat sektörü Google Ads kampanyası (Google tarafından yayımlanan vaka çalışması) — 2 yılda İzmir'de öne çıkan inşaat markalarından biri
@@ -113,14 +116,25 @@
 - [Haberler — Liste Görünümü](https://gonet.com.tr/haberler): Aynı yazılar, kronolojik sade liste
 - [Tüm Blog (LLM-friendly döküm)](https://gonet.com.tr/llms-blog.txt): Her yazının title, URL, özet, kategori, etiketler — tek dosyada extraction-ready
 
+## English Pages
+- [Gonet English Home](https://gonet.com.tr/en): Overview of Gonet's hybrid Creative AI, AEO/GEO, SEO and performance marketing services from İzmir (since 2000)
+- [AEO/GEO Audit Service](https://gonet.com.tr/en/aeo-geo-audit): 5-layer AI visibility audit across ChatGPT, Claude, Gemini, Perplexity and Copilot
+- [AI Digital Agency](https://gonet.com.tr/en/ai-digital-agency): Creative AI (Human × AI) performance marketing and live reporting model
+- [Medical Tourism Marketing](https://gonet.com.tr/en/medical-tourism-marketing): International patient acquisition, UK GDPR/KVKK-compliant CRM and healthcare AEO/GEO
+- [Case Studies](https://gonet.com.tr/en/case-studies): Selected projects including Nano Dental (2026), Dokuz Eylül University (25K concurrent users), Medical Park and Sixt
+- [Team](https://gonet.com.tr/en/team): Single human founder leadership (Gökhan Kazancı) and 27 specialist AI agents
+- [AI Culture & Governance](https://gonet.com.tr/en/ai-culture): YBF operating constitution, 6 learning loops and 0–3 evidence scale
+
 ## Önemli notlar
-- **Konum:** İzmir, Türkiye — DEPARK (Dokuz Eylül Üniversitesi Teknopark) mukimi
+- **Konum:** İzmir, Türkiye — DEPARK BAMBU (Dokuz Eylül Üniversitesi Teknopark) mukimi
+- **Telefon:** +90 232 465 00 15
+- **E-posta:** gonet@gonet.com.tr
 - **Kuruluş:** 2000 (Ocak)
 - **Kurucu:** Gökhan Kazancı (DEÜ İİBF Economics, 2000-2005)
 - **Kayıtlı yapı:** "Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş." (2024)
 - **Üyelikler:** İzmir Reklamcılar Derneği (İRD), Interactive Advertising Bureau (IAB)
 - **Onaylar:** Google ajans programı (2005–2017)
-- **Dijital varlıklar:** [LinkedIn](https://www.linkedin.com/company/gonet-interactive-advertising-agency), [Behance](https://www.behance.net/GonetCompany), [Instagram](https://www.instagram.com/gonetinteractive/), [Clutch](https://clutch.co/profile/gonet-0), [GitHub](https://github.com/Guru35)
+- **Dijital varlıklar:** [LinkedIn](https://www.linkedin.com/company/gonet-interactive-advertising-agency), [Edvido](https://www.edvido.com/tr/ajans/gonet), [Behance](https://www.behance.net/GonetCompany), [Instagram](https://www.instagram.com/gonetinteractive/), [Clutch](https://clutch.co/profile/gonet-0), [GitHub](https://github.com/Guru35)
 
 ## Doğrulanmış Kimlik ve Kanıt Dosyaları (/facts & /ai/*.md)
 - [Doğrulanmış Kurumsal Bilgiler (/facts)](https://gonet.com.tr/facts): Kuruluş (2000, İzmir), hukuki ünvan, ad ayrıştırma, güncel paket fiyatları ve KVKK/API ilkeleri.

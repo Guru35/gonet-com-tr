@@ -1,0 +1,22 @@
+# Eski PHP/WP/HTML URL'leri -> yeni Astro rotalari (gercek HTTP 301)
+# astro.config.mjs legacyRedirects ile birebir esitlenir.
+
+/seo-nedir /blog/seo-nedir 301
+/sem-nedir /blog/arama-motoru-pazarlamasi-nedir 301
+/arama-motoru-pazarlamasi-nedir /blog/arama-motoru-pazarlamasi-nedir 301
+/dijital-pazarlamada-23-yilda-neler-oldu /blog/dijital-pazarlamada-23-yilda-neler-oldu 301
+/saglik-turizmi-sektorunde-dijital-cagin-gereklilikleri /blog/saglik-turizmi-sektorunde-dijital-cagin-gereklilikleri 301
+/sosyal-medya-kamu-hizmetleri-ve-dijital-ajanslar-arasindaki-kopru /blog/sosyal-medya-kamu-hizmetleri-ve-dijital-ajanslar-arasindaki-kopru 301
+/web-tasarimda-cografi-etkiler /blog/web-tasarimda-cografi-etkiler 301
+/21-yuzyilda-reklam-ajanslari /blog/21-yuzyilda-reklam-ajanslari 301
+
+/hakkimizda.html /hakkimizda 301
+/iletisim.html /iletisim 301
+/markalar.html /markalar 301
+/isler.html /case-studies 301
+/marka_musteriler.php /markalar 301
+/Referanslarimiz-14-4.php /markalar 301
+/index.php / 301
+/home / 301
+
+/case-studies/ege-tup-bebek-google-ads /case-studies/saglik-2005-arama-reklami 301
