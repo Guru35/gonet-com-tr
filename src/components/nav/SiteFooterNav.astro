@@ -37,7 +37,7 @@ const rastgeleSayfalarJson = JSON.stringify(rastgeleSayfalar);
 
 const varsayilanKimMetni =
   aktifDil === 'en'
-    ? "Izmir-based hybrid Creative AI agency (1 human founder + 27 specialized AI agents), active in digital since 2000. Certified Google partner between 2005–2017 (now Google Partner). IRD member. DEPARK resident."
+    ? "Izmir-based hybrid Creative AI agency (1 human founder + 27 specialized AI agents), active in digital since 2000. Certified Google agency program partner (2005–2017, now known as Google Partner). IRD member. DEPARK resident."
     : "2000'den beri dijitalde, İzmir merkezli hibrit Creative AI ajansı (1 kurucu insan + 27 uzman AI ajanı). 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydık (bugünkü adıyla Google Partner). IRD üyesi. DEPARK mukimi.";
 
 const kimMetni = kimMetniProp ?? varsayilanKimMetni;
@@ -64,7 +64,7 @@ const donemMetni =
       href={aktifDil === 'en' ? '/en' : '/'}
       id="footer-wordmark"
       data-random-pages={rastgeleSayfalarJson}
-      class="footer-wordmark editorial-display block text-[22vw] lg:text-[22vw] xl:text-[320px] leading-[0.85] text-black cursor-pointer whitespace-nowrap -mx-6 lg:-mx-10 px-6 lg:px-10"
+      class="footer-wordmark editorial-display block text-[22vw] lg:text-[22vw] xl:text-[320px] leading-[1.08] text-black cursor-pointer whitespace-nowrap -mx-6 lg:-mx-10 px-6 lg:px-10"
       aria-label={etiketler.altBilgiWordmarkAria}
     >
       Gonet
@@ -97,7 +97,18 @@ const donemMetni =
         {kimMetni}
       </p>
       <p class="text-[11px] text-slate-600 mt-3 leading-relaxed">
-        Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş.
+        {aktifDil === 'en'
+          ? 'Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş. (Gonet) · MERSIS: 0729129852100001'
+          : 'Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş. (Gonet) · MERSİS: 0729129852100001'}
+      </p>
+      <p class="text-[11px] text-slate-600 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <a href="/iletisim" class="inline-flex items-center min-h-[44px] md:min-h-0 underline decoration-1 underline-offset-4 hover:bg-black hover:text-white transition-colors">
+          {aktifDil === 'en' ? 'Official Imprint & Contact' : 'Resmi Künye & İletişim'}
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href="/kvkk" class="inline-flex items-center min-h-[44px] md:min-h-0 underline decoration-1 underline-offset-4 hover:bg-black hover:text-white transition-colors">
+          {aktifDil === 'en' ? 'Privacy Notice (KVKK)' : 'KVKK Aydınlatma Metni'}
+        </a>
       </p>
     </div>
 

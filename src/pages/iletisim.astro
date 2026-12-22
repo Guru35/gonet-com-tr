@@ -19,7 +19,7 @@ const pageSchema = webpageSchema({
   ],
 });
 
-const faq = faqSchema([
+const faqMaddeleri = [
   {
     question: 'Gonet ile nasıl iletişime geçilir?',
     answer:
@@ -49,15 +49,23 @@ const faq = faqSchema([
     question: 'Online forma alternatif var mı?',
     answer:
       'E-posta (gonet@gonet.com.tr) ve telefon yoluyla doğrudan ulaşabilirsiniz. Form ' +
-      'gönderimi sonrası e-posta programınız açılır; mesajınızı doğrudan iletmiş olursunuz.',
+      'gönderildiğinde mesajınız güvenli sunucumuz üzerinden doğrudan ekibimize iletilir; e-posta programı açılmaz.',
   },
-]);
+];
+
+const faq = faqSchema(faqMaddeleri);
 
 // ContactPoint schemas
 const contactPoints = {
   '@type': 'Organization',
   '@id': 'https://gonet.com.tr/#organization',
   name: 'Gonet',
+  legalName: 'Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş.',
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'MERSIS',
+    value: '0729129852100001',
+  },
   url: 'https://gonet.com.tr',
   contactPoint: [
     {
@@ -85,7 +93,7 @@ const contactPoints = {
 };
 ---
 
-<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, contactPoints]}>
+<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, contactPoints, faq]}>
   <!-- Hero -->
   <section class="bg-white border-b border-black">
     <div class="max-w-4xl mx-auto px-6 py-16">
@@ -123,6 +131,18 @@ const contactPoints = {
           action="https://panel.gonet.com.tr/api/contact"
           class="space-y-6"
         >
+          <!-- Honeypot bot tuzağı: ekran okuyucudan ve klavye odağından gizli -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="contact-website">Web siteniz (boş bırakın)</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              value=""
+            />
+          </div>
           <div class="msg-wrap relative">
             <textarea
               id="message"
@@ -154,8 +174,9 @@ const contactPoints = {
             <!-- Validation error (mail/telefon yok) -->
             <div
               id="form-error"
-              class="hidden editorial-display text-[8vw] lg:text-[5vw] xl:text-[72px] leading-[0.95]"
-              style="color: #ff0000;"
+              role="alert"
+              class="hidden editorial-display text-[8vw] lg:text-[5vw] xl:text-[72px] leading-[1.08]"
+              style="color: var(--durum-hata-text);"
             >
               alan koduyla telefon ya da<br />mail adresi yazmazsanız<br />zor döneriz <span class="font-display">:)</span>
             </div>
@@ -163,8 +184,9 @@ const contactPoints = {
             <!-- Server error (network / 5xx) -->
             <div
               id="form-server-error"
-              class="hidden editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[0.95]"
-              style="color: #ff0000;"
+              role="alert"
+              class="hidden editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.08]"
+              style="color: var(--durum-hata-text);"
             >
               bir aksaklık oldu.<br />direkt <a href="mailto:gonet@gonet.com.tr" class="underline">gonet@gonet.com.tr</a> &rsquo;ye yazın.
             </div>
@@ -172,8 +194,10 @@ const contactPoints = {
             <!-- Success state — birkaç saniye gösterilir, sonra solar; form çalışmaya devam eder -->
             <div
               id="form-success"
-              class="hidden editorial-display text-[8vw] lg:text-[5vw] xl:text-[72px] leading-[0.95] transition-opacity duration-500"
-              style="color: #16a34a;"
+              role="status"
+              aria-live="polite"
+              class="hidden editorial-display text-[8vw] lg:text-[5vw] xl:text-[72px] leading-[1.08] transition-opacity duration-500"
+              style="color: var(--durum-basari-text);"
             >
               mesajınız gönderildi.<br />en kısa sürede döneceğiz.
             </div>
@@ -205,21 +229,30 @@ const contactPoints = {
             }
             // KAYNAK-ETIKETI-BASLA
             // CEOV2-084: sayfa adresindeki utm_source / utm_campaign -> motorun `source` alanı.
-            // İZİN LİSTESİ [a-z0-9_-], birleşik en çok 64; süzgeçten geçmeyen değer sessizce atılır,
-            // hiçbiri kalmazsa 'gonet.com.tr'. Asla istisna atmaz: form kaynak yüzünden REDDEDİLMEZ.
-            // Kalıcılık YOK: yalnız o anki adres okunur (sessionStorage/localStorage kullanılmaz).
+            // Adres çubuğunda yoksa BaseLayout'un kaydettiği sessionStorage('gonet_kampanya_etiketi') okunur.
+            // İZİN LİSTESİ [a-z0-9_-]/i (LinkedIn vb. büyük/küçük harf duyarsız), birleşik en çok 64;
+            // süzgeçten geçmeyen değer sessizce atılır, hiçbiri kalmazsa 'gonet.com.tr'.
             function kaynakEtiketi(search) {
               const VARSAYILAN = 'gonet.com.tr';
               try {
-                const p = new URLSearchParams(search);
-                const etiket = ['utm_source', 'utm_campaign']
-                  .map(function (k) { return p.get(k) || ''; })
-                  .filter(function (v) { return /^[a-z0-9_-]{1,64}$/.test(v); })
-                  .join('-');
-                return etiket && etiket.length <= 64 ? etiket : VARSAYILAN;
-              } catch (e) {
-                return VARSAYILAN;
-              }
+                if (search) {
+                  const p = new URLSearchParams(search);
+                  const etiket = ['utm_source', 'utm_campaign']
+                    .map(function (k) { return (p.get(k) || '').trim(); })
+                    .filter(function (v) { return /^[a-z0-9_-]{1,64}$/i.test(v); })
+                    .join('-');
+                  if (etiket && etiket.length <= 64) {
+                    return etiket;
+                  }
+                }
+              } catch (e) {}
+              try {
+                const sakli = (window.sessionStorage.getItem('gonet_kampanya_etiketi') || '').trim();
+                if (/^[a-z0-9_-]{1,64}$/i.test(sakli) && sakli.length <= 64) {
+                  return sakli;
+                }
+              } catch (e) {}
+              return VARSAYILAN;
             }
             // KAYNAK-ETIKETI-BITIS
             function hideAllStates() {
@@ -231,6 +264,17 @@ const contactPoints = {
             form.addEventListener('submit', async function (e) {
               e.preventDefault();
               hideAllStates();
+
+              // Honeypot bot tuzağı: doluysa sunucuya istek atmadan sessizce başarı göster
+              const trap = document.getElementById('contact-website');
+              if (trap && (trap.value || '').trim().length > 0) {
+                if (success) {
+                  success.style.opacity = '1';
+                  success.classList.remove('hidden');
+                }
+                msg.value = '';
+                return;
+              }
 
               const text = (msg.value || '').trim();
               if (!text) {
@@ -244,20 +288,24 @@ const contactPoints = {
                 return;
               }
 
-              // Send to panel.gonet.com.tr/api/contact
+              // Send to panel.gonet.com.tr/api/contact (15 sn AbortController zaman aşımı)
               btn.disabled = true;
               const originalBtnText = btn.textContent;
               btn.textContent = 'Gönderiliyor…';
+
+              const controller = new AbortController();
+              const timeoutId = window.setTimeout(function () { controller.abort(); }, 15000);
 
               try {
                 const res = await fetch(ENDPOINT, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                   body: JSON.stringify({ message: text, source: kaynakEtiketi(location.search) }),
+                  signal: controller.signal,
                 });
                 const data = await res.json().catch(() => ({}));
 
-                if (res.ok && data.ok) {
+                if (res.ok && data.ok === true) {
                   // Başarı — textarea temizle, success göster, form çalışmaya DEVAM eder
                   msg.value = '';
                   if (success) {
@@ -288,6 +336,8 @@ const contactPoints = {
                 if (serverErr) serverErr.classList.remove('hidden');
                 btn.disabled = false;
                 btn.textContent = originalBtnText;
+              } finally {
+                window.clearTimeout(timeoutId);
               }
             });
 
@@ -366,7 +416,8 @@ const contactPoints = {
             <div class="space-y-2 text-slate-700 text-sm">
               <p>
                 <strong class="text-black">Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş.</strong><br />
-                Adatepe Mah. Doğuş Cad. No: 207Z İç Kapı No: 1, Buca / İzmir
+                Adatepe Mah. Doğuş Cad. No: 207Z İç Kapı No: 1, Buca / İzmir<br />
+                <span class="text-xs text-slate-600">MERSİS: 0729129852100001</span>
               </p>
               <p>
                 <strong class="text-black">Gonet Sosyal Medya Reklam ve Bilişim Ltd. Şti.</strong><br />
@@ -385,6 +436,30 @@ const contactPoints = {
             </ul>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular (FAQPage JSON-LD ile 1:1 eşleşir) -->
+  <section class="bg-white border-t border-black py-16 lg:py-24" aria-labelledby="iletisim-sss-baslik">
+    <div class="max-w-4xl mx-auto px-6">
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] text-slate-700 mb-6">
+        Sıkça Sorulan Sorular
+      </p>
+      <h2 id="iletisim-sss-baslik" class="editorial-display text-4xl md:text-5xl leading-[1.08] mb-12">
+        Merak edilenler
+      </h2>
+      <div class="space-y-6">
+        {faqMaddeleri.map((madde, idx) => (
+          <details class="border-b border-slate-300 pb-6 last:border-b-0" open={idx === 0}>
+            <summary class="min-h-[44px] flex items-center text-xl font-medium text-black cursor-pointer hover:underline">
+              {madde.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">
+              {madde.answer}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -449,9 +524,9 @@ const contactPoints = {
   </section>
 
   <style>
-    /* Textarea — halo yok, normal cümle düzeni (uppercase yok), native placeholder gizli */
+    /* Textarea — tema-duyarlı yazı rengi (koyu temada var(--text)), normal cümle düzeni, native placeholder gizli */
     #message {
-      color: #000;
+      color: var(--text);
       text-shadow: none !important;
       text-transform: none !important;
     }

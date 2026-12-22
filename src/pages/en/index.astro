@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { webpageSchema, SITE_URL } from '../../lib/schema';
 
-const title = "Gonet — İzmir's First Digital & AI Agency in Turkey (Since 2000)";
+const title = "Gonet — İzmir-Based Hybrid Creative AI & Digital Agency (Since 2000)";
 const description =
-  "Founded in 2000 in İzmir (DEPARK Technopark), Gonet is Turkey's pioneer digital & AI agency: AEO/GEO audits, Google Ads performance marketing, medical tourism growth, and 190+ brands across 24 industries.";
+  "Founded in 2000 in İzmir (DEPARK Technopark), Gonet is a hybrid Creative AI & digital performance agency: AEO/GEO audits, Google Ads performance marketing, medical tourism growth, and 190+ brands across 24 industries.";
 const url = `${SITE_URL}/en`;
 const trUrl = `${SITE_URL}/`;
 
@@ -21,8 +21,7 @@ const pageSchema = webpageSchema({
   type: 'WebPage',
   inLanguage: 'en',
   breadcrumb: [
-    { name: 'Home', url: trUrl },
-    { name: 'English', url },
+    { name: 'Home', url },
   ],
 });
 ---
@@ -44,9 +43,7 @@ const pageSchema = webpageSchema({
       <div class="flex items-center justify-between gap-4 flex-wrap mb-10">
         <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
           <ol class="flex items-center gap-2 flex-wrap">
-            <li><a href="/" class="hover:text-black">Home</a></li>
-            <li aria-hidden="true">/</li>
-            <li class="text-slate-700" aria-current="page">English</li>
+            <li class="text-slate-700" aria-current="page">Home</li>
           </ol>
         </nav>
         <a href="/" class="text-xs font-medium uppercase tracking-wider border border-slate-300 px-3 py-1.5 hover:border-black transition">
@@ -62,10 +59,11 @@ const pageSchema = webpageSchema({
         Now <span style="color:#ff0000">built for AI</span>.
       </h1>
       <p class="text-xl text-slate-700 leading-relaxed max-w-3xl">
-        Founded in <strong>2000</strong> in İzmir, <strong>Gonet</strong> is the first digital agency in İzmir and the
-        Aegean region, and now an <strong>AI-integrated performance &amp; AEO/GEO agency</strong>. Certified in Google's
-        agency programs (2005–2017), Turkey's representative at <strong>Agencies@Google Dublin (2009)</strong>, and a
-        member of <strong>IRD</strong> (İzmir Advertisers Association) — serving <strong>190+ brands across 24 industries</strong>.
+        Founded in <strong>2000</strong> in İzmir, <strong>Gonet</strong> has served brands from İzmir and the
+        Aegean region since 2000, and now operates as an <strong>AI-integrated performance &amp; AEO/GEO agency</strong>.
+        Certified Google agency program partner (2005–2017, now known as Google Partner), Turkey's representative at
+        <strong>Agencies@Google Dublin (2009)</strong>, and a member of <strong>IRD</strong> (İzmir Advertisers
+        Association) — serving <strong>190+ brands across 24 industries</strong>.
       </p>
       <div class="mt-12 flex flex-wrap gap-4">
         <a href="/en/aeo-geo-audit"
@@ -91,11 +89,11 @@ const pageSchema = webpageSchema({
         </div>
         <div class="border-l-4 pl-6 border-slate-400">
           <p class="editorial-display text-5xl md:text-6xl mb-2">25K</p>
-          <p class="text-slate-700 text-sm">Concurrent live users on Dokuz Eylül University Distance Education (largest in Europe at launch).</p>
+          <p class="text-slate-700 text-sm">Concurrent live user capacity on Dokuz Eylül University Distance Education (50+ servers, Sakai + BigBlueButton).</p>
         </div>
         <div class="border-l-4 pl-6 border-slate-400">
-          <p class="editorial-display text-5xl md:text-6xl mb-2">#1</p>
-          <p class="text-slate-700 text-sm">First Google Ads beta tester agency in Turkey &amp; Google Analytics #2 partner in Turkey (2025).</p>
+          <p class="editorial-display text-4xl md:text-5xl mb-2 whitespace-nowrap">2005–2017</p>
+          <p class="text-slate-700 text-sm">Certified Google agency program partner (2005–2017, now known as Google Partner) and Agencies@Google Dublin representative (2009).</p>
         </div>
       </div>
     </div>
@@ -228,8 +226,8 @@ const pageSchema = webpageSchema({
   <section class="border-t border-slate-200" style="background-color:#000;color:#fff">
     <div class="max-w-3xl mx-auto px-6 py-20 text-center">
       <p class="editorial-display text-3xl md:text-5xl leading-[1.1] mb-10">
-        Ready to work with Turkey's<br />
-        <span style="color:#ff0000">pioneer digital &amp; AI agency</span>?
+        Ready to work with a 26-year<br />
+        <span style="color:#ff0000">hybrid Creative AI agency</span>?
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="/iletisim" class="inline-flex items-center gap-2 px-10 py-4 bg-white text-black font-medium hover:bg-slate-200 transition">

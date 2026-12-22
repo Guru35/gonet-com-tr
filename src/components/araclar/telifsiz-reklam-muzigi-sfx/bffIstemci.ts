@@ -7,6 +7,8 @@
 import type { RuhHali, SesKategorisi, SfxTuru } from './webAudioSentez';
 
 export const BFF_UCU = '/api/araclar/reklam-muzigi-sfx';
+/** Operatör kararı A2: Canlıda /api/araclar/* henüz aktif olmadığından sunucu modu pasif tutulur. */
+export const BFF_MODU_AKTIF = false;
 
 export interface BffSesIstegi {
   kategori: SesKategorisi;
@@ -46,6 +48,15 @@ export async function bffSesUret(
   istek: BffSesIstegi,
   hariciSignal?: AbortSignal
 ): Promise<BffSesSonucu> {
+  if (!BFF_MODU_AKTIF) {
+    return {
+      ok: false,
+      durum: 'yedek-aktif',
+      mesaj:
+        'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Telifsiz .WAV müzik ve SFX çıktınızı 0 bayt aktarımla doğrudan cihazınızda üretebilirsiniz.',
+    };
+  }
+
   const kontrol = new AbortController();
   const zamanAsimi = window.setTimeout(() => kontrol.abort(), 25000);
   const bagla = () => kontrol.abort();

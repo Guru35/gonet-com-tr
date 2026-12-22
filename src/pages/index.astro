@@ -12,15 +12,22 @@ const description =
   "Gonet — 2000'den beri dijitalde, İzmir merkezli hibrit Creative AI ajansı (1 kurucu insan + 27 uzman AI ajanı). " +
   "2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydık (bugünkü adıyla Google Partner); AEO/GEO uzmanı, 26 yılda 190+ marka, 24 sektör.";
 
+const url = 'https://gonet.com.tr/';
+const alternates = [
+  { lang: 'tr', href: url },
+  { lang: 'en', href: 'https://gonet.com.tr/en' },
+  { lang: 'x-default', href: url },
+];
+
 const homeSchema = webpageSchema({
   title,
   description,
-  url: 'https://gonet.com.tr/',
+  url,
   type: 'WebPage',
 });
 ---
 
-<BaseLayout title={title} description={description} schemas={homeSchema}>
+<BaseLayout title={title} description={description} canonical={url} alternates={alternates} schemas={homeSchema}>
   <!-- Hero — deneysel slider (USE_SLIDER). Slide 0 = kalıcı "Her iş'te Gonet var.", sonrası geliştirme haberleri. -->
   {USE_SLIDER ? <HeroSlider /> : <HeroClassic />}
 
@@ -65,16 +72,16 @@ const homeSchema = webpageSchema({
           <span class="col-span-8 lg:col-span-9 text-base lg:text-xl font-medium">yıl İzmir'de kesintisiz hizmet — 2000'den beri.</span>
         </div>
         <div class="grid grid-cols-12 items-baseline gap-4 border-b border-black pb-6">
-          <span class="editorial-display col-span-4 lg:col-span-3 text-[18vw] lg:text-[10vw] xl:text-[160px]">(1.)</span>
-          <span class="col-span-8 lg:col-span-9 text-base lg:text-xl font-medium">2005–2017 arasında Google'ın ajans programındaydık. İlk Google Analytics partneri (2005 - 2007).</span>
+          <span class="editorial-display col-span-4 lg:col-span-3 text-[9vw] lg:text-[5vw] xl:text-[82px] whitespace-nowrap">2005–17</span>
+          <span class="col-span-8 lg:col-span-9 text-base lg:text-xl font-medium">2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydık (bugünkü adıyla Google Partner).</span>
         </div>
         <div class="grid grid-cols-12 items-baseline gap-4 border-b border-black pb-6">
           <span class="editorial-display col-span-4 lg:col-span-3 text-[18vw] lg:text-[10vw] xl:text-[160px]">12+</span>
-          <span class="col-span-8 lg:col-span-9 text-base lg:text-xl font-medium">Farklı sektörde Türkiye'nin "ilk" Google reklamlarını yapan ajans. Siyasal, İnşaat, Pet, Sağlık...</span>
+          <span class="col-span-8 lg:col-span-9 text-base lg:text-xl font-medium">farklı sektörde erken dönem dijital reklam ve arama kampanyaları deneyimi. Siyasal, inşaat, pet, sağlık ve daha fazlası.</span>
         </div>
         <div class="grid grid-cols-12 items-baseline gap-4 border-b border-black pb-6">
           <span class="editorial-display col-span-4 lg:col-span-3 text-[18vw] lg:text-[10vw] xl:text-[160px]">25K</span>
-          <span class="col-span-8 lg:col-span-9 text-base lg:text-xl font-medium">DEÜ Uzaktan Eğitim — anlık eşzamanlı kullanıcı (Avrupa'nın en büyüğü).</span>
+          <span class="col-span-8 lg:col-span-9 text-base lg:text-xl font-medium">DEÜ Uzaktan Eğitim — anlık canlı kullanıcı kapasitesi (50+ sunucu, Sakai + BigBlueButton).</span>
         </div>
         <div class="grid grid-cols-12 items-baseline gap-4">
           <span class="editorial-display col-span-4 lg:col-span-3 text-[18vw] lg:text-[10vw] xl:text-[160px]">16K</span>
@@ -91,7 +98,7 @@ const homeSchema = webpageSchema({
         Manifesto
       </p>
       <p class="editorial-display text-[8vw] lg:text-[6vw] xl:text-[88px] mb-10">
-        Markaların çoğunun ilk websitesinde,<br />
+        Birçok markanın ilk websitesinde,<br />
         ilk reklamında, ilk SEO'sunda,<br />
         ilk sosyal medyasında <span class="text-accent-pure" style="color:#ff0000">biz vardık.</span>
       </p>
@@ -108,27 +115,27 @@ const homeSchema = webpageSchema({
   <section class="bg-white text-black border-t border-black">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-32">
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-16">
-        Türkiye'de "İlk" İmzalarımız
+        Dijital Yolculuğumuz &amp; Kilometre Taşları
       </p>
-      <h2 class="editorial-display text-[12vw] lg:text-[8vw] xl:text-[120px] mb-16 leading-[0.9]">
+      <h2 class="editorial-display text-[12vw] lg:text-[8vw] xl:text-[120px] mb-16 leading-[1.08]">
         Standartlara uyanlar<br />ve Onları Kuranlar...
       </h2>
 
-      <!-- Editöryel "ilkler" tablosu — random çizgi sonu + random hover gri -->
+      <!-- Editöryel kilometre taşları tablosu — random çizgi sonu + random hover gri -->
       <div class="ilkler-table">
         {[
-          { year: '2005', text: 'Google AdWords\'ün Türkçeleşmesinden önce — Türkiye\'deki ilk hesap yöneticilerinden' },
-          { year: '2005', text: 'Sağlık alanında arama reklamı çalışmalarına başladık.' },
-          { year: '2007', text: 'İzmir\'de ilk SEO (Search Engine Optimization) çalışmalarını başlatan ajans' },
-          { year: '2007', text: 'İzmir\'de ilk Google Display Reklam uygulamalarını hayata geçiren ajans' },
-          { year: '2008', text: 'Türkiye\'nin ilk online sanal market reklamları — Adepo.com' },
-          { year: '2008', text: 'Google Dublin — Avrupa Headquarter\'a davet edilen ilk Türk ajansı' },
-          { year: '2009', text: 'Google Dublin Agencies@Google — ilk 30 dijital ajans arasında Türkiye temsilcisi' },
-          { year: '2009', text: 'Google Ads\'in Türkiye\'deki ilk beta tester ajansı' },
-          { year: '2012', text: 'İzmir\'in ilk mobil-uyumlu responsive website tasarım uygulayıcısı' },
-          { year: '2013', text: 'İzmir\'in ilk ticari mobil app ajansı — Habertürk + Unilever + Fenerbahçe' },
-          { year: '2015', text: 'Türkiye\'de 4 parti (CHP, MHP, AK Parti, İYİ Parti) ile çalışan ilk dijital ajans' },
-          { year: '2020', text: 'DEÜ Uzaktan Eğitim — Avrupa\'nın anlık 25K kullanıcılı en büyük sistemi (pandemi başlangıcı)' },
+          { year: '2005', text: 'Google AdWords\'ün Türkçeleşmesinden önce — Türkiye\'deki erken dönem hesap yönetimlerinden' },
+          { year: '2005', text: '2005\'ten beri sağlık alanında arama reklamı çalışmaları.' },
+          { year: '2007', text: 'İzmir\'de erken dönem SEO (Search Engine Optimization) çalışmaları' },
+          { year: '2007', text: 'İzmir\'de erken dönem Google Display Reklam uygulamaları' },
+          { year: '2008', text: 'Adepo.com — Türkiye\'deki erken dönem online market reklam ve altyapı projelerinden' },
+          { year: '2008', text: 'Google Dublin — Avrupa merkez ofisine davet edilen Türk ajanslardan' },
+          { year: '2009', text: 'Google Dublin Agencies@Google — Türkiye temsilcisi olarak katılım' },
+          { year: '2009', text: 'Google Ads Türkiye erken dönem beta test süreçlerine katılım' },
+          { year: '2012', text: 'İzmir\'de erken dönem mobil uyumlu (responsive) web tasarım projeleri' },
+          { year: '2013', text: 'Habertürk, Unilever ve Fenerbahçe projelerinde mobil uygulama ve API geliştirme' },
+          { year: '2015', text: '4 siyasi parti (CHP, MHP, AK Parti, İYİ Parti) ile farklı dönemlerde dijital ajans deneyimi' },
+          { year: '2020', text: 'DEÜ Uzaktan Eğitim — anlık 25.000 canlı kullanıcı kapasiteli altyapı (pandemi başlangıcı)' },
           { year: '2025', text: 'Hibrit Creative AI ajansı dönüşümü — AEO/GEO mühendisliği' },
         ].map((row, idx) => {
           // Deterministik random çizgi-sonu (sol başlangıç sabit, sağ uç random)
@@ -198,10 +205,10 @@ const homeSchema = webpageSchema({
         Başarı Hikayeleri
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05] mb-10">
-        Avrupa'nın en büyük canlı eğitim altyapısı. DEÜ DEUZEM'den,
-        Türkiye'nin ilk Google siyasal kampanyasına, ilk online marketten
-        sağlık alanındaki ilk arama reklamı çalışmalarımıza — 26 yıllık portföyümüzden seçilmiş
-        başarı hikayeleri.
+        Anlık 25.000 canlı kullanıcı kapasiteli DEÜ DEUZEM altyapısından,
+        2007'de Türkiye'deki erken dönem siyasal Google Ads kampanyalarından birine,
+        online market projesinden 2005'ten beri yürüttüğümüz sağlık arama reklamlarına —
+        26 yıllık portföyümüzden seçilmiş başarı hikayeleri.
       </p>
       <a
         href="/case-studies"
@@ -219,9 +226,8 @@ const homeSchema = webpageSchema({
         Öne Çıkan — DEÜ DEUZEM
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05]">
-        Kurulduğunda Avrupa'nın en büyüğü olan canlı uzaktan eğitim platformu —
-        anlık <strong>25.000 kullanıcı</strong>, pandemi koşullarında
-        <strong>2 ayda</strong> hayata geçirildi. <strong>50+ server</strong>
+        Anlık <strong>25.000 canlı kullanıcı</strong> kapasiteli DEÜ Uzaktan Eğitim platformu —
+        pandemi koşullarında <strong>2 ayda</strong> hayata geçirildi. <strong>50+ server</strong>
         ile sıfır bağımlılık. Tüm database üniversite altyapısında.
         <strong>Sakai + Blue Button</strong> (açık kaynak) mimari.
       </p>
@@ -240,7 +246,7 @@ const homeSchema = webpageSchema({
         Öne Çıkan — İZSU
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05]">
-        <strong>İZSU'nun ilk sosyal medya kampanyası.</strong>
+        <strong>İZSU sosyal medya kampanyası.</strong>
         İzmir Su ve Kanalizasyon İdaresi için tasarladığımız sosyal medya
         kampanyası, kentin su kaynaklarına dikkat çekti — ve
         <strong>şebekeden içilebilir su</strong> farkındalığı hedeflendi.
@@ -256,9 +262,9 @@ const homeSchema = webpageSchema({
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05]">
         Eski adı <strong>Myway</strong> olan <strong>MYvia</strong>, 2 yıl içinde
-        (<strong>2010 – 2012</strong>) <strong>İzmir'in en bilinen 2. inşaat markası</strong>
-        haline geldi. Türkiye'nin ilk inşaat sektörü Google Ads reklamları ve Türkiye'nin ilk
-        <strong>bütünleşik dijital reklam</strong> kampanyaları sayesinde.
+        (<strong>2010 – 2012</strong>) İzmir'de <strong>öne çıkan konut markalarından biri</strong>
+        haline geldi. İnşaat sektöründe erken dönem Google Ads reklamları ve
+        <strong>bütünleşik dijital reklam</strong> kampanyalarıyla desteklendi.
       </p>
       <p class="text-sm lg:text-base text-black/60 mt-8 uppercase tracking-[0.2em] font-medium">
         Basılı yayın · Outdoor · Dijital reklam mecraları
@@ -293,9 +299,9 @@ const homeSchema = webpageSchema({
         Öne Çıkan — Sağlık · 2005
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05]">
-        <strong>Sağlık alanında ilk arama reklamı çalışmamız.</strong>
+        <strong>2005'ten beri sağlık arama reklamları.</strong>
         Sağlık, sağlık turizmi ve IVF kategorisinde — regülasyon hassasiyeti yüksek bir
-        alanda Google Ads ekosistemini ilk kez bu sektöre taşıdık.
+        alanda erken dönem Google Ads çalışmaları yürüttük.
       </p>
       <p class="text-sm lg:text-base text-white/60 mt-8 uppercase tracking-[0.2em] font-medium">
         Sağlık · Sağlık turizmi · IVF
@@ -311,15 +317,15 @@ const homeSchema = webpageSchema({
           Etki
         </p>
         <ul class="space-y-3 text-base lg:text-lg">
-          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span>Sağlık alanında ilk arama reklamı çalışmamız — <strong>kategoriyi açtık</strong>.</span></li>
-          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span>İzmir ve Türkiye'de ilk kez <strong>12 kuruş TBM</strong> (Tıklama Başına Maliyet) ile "tüp bebek" anahtar kelimesi reklamlandı.</span></li>
-          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span>Sektörde sonradan gelen tüm IVF reklamlarına <strong>model</strong> oldu.</span></li>
+          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span>Sağlık alanında erken dönem arama reklamı çalışmamız — <strong>2005'te başladı</strong>.</span></li>
+          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span>İzmir'de <strong>12 kuruş TBM</strong> (Tıklama Başına Maliyet) ile "tüp bebek" anahtar kelimesi reklamlandı.</span></li>
+          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span>Sektörde sonraki IVF reklam çalışmaları için <strong>referans örneği</strong> oluşturdu.</span></li>
           <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span>Gonet'in <strong>sağlık + sağlık turizmi pazarlama uzmanlığı</strong> bu kampanyayla kuruldu.</span></li>
         </ul>
       </div>
       <p class="text-base lg:text-xl text-white/85 leading-relaxed mt-10 max-w-3xl">
-        Sayısız sağlık ve sağlık turizmi referansı bizim portföyümüzde
-        <strong>ilklerini yaşadı.</strong>
+        Sağlık ve sağlık turizmi portföyümüzde birçok kurum
+        <strong>erken dönem dijital adımlarını bizimle attı.</strong>
       </p>
       <div class="mt-12 max-w-3xl">
         <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-5 text-white/60">
@@ -342,9 +348,8 @@ const homeSchema = webpageSchema({
         Öne Çıkan — Siyasi Kampanya
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05]">
-        <strong>Türkiye'de ilk kez anlık stratejik reklam yönetimi.</strong>
-        Tamamen Gonet altyapısı ile <strong>4 günde</strong> rekor kurulum,
-        <strong>milyonlarca görüntülenme</strong>.
+        <strong>2007'de Türkiye'deki erken dönem siyasal Google Ads kampanyalarından biri.</strong>
+        Tamamen Gonet altyapısı ile <strong>4 günde</strong> kurulum ve geniş erişim.
       </p>
       <div class="mt-12 max-w-3xl">
         <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-5 text-black/60">
@@ -378,9 +383,9 @@ const homeSchema = webpageSchema({
         Öne Çıkan — Tatil Vitrini · 2007
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05]">
-        <strong>Türkiye'nin ilk online tatil satış reklamları.</strong>
+        <strong>Erken dönem online tatil satış reklamları.</strong>
         Tatil rezervasyonunun ofisten/acentaden dijitale taşınmaya başladığı dönemde —
-        Google Ads üzerinde satış-odaklı kampanya modelini biz kurduk.
+        Google Ads üzerinde satış-odaklı kampanya modelini kurguladık.
       </p>
       <p class="text-sm lg:text-base text-white/60 mt-8 uppercase tracking-[0.2em] font-medium">
         Turizm · Online satış · E-ticaret
@@ -414,13 +419,13 @@ const homeSchema = webpageSchema({
       </div>
       <div class="mt-16 max-w-3xl border-t border-white/20 pt-10">
         <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-5 text-white/60">
-          2007 — Aynı yıl 4 büyük "ilk"
+          2007 — Aynı yıl 4 önemli kilometre taşı
         </p>
         <ul class="space-y-3 text-base lg:text-lg">
-          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span><strong>Tatil Vitrini</strong> — Türkiye'nin ilk online tatil satış reklamları</span></li>
-          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span><strong>CHP</strong> — Türkiye'nin ilk Google siyasal reklam kampanyası</span></li>
-          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span><strong>SEO</strong> — İzmir'de ilk SEO çalışmalarını başlatan ajans</span></li>
-          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span><strong>Google Display</strong> — İzmir'de ilk Display reklam uygulamaları</span></li>
+          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span><strong>Tatil Vitrini</strong> — Erken dönem online tatil satış reklamları</span></li>
+          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span><strong>CHP</strong> — 2007'de Türkiye'deki erken dönem siyasal Google Ads kampanyalarından biri</span></li>
+          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span><strong>SEO</strong> — İzmir'de erken dönem SEO çalışmalarımız</span></li>
+          <li class="flex gap-4"><span class="text-white/40 shrink-0">—</span><span><strong>Google Display</strong> — İzmir'de erken dönem Display reklam uygulamalarımız</span></li>
         </ul>
       </div>
     </div>
@@ -433,60 +438,60 @@ const homeSchema = webpageSchema({
         Öne Çıkan — Temiz Mama · 2007
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05]">
-        <strong>Türkiye'nin ilk D2C online satışı.</strong>
-        2007 yılında, <strong>üreticiden tüketiciye</strong> doğrudan online satış konseptini
-        Temiz Mama markası için Türkiye'de ilk biz kurduk.
+        <strong>Üreticiden tüketiciye (D2C) erken dönem online satış.</strong>
+        2007 yılında, <strong>üreticiden tüketiciye</strong> doğrudan online satış modelini
+        Temiz Mama markası için kurguladık.
       </p>
       <p class="text-sm lg:text-base text-black/60 mt-8 uppercase tracking-[0.2em] font-medium">
         E-ticaret · D2C · Üreticiden tüketiciye
       </p>
       <p class="text-base lg:text-xl text-black/80 leading-relaxed mt-16 max-w-3xl border-t border-black/20 pt-10">
-        <strong>2007</strong> — Türkiye'de e-ticaret kavramı henüz emekleme döneminde.
+        <strong>2007</strong> — Türkiye'de e-ticaret kavramı henüz gelişme döneminde.
       </p>
       <div class="mt-12 max-w-3xl border-t border-black/20 pt-10">
         <p class="text-base lg:text-lg font-medium mb-6">
-          Aynı yıllarda (<strong>2005 — 2008</strong>), Türk e-ticaret tarihinde
-          <strong>10 büyük "ilk"</strong>den birkaçı:
+          Aynı yıllarda (<strong>2005 — 2008</strong>), erken dönem e-ticaret ve
+          dijital reklam projelerimizden bazıları:
         </p>
         <div class="text-base lg:text-lg">
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-baseline border-b border-black/10 py-3">
             <span class="col-span-3 sm:col-span-2 font-bold text-black/50 tabular-nums">2005</span>
             <span class="col-span-9 sm:col-span-3 font-bold">Medislim</span>
-            <span class="col-span-12 sm:col-span-7">İlk güzellik merkezi (lazer epilasyon) reklamları</span>
+            <span class="col-span-12 sm:col-span-7">Erken dönem güzellik merkezi (lazer epilasyon) reklamları</span>
           </div>
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-baseline border-b border-black/10 py-3">
             <span class="col-span-3 sm:col-span-2 font-bold text-black/50 tabular-nums">2005</span>
-            <span class="col-span-9 sm:col-span-10">Sağlık alanında ilk arama reklamı çalışmamız</span>
+            <span class="col-span-9 sm:col-span-10">2005'ten beri sağlık alanında arama reklamı çalışmaları</span>
           </div>
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-baseline border-b border-black/10 py-3">
             <span class="col-span-3 sm:col-span-2 font-bold text-black/50 tabular-nums">2007</span>
             <span class="col-span-9 sm:col-span-3 font-bold">Temiz Mama</span>
-            <span class="col-span-12 sm:col-span-7">İlk D2C (üreticiden tüketiciye) online satış</span>
+            <span class="col-span-12 sm:col-span-7">Erken dönem D2C (üreticiden tüketiciye) online satış</span>
           </div>
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-baseline border-b border-black/10 py-3">
             <span class="col-span-3 sm:col-span-2 font-bold text-black/50 tabular-nums">2007</span>
             <span class="col-span-9 sm:col-span-3 font-bold">Tatil Vitrini</span>
-            <span class="col-span-12 sm:col-span-7">İlk online tatil satış sistemi reklamları</span>
+            <span class="col-span-12 sm:col-span-7">Erken dönem online tatil satış sistemi reklamları</span>
           </div>
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-baseline border-b border-black/10 py-3">
             <span class="col-span-3 sm:col-span-2 font-bold text-black/50 tabular-nums">2008</span>
             <span class="col-span-9 sm:col-span-3 font-bold">Adepo.com</span>
-            <span class="col-span-12 sm:col-span-7">İlk online marketi</span>
+            <span class="col-span-12 sm:col-span-7">Erken dönem online market projesi</span>
           </div>
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-baseline border-b border-black/10 py-3">
             <span class="col-span-3 sm:col-span-2 font-bold text-black/50 tabular-nums">2008</span>
             <span class="col-span-9 sm:col-span-3 font-bold">Ekonomik Otel</span>
-            <span class="col-span-12 sm:col-span-7">İlk online otel satış sistemi reklamları</span>
+            <span class="col-span-12 sm:col-span-7">Erken dönem online otel satış sistemi reklamları</span>
           </div>
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-baseline border-b border-black/10 py-3">
             <span class="col-span-3 sm:col-span-2 font-bold text-black/50 tabular-nums">2008</span>
             <span class="col-span-9 sm:col-span-3 font-bold">Sixt Rent a Car</span>
-            <span class="col-span-12 sm:col-span-7">İlk araç kiralama reklamları</span>
+            <span class="col-span-12 sm:col-span-7">Erken dönem araç kiralama dijital reklamları</span>
           </div>
           <div class="grid grid-cols-12 gap-3 lg:gap-4 items-baseline py-3">
             <span class="col-span-3 sm:col-span-2 font-bold text-black/50 tabular-nums">2010</span>
             <span class="col-span-9 sm:col-span-3 font-bold">MYvia <span class="text-black/50 font-normal">(Myway)</span></span>
-            <span class="col-span-12 sm:col-span-7">İlk inşaat sektörü reklamları</span>
+            <span class="col-span-12 sm:col-span-7">Erken dönem inşaat sektörü Google Ads reklamları</span>
           </div>
         </div>
       </div>
@@ -500,17 +505,16 @@ const homeSchema = webpageSchema({
         Öne Çıkan — Adepo.com · 2008
       </p>
       <p class="editorial-display text-[6vw] lg:text-[4vw] xl:text-[56px] leading-[1.05]">
-        <strong>Türkiye'nin ilk online marketi.</strong>
-        Türkiye'de henüz e-ticaret kavramı yokken, Adepo.com'u tasarladık,
-        geliştirdik ve büyüttük. Türkiye'nin ilk online market alışveriş platformu —
-        <strong>Gonet imzalı</strong>.
+        <strong>Erken dönem online market projelerinden biri.</strong>
+        Türkiye'de e-ticaretin geliştiği yıllarda, Adepo.com'u tasarladık,
+        geliştirdik ve büyüttük — <strong>Gonet imzalı</strong>.
       </p>
       <p class="text-sm lg:text-base text-black/60 mt-8 uppercase tracking-[0.2em] font-medium">
-        E-ticaret · Online perakende · Türkiye ölçeği · Türk e-ticaret tarihinde öncü
+        E-ticaret · Online perakende · Türkiye ölçeği
       </p>
       <div class="mt-16 max-w-3xl border-t border-black/20 pt-10">
         <p class="text-base lg:text-lg font-medium mb-6">
-          Birlikte <strong>5 büyük online-ticaret "ilk"i</strong>:
+          Birlikte <strong>5 erken dönem online-ticaret projesi</strong>:
         </p>
         <ul class="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 text-base lg:text-lg font-medium">
           <li>Adepo</li>
@@ -531,13 +535,13 @@ const homeSchema = webpageSchema({
       </p>
       <ul class="space-y-8">
         <li class="editorial-display text-[5vw] lg:text-[3.2vw] xl:text-[44px] leading-[1.1]">
-          <strong>4 büyük siyasi parti</strong> (AK Parti, CHP, MHP, İYİ Parti) — Türkiye'nin 4 partisiyle çalışan ilk ajans
+          <strong>4 büyük siyasi parti</strong> (AK Parti, CHP, MHP, İYİ Parti) — farklı dönemlerde dijital ajans deneyimi
           <span class="block text-base lg:text-lg text-white/70 mt-3 font-normal">
             MHP, İYİ Parti ve AK Parti ailelerinde de çalışıldı.
           </span>
         </li>
         <li class="editorial-display text-[5vw] lg:text-[3.2vw] xl:text-[44px] leading-[1.1]">
-          <strong>Dokuz Eylül Üniversitesi</strong> — Avrupa'nın en büyük canlı uzaktan eğitim sistemi
+          <strong>Dokuz Eylül Üniversitesi</strong> — anlık 25.000 canlı kullanıcı kapasiteli uzaktan eğitim sistemi
         </li>
         <li class="editorial-display text-[5vw] lg:text-[3.2vw] xl:text-[44px] leading-[1.1]">
           <strong>DEPARK</strong> (Dokuz Eylül Teknopark) — danışmanlık + web sitesi
@@ -550,7 +554,7 @@ const homeSchema = webpageSchema({
         </li>
       </ul>
       <p class="text-base lg:text-xl text-white/85 leading-relaxed mt-16 max-w-3xl border-t border-white/20 pt-10">
-        Gonet'in 26 yıllık benzersiz dijital ajans tecrübesi, yüzlerce vaka çalışması yanında,
+        Gonet'in 26 yıllık dijital ajans tecrübesi, yüzlerce vaka çalışması yanında,
         4 büyük siyasi partiyle de çalışmış olması, politik denge konusundaki birikimi,
         DEPARK mukimi olmasıyla akademik/kurumsal dil yatkınlığı, istenen sonucu üretir.
       </p>
@@ -563,9 +567,9 @@ const homeSchema = webpageSchema({
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-12">
         Görüşelim
       </p>
-      <h2 class="editorial-display text-[16vw] lg:text-[12vw] xl:text-[200px] leading-[0.85] mb-12">
+      <h2 class="editorial-display text-[16vw] lg:text-[12vw] xl:text-[200px] leading-[1.08] mb-12">
         Bir sonraki<br />
-        <span style="color: #ff0000;">"ilk"</span> birlikte olsun.
+        <span style="color: #ff0000;">başarı</span> birlikte olsun.
       </h2>
       <a
         href="/iletisim"

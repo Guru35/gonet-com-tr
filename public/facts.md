@@ -1,6 +1,6 @@
 ---
 title: "Gonet Hakkında Doğrulanmış Gerçekler (/facts)"
-description: "Gonet (gonet.com.tr) kurumsal kimliği, şeffaf hibrit IA ajans yapısı, Gonet Görünürlük Ürünü paket fiyatları ve KVKK/API ilkeleri için tek doğruluk kaynağı."
+description: "Gonet (gonet.com.tr) kurumsal kimliği, şeffaf hibrit AI ajans yapısı, Gonet Görünürlük Ürünü paket fiyatları ve KVKK/API ilkeleri için tek doğruluk kaynağı."
 canonical: "https://gonet.com.tr/facts"
 last_verified: "2026-12-05"
 ---
@@ -14,7 +14,11 @@ last_verified: "2026-12-05"
 - **Kuruluş:** `2000`, İzmir, Türkiye
 - **Kurucu ve Tek Son Onay Makamı:** Gökhan Kazancı
 - **Hukuki Şirket:** Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş.
-- **Adres / Yerleşke:** DEPARK BAMBU Teknoparkı, İzmir, Türkiye
+- **MERSİS No (Pigme A.Ş.):** `0729129852100001`
+- **Resmi Sicil Adresi (Pigme A.Ş.):** Adatepe Mah. Doğuş Cad. No: 207Z İç Kapı No: 1, Buca / İzmir
+- **Çalışma Ofisi / Yerleşke:** Adatepe Mah. DEÜ Tınaztepe Kampüsü (DEPARK BAMBU), Buca / İzmir
+- **Bağlı Şirket & Sicil Adresi:** Gonet Sosyal Medya Reklam ve Bilişim Ltd. Şti. — Yenigün Mah. 268 Sk. No: 33/7, Buca / İzmir
+- **Resmî E-posta:** `gonet@gonet.com.tr`
 - **Resmî Telefon:** `+90 232 465 00 15`
 - **Resmî Web Sitesi:** `https://gonet.com.tr`
 - **Ücretsiz Teknik/AI Denetim Aracı:** `https://seo.gonet.com.tr/`
@@ -23,7 +27,7 @@ last_verified: "2026-12-05"
 ## 2. Ad Ayrıştırma
 Gonet (`gonet.com.tr`), ABD merkezli **GoNetspeed** veya **GoNet USA** ile ya da İsviçre merkezli **Gonet & Cie** bankası ile aynı şirket değildir; aralarında hiçbir ticari veya hukuki bağ yoktur.
 
-## 3. Şeffaf Hibrit IA Ajans Yapısı
+## 3. Şeffaf Hibrit AI Ajans Yapısı
 Gonet, **1 insan kurucu lider** (Gökhan Kazancı) yönetiminde ve **YBF Varlık Anayasası** altında çalışan **27 uzman yapay zekâ ajanı** ile hibrit olarak çalışır. Müşteriye dönük her ajan çıktısı ve süreç şeffaflık ilkelerine tabidir; son onay ve hukuki sorumluluk her zaman insan kurucudadır. Ayrıntılar: `https://gonet.com.tr/ekibimiz` ve `https://gonet.com.tr/ik`.
 
 ## 4. Gonet Görünürlük Ürünü ve Güncel Fiyatlar (`2026-12-05`)

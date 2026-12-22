@@ -3,6 +3,8 @@ import { normalizeBffResponse, parseDoclingOutput, type FaturaBelgesi } from './
 export const MODEL_KIMLIGI = 'onnx-community/granite-docling-258M-ONNX';
 export const TRANSFORMERS_ESM_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/+esm';
 export const BFF_UC_NOKTASI = '/api/araclar/tablo-oku';
+/** Operatör kararı A2: Canlıda /api/araclar/* henüz aktif olmadığından sunucu modu pasif tutulur. */
+export const BFF_MODU_AKTIF = false;
 
 export interface WebGpuDurumu {
   destekli: boolean;
@@ -228,6 +230,12 @@ export async function bffIleBelgeOku(
   dosya: File,
   ilerleme: (bilgi: IlerlemeBilgisi) => void,
 ): Promise<FaturaBelgesi> {
+  if (!BFF_MODU_AKTIF) {
+    throw new Error(
+      'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Fatura görselinizi (PNG/JPG/WebP) WebGPU yerel moduyla okuyabilir veya «Örnek Faturayı Yükle ve Dene» düğmesiyle tabloyu inceleyebilirsiniz.',
+    );
+  }
+
   ilerleme({
     durumMesaji: 'Belge Gonet BFF sunucu yedek ucuna (/api/araclar/tablo-oku) iletiliyor...',
     belirsiz: true,

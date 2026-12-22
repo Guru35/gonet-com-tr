@@ -159,7 +159,7 @@ const {
     <button
       id="teklif-gonder-btn"
       type="submit"
-      class="self-start min-h-[48px] px-8 py-3 bg-black text-white text-sm font-semibold uppercase tracking-[0.2em] hover:bg-slate-800 disabled:opacity-60 transition-colors cursor-pointer"
+      class="self-start min-h-[48px] px-8 py-3 bg-black text-white text-sm font-semibold uppercase tracking-[0.2em] hover:bg-[#b80000] hover:text-white disabled:opacity-60 transition-colors cursor-pointer"
     >
       Teklif Talebi Gönder →
     </button>
@@ -185,6 +185,9 @@ const {
     durumKutusu.textContent = mesaj;
     durumKutusu.classList.remove(
       'hidden',
+      'durum-kutu-bilgi',
+      'durum-kutu-basari',
+      'durum-kutu-hata',
       'border-black',
       'bg-slate-50',
       'text-black',
@@ -196,11 +199,17 @@ const {
       'text-red-900',
     );
     if (tip === 'yukleniyor') {
-      durumKutusu.classList.add('border-black', 'bg-slate-50', 'text-black');
+      durumKutusu.setAttribute('role', 'status');
+      durumKutusu.setAttribute('aria-live', 'polite');
+      durumKutusu.classList.add('durum-kutu-bilgi');
     } else if (tip === 'basari') {
-      durumKutusu.classList.add('border-green-700', 'bg-green-50', 'text-green-900');
+      durumKutusu.setAttribute('role', 'status');
+      durumKutusu.setAttribute('aria-live', 'polite');
+      durumKutusu.classList.add('durum-kutu-basari');
     } else {
-      durumKutusu.classList.add('border-red-700', 'bg-red-50', 'text-red-900');
+      durumKutusu.setAttribute('role', 'alert');
+      durumKutusu.setAttribute('aria-live', 'assertive');
+      durumKutusu.classList.add('durum-kutu-hata');
     }
   }
 

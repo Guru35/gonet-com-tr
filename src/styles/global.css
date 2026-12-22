@@ -65,6 +65,19 @@
   --accent-text: #d40000;       /* WCAG 2.2 AA (>= 4.5:1) açık temada küçük kırmızı metin */
   --viz-ink-bg: #0f172a;        /* viz inverted koyu kart zemini (skillSlug) */
   --wordmark-color: #000000;    /* footer dev wordmark */
+  /* Semantik durum kutusu jetonları — açık tema (WCAG 2.2 AA >= 4.5:1) */
+  --durum-basari-bg: #f0fdf4;
+  --durum-basari-border: #166534;
+  --durum-basari-text: #14532d;
+  --durum-uyari-bg: #fffbeb;
+  --durum-uyari-border: #b45309;
+  --durum-uyari-text: #78350f;
+  --durum-hata-bg: #fef2f2;
+  --durum-hata-border: #991b1b;
+  --durum-hata-text: #7f1d1d;
+  --durum-bilgi-bg: #f8fafc;
+  --durum-bilgi-border: #000000;
+  --durum-bilgi-text: #0f172a;
   color-scheme: light;
 }
 
@@ -91,13 +104,57 @@
   --color-brand-400: #9a9a9a;   /* küçük muted label — AA geçer */
   --color-brand-600: #2a2a2a;   /* Merhaba butonu zemini */
 
-  /* Fonksiyonel kırmızı tint'ler (KVKK/PII uyarı, hata metni) — koyu varyant.
-     Tailwind red-* yalnız fonksiyonel kutularda; brand kırmızı #ff0000 ayrı. */
-  --color-red-50: #2a1416;      /* uyarı kutusu zemini */
+  /* Fonksiyonel durum tint'leri (KVKK/PII uyarı, hata, başarı, bekleme) — koyu varyant.
+     Tailwind red/green/emerald/amber-* yalnız fonksiyonel kutularda; brand kırmızı #ff0000 ayrı. */
+  --color-red-50: #2a1416;      /* hata/uyarı kutusu zemini */
   --color-red-100: #3a1a1d;
-  --color-red-200: #5c2326;     /* uyarı kutusu border */
-  --color-red-600: #ff6b6b;     /* hata metni — açık kırmızı, AA geçer */
-  --color-red-700: #ff8585;     /* PII başlık — açık kırmızı */
+  --color-red-200: #6b292e;     /* hata kutusu border */
+  --color-red-300: #8c343a;
+  --color-red-600: #ff8585;     /* hata metni — açık kırmızı, AA >= 6:1 */
+  --color-red-700: #ffa1a1;     /* PII / hata başlık — açık kırmızı */
+  --color-red-800: #f87171;
+  --color-red-900: #fecaca;     /* koyu zeminde yüksek kontrast hata metni (>= 10:1) */
+  --color-red-950: #fee2e2;
+
+  --color-green-50: #0f2419;    /* başarı kutusu zemini */
+  --color-green-100: #153323;
+  --color-green-200: #276749;
+  --color-green-700: #4ade80;
+  --color-green-800: #34d399;
+  --color-green-900: #bbf7d0;   /* koyu zeminde yüksek kontrast başarı metni (>= 12:1) */
+  --color-green-950: #dcfce7;
+
+  --color-emerald-50: #0d2420;  /* yeşil durum rozeti zemini */
+  --color-emerald-100: #12332c;
+  --color-emerald-200: #1f6f5f;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #34d399;
+  --color-emerald-800: #6ee7b7;
+  --color-emerald-900: #a7f3d0; /* koyu zeminde yüksek kontrast metin (>= 12:1) */
+  --color-emerald-950: #d1fae5;
+
+  --color-amber-50: #2a1f0b;    /* uyarı kutusu zemini */
+  --color-amber-100: #3b2a0e;
+  --color-amber-200: #92600f;
+  --color-amber-500: #fbbf24;
+  --color-amber-700: #f59e0b;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;   /* koyu zeminde yüksek kontrast uyarı metni (>= 11:1) */
+  --color-amber-950: #fef3c7;
+
+  /* Semantik durum kutusu jetonları — koyu tema (WCAG 2.2 AA >= 4.5:1) */
+  --durum-basari-bg: #0f2419;
+  --durum-basari-border: #34d399;
+  --durum-basari-text: #dcfce7;
+  --durum-uyari-bg: #2a1f0b;
+  --durum-uyari-border: #f59e0b;
+  --durum-uyari-text: #fef3c7;
+  --durum-hata-bg: #2a1416;
+  --durum-hata-border: #f87171;
+  --durum-hata-text: #fecaca;
+  --durum-bilgi-bg: #161616;
+  --durum-bilgi-border: #737373;
+  --durum-bilgi-text: #e6e6e6;
 
   /* Semantik token'lar */
   --bg: #0a0a0a;
@@ -293,13 +350,39 @@ body { padding-bottom: var(--cerez-h, 0px); }
   .klaro .cookie-notice .cn-ok { width: 480px; flex-shrink: 0; }
 }
 
-/* Editöryel display utility — devasa typografi */
-.editorial-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 0.85;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+@layer components {
+  /* Editöryel display utility — devasa tipografi.
+     @layer components içinde tutularak Tailwind v4 leading-* yardımcılarının ezilmesi önlenir;
+     Türkçe büyük harfli (İ/Ş/Ğ/Ö/Ç) diyakritiklerin kesilmemesi için line-height: 1.08. */
+  .editorial-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Semantik durum kutusu sınıfları — açık/koyu tema yüksek kontrast (>= 4.5:1) */
+  .durum-kutu-basari {
+    background-color: var(--durum-basari-bg);
+    border-color: var(--durum-basari-border);
+    color: var(--durum-basari-text);
+  }
+  .durum-kutu-uyari {
+    background-color: var(--durum-uyari-bg);
+    border-color: var(--durum-uyari-border);
+    color: var(--durum-uyari-text);
+  }
+  .durum-kutu-hata {
+    background-color: var(--durum-hata-bg);
+    border-color: var(--durum-hata-border);
+    color: var(--durum-hata-text);
+  }
+  .durum-kutu-bilgi {
+    background-color: var(--durum-bilgi-bg);
+    border-color: var(--durum-bilgi-border);
+    color: var(--durum-bilgi-text);
+  }
 }
 
 /* Display font utility */

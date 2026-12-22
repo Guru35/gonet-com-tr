@@ -6,7 +6,7 @@ import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
 const title = 'Ücretsiz Fatura ve Tablo Okuyucu — Tarayıcıda WebGPU | Gonet';
 const description =
-  'Fatura görsellerinden ve belgelerden satır kalemlerini cihaz içi WebGPU (granite-docling-258M-ONNX) veya Gonet BFF yedeğiyle okuyun, düzenleyin ve Excel uyumlu CSV veya JSON olarak indirin.';
+  'Fatura görsellerinden ve belgelerden satır kalemlerini cihaz içi WebGPU (granite-docling-258M-ONNX) ile okuyun, düzenleyin ve Excel uyumlu CSV veya JSON olarak indirin.';
 const url = `${SITE_URL}/araclar/fatura-tablo-okuyucu`;
 
 const pageSchema = webpageSchema({
@@ -42,7 +42,7 @@ const sssMaddeleri = [
   {
     question: 'Fatura görsellerim sunucuya yükleniyor mu ve model eğitimine giriyor mu?',
     answer:
-      'Tarayıcı içi WebGPU modunda seçtiğiniz fatura görseli cihazınızdan dışarı çıkmaz; tüm okuma ve tablo çıkarımı tarayıcı belleğinde yürütülür ve hiçbir yapay zekâ modelinin eğitimine aktarılmaz. WebGPU bulunmayan cihazlarda isteğe bağlı olarak Gonet BFF yedek ucu (/api/araclar/tablo-oku) kullanılabilir; bu yolda da belgeler kalıcı olarak saklanmaz ve model eğitiminde kullanılmaz.',
+      'Hayır. Tarayıcı içi WebGPU modunda seçtiğiniz fatura görseli cihazınızdan dışarı çıkmaz; tüm okuma ve tablo çıkarımı tarayıcı belleğinde yürütülür ve hiçbir yapay zekâ modelinin eğitimine aktarılmaz. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif.',
   },
   {
     question: 'Sayfa açıldığında büyük bir yapay zekâ modeli otomatik indirilir mi?',
@@ -79,9 +79,9 @@ const ozellikKartlari = [
   },
   {
     no: '02',
-    baslik: 'Gonet BFF Yedek Ucu',
+    baslik: 'Sunucu Modu Yakında · Yerel Mod Aktif',
     aciklama:
-      'WebGPU desteklemeyen cihazlarda veya PDF belgelerde /api/araclar/tablo-oku sunucu sözleşmesine güvenli geçiş imkânı sunar.',
+      'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. PNG, JPG ve WebP fatura görselleri doğrudan cihazınızda işlenir.',
   },
   {
     no: '03',
@@ -147,8 +147,7 @@ const ozellikKartlari = [
           <p class="text-sm text-slate-700 leading-relaxed">
             Yerel WebGPU modunda seçtiğiniz fatura görseli yalnızca kendi tarayıcınızın belleğinde işlenir;
             üçüncü taraf sunuculara gönderilmez, kalıcı depolamaya yazılmaz ve yapay zekâ model eğitimine
-            kesinlikle girmez. WebGPU bulunmayan ortamlarda isteğe bağlı kullanılan Gonet BFF yedek ucunda
-            da belgeler işleme sonrasında kalıcı olarak tutulmaz ve model eğitiminde kullanılmaz.
+            kesinlikle girmez. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif.
           </p>
         </article>
 

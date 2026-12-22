@@ -53,7 +53,8 @@ const serviceSchema = {
   },
 };
 
-const faq = faqSchema([
+// FAQPage şeması ve görünür <details> SSS listesi — tek kaynak (1:1 eşleşme)
+const faqItems: { question: string; answer: string; link?: { href: string; label: string } }[] = [
   {
     question: 'AEO/GEO denetimi nedir, klasik SEO denetimiyle farkı nedir?',
     // Yapısal cevap sayfadaki görünür cevabın BİREBİR aynısıdır (WEBDV-17 M1, CEO kararı a); görünür metin değişirse bu da değişmeli.
@@ -69,7 +70,36 @@ const faq = faqSchema([
       "Standart paketi 9.500 TL/ay + %20 KDV (15 soru, haftalık ölçüm, 4 motor: ChatGPT, Gemini, Perplexity, Claude). " +
       "Kurumsal paketi 18.000 TL/ay + %20 KDV (30 soru, haftalık ölçüm, 4 motor: ChatGPT, Gemini, Perplexity, Claude).",
   },
-]);
+  {
+    question: 'Hangi yapay zekâ motorları ve ölçüm sıklıkları kapsanıyor?',
+    answer:
+      "Başlangıç paketinde 15 soru ayda 2 kez (15 günde 1) ChatGPT, Gemini ve Perplexity üzerinde ölçülür. " +
+      "Standart paketinde 15 soru, Kurumsal paketinde ise 30 soru haftalık olarak ChatGPT, Gemini, Perplexity ve Claude üzerinde ölçülür. " +
+      "Erişim katmanında ise 21 AI bot erişimi ve Common Crawl kontrolleri yapılır.",
+  },
+  {
+    question: 'Gonet bu hizmeti kendi sitesinde uyguluyor mu?',
+    answer:
+      "Evet — gonet.com.tr canlı vitrindir. Cloudflare AI Crawl Control baseline 2026-06-05'te alındı, " +
+      "Schema.org @graph 18+ tip, llms.txt yayında. /creative-ai sayfasında 5 canlı sistem.",
+    link: { href: '/creative-ai', label: 'Creative AI canlı sistemlerini incele →' },
+  },
+  {
+    question: 'Bulduğunuz sorunları çözüm uygulamak da hizmete dahil mi?',
+    answer:
+      "Aylık TL paket bedelleri ölçüm ve raporlama hizmetini kapsar. Tespit edilen teknik şema, robots.txt ve llms.txt eksikleri " +
+      "panel.gonet.com.tr üzerindeki ek kapsam ve ücret onayı süreciyle ayrıca uygulanabilir.",
+  },
+  {
+    question: 'Satın almadan önce ücretsiz ön kontrol yapabilir miyim?',
+    answer:
+      "Evet. seo.gonet.com.tr üzerinden 1 ücretsiz teknik site ön taraması başlatabilir, " +
+      "açık paketlerle ilgili yazılı teklif özetini /teklif-al sayfasından talep edebilirsiniz.",
+    link: { href: '/teklif-al', label: 'Teklif al sayfasına git →' },
+  },
+];
+
+const faq = faqSchema(faqItems);
 ---
 
 <BaseLayout title={title} description={description} canonical={url} alternates={alternates} schemas={[pageSchema, serviceSchema, faq]}>
@@ -311,63 +341,22 @@ const faq = faqSchema([
         AEO/GEO denetimi hakkında.
       </h2>
       <div class="space-y-10">
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
-            AEO/GEO denetimi nedir, klasik SEO denetimiyle farkı nedir?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Klasik SEO Google sıralamasını hedefler: Core Web Vitals, on-page, backlink ve technical SEO.
-            AEO/GEO denetimi ise yapay zekâ motorlarını hedefler: markanızın ChatGPT, Gemini, Perplexity ve Claude yanıtlarında
-            nasıl temsil edildiğini ölçüm günündeki anlık görüntü olarak raporlar.
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
-            AEO/GEO görünürlük paketleri ve aylık ücretleri nelerdir?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Başlangıç paketi 4.500 TL/ay + %20 KDV (15 soru, ayda 2 ölçüm, 3 motor: ChatGPT, Gemini, Perplexity).
-            Standart paketi 9.500 TL/ay + %20 KDV (15 soru, haftalık ölçüm, 4 motor: ChatGPT, Gemini, Perplexity, Claude).
-            Kurumsal paketi 18.000 TL/ay + %20 KDV (30 soru, haftalık ölçüm, 4 motor: ChatGPT, Gemini, Perplexity, Claude).
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
-            Hangi yapay zekâ motorları ve ölçüm sıklıkları kapsanıyor?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Başlangıç paketinde 15 soru ayda 2 kez (15 günde 1) ChatGPT, Gemini ve Perplexity üzerinde ölçülür.
-            Standart paketinde 15 soru, Kurumsal paketinde ise 30 soru haftalık olarak ChatGPT, Gemini, Perplexity ve Claude üzerinde ölçülür.
-            Erişim katmanında ise 21 AI bot erişimi ve Common Crawl kontrolleri yapılır.
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
-            Gonet bu hizmeti kendi sitesinde uyguluyor mu?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Evet — gonet.com.tr canlı vitrindir. Cloudflare AI Crawl Control baseline 2026-06-05'te alındı,
-            Schema.org @graph 18+ tip, llms.txt yayında. <a href="/creative-ai" class="underline">/creative-ai</a> sayfasında 5 canlı sistem.
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
-            Bulduğunuz sorunları çözüm uygulamak da hizmete dahil mi?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Aylık TL paket bedelleri ölçüm ve raporlama hizmetini kapsar. Tespit edilen teknik şema, robots.txt ve llms.txt eksikleri
-            <code>panel.gonet.com.tr</code> üzerindeki ek kapsam ve ücret onayı süreciyle ayrıca uygulanabilir.
-          </p>
-        </details>
-        <details class="pb-6">
-          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
-            Satın almadan önce ücretsiz ön kontrol yapabilir miyim?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Evet. <code>seo.gonet.com.tr</code> üzerinden 1 ücretsiz teknik site ön taraması başlatabilir,
-            açık paketlerle ilgili yazılı teklif özetini <a href="/teklif-al" class="underline">/teklif-al</a> sayfasından talep edebilirsiniz.
-          </p>
-        </details>
+        {faqItems.map((item, idx) => (
+          <details class={idx < faqItems.length - 1 ? 'border-b border-slate-300 pb-6' : 'pb-6'}>
+            <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
+              {item.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">
+              {item.answer}
+              {item.link && (
+                <>
+                  {' '}
+                  <a href={item.link.href} class="underline">{item.link.label}</a>
+                </>
+              )}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

@@ -215,7 +215,7 @@ const services = [
     name: 'Yazılım Danışmanlığı',
     category: 'Teknoloji',
     description:
-      'DEÜ Uzaktan Eğitim Sistemi (Avrupa\'nın en büyük canlı eğitim altyapısı) gibi büyük ölçekli projelerde yazılım mimarisi danışmanlığı. Mobil API (Habertürk, Unilever, Fenerbahçe).',
+      'DEÜ Uzaktan Eğitim Sistemi (anlık 25.000 canlı kullanıcı kapasiteli eğitim altyapısı) gibi büyük ölçekli projelerde yazılım mimarisi danışmanlığı. Mobil API (Habertürk, Unilever, Fenerbahçe).',
     deliverables: [
       'Mimari değerlendirme + öneri',
       'Teknoloji seçim danışmanlığı',
@@ -251,8 +251,8 @@ const serviceSchemas = services.map((s) =>
   }),
 );
 
-// FAQPage — global hizmet soruları
-const faq = faqSchema([
+// FAQPage ve görünür <details> SSS listesi — tek kaynak (1:1 eşleşme)
+const faqItems = [
   {
     question: 'Gonet hangi hizmetleri sunuyor?',
     answer:
@@ -284,12 +284,12 @@ const faq = faqSchema([
     question: 'Google Partner sertifikanız var mı?',
     answer:
       'Gonet, 2005–2017 arasında Google\'ın ajans programlarında sertifikalı iş ortağıydı (bugünkü adıyla Google Partner). Google Ads\'in ' +
-      'Türkiye\'deki erken dönem beta tester ajanslarındandı ve Google Analytics sertifikası alan 2. Türk ajansıdır.',
+      'Türkiye\'deki erken dönem beta tester ajanslarındandı.',
   },
   {
     question: 'Sağlık turizmi pazarlamasında deneyiminiz nedir?',
     answer:
-      'Sağlık alanında arama reklamı çalışmalarına başladık. ' +
+      'Sağlık alanında arama reklamı çalışmalarına 2005 yılında başladık. ' +
       'Medical Park, Kaşkaloğlu Göz Hastanesi, Su Hastanesi, Nano Dental, Metin İlaç gibi ' +
       'sağlık portföyümüz var. Sağlık turizmi için TR/EN/DE/AR çoklu dil reklam altyapısı kurabiliriz.',
   },
@@ -300,7 +300,8 @@ const faq = faqSchema([
       'yönelik kampanyalar yönettik. Amatis.nl ile Hollanda projesi gerçekleştirdik. ' +
       'Yurt dışı hasta odaklı sağlık turizmi pazarlaması yapıyoruz.',
   },
-]);
+];
+const faq = faqSchema(faqItems);
 ---
 
 <BaseLayout
@@ -372,7 +373,7 @@ const faq = faqSchema([
         return (
           <article
             id={s.slug}
-            class={`${align} max-w-5xl`}
+            class={`${align} max-w-5xl scroll-mt-24`}
             style={`transform: perspective(900px) rotateX(${xTilt}deg) rotateY(${yTilt}deg) rotate(${rot}deg); transform-origin: ${originX} center;`}
           >
             <!-- Numara + kategori — küçük üst meta -->
@@ -397,10 +398,10 @@ const faq = faqSchema([
             {s.deliverables && s.deliverables.length > 0 && (
               <div>
                 <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-4">Çıktılar</p>
-                <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-base font-medium">
+                <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-5 text-base font-medium leading-normal">
                   {s.deliverables.map((d) => (
-                    <li class="flex gap-3 items-baseline">
-                      <span class="text-[10px]">→</span><span>{d}</span>
+                    <li class="flex gap-3 items-baseline py-0.5">
+                      <span class="text-[10px] shrink-0">→</span><span>{d}</span>
                     </li>
                   ))}
                 </ul>
@@ -420,6 +421,28 @@ const faq = faqSchema([
           </article>
         );
       })}
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular — JSON-LD FAQPage ile tekil kaynak (1:1 eşleşme) -->
+  <section class="bg-slate-50 border-t border-black py-20">
+    <div class="max-w-4xl mx-auto px-6">
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Sıkça sorulanlar</p>
+      <h2 class="editorial-display text-4xl lg:text-6xl leading-[1.06] mb-12">
+        Hizmetlerimiz hakkında.
+      </h2>
+      <div class="space-y-6">
+        {faqItems.map((item, idx) => (
+          <details class={idx < faqItems.length - 1 ? 'border-b border-slate-300 pb-6' : 'pb-2'}>
+            <summary class="min-h-[44px] flex items-center text-lg lg:text-xl font-medium cursor-pointer hover:text-black">
+              {item.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 

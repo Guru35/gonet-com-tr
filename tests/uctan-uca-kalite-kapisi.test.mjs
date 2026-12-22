@@ -71,10 +71,24 @@ test('GW-D07: KVKK teklif formu ve müşteri portalı uçtan uca birlikte çalı
     },
     {
       endpoint: 'https://panel.gonet.test/api/leads',
-      fetchFn: async () => new Response(JSON.stringify({ id: 'lead-1' }), { status: 201 }),
+      fetchFn: async () => new Response(JSON.stringify({ ok: true, id: 'lead-1' }), { status: 201 }),
     },
   );
   assert.equal(formYaniti.ok, true);
+
+  const okOlmayanYanit = await teklifFormuGonder(
+    {
+      adSoyad: 'Zeynep Kaya',
+      eposta: 'zeynep@ornek.com',
+      mesaj: 'Kurumsal AEO ve web sitesi yenileme talebi.',
+      kvkkOnay: true,
+    },
+    {
+      endpoint: 'https://panel.gonet.test/api/leads',
+      fetchFn: async () => new Response(JSON.stringify({ id: 'lead-2' }), { status: 201 }),
+    },
+  );
+  assert.equal(okOlmayanYanit.ok, false, 'P1-4: ok: true dönmeyen yanıt sahte başarı sayılmamalı');
 
   const sir = 'uctan-uca-kalite-kapisi-32-baytlik-gizli-anahtar';
   const simdi = new Date('2026-11-26T12:00:00Z');

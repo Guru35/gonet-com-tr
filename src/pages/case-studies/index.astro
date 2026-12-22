@@ -12,6 +12,12 @@ const description =
   "DEÜ Uzaktan Eğitim, CHP 2007 (Türkiye'nin ilk Google siyasal kampanyası), " +
   "Adepo (ilk online market), MYvia — Gonet'in 26 yıllık imza vakaları.";
 const url = 'https://gonet.com.tr/case-studies';
+const enUrl = 'https://gonet.com.tr/en/case-studies';
+const alternates = [
+  { lang: 'tr', href: url },
+  { lang: 'en', href: enUrl },
+  { lang: 'x-default', href: url },
+];
 
 const pageSchema = webpageSchema({
   title,
@@ -25,7 +31,7 @@ const pageSchema = webpageSchema({
 });
 ---
 
-<BaseLayout title={title} description={description} canonical={url} schemas={pageSchema}>
+<BaseLayout title={title} description={description} canonical={url} alternates={alternates} schemas={pageSchema}>
   <section class="bg-white">
     <div class="max-w-4xl mx-auto px-6 py-16">
       <nav class="text-sm text-slate-500 mb-8" aria-label="Breadcrumb">

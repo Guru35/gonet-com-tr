@@ -1,5 +1,253 @@
 [
   {
+    "hash": "8afd9d8",
+    "tarih": "2026-12-22",
+    "tip": "duzeltme",
+    "kapsam": "dalga-a",
+    "baslik": "6 P0 kritik onarim (Turnstile, portal, AI yazar, RizaGo/AEO fiyat, C2PA) (#98)",
+    "link": "/aeo-geo-denetimi"
+  },
+  {
+    "hash": "5fa260f",
+    "tarih": "2026-12-22",
+    "tip": "yeni",
+    "kapsam": "karsilastirma",
+    "baslik": "P1 4 kategorik karsilastirma sayfasi, dizin ve test kilitleri (#97)",
+    "link": "/karsilastirma"
+  },
+  {
+    "hash": "3d38d9a",
+    "tarih": "2026-12-18",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "11/11 AracDonusumKancasi, 14/14 >=44px dokunma hedefi ve Kasa-Suru uyumu (#96)",
+    "link": null
+  },
+  {
+    "hash": "8eb87f5",
+    "tarih": "2026-12-17",
+    "tip": "yeni",
+    "kapsam": "aeo",
+    "baslik": "Llms.txt 10 eksik arac rotasi ve /araclar gorunur Operator imzasi (#95)",
+    "link": "/araclar"
+  },
+  {
+    "hash": "31498c9",
+    "tarih": "2026-12-17",
+    "tip": "yeni",
+    "kapsam": "otomasyon",
+    "baslik": "P2 /otomasyon-senaryolari/ 3 n8n senaryosu ve CMO-G2/WCAG uyumu (#93)",
+    "link": "/otomasyon-senaryolari"
+  },
+  {
+    "hash": "611dfdd",
+    "tarih": "2026-12-17",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Dalga 1 Sıfır-Sunucu Ses Temizleyici (/araclar/ses-temizleyici) (#90)",
+    "link": null
+  },
+  {
+    "hash": "cafd827",
+    "tarih": "2026-12-17",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "/araclar/kvkk-denetim 30 sn PLG vitrini ve AEO paketi [KVKKSG1-010] (#92)",
+    "link": null
+  },
+  {
+    "hash": "2b650cf",
+    "tarih": "2026-12-17",
+    "tip": "duzeltme",
+    "kapsam": "araclar",
+    "baslik": "Cephe A onarımı [CEOYNG1-078] (#91)",
+    "link": null
+  },
+  {
+    "hash": "0e1efa7",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Araç 1 — Vektör Logo Dönüştürücü (/araclar/vektor-logo-donusturucu) [CEOYNG1-046A] (#83)",
+    "link": null
+  },
+  {
+    "hash": "983afb9",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Reels ve Video Altyazi Uretici (/araclar/reels-altyazi-uretici, CEOYNG1-049B) (#89)",
+    "link": null
+  },
+  {
+    "hash": "ce64c98",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Araç 10 — Konuşan Ürün Sunucusu (/araclar/konusan-urun-sunucusu, CEOYNG1-057C) (#88)",
+    "link": null
+  },
+  {
+    "hash": "1801013",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Araç 8 — Çok Açılı Ürün Stüdyosu (/araclar/cok-acili-urun-studyosu) [CEOYNG1-057A] (#87)",
+    "link": null
+  },
+  {
+    "hash": "29a32ab",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Araç 9 — Telifsiz Reklam Müziği ve SFX (/araclar/telifsiz-reklam-muzigi-sfx) (#86)",
+    "link": null
+  },
+  {
+    "hash": "ee45e37",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Araç 5 — Ürün Görsel Netleştirici (/araclar/urun-gorsel-netlestirici) [CEOYNG1-049A] (#85)",
+    "link": null
+  },
+  {
+    "hash": "0ee95dc",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "blog",
+    "baslik": "CEOYNG1-003B Şeffaf AI 2 blog yazısı (CMO-G2 revizeli) (#84)",
+    "link": "/blog/ajansiniz-ai-kullaniyor-mu-yoksa-gizliyor-mu"
+  },
+  {
+    "hash": "a0b7db9",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Ses desifre ve SRT altyazi uretici (CEOYNG1-046D) (#82)",
+    "link": null
+  },
+  {
+    "hash": "7052b60",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Fatura ve tablo okuyucu aracı (CEOYNG1-046C) (#81)",
+    "link": null
+  },
+  {
+    "hash": "4c37b5d",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Urun Arka Plan Silici (/araclar/urun-arka-plan-silici, CEOYNG1-046B) (#80)",
+    "link": null
+  },
+  {
+    "hash": "d3a1cb6",
+    "tarih": "2026-12-09",
+    "tip": "yeni",
+    "kapsam": "araclar",
+    "baslik": "Gonet One (/araclar) vitrin merkezi ve CRMgo sayfası (GO1-202612-FAZ1-D1) (#78)",
+    "link": "/araclar"
+  },
+  {
+    "hash": "a433e45",
+    "tarih": "2026-12-08",
+    "tip": "duzeltme",
+    "kapsam": "geribildirim",
+    "baslik": "BaseLayout Turnstile ve panel geri bildirim protokol onarımı (PIGPL-326)",
+    "link": null
+  },
+  {
+    "hash": "87d1126",
+    "tarih": "2026-12-05",
+    "tip": "duzeltme",
+    "kapsam": "aeo",
+    "baslik": "PR #74/#75 kalan 5 P1 temizligi ve .md baslik kurali",
+    "link": null
+  },
+  {
+    "hash": "9b79aeb",
+    "tarih": "2026-12-05",
+    "tip": "yeni",
+    "kapsam": "aeo",
+    "baslik": "AI Hijyen Paketi (/facts, /ai/*.md, schemamap.xml, Content-Signal)",
+    "link": "/facts"
+  },
+  {
+    "hash": "ac1b640",
+    "tarih": "2026-12-05",
+    "tip": "yeni",
+    "kapsam": "arastirma,aeo",
+    "baslik": "Turkiye AI Gorunurluk Endeksi 2026 (1/N Dis, 2/N Pet, 3/N B2B)",
+    "link": "/arastirma"
+  },
+  {
+    "hash": "8c0596d",
+    "tarih": "2026-12-05",
+    "tip": "yeni",
+    "kapsam": "vitrin,aeo",
+    "baslik": "CEOYNG1-005-REV AI beyani/llms, sameAs Clutch/GitHub ve P0 blog CTA/AI ozet",
+    "link": null
+  },
+  {
+    "hash": "bc32643",
+    "tarih": "2026-11-28",
+    "tip": "yeni",
+    "kapsam": "vitrin",
+    "baslik": "CEOYNG1-027A etik kampanya vaat uyumu ve UTM oturum hafizasi",
+    "link": "/ekibimiz"
+  },
+  {
+    "hash": "7208e3f",
+    "tarih": "2026-11-28",
+    "tip": "duzeltme",
+    "kapsam": "aeo",
+    "baslik": "GW-AEO-FIX-01 jsonld name, /uzmanlik FAQPage, manifesto h1 ve K-11 temizligi",
+    "link": "/creative-ai"
+  },
+  {
+    "hash": "316565b",
+    "tarih": "2026-11-28",
+    "tip": "duzeltme",
+    "kapsam": "aeo",
+    "baslik": "Bos gunlerde gorulen.json yazimini ve bos taslak PR acilisini onle",
+    "link": null
+  },
+  {
+    "hash": "c44e7fb",
+    "tarih": "2026-11-27",
+    "tip": "yeni",
+    "kapsam": "nav",
+    "baslik": "Swiss editoriyel ust mega menu ve sag alt goz akordiyon navigasyonu",
+    "link": null
+  },
+  {
+    "hash": "1057806",
+    "tarih": "2026-11-27",
+    "tip": "duzeltme",
+    "kapsam": "vitrin",
+    "baslik": "WCAG AA kontrast, Reklam Kurulu K-11 temizligi ve AEO-G1 yapisal veri iyilestirmesi",
+    "link": "/en"
+  },
+  {
+    "hash": "a649f32",
+    "tarih": "2026-11-27",
+    "tip": "yeni",
+    "kapsam": "vitrin",
+    "baslik": "/ekibimiz (/en/team) ve /ik (/en/ai-culture) seffaf hibrit kadro ve AI anayasa sayfalari",
+    "link": "/ekibimiz"
+  },
+  {
+    "hash": "b289163",
+    "tarih": "2026-11-27",
+    "tip": "yeni",
+    "kapsam": "gw-q14",
+    "baslik": "/kvkk/winner-club Faz 1 metni, teklif formu, footer 44px ve sicil adresi (#64)",
+    "link": "/iletisim"
+  },
+  {
     "hash": "7d7eae8",
     "tarih": "2026-11-27",
     "tip": "duzeltme",

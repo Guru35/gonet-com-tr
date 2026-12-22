@@ -40,7 +40,7 @@ const blogSchema = webpageSchema({
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-8">
         Blog · {posts.length} yazı
       </p>
-      <h1 class="editorial-display text-[18vw] lg:text-[12vw] xl:text-[180px] leading-[0.85] mb-12">
+      <h1 class="editorial-display text-[18vw] lg:text-[12vw] xl:text-[180px] leading-[1.08] mb-12">
         Yazılı<br />sektör hafızası.
       </h1>
       <p class="text-lg lg:text-2xl max-w-3xl leading-snug font-medium">
@@ -100,10 +100,10 @@ const blogSchema = webpageSchema({
       {posts.length === 0 ? (
         <p class="text-2xl">Henüz blog yazısı eklenmedi.</p>
       ) : (
-        <div class="space-y-24 lg:space-y-32">
+        <div class="space-y-28 lg:space-y-40">
           {posts.map((post, idx) => {
-            // Deterministik tilt: ±2.5deg
-            const tilts = [-2, 1.5, -1, 2.5, -1.5, 1, -2.5, 0.5];
+            // Deterministik tilt: ±1.5deg (1440px'te kartlar arası 0 px çakışma)
+            const tilts = [-1.5, 1, -0.75, 1.5, -1, 0.75, -1.5, 0.5];
             const rot = tilts[idx % tilts.length];
             // Kademeli offset: her sonraki post farklı miktarda kayık
             const offsets = ['', 'lg:ml-[8%]', 'lg:ml-[18%]', 'lg:ml-[5%]', 'lg:ml-[24%]', 'lg:ml-[12%]', 'lg:ml-[3%]', 'lg:ml-[20%]'];
@@ -117,34 +117,36 @@ const blogSchema = webpageSchema({
             const reading = post.data.readingMinutes || 5;
             return (
               <article
-                class={`blog-card ${align} max-w-5xl group`}
+                class={`blog-card ${align} max-w-5xl group relative isolate`}
                 data-category={post.data.category || 'Diğer'}
-                style={`transform: rotate(${rot}deg); transform-origin: ${idx % 2 === 0 ? 'left' : 'right'};`}
+                style={`--card-rot: ${rot}deg; transform-origin: ${idx % 2 === 0 ? 'left' : 'right'};`}
               >
                 <a href={`/blog/${post.id}`} class="block">
-                  <div class="grid grid-cols-12 gap-6 lg:gap-10 items-start">
-                    <!-- Görsel — sol/sağ alternasyon, mobilde tam genişlik üstte -->
+                  <div class="grid grid-cols-12 gap-x-6 gap-y-10 lg:gap-10 items-start">
+                    <!-- Görsel — sol/sağ alternasyon, mobilde ve 768px'te sabit aspect-ratio ile 0 px çakışma -->
                     {post.data.ogImage && (
-                      <div class={`col-span-12 lg:col-span-4 ${idx % 2 === 0 ? 'lg:order-2' : 'lg:order-1'}`}>
-                        {/* Tema-duyarlı: light temada ogImageLight (varsa), dark temada ogImage.
-                            Blog detay hero'suyla aynı desen (kart-light / kart-dark). */}
-                        <img
-                          src={post.data.ogImageLight || post.data.ogImage}
-                          alt=""
-                          loading="lazy"
-                          class="blog-kart-img blog-kart-img--light w-full h-auto transition-all duration-500"
-                        />
-                        <img
-                          src={post.data.ogImage}
-                          alt=""
-                          loading="lazy"
-                          class="blog-kart-img blog-kart-img--dark w-full h-auto transition-all duration-500"
-                        />
+                      <div class={`col-span-12 lg:col-span-4 min-w-0 ${idx % 2 === 0 ? 'lg:order-2' : 'lg:order-1'}`}>
+                        <div class="w-full aspect-[4/3] overflow-hidden bg-slate-50">
+                          {/* Tema-duyarlı: light temada ogImageLight (varsa), dark temada ogImage.
+                              Blog detay hero'suyla aynı desen (kart-light / kart-dark). */}
+                          <img
+                            src={post.data.ogImageLight || post.data.ogImage}
+                            alt=""
+                            loading="lazy"
+                            class="blog-kart-img blog-kart-img--light w-full h-full object-contain transition-all duration-500"
+                          />
+                          <img
+                            src={post.data.ogImage}
+                            alt=""
+                            loading="lazy"
+                            class="blog-kart-img blog-kart-img--dark w-full h-full object-contain transition-all duration-500"
+                          />
+                        </div>
                       </div>
                     )}
 
                     <!-- İçerik -->
-                    <div class={`${post.data.ogImage ? 'col-span-12 lg:col-span-8' : 'col-span-12'} ${idx % 2 === 0 ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div class={`min-w-0 ${post.data.ogImage ? 'col-span-12 lg:col-span-8' : 'col-span-12'} ${idx % 2 === 0 ? 'lg:order-1' : 'lg:order-2'}`}>
                       <!-- Tarih + meta şeridi -->
                       <div class="flex items-baseline gap-6 mb-6">
                         <span class="editorial-display text-5xl lg:text-7xl">{String(day).padStart(2, '0')}</span>
@@ -155,7 +157,7 @@ const blogSchema = webpageSchema({
                       </div>
 
                       <!-- Başlık devasa Anton -->
-                      <h2 class="editorial-display text-[10vw] lg:text-[5.5vw] xl:text-[88px] leading-[0.88] mb-8">
+                      <h2 class="editorial-display text-[10vw] lg:text-[5.5vw] xl:text-[88px] leading-[1.08] mb-8">
                         {post.data.title}
                       </h2>
 
@@ -189,6 +191,10 @@ const blogSchema = webpageSchema({
   <!-- Blog kartlarındaki başlık/ay metinlerini sentence-case yap (sayfa h1 etkilenmez) -->
   <style>
     .blog-card .editorial-display { text-transform: none; }
+    .blog-card { transform: none; }
+    @media (min-width: 1024px) {
+      .blog-card { transform: rotate(var(--card-rot, 0deg)); }
+    }
     .cat-chip.is-active { background: #000; color: #fff; }
 
     /* Kart görseli tema-duyarlı — light varsayılan, dark temada koyu versiyon.
@@ -225,7 +231,7 @@ const blogSchema = webpageSchema({
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-12">
         Bizim yazdığımızı sizin için de yazalım
       </p>
-      <h2 class="editorial-display text-[14vw] lg:text-[9vw] xl:text-[140px] leading-[0.85] mb-12">
+      <h2 class="editorial-display text-[14vw] lg:text-[9vw] xl:text-[140px] leading-[1.08] mb-12">
         Markanız için<br />
         <span style="color: #ff0000;">citation-ready</span><br />
         içerik üretimi.
