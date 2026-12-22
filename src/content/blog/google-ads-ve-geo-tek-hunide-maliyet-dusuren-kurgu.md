@@ -1,6 +1,6 @@
 ---
 title: "Google Ads ve GEO Tek Hunide: Reklam Maliyetini Düşüren Kurgu"
-description: "Google Ads, organik SEO ve yapay zekâ görünürlüğünü (GEO) tek satış hunisinde birleştirerek tıklama maliyetini düşüren performans stratejisi. Sixt vaka kanıtıyla."
+description: "Google Ads, organik SEO ve GEO'yu aynı satış hunisinde birleştirerek verimliliği artırmayı hedefleyen performans yaklaşımını Sixt vakasıyla inceleyin."
 h1: "Google Ads ve GEO Tek Hunide: Reklam Maliyetini Düşüren Kurgu"
 keywords:
   - "Google Ads ve GEO"

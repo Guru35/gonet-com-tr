@@ -1,7 +1,7 @@
 ---
 # Kaynak: Copywriter-V2/outputs/sss-blog-taslaklari-20261120 (sürüm 83f1849); betik: scripts/sss-kaynak-al.mjs
 title: "Hangi ajanslar inşaat markalarına bütünleşik dijital reklam sağlıyor?"
-description: "İnşaat ve konut markaları için bütünleşik dijital reklam ne demek, hangi parçalardan oluşur ve bir ajansa ne sormalısınız? Kendiniz yapabileceğiniz bir kontrol."
+description: "İnşaat ve konut markaları için bütünleşik dijital reklam neleri kapsar, ajansa ne sormalısınız? Kendiniz yapabileceğiniz pratik kontrol."
 published: 2026-11-20
 updated: 2026-12-23
 readingMinutes: 5

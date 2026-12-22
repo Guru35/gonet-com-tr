@@ -1,6 +1,6 @@
 ---
 title: "5 Dakikada Ücretsiz SEO ve AI Görünürlük Testi Nasıl Yapılır?"
-description: "Web sitenizin Google ve yapay zeka motorları tarafından okunup okunamadığını 5 dakikada test edin. Teknik skor, bot erişimi ve 5 kırmızı bayrak kontrol listesi."
+description: "Web sitenizin Google ve yapay zekâ motorlarınca okunabilirliğini 5 dakikada sınayın. Teknik skor, bot erişimi ve 5 kırmızı bayrak kontrol listesi."
 published: 2026-12-28
 updated: 2026-11-26
 ogImage: "/blog/aralik-2026/5-dakikada-ucretsiz-seo-ve-ai-gorunurluk-testi-dark.png"

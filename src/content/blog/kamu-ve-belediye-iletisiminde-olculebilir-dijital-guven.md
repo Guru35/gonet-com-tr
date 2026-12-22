@@ -1,6 +1,6 @@
 ---
 title: "Kamu ve Belediye İletişiminde Ölçülebilir Dijital Güven"
-description: "Kamu kurumları ve belediyeler için erişilebilir, şeffaf ve yapay zekâ yanıtlarında doğru temsil edilen dijital iletişim rehberi. İZSU 2018 ve DEÜ 2020 kanıtlarıyla."
+description: "Kamu ve belediyeler için erişilebilir, şeffaf ve yapay zekâ yanıtlarında doğru temsil edilen dijital iletişim rehberi. İZSU 2018 ve DEÜ 2020 örnekleriyle."
 h1: "Kamu ve Belediye İletişiminde Ölçülebilir Dijital Güven"
 keywords:
   - "kamu dijital iletişim"

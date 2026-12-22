@@ -1,7 +1,7 @@
 ---
 # Kaynak: Copywriter-V2/outputs/sss-blog-taslaklari-20261120 (sürüm 83f1849); betik: scripts/sss-kaynak-al.mjs
 title: "Hangi ekipler kırık link taraması ve arama sağlığı izleme sunuyor?"
-description: "Kırık bağlantı taraması ve arama sağlığı izleme nedir, neden düzenli yapılmalı ve bir raporda neye bakmalısınız? Gonet'in izleme yaklaşımı ve kendiniz yapabileceğiniz kontrol."
+description: "Kırık bağlantı taraması ve arama sağlığı izleme nedir, raporda neye bakılır? Gonet olarak izleme yaklaşımımız ve kendiniz yapabileceğiniz kontrol."
 published: 2026-11-20
 updated: 2026-12-23
 readingMinutes: 5

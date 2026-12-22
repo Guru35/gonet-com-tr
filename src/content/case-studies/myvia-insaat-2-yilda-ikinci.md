@@ -9,7 +9,7 @@ services:
   - "Google Ads — inşaat sektörü ilk"
   - "Web tasarım & geliştirme"
   - "Sosyal medya"
-year: 2012
+year: 2010
 results:
   - metric: "Pazar konumu (2 yılda)"
     value: "İzmir'in en bilinen 2. inşaat firması"
@@ -23,7 +23,7 @@ draft: false
 
 ## Sorun
 
-İnşaat sektöründe marka kuruluşu klasik olarak **uzun yıllar + büyük outdoor + TV reklam** gerektirir. Myway (sonraki adıyla MYvia), İzmir'de bilinmeyen yeni bir konut markası olarak pazara girdi. Klasik yöntemlerle 2 yılda anlamlı bir konuma ulaşması mümkün değildi.
+İnşaat sektöründe marka kuruluşu klasik olarak **uzun yıllar + büyük outdoor + TV reklam** gerektirir. Myway (sonraki adıyla MYvia), 2010 yılında İzmir'de bilinmeyen yeni bir konut markası olarak pazara girdi. Klasik yöntemlerle 2 yılda (2010–2012) anlamlı bir konuma ulaşması mümkün değildi.
 
 ## Çözüm
 

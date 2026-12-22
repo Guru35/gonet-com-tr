@@ -1,6 +1,6 @@
 ---
 title: "Kurumsal Markalar İçin Ölçeklenen Uçtan Uca Dijital Strateji"
-description: "Büyüyen kurumlar için parçalı ajans koordinasyonu yerine yazılım, SEO/AEO ve performans reklamını tek çatıda birleştiren ölçeklenebilir strateji. DEÜ ve Sixt kanıtlarıyla."
+description: "Büyüyen kurumlar için yazılım, SEO/AEO ve performans reklamını ortak çatıda birleştiren ölçeklenebilir strateji. DEÜ ve Sixt vaka örnekleriyle."
 h1: "Kurumsal Markalar İçin Ölçeklenen Uçtan Uca Dijital Strateji"
 keywords:
   - "kurumsal dijital strateji"

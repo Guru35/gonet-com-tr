@@ -1,7 +1,7 @@
 ---
 # Kaynak: Copywriter-V2/outputs/sss-blog-taslaklari-20261120 (sürüm e27ead3); betik: scripts/sss-kaynak-al.mjs
 title: "Benim markam için AEO odaklı AI pazarlama ajansını nasıl seçmeliyim?"
-description: "AEO odaklı bir ajansı seçerken hangi soruları sormalı, hangi sözlere temkinli yaklaşmalısınız? Dört soruluk bir kontrol listesi ve kendiniz yapabileceğiniz bir deneme."
+description: "AEO odaklı ajans seçerken hangi soruları sormalı, hangi sözlere temkinli yaklaşmalısınız? Dört soruluk kontrol listesi ve hızlı bir deneme adımı."
 published: 2026-11-20
 updated: 2026-12-23
 readingMinutes: 5

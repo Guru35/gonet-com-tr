@@ -1,6 +1,6 @@
 ---
 title: "Gayrimenkulde Yurt Dışı Yatırımcıya Çok Dilli Ulaşma Rehberi"
-description: "Yurt dışı gayrimenkul yatırımcısı daire değil; kira getirisi, hukuki güvence ve döviz bazlı değer artışı arar. Çok dilli web mimarisi, yatırımcı odaklı reklam hedeflemesi ve AEO stratejisini sahadaki verilerle anlatıyoruz."
+description: "Yurt dışı gayrimenkul yatırımcısı kira getirisi, hukuki güvence ve döviz bazlı değer arar. Çok dilli web, reklam hedeflemesi ve AEO yaklaşımımız."
 published: 2026-12-12
 updated: 2026-11-26
 author:

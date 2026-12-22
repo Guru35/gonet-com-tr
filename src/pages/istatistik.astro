@@ -389,15 +389,15 @@ const totalBrands = sectors.reduce((s, x) => s + x.count, 0);
           { label: 'Kamu (İzsu)', pct: 11.1 },
           { label: 'Otomotiv (Sixt Rent A Car)', pct: 11.1 },
         ].map((row, i) => (
-          <div class="grid grid-cols-12 items-center gap-3">
-            <div class="col-span-9 text-sm lg:text-base">{row.label}</div>
-            <div class="col-span-2 relative h-6">
+          <div class="grid grid-cols-[minmax(0,1fr)_3.5rem_auto] sm:grid-cols-12 items-center gap-2 sm:gap-3">
+            <div class="sm:col-span-7 md:col-span-8 lg:col-span-9 text-sm lg:text-base min-w-0">{row.label}</div>
+            <div class="sm:col-span-3 md:col-span-2 relative h-6">
               <div
                 class="absolute left-0 top-0 h-full"
                 style={`width: ${row.pct * 2}%; background: ${i === 2 ? '#ff0000' : '#000'};`}
               ></div>
             </div>
-            <div class="col-span-1 editorial-display text-lg text-right">%{row.pct}</div>
+            <div class="sm:col-span-2 lg:col-span-1 editorial-display text-lg text-right whitespace-nowrap tabular-nums">%{row.pct}</div>
           </div>
         ))}
       </div>

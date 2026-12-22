@@ -1,6 +1,6 @@
 ---
 title: "Siyasi Dijital Kampanyalarda Seçmen Arama ve İtibar Yönetimi"
-description: "Siyasi dijital kampanyalarda seçmen arama niyetini yakalamak ve yapay zekâ yanıtlarında itibar yönetmek için 4 adımlı saha stratejisi. CHP 2007 vaka kanıtıyla."
+description: "Siyasi dijital kampanyalarda seçmen arama niyetini okumak ve yapay zekâ yanıtlarında itibar yönetmek için 4 adımlı yaklaşım. CHP 2007 örneğiyle."
 h1: "Siyasi Dijital Kampanyalarda Seçmen Arama ve İtibar Yönetimi"
 keywords:
   - "siyasi dijital kampanya"

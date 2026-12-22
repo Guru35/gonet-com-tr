@@ -1,6 +1,6 @@
 ---
 title: "AEO Odaklı Pazarlama Ajansı Seçerken Sorulacak 7 Kritik Soru"
-description: "AEO odaklı pazarlama ajansı seçerken 'AI garantisi' vaatlerine kanmayın. Gerçek atıf ölçümü, bot erişimi ve HTML-first yetkinliğini test eden 7 kritik soruyu inceleyin."
+description: "AEO odaklı ajans seçerken abartılı vaatlere değil veriye odaklanın. Atıf ölçümü, bot erişimi ve HTML-first yapısını sınayan 7 soruyu inceleyin."
 published: 2026-12-23
 updated: 2026-11-26
 ogImage: "/blog/aralik-2026/aeo-odakli-pazarlama-ajansi-secerken-7-kritik-soru-dark.png"
