@@ -21,14 +21,13 @@
 - Çerezsiz cmp.js Motoru: Ziyaretçi açık rıza vermeden önce üçüncü taraf takipçi komut dosyalarını istemci tarafında engeller.
 - Sıfır-PII Oturum Kancası: Ön tarama sonrası tek kullanımlık oturum kancasıyla ücretsiz çalışma alanına kesintisiz geçiş sağlar.
 
-## Şeffaf TRY Paket Kapsamları (KDV Hariç)
+## Şeffaf TRY Paket Kapsamları (KDV Hariç, + %20 KDV)
 
-| Paket | Aylık Ücret (TRY, KDV Hariç) | Kapsam Özeti |
-|---|---:|---|
-| Free | 0 TRY | 1 alan adı, 30 saniyelik teknik ön tarama ve başlangıç düzeyi çerezsiz cmp.js |
-| Pro Tekil | 890 TRY | Tekil alan adı için düzenli tarama, cmp.js onay engelleme ve rıza kaydı günlüğü |
-| Pro Panel | 2490 TRY | Çoklu alan adı yöneten ekipler ve ajanslar için Pro seviyesi merkezi panel |
-| Business Tekil | 2990 TRY | Yüksek trafikli tekil alan adı için gelişmiş tarama, metin tarihçesi ve ekip yetkileri |
-| Business Panel | 7590 TRY | Çoklu kurumsal alan adı ve şube yönetimi için Business seviyesi merkezi panel |
-| Business Plus Tekil | 8490 TRY | Çoklu ülke uyumluluk profilleri, denetim dışa aktarımları ve kurumsal destek |
-| Business Plus Panel | 20490 TRY | Grup şirketleri ve çoklu marka portföyleri için çoklu ülke ve çoklu alan adı paneli |
+Tüm fiyatlar Türk Lirası (TRY) cinsindendir; belirtilen tutarlara **+ %20 KDV** eklenir. Tekil alan adı yönetimi (**Tekil Site Admin**) ile çoklu alan adı yönetimi (**Merkezi Panel — https://panel.gonet.com.tr**) ayrı kanallar olarak fiyatlandırılır.
+
+| Kademe | Tekil Site Admin (TL/ay, + %20 KDV) | Merkezi Panel — panel.gonet.com.tr (TL/ay, + %20 KDV) | Kapsam Özeti |
+|---|---:|---:|---|
+| Free | 0 TL/ay | 0 TL/ay | 1 alan adı, 30 saniyelik teknik ön tarama ve başlangıç düzeyi çerezsiz cmp.js |
+| Pro | 890 TL/ay (+ %20 KDV) | 2.490 TL/ay (+ %20 KDV) | Düzenli tarama, cmp.js onay öncesi engelleme ve rıza kaydı günlüğü; panel kanalında çoklu alan adı yönetimi |
+| Business | 2.990 TL/ay (+ %20 KDV) | 7.590 TL/ay (+ %20 KDV) | Yüksek trafikli/kurumsal yapılar için gelişmiş tarama, metin tarihçesi, ekip yetkileri ve denetim izi dışa aktarımı |
+| Business Plus | 8.490 TL/ay (+ %20 KDV) | 20.490 TL/ay (+ %20 KDV) | Çoklu ülke uyumluluk profilleri, denetim dışa aktarımları, grup/marka portföyü ve kurumsal destek |

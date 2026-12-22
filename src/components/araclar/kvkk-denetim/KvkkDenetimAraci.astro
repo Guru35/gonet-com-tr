@@ -1,5 +1,6 @@
 ---
 import { RIZAGO_GUVEN_TERS_KANCASI, SEFFAF_AI_ARAC_SERIDI } from '../../../data/araclar-sicili';
+import { RIZAGO_PAKETLERI } from '../../../data/paket-fiyatlari';
 
 const panelKvkkFreeHref =
   'https://panel.gonet.com.tr/giris?urun=kvkk&paket=free&kaynak=araclar/kvkk-denetim';
@@ -251,38 +252,14 @@ const alanAdiPattern = '^(?:https?://)?[A-Za-z0-9\\-]+(?:\\.[A-Za-z0-9\\-]+)+(?:
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td data-etiket="Kademe">Free</td>
-            <td data-etiket="Tekil Aylık">0,00 TL</td>
-            <td data-etiket="Panel Aylık">0,00 TL</td>
-            <td data-etiket="Kapsam Özeti">
-              1 alan adı, 30 sn teknik ön-tarama ve başlangıç düzeyi çerezsiz cmp.js kurulumu
-            </td>
-          </tr>
-          <tr>
-            <td data-etiket="Kademe">Pro</td>
-            <td data-etiket="Tekil Aylık">890,00 TL</td>
-            <td data-etiket="Panel Aylık">2.490,00 TL</td>
-            <td data-etiket="Kapsam Özeti">
-              Çerezsiz cmp.js onay engelleme, rıza kaydı günlüğü ve düzenli tarama
-            </td>
-          </tr>
-          <tr>
-            <td data-etiket="Kademe">Business</td>
-            <td data-etiket="Tekil Aylık">2.990,00 TL</td>
-            <td data-etiket="Panel Aylık">7.590,00 TL</td>
-            <td data-etiket="Kapsam Özeti">
-              Çoklu alan adı, metin sürüm tarihçesi, ekip rolleri ve denetim izi dışa aktarımı
-            </td>
-          </tr>
-          <tr>
-            <td data-etiket="Kademe">Business+</td>
-            <td data-etiket="Tekil Aylık">8.490,00 TL</td>
-            <td data-etiket="Panel Aylık">20.490,00 TL</td>
-            <td data-etiket="Kapsam Özeti">
-              Çoklu ülke uyumluluk profilleri, kurumsal destek kapsamı ve grup yönetimi
-            </td>
-          </tr>
+          {RIZAGO_PAKETLERI.map((paket) => (
+            <tr>
+              <td data-etiket="Kademe">{paket.ad}</td>
+              <td data-etiket="Tekil Aylık">{paket.tekilKurusMetni}</td>
+              <td data-etiket="Panel Aylık">{paket.panelKurusMetni}</td>
+              <td data-etiket="Kapsam Özeti">{paket.kapsamOzeti}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
