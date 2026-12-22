@@ -19,6 +19,7 @@ const pageSchema = webpageSchema({
   description,
   url,
   type: 'CollectionPage',
+  inLanguage: 'en',
   breadcrumb: [
     { name: 'Home', url: `${SITE_URL}/en` },
     { name: 'Case Studies', url },
@@ -44,13 +45,13 @@ const cases = [
     year: '2020',
     client: 'Dokuz Eylül University (DEÜ)',
     industry: 'Higher Education · EdTech',
-    headline: 'Europe’s Largest Concurrent Live Distance Education Platform',
+    headline: 'High-Capacity Concurrent Live Distance Education Platform (25,000 Users)',
     summary:
       'Designed and deployed a custom clustered live-streaming and LMS architecture integrated with university identity management in 2 months — when comparable enterprise rollouts typically took 9–12 months.',
     metrics: [
       { value: '25,000', label: 'Concurrent live users' },
       { value: '2 mo', label: 'End-to-end deployment timeline' },
-      { value: '#1 EU', label: 'Largest single-institution live platform at launch' },
+      { value: '25K Live', label: 'Single-institution capacity built for DEÜ / DEUZEM' },
     ],
     trHref: '/case-studies/deu-uzaktan-egitim',
   },
@@ -113,8 +114,8 @@ const cases = [
         Verified <span style="color:#ff0000">milestones</span> across 26 years
       </h1>
       <p class="text-xl text-slate-700 leading-relaxed max-w-3xl">
-        From Europe’s largest live university distance education system to bilingual medical tourism AEO/GEO pilots,
-        enterprise hospital groups, and category-first digital launches in Turkey.
+        From a 25,000 concurrent-user university distance education system to bilingual medical tourism AEO/GEO pilots,
+        enterprise hospital groups, and early digital campaigns in Turkey.
       </p>
     </div>
   </section>

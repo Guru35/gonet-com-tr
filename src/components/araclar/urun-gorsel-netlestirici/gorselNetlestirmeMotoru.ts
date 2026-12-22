@@ -24,6 +24,8 @@ export type SentetikDemoGorsel = {
 };
 
 const BFF_UC_YOLU = "/api/araclar/gorsel-netlestirici";
+/** Operatör kararı A2: Canlıda /api/araclar/* henüz aktif olmadığından doğrudan yerel motor çalışır. */
+export const BFF_MODU_AKTIF = false;
 const MAKS_KENAR_PX = 2400;
 const GUVENLI_GORSEL_VERI_URL = /^data:image\/(png|jpeg|webp);base64,/i;
 
@@ -235,6 +237,10 @@ export async function urunGorseliNetlestir(
   const onceYukseklik = img.naturalHeight || img.height;
   if (onceGenislik <= 0 || onceYukseklik <= 0) {
     throw new Error("Görsel boyutları geçersiz.");
+  }
+
+  if (!BFF_MODU_AKTIF) {
+    return tarayicidaNetlestir(onceVeriUrl, olcek, img);
   }
 
   try {

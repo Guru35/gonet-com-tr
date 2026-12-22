@@ -36,10 +36,15 @@ export const organizationSchema = {
   founder: { '@id': FOUNDER_ID },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Adatepe Mah. DEÜ Tınaztepe Kampüsü',
+    streetAddress: 'Adatepe Mah. Doğuş Cad. No: 207Z İç Kapı No: 1',
     addressLocality: 'Buca',
     addressRegion: 'İzmir',
     addressCountry: 'TR',
+  },
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'MERSIS',
+    value: '0729129852100001',
   },
   contactPoint: [
     {
@@ -120,18 +125,23 @@ export const organizationSchema = {
     alternateName: 'IRD',
     url: 'https://ird.org.tr/',
   },
-  // Lokasyon — DEPARK mukimi
+  // Lokasyon — DEPARK çalışma ofisi
   location: {
     '@type': 'Place',
     name: 'Dokuz Eylül Teknopark (DEPARK)',
-    address: { '@type': 'PostalAddress', addressLocality: 'İzmir', addressCountry: 'TR' },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Adatepe Mah. DEÜ Tınaztepe Kampüsü',
+      addressLocality: 'Buca',
+      addressRegion: 'İzmir',
+      addressCountry: 'TR',
+    },
   },
   // Google ödülleri — Türkiye Google Partner programının önde gelen ajanslarından biri olarak
   award: [
     'Google\'dan birden fazla ajans ödülü (yıllar boyunca, çeşitli kategorilerde)',
     '2005–2017 arasında Google\'ın ajans programlarında sertifikalı iş ortağı (bugünkü adıyla Google Partner)',
     '2009 Google Agencies@Google Dublin — 30 ajans arasından Türkiye temsilcisi seçimi',
-    'Google Analytics 2 numaralı Türkiye partneri (2025)',
     'Google tarafından yayımlanan case study — MYvia inşaat kampanyası',
   ],
   sameAs: [
@@ -336,7 +346,7 @@ export const founderSchema = {
   description:
     "Gonet kurucusu. 2000'den beri İzmir merkezli; yönettiği Gonet, 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydı (bugünkü adıyla Google Partner). " +
     "Yaşar Üniversitesi'nde dijital pazarlama dersleri verdi. " +
-    "Dokuz Eylül Üniversitesi (DEÜ) Rektörlük danışmanı (uzaktan eğitim sistemleri) ve DEUZEM (DEÜ Uzaktan Eğitim Merkezi) danışmanı görevlerinde bulundu — DEÜ\\'nün Avrupa\\'nın en büyük uzaktan eğitim sisteminin (25K anlık kullanıcı) inşasında stratejik danışman. " +
+    "Dokuz Eylül Üniversitesi (DEÜ) Rektörlük danışmanı (uzaktan eğitim sistemleri) ve DEUZEM (DEÜ Uzaktan Eğitim Merkezi) danışmanı görevlerinde bulundu — DEÜ'nün anlık 25.000 canlı kullanıcı kapasiteli uzaktan eğitim sisteminin inşasında stratejik danışman. " +
     "LinkedIn'de 16.000'den fazla takipçisi var; profesyonel motto: \"Her şey çok güzel olacak :)\".",
   nationality: { '@type': 'Country', name: 'TR' },
   address: { '@type': 'PostalAddress', addressLocality: 'İzmir', addressCountry: 'TR' },
@@ -368,7 +378,7 @@ export const founderSchema = {
     {
       '@type': 'Occupation',
       name: 'Uzaktan Eğitim Sistemleri Danışmanı',
-      description: 'DEÜ Rektörlük + DEUZEM — Avrupa\'nın en büyük uzaktan eğitim sisteminin (anlık 25K kullanıcı) inşasında stratejik danışmanlık',
+      description: 'DEÜ Rektörlük + DEUZEM — anlık 25.000 canlı kullanıcı kapasiteli uzaktan eğitim sisteminin inşasında stratejik danışmanlık',
     },
   ],
   // NOT: performerIn (DEÜ Ergonomi Kongresi) çıkarıldı — Google Event Rich Results
@@ -382,15 +392,26 @@ export const founderSchema = {
   },
 };
 
-// Global WebSite schema
+// Global WebSite schema (TR + EN çok dilli site desteği)
 export const websiteSchema = {
   '@type': 'WebSite',
   '@id': SITE_ID,
   url: SITE_URL,
   name: 'Gonet',
   publisher: { '@id': ORG_ID },
-  inLanguage: 'tr',
+  inLanguage: ['tr', 'en'],
 };
+
+export function createWebsiteSchema(inLanguage: 'tr' | 'en' | readonly ('tr' | 'en')[] = ['tr', 'en']) {
+  return {
+    '@type': 'WebSite',
+    '@id': SITE_ID,
+    url: SITE_URL,
+    name: 'Gonet',
+    publisher: { '@id': ORG_ID },
+    inLanguage,
+  };
+}
 
 // Yazarlık — Yalın Bilinç Felsefesi (YBF) kitabı. Ayrı düğüm: workExample
 // CreativeWork alanıdır, Person'da geçersiz (schema.org doğrulayıcı).
@@ -532,22 +553,28 @@ export function webpageSchema(opts: {
   };
 }
 
-// Service schema
+// Service schema — var olan /uzmanlik#<slug> ankrajlarına veya açıkça verilen rotaya bağlanır
 export function serviceSchema(opts: {
   name: string;
   description: string;
   slug: string;
+  url?: string;
   areaServed?: string;
 }) {
+  const serviceUrl = opts.url
+    ? opts.url.startsWith('http')
+      ? opts.url
+      : `${SITE_URL}${opts.url.startsWith('/') ? '' : '/'}${opts.url}`
+    : `${SITE_URL}/uzmanlik#${opts.slug}`;
   return {
     '@type': 'Service',
-    '@id': `${SITE_URL}/uzmanlik/${opts.slug}#service`,
+    '@id': `${SITE_URL}/uzmanlik#service-${opts.slug}`,
     name: opts.name,
     description: opts.description,
     provider: { '@id': ORG_ID },
     areaServed: opts.areaServed || 'TR',
     serviceType: opts.name,
-    url: `${SITE_URL}/uzmanlik/${opts.slug}`,
+    url: serviceUrl,
   };
 }
 

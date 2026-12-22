@@ -33,7 +33,7 @@
         Fatura veya Tablo Belgesi Seçin
       </label>
       <p id="fatura-dosya-ipucu" class="text-xs text-slate-700 mb-2">
-        Yerel WebGPU modu için PNG, JPG veya WebP görseli; sunucu yedek (BFF) modu için görsel veya PDF seçebilirsiniz.
+        Yerel WebGPU modu için PNG, JPG veya WebP fatura görseli seçebilirsiniz. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif.
       </p>
       <input
         id="fatura-dosya"
@@ -55,9 +55,11 @@
       <button
         id="bff-oku-btn"
         type="button"
-        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border-2 border-black bg-white text-black text-sm font-semibold hover:bg-black hover:text-white transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        disabled
+        aria-disabled="true"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border-2 border-slate-400 bg-slate-100 text-slate-700 text-sm font-semibold cursor-not-allowed opacity-80"
       >
-        Sunucu Yedeğiyle Oku (BFF)
+        Sunucu modu yakında (Yerel Mod Aktif)
       </button>
     </div>
   </div>
@@ -79,7 +81,7 @@
     <p id="canli-durum-mesaji" class="text-sm text-slate-800 break-words" role="status" aria-live="polite">
       Henüz belge okunmadı. Kendi faturanızı seçebilir veya üstteki «Örnek Faturayı Yükle ve Dene» düğmesiyle sentetik Türkçe faturayı anında deneyebilirsiniz.
     </p>
-    <p id="hata-mesaji" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 p-3 break-words" role="alert"></p>
+    <p id="hata-mesaji" class="hidden text-sm font-medium border durum-kutu-hata p-3 break-words" role="alert"></p>
   </div>
 
   <!-- 4. Belge Önizleme + Düzenlenebilir Üst Alanlar -->
@@ -395,6 +397,7 @@
     type FaturaKalemi,
   } from './faturaVeri';
   import {
+    BFF_MODU_AKTIF,
     bffIleBelgeOku,
     webgpuDurumunuDenetle,
     webgpuIleBelgeOku,
@@ -464,7 +467,7 @@
 
   function islemKilit(calisiyor: boolean) {
     if (els.webgpuBtn) els.webgpuBtn.disabled = calisiyor || !webgpuDestekli;
-    if (els.bffBtn) els.bffBtn.disabled = calisiyor;
+    if (els.bffBtn) els.bffBtn.disabled = !BFF_MODU_AKTIF || calisiyor;
     if (els.ornekBtn) els.ornekBtn.disabled = calisiyor;
   }
 
@@ -762,7 +765,7 @@
     } catch (err) {
       const mesaj = err instanceof Error ? err.message : 'WebGPU belge okuma hatası.';
       hataGoster(mesaj);
-      durumGuncelle('WebGPU okuma durdu. Dilerseniz «Sunucu Yedeğiyle Oku (BFF)» düğmesini deneyebilirsiniz.', 0);
+      durumGuncelle('WebGPU okuma durdu. Görsel formatında (PNG/JPG/WebP) yeniden deneyebilir veya örnek fatura ile devam edebilirsiniz.', 0);
     } finally {
       islemKilit(false);
     }

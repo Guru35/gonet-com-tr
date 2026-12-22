@@ -19,18 +19,19 @@ const pageSchema = webpageSchema({
   ],
 });
 
-// FAQPage schema — extraction-ready Q&A
-const faq = faqSchema([
+// FAQPage şeması ve görünür <details> SSS listesi — tek kaynak (1:1 eşleşme)
+const faqItems = [
   {
     question: 'Gonet ne zaman kuruldu?',
     answer:
-      "Gonet, 2000 yılında Gökhan Kazancı tarafından İzmir'de kuruldu. İzmir ve Ege'nin ilk dijital ajansı olarak başladı. " +
+      "Gonet, 2000 yılında Gökhan Kazancı tarafından İzmir'de kuruldu. " +
       'Web Archive üzerinde 2010 tarihli en eski arşiv snapshot mevcuttur.',
   },
   {
     question: 'Gonet nerede bulunuyor?',
     answer:
       "Gonet İzmir Buca'da DEÜ Tınaztepe Kampüsü Teknopark (DEPARK) ofisinden çalışıyor. " +
+      "Resmi sicil adresi (Pigme A.Ş.): Adatepe Mah. Doğuş Cad. No: 207Z İç Kapı No: 1, Buca / İzmir. " +
       "İletişim: gonet@gonet.com.tr · +90 232 465 00 15.",
   },
   {
@@ -71,7 +72,8 @@ const faq = faqSchema([
       "strateji, kreatif yön ve teknik mimari katmanında konumlandırdı. Fiyatta değil, danışmanlık ve " +
       "sonuçta rekabet ederiz; \"şu fiyata şu iş\" değil, \"şu hedefe nasıl gideriz\" konuşması yapıyoruz.",
   },
-]);
+];
+const faq = faqSchema(faqItems);
 ---
 
 <BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, faq]}>
@@ -417,10 +419,10 @@ const faq = faqSchema([
           </p>
         </li>
         <li>
-          <div class="font-bold text-black">2010'lar (devamı)</div>
+          <div class="font-bold text-black">2005–2017</div>
           <p class="text-slate-700">
-            <strong>Google Analytics sertifikası alan 2. Türk ajansı</strong>
-            olduk.
+            <strong>Google'ın ajans programlarında sertifikalı iş ortağı</strong> (bugünkü adıyla Google Partner)
+            olarak performans reklamcılığı ve analitik projeleri yürüttük.
           </p>
         </li>
         <li>
@@ -491,8 +493,16 @@ const faq = faqSchema([
           <dd>İzmir Reklamcılar Derneği (IRD)</dd>
         </div>
         <div>
-          <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Adres</dt>
-          <dd>Adatepe Mah. DEÜ Tınaztepe Kampüsü, Buca / İzmir</dd>
+          <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Çalışma Ofisi</dt>
+          <dd>Adatepe Mah. DEÜ Tınaztepe Kampüsü (DEPARK), Buca / İzmir</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Resmi Sicil Adresi (Pigme A.Ş.)</dt>
+          <dd>Adatepe Mah. Doğuş Cad. No: 207Z İç Kapı No: 1, Buca / İzmir</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">MERSİS No (Pigme A.Ş.)</dt>
+          <dd>0729129852100001</dd>
         </div>
         <div>
           <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Teknopark</dt>
@@ -515,6 +525,28 @@ const faq = faqSchema([
           <dd><a href="/kurumsal-kimlik" class="text-black underline decoration-1 underline-offset-4 hover:bg-black hover:text-white transition-colors">Kurumsal Kimlik ve Logo Matrisi →</a></dd>
         </div>
       </dl>
+    </div>
+  </section>
+
+  <!-- Sıkça Sorulan Sorular — JSON-LD FAQPage ile tekil kaynak (1:1 eşleşme) -->
+  <section class="py-20 bg-white border-t border-black">
+    <div class="max-w-4xl mx-auto px-6">
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Sıkça sorulanlar</p>
+      <h2 class="editorial-display text-4xl lg:text-6xl leading-[1.06] mb-12">
+        Gonet hakkında.
+      </h2>
+      <div class="space-y-6">
+        {faqItems.map((item, idx) => (
+          <details class={idx < faqItems.length - 1 ? 'border-b border-slate-300 pb-6' : 'pb-2'}>
+            <summary class="min-h-[44px] flex items-center text-lg lg:text-xl font-medium cursor-pointer hover:text-black">
+              {item.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 

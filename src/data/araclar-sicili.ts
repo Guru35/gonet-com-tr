@@ -375,7 +375,7 @@ export const ARACLAR_SICILI: readonly AracSicilKaydi[] = [
   },
   {
     slug: 'kvkk-denetim',
-    siraNo: '13',
+    siraNo: '12',
     dalga: 'dalga-2',
     kategoriEtiketi: 'Ücretsiz Teknik Denetim · KVKK & Çerez Uyumu',
     baslik: 'Ücretsiz KVKK ve Çerez Uyum Denetimi',

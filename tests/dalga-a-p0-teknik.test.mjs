@@ -42,8 +42,8 @@ test('P0-1: AracDonusumKancasi sahte başarı göstermez ve erişilebilir hata k
   assert.ok(kaynak.includes('yanit.status === 429'), 'HTTP 429 açıkça hata olarak ele alınmalı');
   assert.ok(kaynak.includes('yanit.ok === true'), 'Başarı yalnız response.ok === true olduğunda gösterilmeli');
   assert.ok(
-    kaynak.includes('border-red-600 bg-red-50 text-red-700'),
-    'Koyu/açık tema uyumlu hata renk sınıfları kullanılmalı',
+    kaynak.includes('durum-kutu-hata'),
+    'Koyu/açık tema uyumlu semantik durum-kutu-hata sınıfı kullanılmalı',
   );
   assert.ok(!kaynak.includes('bg-green-50'), 'Ham bg-green-50 sınıfı kullanılmamalı');
   assert.ok(!kaynak.includes('bg-amber-50'), 'Ham bg-amber-50 sınıfı kullanılmamalı');

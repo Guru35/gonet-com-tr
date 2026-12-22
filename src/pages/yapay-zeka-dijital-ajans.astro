@@ -7,6 +7,13 @@ const description =
   "26 yıllık dijital pazarlama birikimi ile Creative AI (İNSAN × AI) yaklaşımını birleştiren performans ajansı: " +
   "Google Ads, SEO, AEO/GEO görünürlüğü, AI iş akışı otomasyonu ve panel.gonet.com.tr üzerinden canlı ölçüm.";
 const url = `${SITE_URL}/yapay-zeka-dijital-ajans`;
+const enUrl = `${SITE_URL}/en/ai-digital-agency`;
+
+const alternates = [
+  { lang: 'tr', href: url },
+  { lang: 'en', href: enUrl },
+  { lang: 'x-default', href: url },
+];
 
 const pageSchema = webpageSchema({
   title,
@@ -91,7 +98,7 @@ const faqItems = [
 const faq = faqSchema(faqItems);
 ---
 
-<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, serviceSchema, faq]}>
+<BaseLayout title={title} description={description} canonical={url} alternates={alternates} schemas={[pageSchema, serviceSchema, faq]}>
   <!-- Hero -->
   <section class="editorial-section bg-white"
     style="--rule-top-x:10%;--rule-top-w:48%;--rule-bot-x:26%;--rule-bot-w:38%">
@@ -208,9 +215,8 @@ const faq = faqSchema(faqItems);
         <div class="border-l-4 pl-6" style="border-color:#ff0000">
           <h3 class="text-xl font-medium mb-2">26 Yıllık Kurumsal Geçmiş &amp; Google Partnerliği</h3>
           <p class="text-slate-700 text-sm">
-            2000'de İzmir'de kuruldu; 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydı.
-            2009 Google Agencies@Google Dublin Türkiye temsilciliği, 2025 Google Analytics 2 numaralı Türkiye partnerliği
-            ve 190+ marka portföyü.
+            2000'de İzmir'de kuruldu; 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydık
+            (bugünkü adıyla Google Partner). 2009 Google Agencies@Google Dublin Türkiye temsilciliği ve 190+ marka portföyü.
           </p>
         </div>
 

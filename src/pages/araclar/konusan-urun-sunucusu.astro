@@ -53,12 +53,12 @@ const faqMaddeleri = [
   {
     question: 'Girdiğim ürün metni sunucuda kaydediliyor mu?',
     answer:
-      'Hayır. Tarayıcı içi sentetik önizleme modunda cihazınızdan dışarıya 0 bayt veri çıkar. Stüdyo BFF vekil ucu (/api/araclar/konusan-urun-sunucusu) kullanıldığında da veriler KVKK sıfır-saklama kuralı gereği kaydedilmez ve model eğitiminde kullanılmaz.',
+      'Hayır. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Sentetik önizleme modunda cihazınızdan dışarıya 0 bayt veri çıkar ve metinleriniz model eğitiminde kullanılmaz.',
   },
   {
-    question: 'Stüdyo BFF ucu 429 veya 502 döndürürse ne olur?',
+    question: 'Sunucu (BFF) modu ne zaman açılacak?',
     answer:
-      'Ortak monolit BFF vekil ucu yoğunluk sınırına (429) veya geçici kesintiye (502/503) ulaştığında arayüz güvenli durum uyarısı verir ve tarayıcı içi sentetik önizleme kesintisiz çalışmaya devam eder.',
+      'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Sentetik sunum önizlemesi ve .WAV ses çıktısı cihazınızda kesintisiz çalışmaya devam eder.',
   },
 ];
 
@@ -79,9 +79,9 @@ const ozellikKartlari = [
   },
   {
     no: '03',
-    baslik: 'BFF Vekil Uç & 429/502 Güvenli Durum',
+    baslik: 'Sunucu Modu Yakında · Yerel Mod Aktif',
     aciklama:
-      'Dış model barındırıcılarına tarayıcıdan doğrudan çağrı yapılmaz; tüm istekler ortak /api/araclar/konusan-urun-sunucusu BFF vekil ucundan geçer.',
+      'Dış model barındırıcılarına tarayıcıdan doğrudan çağrı yapılmaz. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif.',
   },
   {
     no: '04',
@@ -126,8 +126,8 @@ const ozellikKartlari = [
       <!-- Şeffaf KVKK Sıfır-Saklama & Deepfake Kalkanı Beyanı -->
       <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-700 leading-relaxed">
         <strong class="text-black">KVKK Sıfır-Saklama &amp; Deepfake Kalkanı:</strong> Tarayıcı içi sentetik
-        önizleme cihazınızda çalışır (0 bayt aktarım); BFF çağrılarında ise veriler kaydedilmez ve eğitimde
-        kullanılmaz. Ayrıntılar için{' '}
+        önizleme cihazınızda çalışır (0 bayt aktarım). Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif;
+        verileriniz model eğitiminde kullanılmaz. Ayrıntılar için{' '}
         <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
       </div>
 

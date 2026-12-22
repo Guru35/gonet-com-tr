@@ -656,8 +656,8 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
             </label>
 
             <!-- KVKK onayı (sohbetteki PII) — mesajlarda kişisel veri tespit edilince server cevabıyla gösterilir -->
-            <div id="feedback-pii-wrap" class="hidden mt-3 p-3 border border-red-200 bg-red-50">
-              <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-red-700 mb-2">— Kişisel veri tespiti</p>
+            <div id="feedback-pii-wrap" class="hidden mt-3 p-3 border durum-kutu-hata">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.2em] mb-2" style="color: var(--durum-hata-text);">— Kişisel veri tespiti</p>
               <p class="text-xs text-slate-700 leading-relaxed mb-3">
                 Sohbetinizde <strong>ad, soyad, telefon veya e-posta</strong> gibi kişisel bilgiler tespit edildi. Bu bilgileri Gonet ekibine iletmemiz için KVKK kapsamında işlenmesini onaylamanız gerekiyor.
               </p>
@@ -819,7 +819,20 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           return patterns.some(p => p.test(text));
         }
 
-        // E-posta input dinleyici — yazılınca KVKK consent göster, Tamamla disable et
+        // PII consent yardımcı — radio değişince finalize butonunu aç/kapa
+        function piiConsentValue() {
+          if (piiYes && piiYes.checked) return true;
+          if (piiNo && piiNo.checked) return false;
+          return null;
+        }
+        function isPiiGateActive() {
+          return !!(piiWrap && !piiWrap.classList.contains('hidden'));
+        }
+        function updatePiiGate() {
+          updateKvkkGate();
+        }
+
+        // E-posta input dinleyici — yazılınca KVKK consent göster; e-posta boşalsa da PII rıza kilidi korunur
         function updateKvkkGate() {
           const hasEmail = emailEl && emailEl.value.trim().length > 0;
           if (hasEmail) {
@@ -830,9 +843,11 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
             kvkkWrap.classList.remove('flex');
             if (kvkkEl) kvkkEl.checked = false;
           }
-          // Tamamla: email varsa KVKK işaretli olmadan basılamaz
+          // Tamamla: email varsa e-posta KVKK onayı, PII tespiti varsa PII rıza seçimi olmadan basılamaz
           if (finalBtn) {
-            finalBtn.disabled = hasEmail && kvkkEl && !kvkkEl.checked;
+            const needsEmailConsent = !!(hasEmail && kvkkEl && !kvkkEl.checked);
+            const needsPiiConsent = isPiiGateActive() && piiConsentValue() === null;
+            finalBtn.disabled = needsEmailConsent || needsPiiConsent;
           }
         }
 
@@ -980,9 +995,11 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           sendBtn.disabled = true;
           try {
             const turnstileToken = await getFreshTurnstileToken();
+            const headers = { 'Content-Type': 'application/json' };
+            if (turnstileToken) headers['X-Turnstile-Token'] = turnstileToken;
             const r = await fetch(ENGINE + '/api/feedback/chat', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: headers,
               body: JSON.stringify({
                 session_id: sessionId,
                 source_url: sourceUrl,
@@ -990,12 +1007,17 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
                 intent: intent,
                 messages: messages,
                 images: images,
-                turnstile_jeton: turnstileToken,
+                turnstileToken: turnstileToken,
+                'cf-turnstile-response': turnstileToken,
               }),
             });
-            const data = await r.json();
+            if (!r.ok) {
+              showStatus('Asistan şu an yanıt veremiyor (HTTP ' + r.status + ').', true);
+              return;
+            }
+            const data = await r.json().catch(() => ({}));
             const replyText = data.reply || data.message;
-            if (data.ok && replyText) {
+            if (data.ok === true && replyText) {
               const m = { role: 'assistant', content: replyText };
               messages.push(m);
               renderMessage(m);
@@ -1013,8 +1035,8 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
                 // PII tespit edildiyse KVKK consent radio bloğu göster
                 if (detectPiiInMessages(messages)) {
                   piiWrap.classList.remove('hidden');
-                  if (finalBtn) finalBtn.disabled = true;
                 }
+                updateKvkkGate();
               }
               showStatus('');
             } else {
@@ -1052,12 +1074,18 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           fd.append('file', file);
           try {
             const r = await fetch(ENGINE + '/api/feedback/upload', { method: 'POST', body: fd });
-            const data = await r.json();
-            if (data.ok) {
+            if (!r.ok) {
+              showStatus('Yükleme başarısız (HTTP ' + r.status + ').', true);
+              return;
+            }
+            const data = await r.json().catch(() => ({}));
+            if (data.ok === true) {
               images.push({ path: data.path || data.id, mime: data.mime, size: data.size });
               const chip = document.createElement('div');
               chip.className = 'inline-flex items-center gap-2 text-xs bg-white border border-black/10 px-2.5 py-1';
-              chip.innerHTML = `<span>📎 Görsel ${images.length}</span>`;
+              const chipText = document.createElement('span');
+              chipText.textContent = '📎 Görsel ' + images.length;
+              chip.appendChild(chipText);
               imgsEl.appendChild(chip);
               showStatus('');
               // AI'ya da bildir
@@ -1095,29 +1123,40 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
                 user_email: email || null,
               }),
             });
-            const data = await r.json();
-            if (data.ok) {
-              msgsEl.innerHTML = '';
+            if (!r.ok) {
+              showStatus('Kayıt başarısız (HTTP ' + r.status + ').', true);
+              updateKvkkGate();
+              return;
+            }
+            const data = await r.json().catch(() => ({}));
+            if (data.ok === true) {
+              msgsEl.textContent = '';
               const ok = document.createElement('div');
               ok.className = 'text-center py-12';
-              ok.innerHTML = `
-                <p class="text-3xl mb-3">✓</p>
-                <p class="text-base font-semibold mb-2">Teşekkürler!</p>
-                <p class="text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
-                  Geri bildiriminiz kaydedildi (referans #${data.id}). Ekibimiz inceleyip gerekli düzenlemeleri yapacaktır.
-                </p>
-              `;
+              const icon = document.createElement('p');
+              icon.className = 'text-3xl mb-3';
+              icon.textContent = '✓';
+              const heading = document.createElement('p');
+              heading.className = 'text-base font-semibold mb-2';
+              heading.textContent = 'Teşekkürler!';
+              const detail = document.createElement('p');
+              detail.className = 'text-sm text-slate-600 max-w-sm mx-auto leading-relaxed';
+              const safeId = data.id !== undefined && data.id !== null ? String(data.id) : '—';
+              detail.textContent = 'Geri bildiriminiz kaydedildi (referans #' + safeId + '). Ekibimiz inceleyip gerekli düzenlemeleri yapacaktır.';
+              ok.appendChild(icon);
+              ok.appendChild(heading);
+              ok.appendChild(detail);
               msgsEl.appendChild(ok);
               endBlock.classList.add('hidden');
               inputRow.classList.add('hidden');
               setTimeout(close, 3500);
             } else {
               showStatus('Kayıt başarısız', true);
-              finalBtn.disabled = false;
+              updateKvkkGate();
             }
           } catch (e) {
             showStatus('Bağlantı hatası', true);
-            finalBtn.disabled = false;
+            updateKvkkGate();
           }
         }
 
@@ -1165,17 +1204,6 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
         emailEl.addEventListener('input', updateKvkkGate);
         if (kvkkEl) kvkkEl.addEventListener('change', updateKvkkGate);
 
-        // PII consent — radio değişince finalize butonunu aç
-        function piiConsentValue() {
-          if (piiYes && piiYes.checked) return true;
-          if (piiNo && piiNo.checked) return false;
-          return null;
-        }
-        function updatePiiGate() {
-          if (!piiWrap || piiWrap.classList.contains('hidden')) return;
-          const v = piiConsentValue();
-          if (finalBtn) finalBtn.disabled = v === null;
-        }
         if (piiYes) piiYes.addEventListener('change', updatePiiGate);
         if (piiNo) piiNo.addEventListener('change', updatePiiGate);
 
@@ -1186,18 +1214,20 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
             return;
           }
           // PII consent zorunlu kontrol
-          if (piiWrap && !piiWrap.classList.contains('hidden')) {
-            const v = piiConsentValue();
-            if (v === null) {
-              showStatus('Lütfen KVKK onayı seçeneklerinden birini işaretleyin.', true);
-              return;
-            }
+          if (isPiiGateActive() && piiConsentValue() === null) {
+            showStatus('Lütfen KVKK onayı seçeneklerinden birini işaretleyin.', true);
+            return;
           }
           finalize(email);
         });
         skipBtn.addEventListener('click', () => {
           emailEl.value = '';
           updateKvkkGate();
+          // PII tespiti aktifse "E-posta istemiyorum" düğmesi rıza kilidini atlayamaz
+          if (isPiiGateActive() && piiConsentValue() === null) {
+            showStatus('Lütfen kişisel veri için KVKK onayı seçeneklerinden birini işaretleyin.', true);
+            return;
+          }
           finalize('');
         });
         copyBtn.addEventListener('click', copyTranscript);

@@ -50,8 +50,8 @@ const orgServiceSchema = {
   ],
 };
 
-// FAQ — extraction-ready Q&A
-const faq = faqSchema([
+// FAQPage şeması ve görünür <details> SSS listesi — tek kaynak (1:1 eşleşme)
+const faqItems: { question: string; answer: string; link?: { href: string; label: string } }[] = [
   {
     question: 'Creative AI nedir, "AI ajansı"ndan farkı nedir?',
     answer:
@@ -59,6 +59,19 @@ const faq = faqSchema([
       "çarpımsal sentezi — toplamı değil, çarpımı. 'AI ajansı' geniş ve renksiz bir kategoridir; salt otomasyon, salt prompt mühendisliği veya " +
       "salt LLM API çağrısı işi olabilir. Creative AI ise daha dar ve net: yaratıcı yön (insan) olmadan AI çalışmaz, AI uygulaması olmadan " +
       "yaratıcı yön ölçeklenemez. İkisi birlikte var olduğunda üstel etki — biri eksikse sıfır.",
+  },
+  {
+    question: 'Gonet Creative AI yaklaşımını pratikte nasıl uyguluyor?',
+    answer:
+      "Yukarıdaki 5 canlı sistem ile: AEO Content Engine, AI Feedback chatbox, içerik viz üretimi, " +
+      "müşteri paneli ve otomatik tarayıcı testi. Hepsi bu sitenin altında çalışıyor.",
+  },
+  {
+    question: 'Creative AI hangi hizmetlerde uygulanıyor?',
+    answer:
+      "Gonet'in 9 disiplininin hepsinde: AEO/GEO, SEO, Google Ads, analitik, web altyapı, içerik, " +
+      "sosyal medya, tasarım, strateji. Creative AI bir hizmet kategorisi değil, 9 disiplinin altında uyguladığımız yöntemdir.",
+    link: { href: '/yetenekler', label: '9 disiplini incele →' },
   },
   {
     question: 'Bir markanın Creative AI ile çalışması neden önemli?',
@@ -76,8 +89,11 @@ const faq = faqSchema([
       "onay sistemi + lead pivot — Creative AI'ın canlı uygulaması. (2) /yetenekler altında 52 detay sayfasını gezin — insan-AI hibrit " +
       "üretim, content-aware viz, AEO-ready frontmatter. (3) İletişim formundan veya AI ile Tartış butonu ile bizimle konuşun — " +
       "Gonet ajan tasarım dilini deneyimleyin.",
+    link: { href: '/iletisim', label: 'İletişim formuna git →' },
   },
-]);
+];
+
+const faq = faqSchema(faqItems);
 ---
 
 <BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, definedTermSchema, orgServiceSchema, faq]}>
@@ -256,56 +272,22 @@ const faq = faqSchema([
         Creative AI hakkında.
       </h2>
       <div class="space-y-10">
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Creative AI nedir, "AI ajansı"ndan farkı nedir?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Creative AI, Gonet'in marka tanım terimidir. Denklem: <code>CREATIVE AI = İNSAN × AI</code>.
-            İnsan zekâ + sezgi ve AI hız + örüntü kapasitesinin <strong>çarpımsal sentezi</strong> — toplamı değil, çarpımı.
-            "AI ajansı" geniş ve renksiz bir kategoridir; salt otomasyon, salt prompt mühendisliği veya salt LLM API çağrısı işi olabilir.
-            Creative AI ise daha dar ve net: yaratıcı yön (insan) olmadan AI çalışmaz, AI uygulaması olmadan yaratıcı yön ölçeklenemez.
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Gonet Creative AI yaklaşımını pratikte nasıl uyguluyor?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Yukarıdaki 5 canlı sistem ile: AEO Content Engine, AI Feedback chatbox, içerik viz üretimi,
-            Merhaba müşteri portalı, manuel test ajanı. Hepsi bu sitenin altında çalışıyor.
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Creative AI hangi hizmetlerde uygulanıyor?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Gonet'in <a href="/yetenekler" class="underline">9 disiplininin</a> hepsinde: AEO/GEO, SEO, Google Ads,
-            analitik, web altyapı, içerik, sosyal medya, tasarım, strateji. Creative AI bir hizmet kategorisi değil,
-            9 disiplinin altında uyguladığımız yöntemdir.
-          </p>
-        </details>
-        <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Bir markanın Creative AI ile çalışması neden önemli?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Üç sebep: <strong>(1)</strong> Hız + Kalite çarpımı — salt insan yavaş, salt AI niteliksiz.
-            <strong>(2)</strong> AEO/GEO çağında görünürlük — Schema.org entity authority, llms.txt, citation surface engineering hibrit yöntem ister.
-            <strong>(3)</strong> Marka equity birikimi — ne tamamen otomatize edilebilir ne tamamen elle yönetilebilir.
-          </p>
-        </details>
-        <details class="pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Creative AI metodolojisini nasıl deneyimleyebilirim?
-          </summary>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            Üç yol: <strong>(1)</strong> Bu siteyi gezin — her sayfanın altındaki AI Feedback chatbox ile etkileşim.
-            <strong>(2)</strong> <a href="/yetenekler" class="underline">/yetenekler</a> altında 52 detay sayfasını gezin.
-            <strong>(3)</strong> <a href="/iletisim" class="underline">İletişim</a> formundan bize ulaşın.
-          </p>
-        </details>
+        {faqItems.map((item, idx) => (
+          <details class={idx < faqItems.length - 1 ? 'border-b border-slate-300 pb-6' : 'pb-6'}>
+            <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
+              {item.question}
+            </summary>
+            <p class="mt-4 text-slate-700 leading-relaxed">
+              {item.answer}
+              {item.link && (
+                <>
+                  {' '}
+                  <a href={item.link.href} class="underline">{item.link.label}</a>
+                </>
+              )}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

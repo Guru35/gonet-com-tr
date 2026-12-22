@@ -4,7 +4,7 @@ import ReklamMuzigiSfxAraci from '../../components/araclar/telifsiz-reklam-muzig
 import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
-const title = 'Ücretsiz Telifsiz Reklam Müziği ve SFX Üretici — WebAudio & BFF | Gonet';
+const title = 'Ücretsiz Telifsiz Reklam Müziği ve SFX Üretici — WebAudio | Gonet';
 const description =
   'Reklam, Reels, Shorts ve kurumsal tanıtım videolarınız için tarayıcınızda 0 bayt aktarımla telifsiz reklam müziği döngüleri ve ses efektleri (SFX) üretin, .WAV olarak ticari kullanımla indirin.';
 const url = `${SITE_URL}/araclar/telifsiz-reklam-muzigi-sfx`;
@@ -48,12 +48,12 @@ const faqMaddeleri = [
   {
     question: 'Ses üretim verilerim sunucuda saklanıyor mu?',
     answer:
-      'Hayır. Tarayıcı içi WebAudio sentetik önizleme modunda cihazınızdan sunucuya 0 bayt veri çıkar. İsteğe bağlı Stüdyo BFF modunu (/api/araclar/reklam-muzigi-sfx) kullandığınızda da KVKK sıfır-saklama ilkesi gereği kısa sahne tarifiniz ve üretilen ses dosyası kaydedilmez ve model eğitiminde kullanılmaz.',
+      'Hayır. Tarayıcı içi WebAudio sentetik modunda cihazınızdan sunucuya 0 bayt veri çıkar. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif.',
   },
   {
-    question: 'Stüdyo BFF modu 429 veya 502 hatası verirse ne olur?',
+    question: 'Sunucu (BFF) modu ne zaman açılacak?',
     answer:
-      'Ortak monolit BFF vekil ucu yoğunluk sınırına (429) veya geçici kesintiye (502/503) ulaştığında arayüz güvenli durum uyarısı gösterir; tarayıcı içi WebAudio sentetik üretim ve .WAV indirme akışı hiçbir kesinti olmadan çalışmaya devam eder.',
+      'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Tarayıcı içi WebAudio sentetik üretim ve .WAV indirme akışı hiçbir kesinti olmadan cihazınızda çalışmaya devam eder.',
   },
   {
     question: 'Markamıza özel jingle, ses kimliği veya video prodüksiyon otomasyonu yaptırabilir miyiz?',
@@ -79,9 +79,9 @@ const ozellikKartlari = [
   },
   {
     no: '03',
-    baslik: 'BFF Vekil Uç & 429/502 Güvenli Durum',
+    baslik: 'Sunucu Modu Yakında · Yerel Mod Aktif',
     aciklama:
-      'Dış model barındırıcılarına doğrudan tarayıcı çağrısı atılmaz; tüm istekler ortak /api/araclar/reklam-muzigi-sfx BFF vekil ucundan geçer ve yoğunlukta güvenli geri çekilme uygular.',
+      'Dış model barındırıcılarına doğrudan tarayıcı çağrısı atılmaz. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif.',
   },
   {
     no: '04',
@@ -126,8 +126,8 @@ const ozellikKartlari = [
       <!-- Şeffaf KVKK Sıfır-Saklama & Telifsiz Kullanım Beyanı -->
       <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-700 leading-relaxed">
         <strong class="text-black">KVKK Sıfır-Saklama &amp; Ticari Lisans Beyanı:</strong> Tarayıcı içi WebAudio
-        sentezi cihazınızda çalışır (0 bayt aktarım); BFF stüdyo çağrılarında ise hiçbir veri saklanmaz ve
-        eğitimde kullanılmaz. Detaylar için{' '}
+        sentezi cihazınızda çalışır (0 bayt aktarım). Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif;
+        hiçbir veri saklanmaz ve eğitimde kullanılmaz. Detaylar için{' '}
         <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
       </div>
 

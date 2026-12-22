@@ -7,6 +7,8 @@
 import type { SentetikKarakterId, SunumTonu } from './sentetikSunucuMotoru';
 
 export const BFF_UCU = '/api/araclar/konusan-urun-sunucusu';
+/** Operatör kararı A2: Canlıda /api/araclar/* henüz aktif olmadığından sunucu modu pasif tutulur. */
+export const BFF_MODU_AKTIF = false;
 
 export interface BffSunucuIstegi {
   karakterId: SentetikKarakterId;
@@ -45,6 +47,15 @@ export async function bffSunumUret(
   istek: BffSunucuIstegi,
   hariciSignal?: AbortSignal
 ): Promise<BffSunucuSonucu> {
+  if (!BFF_MODU_AKTIF) {
+    return {
+      ok: false,
+      durum: 'yedek-aktif',
+      mesaj:
+        'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Sentetik sunum ve .WAV ses çıktısını 0 bayt aktarımla doğrudan cihazınızda oluşturabilirsiniz.',
+    };
+  }
+
   const kontrol = new AbortController();
   const zamanAsimi = window.setTimeout(() => kontrol.abort(), 30000);
   const bagla = () => kontrol.abort();
