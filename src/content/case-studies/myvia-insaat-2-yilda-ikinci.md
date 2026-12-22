@@ -1,6 +1,6 @@
 ---
 title: "MYvia İnşaat — 2 Yılda İzmir'in En Bilinen 2. İnşaat Firması"
-description: "Eski adı Myway olan MYvia'yı 2 yıl içinde İzmir'in en bilinen 2. inşaat markası haline getirdik. Türkiye'nin ilk inşaat sektörü Google Ads reklamları."
+description: "Eski adı Myway olan MYvia'yı 2 yıl içinde İzmir'in en bilinen 2. inşaat markası haline getirdik. İnşaat sektöründeki öncü Google Ads reklamlarından biri."
 ogImage: "/case-studies/myvia-insaat-2-yilda-ikinci.jpg"
 client: "MYvia (eski adı Myway)"
 industry: "İnşaat / Konut geliştirme"
@@ -14,7 +14,7 @@ results:
   - metric: "Pazar konumu (2 yılda)"
     value: "İzmir'in en bilinen 2. inşaat firması"
   - metric: "Türkiye ölçeği"
-    value: "İlk inşaat sektörü Google Ads reklamları"
+    value: "İnşaat sektöründe öncü Google Ads reklamları"
   - metric: "Marka tanınırlığı"
     value: "Sıfırdan ana akım rekabete"
 lang: tr
@@ -29,7 +29,7 @@ draft: false
 
 Gonet, **inşaat sektörüne özel bir dijital strateji** tasarladı — Türkiye'de o tarihe kadar bu sektörde Google Ads yapan yoktu:
 
-- **Türkiye'nin ilk inşaat sektörü Google Ads kampanyası** — uzun karar süreçli yüksek-değer ürün için arama-niyet bazlı reklamcılık
+- **İnşaat sektöründe öncü Google Ads kampanyası** — uzun karar süreçli yüksek-değer ürün için arama-niyet bazlı reklamcılık
 - **Marka konumlandırma** — eski Myway adından MYvia'ya geçiş süreci dahil
 - **Web sitesi mimarisi** — proje vitrini + canlı satış destek
 - **Sosyal medya** — dönemin yeni mecrası olarak organik erişim
@@ -37,7 +37,7 @@ Gonet, **inşaat sektörüne özel bir dijital strateji** tasarladı — Türkiy
 ## Sonuç
 
 - **2 yıl içinde İzmir'in en bilinen 2. inşaat firması** haline getirildi
-- Sektörün dijital reklamcılığa açılan ilk başarı vakası oldu
+- Sektörün dijital reklamcılığa açılan erken başarı vakalarından biri oldu
 - Sonraki yıllarda Türk inşaat sektörünün ana akımda Google Ads kullanmaya başlamasının modeli olduk
 
 ## Sonraki inşaat portföyü

@@ -203,7 +203,7 @@ export const categories: Category[] = [
     skills: [
       { name: 'Dijital pazarlama strateji geliştirme', level: 'Uzman', detail: 'STP, customer journey, attribution model' },
       { name: 'Startup büyüme danışmanlığı', level: 'İleri', detail: 'DEPARK, Dojonote, Bambu projeleri — go-to-market, growth loops' },
-      { name: 'Sektör girişi & competitive positioning', level: 'Uzman', detail: '15+ sektörde "ilk" olma deneyimi' },
+      { name: 'Sektör girişi & competitive positioning', level: 'Uzman', detail: '15+ sektörde öncü proje deneyimi' },
       { name: 'Marka iletişimi krizi yönetimi', level: 'Uzman', detail: 'Siyasi, sağlık ve enterprise kriz yönetimi' },
       { name: 'M&A — dijital due diligence', level: 'Orta', detail: 'Hedef markanın dijital varlık değerlemesi' },
     ],
