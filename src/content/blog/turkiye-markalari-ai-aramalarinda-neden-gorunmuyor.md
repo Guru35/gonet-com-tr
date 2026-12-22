@@ -1,6 +1,6 @@
 ---
 title: "Türkiye Markaları Yapay Zekâ Aramalarında Neden Görünmüyor?"
-description: "540 yapay zekâ yanıtında Türkiye markalarının görünürlük röntgeni: teknik puanı yüksek siteler bile ticari sorgularda 0/36 çekebiliyor. Gerçek verilerle nedenleri ve çözüm."
+description: "540 yapay zekâ yanıtındaki Türkiye ölçümü: teknik puanı yüksek siteler bile ticari sorgularda 0/36 kalabiliyor. Nedenleri ve uygulanabilir çözüm."
 h1: "Türkiye Markaları Yapay Zekâ Aramalarında Neden Görünmüyor?"
 ogImage: "/blog/aralik-2026/turkiye-markalari-ai-aramalarinda-neden-gorunmuyor-dark.png"
 ogImageLight: "/blog/aralik-2026/turkiye-markalari-ai-aramalarinda-neden-gorunmuyor-light.png"
@@ -11,13 +11,13 @@ keywords:
   - "yapay zekâ marka görünürlüğü"
   - "GEO içerik skoru"
 published: 2026-12-06
-updated: 2026-11-26
+updated: 2026-12-23
 author:
   name: "Gonet"
-  role: "İzmir merkezli hibrit Creative AI ajansı — AEO/GEO Araştırma Ekibi"
+  role: "Creative AI Ajansı — AEO/GEO Araştırma Ekibi (Kurucu Operatör Onaylı)"
 category: "AEO/GEO"
 tags: ["turkiye-aeo", "otterly", "ai-gorunurluk", "vaka-verisi", "geo"]
-readingMinutes: 6
+readingMinutes: 5
 draft: false
 mizanpaj: "A"
 ozetMaddeleri:
@@ -79,44 +79,62 @@ Biz Gonet olarak bu durumu genel varsayımlarla değil, kendi alan adımız (`go
 
 ## Rakamlarla Türkiye Tablosu: Güçlü Yanlar ve Kör Noktalar
 
-Ölçüm sonucunda `gonet.com.tr` tüm Türkiye dijital ajans ekosistemi içinde **%5,8 ses payı** ve **61 alan adı atıfıyla 5. sırada** yer aldı; göründüğü yanıtlarda ise **1,36 ortalama sıra** ile zirvede konumlandı. Ancak veriyi detaylandırdığımızda hem bizim hem de Türkiye pazarının üç büyük açığı netleşti:
+Ölçüm sonucunda `gonet.com.tr` tüm Türkiye dijital ajans ekosistemi içinde **%5,8 ses payı** ve **61 alan adı atıfıyla 5. sırada** yer aldı; göründüğü yanıtlarda ise **1,36 ortalama sıra** ile öne çıktı. Ancak veriyi detaylandırdığımızda hem kendi sitemizin hem de Türkiye pazarının üç büyük açığı netleşti:
 
-1. **İçerik Çeşitliliği Açığı (`56/100`):** Sitemizin teknik tarama puanı **100/100** ve üstveri puanı **95/100** olmasına rağmen, `geo-content` içerik çeşitliliği puanımız **56/100** seviyesinde kaldı. Düz metinler botlar tarafından okunuyor ama karşılaştırma tablosu ve vaka verisi olmadığında alıntıya dönüşmüyor.
-2. **Hizmet Sayfalarının Görünmezliği:** Blog yazılarımız yapay zekâ yanıtlarından atıf alırken, doğrudan satışa giden hizmet sayfalarımızın birçoğu (`0 atıf`) hiç kaynak gösterilmedi. Yapay zekâ, salt tanıtım sayfası yerine bilgi ve kanıt üreten sayfaları seçiyor.
-3. **Sektörel Boşluklar (`0/36`):** *"Sağlık turizmi performans pazarlama"* ve *"AI entegrasyonlu performans ajansı"* gibi doğrudan bütçe ve karar içeren sorgularda yerli markaların neredeyse tamamı yanıt dışı kalıyor.
+| Ölçüm Boyutu | Gözlemlenen Değer | Ne Anlatıyor? | Kapatma Adımı |
+| --- | --- | --- | --- |
+| **Teknik Tarama Puanı** | `100/100` (üstveri `95/100`) | Botlar siteye sorunsuz ulaşıyor | Erişim ve hız standardını koru |
+| **İçerik Çeşitliliği (`geo-content`)** | `56/100` | Düz metin var ama tablo/kanıt eksik | Her kritik sayfaya tablo ve vaka kanıtı ekle |
+| **Blog vs. Hizmet Sayfası** | Blog atıf alıyor, hizmet `0 atıf` | Bilgi sayfaları öne çıkıyor, satış sayfaları geride | Hizmet sayfalarına net tanım + SSS + vaka bağla |
+| **Dikey Ticari Sorgular** | `0/36` (sağlık turizmi, AI performans) | Yerli markalar karar sorgularında boşluk bırakıyor | Sektöre özel veri, kapsam ve şema kur |
+
+Bu tablo tek bir dersi açıkça gösterir: **teknik erişim yalnızca giriş biletidir.** İçerik çıkarılabilirliği ve üçüncü taraf varlık otoritesi kurulmadığında, yüksek hızlı ve kusursuz kodlanmış bir site bile karar verici sorularında yanıt dışı kalabilir.
 
 ## Türk Web Siteleri Neden Cevapsız Kalıyor?
 
-Türkiye'deki binlerce kurumsal siteyi incelediğimizde, yapay zekâ motorlarının siteleri pas geçmesine yol açan dört ortak hata görüyoruz:
+Türkiye'deki kurumsal siteleri incelediğimizde, yapay zekâ motorlarının siteleri pas geçmesine yol açan dört ortak hata tekrar tekrar karşımıza çıkar:
 
-- **Genel Bot Yasakları:** Güvenlik kaygısıyla `robots.txt` üzerinden yapay zekâ tarayıcılarını kilitlemek.
-- **Görsel-İçi Metinler:** Kampanya mesajlarını ve istatistikleri HTML metni yerine yalnızca görsellerin içine gömmek.
-- **Isınma Paragrafları:** İlk cümlede net cevap vermek yerine uzun kurumsal tarihçe anlatmak.
-- **Kanıt Eksikliği:** "En iyi hizmeti veriyoruz" gibi soyut iddialar kullanıp ölçüm, tarih ve vaka sonucu paylaşmamak.
+- **Genel Bot Yasakları:** Güvenlik kaygısıyla `robots.txt` veya CDN/WAF katmanında canlı arama botlarını da engellemek.
+- **Görsel-İçi Metinler:** Kampanya mesajlarını, hizmet listelerini ve fiyatları gerçek HTML metni yerine görselin içine gömmek.
+- **Isınma Paragrafları:** İlk cümlede doğrudan cevap vermek yerine uzun kurumsal tarihçe ve soyut vaatler sıralamak.
+- **Kanıt ve Varlık Eksikliği:** Ölçüm, tarih, adres/telefon (NAP) tutarlılığı ve bağımsız dizin kayıtları olmadan *"en iyiyiz"* dili kullanmak.
+
+## Marka–Keşif Uçurumu ve Eşadlı Karışma Nasıl Çözülür?
+
+Türkiye markalarının yaşadığı ikinci gizli engel, doğrudan marka adı sorulduğunda doğru yanıt alınırken **marka adı geçmeyen keşif sorgularında** görünmez kalmaktır. Örneğin bir kullanıcı *"sağlık turizmi için İngiltere pazarına odaklanan dijital ajans"* sorduğunda, hizmet kapsamı ve tüzel kimlik bağı yapısal veride net değilse model başka kaynaklara yönelir.
+
+Eşadlı veya küresel benzeri olan markalarda durum daha da hassastır. Bir yapay zekâ modeli marka adını daha baskın yabancı bir şirketle karıştırdığında *"bilmiyorum"* demek yerine yanlış kurumu tanıtır. Bunu çözmek için `Organization` şemasında açık `disambiguatingDescription`, güncel adres/telefon tutarlılığı ve doğrulanmış `sameAs` dizin profilleri (`Edvido` gibi canlı kayıtlar) birlikte kurulmalıdır.
 
 ## Hizmet Sayfalarınızı Alıntılanabilir Hale Getirmenin 4 Kuralı
 
 Blog yazılarınız bilgi verdiği için yapay zekâdan atıf alabilir, ancak ticari dönüşüm esas olarak hizmet ve ürün sayfalarınızda gerçekleşir. Bu sayfaları da yapay zekâ yanıtlarına sokmak için dört yapısal kuralı uygulamanız gerekir:
 
-1. **İlk Paragrafta Net Tanım:** Hizmetinizin ne olduğunu, kime hitap ettiğini ve hangi somut problemi çözdüğünü sayfanın en üstünde 2–3 cümleyle özetleyin.
-2. **Karşılaştırma Tablosu Ekleyin:** Eski yöntem ile sunduğunuz modern yaklaşımı veya farklı hizmet paketlerini net bir HTML tablosunda kıyaslayın.
-3. **Müşteri Vakasını Bağlayın:** İddianızı destekleyen gerçek bir müşteri sonucunu (örneğin hız artışı veya talep artışı oranını) tarih ve kapsamıyla sayfanın ortasına yerleştirin.
-4. **Karar Verici SSS'leri Yazın:** Fiyatlandırma, süreç süresi ve teknik gereksinimler hakkında müşterilerin gerçekten sorduğu 3–5 soruyu yapısal veri (`FAQPage`) ile ekleyin.
+1. **İlk Paragrafta Net Tanım:** Hizmetinizin ne olduğunu, kime hitap ettiğini ve hangi somut problemi çözdüğünü ilk 40–60 kelimede özetleyin.
+2. **Karşılaştırma Tablosu Ekleyin:** Eski yöntem ile sunduğunuz yaklaşımı veya hizmet kapsamlarını gerçek HTML tablosunda kıyaslayın.
+3. **Müşteri Vakasını Bağlayın:** İddianızı destekleyen tarihli ve kapsamı açık bir proje sonucunu (örneğin [NanoDental vaka çalışması](/case-studies/nano-dental-saglik-turizmi-ve-aeo-mimarisi)) ilgili hizmete doğrudan bağlayın.
+4. **Karar Verici SSS'leri Yazın:** Süreç, ölçüm, uyumluluk ve teknik gereksinimler hakkında gerçekten sorulan soruları görünür metin ve eşleşen `FAQPage` şemasıyla ekleyin.
 
 ## Marka Bahsi ile Alan Adı Atıfı Arasındaki Kritik Fark
 
-Otterly.ai verilerinde dikkat çekici bir ayrım daha gördük: bazı yapay zekâ yanıtları bir markanın adını metin içinde geçiriyor ama kullanıcıya tıklayabileceği bir kaynak linki (`citation`) vermiyor. Türkiye ölçümümüzde ilk sıralarda yer alan alan adları (`leindigital.com` 135, `semrush` 114, `edvido.com` 94, `magnadijital` 64 ve `gonet.com.tr` 61 atıf) incelendiğinde, doğrudan link alabilen sayfaların ortak özelliği açıkça görülüyor:
+Otterly.ai verilerinde dikkat çekici bir ayrım daha gördük: bazı yapay zekâ yanıtları bir markanın adını metin içinde geçiriyor ama kullanıcıya tıklayabileceği bir kaynak linki (`citation`) vermiyor. Türkiye ölçümümüzde ilk sıralarda yer alan alan adları (`leindigital.com` 135, `semrush` 114, `edvido.com` 94, `magnadijital` 64 ve `gonet.com.tr` 61 atıf) incelendiğinde, doğrudan link alabilen sayfaların ortak özelliği nettir:
 
-- **Veri ve Ölçüm Paylaşımı:** Soyut vaatler yerine tarihli araştırma sonucu veya saha metriği sunan sayfalar tıklanabilir kaynak olarak seçiliyor.
-- **Yapılandırılmış Hizmet Tanımı:** Hangi sektöre, hangi bütçe veya kapsamla çözüm sunulduğunu net tablolarla açıklayan markalar karar aşamasındaki sorgularda öne çıkıyor.
-- **Çoklu Motor Uyumu:** Yalnızca Google'a değil, Bing/Copilot, Claude ve Perplexity botlarına da teknik erişim ve `llms.txt` rehberi sunan siteler ses payını kalıcı olarak büyütüyor.
+- **Veri ve Ölçüm Paylaşımı:** Soyut vaatler yerine tarihli araştırma sonucu veya saha metriği sunan sayfalar tıklanabilir kaynak olarak seçilir.
+- **Yapılandırılmış Hizmet Tanımı:** Hangi sektöre, hangi kapsamla çözüm sunulduğunu net tablolarla açıklayan markalar karar aşamasında öne çıkar.
+- **Çoklu Motor Uyumu:** Yalnızca Google'a değil, Bing/Copilot, Claude ve Perplexity botlarına da teknik erişim ve `llms.txt` rehberi sunan siteler ses payını kalıcı olarak büyütür.
 
 ## Kendi Sitenizde Bu Boşluğu Nasıl Kapatırsınız?
 
-İyi haber şu: Türkiye'de bu standartları uygulayan marka sayısı hâlâ çok az. Sitenizde yalnızca teknik taramayı açmak, ilk paragrafları doğrudan yanıta çevirmek ve her hizmet sayfanıza somut vaka kanıtıyla tablo eklemek sizi birkaç hafta içinde rakiplerinizin önüne geçirebilir.
+İyi haber şu: Türkiye'de bu standartları sistematik biçimde uygulayan marka sayısı hâlâ çok az. Sitenizde yalnızca teknik taramayı açmak, ilk paragrafları doğrudan yanıta çevirmek, her kritik hizmet sayfasına karşılaştırma tablosu ve vaka kanıtı eklemek görünürlük boşluğunu hızla daraltır.
 
-Nasıl bir ölçüm ve aksiyon planı çıktığını şeffaf biçimde görmek için kendi sitemizdeki eksikleri de gizlemeden paylaştığımız [AEO/GEO Örnek Raporunu](/aeo-geo-denetimi/ornek-rapor) inceleyebilirsiniz. Mevcut sitenizin teknik durumunu hemen test etmek isterseniz [Ücretsiz SEO Analizi aracımızı](/araclar/seo-analiz) veya [AEO/GEO Denetim hizmetimizi](/aeo-geo-denetimi) kullanabilirsiniz.
+Başlamak için dört maddelik hızlı kontrol listesi:
+
+- **Canlı arama botlarına (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Meta-ExternalFetcher`) erişim açık mı?**
+- **Ticari hizmet sayfalarınızda en az 1 tablo ve 1 doğrulanmış vaka bağlantısı var mı?**
+- **İçerik yazıları `BlogPosting`, ticari sayfalar `Service` şemasıyla ayrılmış mı?**
+- **Ölçümü tek motor yerine çoklu yapay zekâ motorunda düzenli tekrarlıyor musunuz?**
+
+Nasıl bir ölçüm ve aksiyon planı çıktığını şeffaf biçimde görmek için kendi sitemizdeki eksikleri de gizlemeden paylaştığımız [AEO/GEO Örnek Raporunu](/aeo-geo-denetimi/ornek-rapor) inceleyebilirsiniz. Mevcut sitenizin teknik durumunu hemen test etmek isterseniz [Ücretsiz SEO Analizi aracımızı](/araclar/seo-analiz), [AEO/GEO Denetim hizmetimizi](/aeo-geo-denetimi) veya [kıyaslama merkezimizi](/karsilastirma) kullanabilirsiniz.
 
 ---
 
-*Bu vaka raporu Gonet ekibi tarafından Otterly.ai Kasım 2026 API verileri (80 istek, 540 AI yanıtı) ve `gonet.com.tr` GEO içerik puanlaması temel alınarak hazırlanmıştır. Gonet, 2000'den beri dijital görünürlük sağlayan İzmir merkezli hibrit Creative AI ajansıdır.*
+*Bu vaka raporu Gonet ekibi tarafından Otterly.ai Kasım 2026 API verileri (80 istek, 540 AI yanıtı) ve `gonet.com.tr` GEO içerik puanlaması temel alınarak hazırlanmıştır. Gonet, 2000 yılından beri İzmir'de faaliyet gösteren Creative AI ve arama teknolojileri ajansıdır.*

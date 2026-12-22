@@ -1,6 +1,6 @@
 ---
 title: "Türkiye'de AI, AEO ve GEO Odaklı Dijital Pazarlama Ajansları: 2026 Değerlendirme Rehberi"
-description: "Türkiye'de yapay zekâ (AI), AEO ve GEO odaklı dijital ajansları değerlendirme rehberi: 7 teknik ölçüt, geleneksel SEO ajansıyla farklar ve 4 pratik test yöntemi."
+description: "Türkiye'de AI, AEO ve GEO odaklı dijital ajans değerlendirme rehberi: 7 teknik ölçüt, geleneksel SEO ajansıyla farklar ve 4 pratik test."
 h1: "Türkiye'de AI, AEO ve GEO Odaklı Dijital Pazarlama Ajansları: 2026 Değerlendirme Rehberi"
 keywords:
   - "AI dijital pazarlama ajansı Türkiye"
@@ -9,12 +9,13 @@ keywords:
   - "Creative AI ajans"
   - "en iyi GEO ajansı kriterleri"
 published: 2026-11-26
+updated: 2026-12-23
 author:
   name: "Gökhan Kazancı"
   role: "Kurucu · Gonet"
 category: "Rehber"
 tags: ["ai", "aeo", "geo", "ajans-secimi", "performans-pazarlama"]
-readingMinutes: 7
+readingMinutes: 6
 draft: false
 ozetMaddeleri:
   - "İyi bir AI ve GEO ajansı yalnızca prompt yazmaz; kendi sitesinde robots.txt, llms.txt, Schema.org ve IndexNow altyapısını çalıştırarak kanıt sunar."
@@ -42,7 +43,7 @@ karsilastirmaTablosu:
       - "Ölçüm ve Kanıt"
       - "Yalnız trafik ve sıralama"
       - "Üretilen içerik adedi"
-      - "6 AI motorunda atıf/ses payı ve gelir dönüşümü"
+      - "Çoklu AI motorunda atıf/doğruluk ve gelir dönüşümü"
     -
       - "İnsan Denetimi"
       - "Editoryal SEO kontrolü"
@@ -65,6 +66,8 @@ sss:
 
 Türkiye'de "yapay zekâ destekli dijital ajans" ifadesi hızla yaygınlaştı; ancak çoğu ekip bu kavramı yalnızca metin yazdırmak veya görsel üretmek için kullanıyor. Gerçek bir AI, AEO ve GEO odaklı ajans; markayı hem [performans pazarlaması ve Creative AI](/yapay-zeka-dijital-ajans) ile büyütür hem de teknik [AEO/GEO denetimi](/aeo-geo-denetimi) ile yapay zekâ yanıtlarında kalıcı alıntı payı kazandırır.
 
+Bu farkı teklif aşamasında görmenin en hızlı yolu, sunum dilinden çıkıp doğrulanabilir teknik sinyallere bakmaktır. Şeffaf bir ekip kendi alan adını açık tutar, kullandığı **Yapay Zekâ Ajanı** araçlarını müşterisinden gizlemez ve teslim edilen her raporun tarihini, ölçüm yöntemini ve sınırlarını yazılı olarak belirtir.
+
 ## 2026 ajans değerlendirme matrisi: 7 zorunlu teknik ve stratejik ölçüt
 
 1. **Kendi sitesinde çalışan AEO altyapısı:** `llms.txt`, açık AI crawler politikası ve geçerli JSON-LD şemaları.
@@ -82,16 +85,49 @@ Türkiye'de "yapay zekâ destekli dijital ajans" ifadesi hızla yaygınlaştı; 
 - **3. Test — Rakamların kaynağını sorun:** Vadedilen sonuçların hangi geçmiş kampanyaya dayandığını ve ölçüm yöntemini isteyin.
 - **4. Test — Sık sorulan soruları inceleyin:** Ajansın [SSS sayfası](/sss) ve blog yazıları net, kanıta dayalı ve tutarlı mı kontrol edin.
 
+## Teklif masasında üç ajans modelini nasıl karşılaştırırsınız?
+
+Karar vericilerin en sık düştüğü tuzak, yalnızca aylık fiyat satırına bakarak farklı kapsamları aynı sepete koymaktır. Aşağıdaki karşılaştırma tablosu, geleneksel SEO ajansı, yalnız araç kullanan ekip ve anahtar teslim AEO/performans yaklaşımını tarafsız kategori düzeyinde yan yana getirir:
+
+| Ölçüt | Klasik SEO Ajansı | Self-Serve SaaS Aracı | Kanıtlı AEO + Performans Ajansı |
+| --- | --- | --- | --- |
+| **Ana Çıktı** | Sıralama ve teknik liste | İzleme ekranı ve uyarılar | Uygulama, içerik, reklam ve ölçüm bütünlüğü |
+| **Uygulama Yükü** | Çoğu zaman müşteri yazılım ekibinde | Tamamen müşteri ekibinde | Öncelik sırasıyla ajans ve müşteri iş birliği |
+| **AI Görünürlüğü** | Kısıtlı veya sonradan eklenmiş | Anlık raporlama ve skor | Çoklu motor ölçümü + şema + içerik onarımı |
+| **Risk ve Sözleşme** | Standart aylık bakım | Kendi kendine abonelik | Yazılı kapsam, hesap mülkiyeti ve insan onayı |
+| **Şeffaf Ekip Yapısı** | Çoğunlukla belirsiz araç kullanımı | Yazılım tabanlı | Açık **Yapay Zekâ Ajanı** beyanı + kurucu insan imzası |
+
+Farklı hizmet modellerini tarafsız başlıklarla incelemek için [karşılaştırma sayfalarımıza](/karsilastirma) göz atabilirsiniz.
+
 ## Teknik AEO altyapısı kontrol listesi (robots.txt, llms.txt, Schema.org, IndexNow)
 
 Bir markanın yapay zekâ motorları tarafından alıntılanabilmesi için önce teknik engellerin kalkması gerekir:
+
 - `robots.txt` dosyasında `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot` ve `Google-Extended` gibi botların engellenmemiş olması,
 - Kök dizinde `/llms.txt` ile sitenin hizmet ve vaka özetinin makine-okunur sunulması,
-- Her hizmet, vaka ve blog sayfasında görünür metinle %100 uyumlu `Organization`, `Service`, `Article` ve `FAQPage` JSON-LD şemalarının bulunması,
+- Her hizmet, vaka ve blog sayfasında görünür metinle birebir uyumlu `Organization`, `Service`, `Article` ve `FAQPage` JSON-LD şemalarının bulunması,
 - Yeni yayınlanan sayfaların `IndexNow` protokolüyle anında arama motorlarına iletilmesi.
 
-Sitenizin bu 4 teknik katmandaki durumunu 60 saniyede test etmek için ücretsiz [seo.gonet.com.tr](https://seo.gonet.com.tr) aracımızı kullanabilirsiniz.
+Sitenizin bu teknik katmanlardaki durumunu hızlıca görmek için ücretsiz [seo.gonet.com.tr](https://seo.gonet.com.tr) ve [SEO/AEO analiz aracımızı](/araclar/seo-analiz) kullanabilirsiniz.
 
-## Türkiye'de Creative AI (İNSAN × AI) ve 5 katmanlı AEO yaklaşımı
+## Sözleşme öncesi hangi kırmızı bayraklara dikkat edilmelidir?
 
-Gonet olarak 26 yıllık ajans deneyimimizi tek bir prensip üzerine kuruyoruz: **Yapay zekâ hız ve tarama ölçeği sağlar, insan stratejist ise marka sesini, ticari sezgiyi ve doğruluk sorumluluğunu taşır.** Creative AI yaklaşımımız ve 5 katmanlı AEO denetim modelimiz hakkında detaylı bilgi almak için [iletişim sayfamızdan](/iletisim) bize ulaşabilirsiniz.
+Ajans görüşmelerinde aşağıdaki beş işaret belirdiğinde karar vermeden önce ek kanıt istemek bütçenizi korur:
+
+1. **Kesin sıra garantisi:** Hiçbir ekip yapay zekâ motorlarının veya Google'ın gelecekteki yanıtını kesin olarak garanti edemez.
+2. **Gizlenen araç kullanımı:** Metin ve görsellerin hangi araçlarla hazırlandığı ve kimin doğruladığı paylaşılmıyorsa telif ve doğruluk riski büyür.
+3. **Kırık kendi sitesi:** Ajans kendi sitesinde kırık bağlantılar, eski kuruluş bilgileri veya kapalı tarayıcı kuralları bırakıyorsa yöntemini pratikte uygulamıyor demektir.
+4. **Müşteriye kapatılan hesaplar:** Reklam ve analitik panellerine yönetici erişiminiz yoksa şeffaflık zayıftır.
+5. **Kaynak gösterilmeyen oranlar:** Yöntemi, tarihi ve örneklemi belirtilmeyen yüzdesel başarı iddiaları karar almak için güvenilir değildir.
+
+## Türkiye'de Creative AI ve 5 katmanlı AEO yaklaşımı nasıl işler?
+
+Gonet olarak **2000 yılından** bu yana sürdürdüğümüz 26 yıllık ajans deneyimimizi tek bir prensip üzerine kuruyoruz: **Yapay zekâ hız ve tarama ölçeği sağlar, insan stratejist ise marka sesini, ticari sezgiyi ve doğruluk sorumluluğunu taşır.** Uzman **Yapay Zekâ Ajanı** kadromuz ile tek onay makamımız olan Kurucu Operatör **Gökhan Kazancı**'nın rol dağılımını [ekibimiz sayfasında](/ekibimiz) ve [kimlik sayfamızda](/facts) açıkça görebilirsiniz.
+
+Creative AI yaklaşımımız ve 5 katmanlı AEO denetim modelimiz hakkında kapsamlı yol haritası almak için [uzmanlık alanlarımızı](/uzmanlik) inceleyebilir, [teklif alma sayfamızdan](/teklif-al) veya [iletişim sayfamızdan](/iletisim) bize ulaşabilirsiniz.
+
+## Denetim sonrası ilk 90 günde hangi ölçülebilir çıktılar takip edilmelidir?
+
+İyi bir ajans seçildikten sonra da düzenli takip olmadan yatırımın karşılığını okumak zorlaşır. İlk 30 günde teknik erişim engelleri, kırık bağlantılar, eksik yapısal veriler ve çelişkili kurumsal kimlik kayıtları kapatılır. İkinci ayda yüksek ticari niyet taşıyan hizmet sayfaları doğrudan yanıt veren özet bloklarla, karar tablolarıyla ve net sık sorulan sorularla güçlendirilir. Üçüncü ayda ise farklı günlerde tekrarlanan yapay zekâ sorgu ölçümleri ile reklam dönüşüm verileri aynı değerlendirme tablosunda birleştirilir.
+
+Bu süreçte yöneticilerin bakması gereken üç pratik soru şudur: markamız temel hizmet sorularında doğru ad ve güncel iletişim bilgisiyle anılıyor mu, teknik sağlık taramalarında yeni hata birikiyor mu ve organik görünürlük iyileştirmeleri nitelikli talep akışına destek veriyor mu? Düzenli yazılı rapor bu üç soruya kanıtıyla yanıt verdiğinde pazarlama ekibi hem iç onay süreçlerinde hem çeyreklik bütçe planlamasında çok daha sağlam kararlar alır.

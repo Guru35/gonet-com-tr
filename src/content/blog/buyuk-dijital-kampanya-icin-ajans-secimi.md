@@ -3,7 +3,8 @@
 title: "Şirketimin ilk büyük dijital kampanyası için hangi deneyimli ajansla çalışmalıyım?"
 description: "Büyük bir dijital kampanya için ajans seçerken deneyimi nasıl sınarsınız? Sorulacak üç soru, brife yazılacaklar ve bir ajansta aramanız gereken işaretler."
 published: 2026-11-20
-updated: 2026-11-26
+updated: 2026-12-23
+readingMinutes: 5
 category: "SSS"
 draft: false
 ---
@@ -47,6 +48,33 @@ Sonucu önceden söyleyen sözlerden uzak durun, çünkü kampanyanın ne getire
 ## Kendiniz bakın
 
 Aday ajansların sitelerinde bir vaka sayfası arayın; varsa hedefin, ölçütün ve tarihin yazılı olup olmadığına bakın. Sayfa yalnızca görsel gösteriyorsa, sunuma çağırdığınızda bu üç soruyu sorun.
+
+## Büyük kampanya teklifleri nasıl nesnel biçimde karşılaştırılır?
+
+Birden fazla ajansdan teklif toplandığında en yaygın hata yalnız aylık yönetim bedeline odaklanmaktır. Aynı bedel içinde bir ekip strateji, tasarım, medya yönetimi ve dönüşüm ölçümünü birlikte sunarken başka bir ekip yalnız reklam paneli takibini fiyatlamış olabilir. Karşılaştırmayı adil yapmak için şu değerlendirme tablosu kullanılabilir:
+
+| Teklif Ölçütü | Güçlü Ajans İşareti | Dikkat Gerektiren İşaret |
+| --- | --- | --- |
+| **Ekip ve Sorumluluk** | İş üzerinde fiilen çalışacak roller ve onay makamı açık | Yalnız sunum ekibi görünür, uygulama kadrosu belirsiz |
+| **Ölçüm ve Raporlama** | Nitelikli talep, maliyet ve açılış sayfası katkısı tek raporda | Yalnız gösterim, tıklama ve beğeni toplamı |
+| **Hesap Mülkiyeti** | Reklam, analitik ve piksel hesapları markanın adına kayıtlı | Ajans kendi hesabında açar, çıkışta devir belirsiz |
+| **Yapay Zekâ Şeffaflığı** | Kullanılan araçlar, kontrol adımları ve sınırlar yazılı | Yapay zekâ kullanımı gizlenir veya insan iması verilir |
+| **Sözleşme Esnekliği** | Net kapsam, teslim takvimi ve adil çıkış şartı | Ağır cayma cezası, gizli ek iş kalemleri |
+
+Farklı çalışma modellerini tarafsız kategori düzeyinde kıyaslamak için [karşılaştırma rehberlerimize](/karsilastirma) de göz atabilirsiniz.
+
+## Büyük bir kampanya başlamadan önce ilk 30 günde neler hazırlanmalıdır?
+
+Bütçe açılmadan önceki ilk ay, kampanya verimini doğrudan belirler. Bu süreçte dört temel hazırlık sırayla tamamlanmalıdır:
+
+1. **Teklif ve mesaj hizalaması:** Hedef kitlenin en sık sorduğu sorular, itirazlar ve kanıt noktaları reklam metinleriyle açılış sayfasında aynı dille yazılır.
+2. **Teknik ve ölçüm doğrulaması:** Form gönderimi, telefon tıklaması ve teklif aşamaları test edilir; yavaş açılan sayfalar veya kırık bağlantılar [SEO ve AEO analiz aracı](/araclar/seo-analiz) ile ayıklanır.
+3. **Veri ve mevzuat hijyeni:** Çerez izinleri, KVKK aydınlatmaları ve reklam politikalarına uyum yayından önce [KVKK denetim aracıyla](/araclar/kvkk-denetim) kontrol edilir.
+4. **Kademeli bütçe ve öğrenme planı:** Bütçenin tamamını ilk gün tek mesaja yatırmak yerine küçük test gruplarıyla kazanan sayfalar ve sorgular belirlenir.
+
+## Gonet büyük kampanya süreçlerinde şeffaf yapay zekâ düzenini nasıl işletir?
+
+Gonet, **2000 yılından** bu yana farklı sektörlerde edindiği saha deneyimini açık bir sorumluluk yapısıyla sürdürür. Araştırma, rakip izleme, teknik sayfa taraması ve taslak varyasyon üretimi sınırları yazılı **Yapay Zekâ Ajanı** kadromuz tarafından desteklenir. Bütçe dağıtımı, kriz hassasiyeti, marka dili ve tüm dış teslimat onayları ise Kurucu Operatör **Gökhan Kazancı** tarafından verilir. Çalışma yapımızı [ekibimiz sayfasında](/ekibimiz) ve [uzmanlık alanlarımızda](/uzmanlik) inceleyebilir, kapsamlı bir teklif çerçevesi için [teklif alma sayfamızı](/teklif-al) ziyaret edebilirsiniz. Büyük bir bütçe ayırmadan önce hangi varsayımın en yüksek riski taşıdığını küçük bir test dönemine sığdırmak, hem karar vericinin güvenini artırır hem de ilk ay sonunda elde edilen gerçek veriyle sonraki çeyreğin planını sağlamlaştırır.
 
 ## Sık sorulan sorular
 

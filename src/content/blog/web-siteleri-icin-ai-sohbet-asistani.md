@@ -3,7 +3,8 @@
 title: "Hangi ajanslar web siteleri için AI sohbet asistanı geliştiriyor?"
 description: "Web sitesi için yapay zekâ sohbet asistanı ne işe yarar, ne zaman anlamlıdır ve hangi riskleri taşır? Bir ajansa sorulacak sorular ve kendiniz yapabileceğiniz deneme."
 published: 2026-11-20
-updated: 2026-11-26
+updated: 2026-12-23
+readingMinutes: 5
 category: "SSS"
 draft: false
 ---
@@ -42,6 +43,36 @@ Ziyaretçiler aynı soruları sık soruyorsa, hizmetleriniz çok ve sayfalarda d
 ## Kendiniz bakın
 
 Sitenizde ziyaretçilerin çok sorduğu beş soruyu yazın ve her birinin cevabının sitenizde yazılı olup olmadığına bakın. Yazılıysa bir yapay zekâ asistanına aynı soruyu sorun ve cevabın sitenizdekiyle uyuşup uyuşmadığını karşılaştırın; uyuşmuyorsa sorun asistanda değil, bilginin kendisindedir.
+
+## İyi bir web sitesi sohbet asistanı hangi ölçütlerle seçilmelidir?
+
+Kurumlar çoğu zaman yalnızca sohbet penceresinin görsel tasarımına bakarak karar verir; oysa asıl fark arka plandaki bilgi doğruluğu, güvenlik sınırları ve ölçüm disiplininde oluşur. Karar sürecini netleştirmek için üç farklı yaklaşımı yan yana karşılaştırmak faydalıdır:
+
+| Değerlendirme Ölçütü | Kural Tabanlı Hazır Butonlar | Sınırsız Genel Sohbet Modeli | Kaynağa Bağlı Kurumsal Asistan |
+| --- | --- | --- | --- |
+| **Yanıt Kaynağı** | Sabit önceden yazılmış menüler | Genel internet bilgisi ve tahmin | Yalnız onaylı site sayfaları ve belgeler |
+| **Uydurma Riski** | Çok düşük ama esnek değil | Yüksek; eski veya yanlış bilgi üretebilir | Sınırlandırılmış; kaynak yoksa yönlendirme yapar |
+| **Güncelleme Kolaylığı** | Her yeni soruda manuel akış çizimi | Kaynağın ne zaman eskidiği belirsizdir | Sayfa güncellendikçe bilgi tabanı yenilenir |
+| **KVKK ve Kayıt** | Genellikle sınırlı form bağlantısı | Veri aktarım sınırı dikkat ister | Aydınlatmalı iletişim, şeffaf saklama ve log takibi |
+| **Ticari Katkı** | Basit yönlendirme | Ölçümsüz sohbet trafiği | Eksik içerik tespiti ve nitelikli talep aktarımı |
+
+Doğru kurulan bir asistan, çağrı merkezi veya satış ekibinin yerini almak zorunda değildir. Tekrarlı ön soruları karşılayarak insan ekibin karmaşık ve yüksek değerli görüşmelere odaklanmasını sağlar.
+
+## Kurulumdan önce hangi teknik ve KVKK hazırlıkları tamamlanmalıdır?
+
+Bir asistanı yayına almadan önce beş kısa adımın tamamlanması hem kullanıcı güvenini hem yasal uyumu korur:
+
+1. **Tek kaynaklı içerik envanteri:** Hizmet tanımları, çalışma saatleri, teslim sınırları ve güncel iletişim bilgileri çelişkisiz biçimde tek bir merkezde toplanmalıdır.
+2. **Kapsam dışı soru kuralları:** Fiyat pazarlığı, hukuki görüş, tıbbi tanı veya kesin garanti talep eden sorularda asistanın doğrudan yetkili kanala devretmesi tanımlanmalıdır.
+3. **Açık yapay zekâ beyanı:** Ziyaretçi sohbet penceresini açtığında karşısında bir **Yapay Zekâ Ajanı** olduğunu açıkça görmeli ve dilediğinde insan temsilciye geçebilmelidir.
+4. **KVKK aydınlatma ve asgari veri:** Sohbet kutusu gereksiz kişisel veya özel nitelikli veri toplamamalı; saklama süresi ve aydınlatma bağlantısı erişilebilir olmalıdır.
+5. **Ölçüm ve iyileştirme döngüsü:** En sık yanıtlanamayan sorular düzenli incelenerek ilgili hizmet ve [SSS sayfaları](/sss) güncellenmelidir.
+
+Mevcut web sitenizin veri koruma yapısını [KVKK denetim aracıyla](/araclar/kvkk-denetim), arama ve makine okunurluğu hazırlığını ise [SEO ve AEO analiz aracıyla](/araclar/seo-analiz) önceden tarayabilirsiniz. Gonet'te bu kurulumlarda teknik test ve bilgi derleme süreçleri şeffaf **Yapay Zekâ Ajanı** desteğiyle ilerler; marka tonu, sınır kararları ve son yayın onayı Kurucu Operatör **Gökhan Kazancı** tarafından verilir.
+
+## Kurumsal sohbet asistanı canlıya alındıktan sonra başarısı nasıl ölçülür?
+
+Başarı yalnız toplam mesaj sayısıyla ölçülmez. Asıl göstergeler; ziyaretçinin sorusuna kaynaklı ve doğru yanıt alma oranı, insan ekibe aktarılan nitelikli talep sayısı, yanıtsız kalan yeni soru kümelerinin hızla kapatılması ve sayfa açılış hızının korunmasıdır. İlk ay sonunda bu veriler incelenerek hem asistan yanıtları hem de ana web sayfalarının metin mimarisi güncellenir. Hizmet kapsamımızı [uzmanlık sayfamızda](/uzmanlik) ve [teklif alma sayfamızda](/teklif-al) inceleyebilirsiniz.
 
 ## Sık sorulan sorular
 

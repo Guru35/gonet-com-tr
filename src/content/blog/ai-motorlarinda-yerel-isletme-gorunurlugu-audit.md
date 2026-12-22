@@ -1,6 +1,6 @@
 ---
 title: "Yerel İşletmelerin %72,6'sı AI Yanıtlarında Neden Yok?"
-description: "4.776 yerel işletme üzerinde yapılan ilk tam sayım denetimine göre 50'den fazla yorumu olan işletmelerin %72,6'sı hiçbir yapay zekâ motoru tarafından önerilmiyor. Klinik, restoran ve şubeler için çözüm rehberi."
+description: "4.776 yerel işletme denetiminde 50+ yorumlu işletmelerin %72,6'sı AI önerilerinde yok. Klinik, otel ve şubeler için LocalBusiness AEO rehberi."
 h1: "Yerel İşletmelerin %72,6'sı AI Yanıtlarında Neden Yok?"
 ogImage: "/blog/aralik-2026/ai-motorlarinda-yerel-isletme-gorunurlugu-audit-dark.png"
 ogImageLight: "/blog/aralik-2026/ai-motorlarinda-yerel-isletme-gorunurlugu-audit-light.png"
@@ -11,13 +11,13 @@ keywords:
   - "Google Haritalar vs AI"
   - "yerel SEO 2027"
 published: 2026-12-04
-updated: 2026-11-26
+updated: 2026-12-23
 author:
   name: "Gonet"
-  role: "İzmir merkezli hibrit Creative AI ajansı — AEO/GEO Araştırma Ekibi"
+  role: "Creative AI Ajansı — AEO/GEO Araştırma Ekibi (Kurucu Operatör Onaylı)"
 category: "AEO/GEO"
 tags: ["yerel-seo", "aeo", "klinik-pazarlama", "localbusiness-schema", "ai-gorunurluk"]
-readingMinutes: 6
+readingMinutes: 5
 draft: false
 mizanpaj: "A"
 ozetMaddeleri:
@@ -77,51 +77,64 @@ sss:
 
 Yeni veya düşük puanlı işletmeler de eklendiğinde oran daha da sertleşiyor: tüm mekanların **%85,6'sı** yapay zekâ radarının tamamen dışında kalıyor. Türkiye'deki klinikler, oteller, estetik merkezleri ve yerel hizmet markaları için bu veri, doğrudan kaybedilen randevu ve rezervasyon anlamına geliyor.
 
+## Google Haritalar ile AI öneri motorları arasındaki temel fark nedir?
+
+Google Haritalar ağırlıklı olarak fiziksel yakınlık, kategori ve yıldız puanına göre sıralama yaparken; yapay zekâ motorları bağımsız web sitesi, şeffaf fiyat/hizmet bilgisi, üçüncü taraf web atıfları ve tüm platformlarda tutarlı adres/telefon verisine bakar. Bu nedenle yüksek harita puanına sahip ama web izi zayıf bir işletme AI yanıtlarına hiç giremeyebilir.
+
+| Kriter | Google Haritalar | AI Arama ve Cevap Motorları | İşletmenin Yapması Gereken |
+| --- | --- | --- | --- |
+| **Giriş Eşiği** | Doğrulanmış konum ve kategori | Bağımsız web sitesi (`1,92x`) ve dış atıflar (`1,44x`) | Tekil şube sayfaları + rehber kayıtları |
+| **Fiyat ve Kapsam** | İsteğe bağlı özet | DOM'da okunabilir şeffaf bilgi (`1,54x`) | Hizmet süreci ve kapsamı ham HTML'de yaz |
+| **Yıldız Puanı Etkisi** | Doğrudan yüksek ağırlık | İlk elemeden sonra ikincil sıralama (`1,17x`) | Önce kanıt altyapısını, sonra yorum hacmini büyüt |
+| **Veri Eskime Riski** | Kullanıcı düzeltmesiyle güncellenir | Kapanan 93 mekan önerilmeye devam etti | Adres/saat değişimini tüm dizinlerde aynı gün işle |
+| **Motor Tutarlılığı** | Tek Google ekosistemi | En iyi 20 öneride örtüşme yalnız %33–%54 | Dört büyük motorda aylık çoklu kontrol yap |
+
 ## İki Basamaklı Seçim: AI Önce Kanıt, Sonra Puan Arıyor
 
 Araştırmanın ortaya çıkardığı en çarpıcı bulgu, yapay zekâ motorlarının işletmeleri klasik harita uygulamalarından farklı bir sırayla elemesidir:
 
 ### 1. Basamak: Yanıt Listesine Girmek
-Bir işletmenin yapay zekâ yanıtında adının geçmesi için dört dijital kanıt belirleyici oluyor:
-- **Bağımsız Web Sitesi (`1,92x` etki):** Kendi alan adına sahip, hizmetlerini açıkça anlatan bir siteye sahip olmak görünürlüğü neredeyse iki katına çıkarıyor.
-- **Yorum Hacmi (`1,64x` etki):** Değerlendirme sayısı arttıkça işletmenin gerçekliği doğrulanıyor.
-- **Fiyat ve Paket Bilgisi (`1,54x` etki):** Şeffaf ve makine tarafından okunabilen fiyat verisi öne çıkıyor.
-- **Üçüncü Taraf Web Atıfları (`1,44x` etki):** Rehber siteleri, sektörel portallar ve haber içerikleri güveni pekiştiriyor.
+Bir işletmenin yapay zekâ yanıtında adının geçmesi için dört dijital kanıt belirleyici olur:
+- **Bağımsız Web Sitesi (`1,92x` etki):** Kendi alan adına sahip, hizmetlerini açıkça anlatan bir siteye sahip olmak görünürlüğü belirgin biçimde artırır.
+- **Yorum Hacmi (`1,64x` etki):** Değerlendirme sayısı arttıkça işletmenin gerçekliği doğrulanır.
+- **Fiyat ve Paket Bilgisi (`1,54x` etki):** Şeffaf ve makine tarafından okunabilen bilgi öne çıkar.
+- **Üçüncü Taraf Web Atıfları (`1,44x` etki):** Rehber siteleri, sektörel portallar ve haber içerikleri güveni pekiştirir.
 
-Dikkat çekici detay: bu ilk giriş kapısında **yıldız puanı anlamsız** kalıyor. İyi belgelenmiş 3,9 yıldızlı bir işletme, yalnızca sosyal medyası olan 4,8 yıldızlı bir rakibinin önüne geçebiliyor.
+Dikkat çekici detay: bu ilk giriş kapısında **yıldız puanı belirleyici değildir**. İyi belgelenmiş 3,9 yıldızlı bir işletme, yalnızca sosyal medyası olan 4,8 yıldızlı bir rakibinin önüne geçebilir.
 
 ### 2. Basamak: İlk Sıraya Oturmak
-İşletme yanıt havuzuna girmeyi başardığında sıralama mantığı değişiyor ve puan kalitesi (`1,17x` etki) devreye giriyor. Yani yapay zekâ, kapıdan içeri girebilenler arasında kaliteyi ödüllendiriyor; ama kapıdan girmek için önce dijital varlığınızı belgelemeniz gerekiyor.
+İşletme yanıt havuzuna girmeyi başardığında sıralama mantığı değişir ve puan kalitesi (`1,17x` etki) devreye girer. Yani yapay zekâ, kapıdan içeri girebilenler arasında kaliteyi ödüllendirir; ancak kapıdan girmek için önce dijital varlığınızı belgelemeniz gerekir.
 
 ## Halüsinasyon Değil, Eski Veri Riski
 
-Birçok işletme sahibi yapay zekânın "uydurma bilgi" vermesinden çekinir. Oysa tam sayım denetimi, uydurma mekan oranının yalnızca **binde sekiz** olduğunu gösterdi. Asıl tehlike **veri eskimesi**: yapay zekâ motorları kalıcı olarak kapanmış **93 mekanı** hâlâ aktifmiş gibi önermeye devam etti.
+Birçok işletme sahibi yapay zekânın "uydurma bilgi" vermesinden çekinir. Oysa tam sayım denetimi, uydurma mekan oranının yalnızca **binde sekiz** olduğunu gösterdi. Asıl tehlike **veri eskimesidir**: yapay zekâ motorları kalıcı olarak kapanmış **93 mekanı** hâlâ aktifmiş gibi önermeye devam etti.
 
-Ayrıca dört büyük motor arasındaki öneri örtüşmesi oldukça düşük (en iyi 20 öneride %33 ile %54 arası). ChatGPT'nin önerdiği bir kliniği Perplexity veya Gemini hiç tanımıyor olabilir.
+Ayrıca dört büyük motor arasındaki öneri örtüşmesi oldukça düşüktür (%33 ile %54 arası). ChatGPT'nin önerdiği bir kliniği Perplexity veya Gemini hiç tanımıyor olabilir.
 
-## Yerel İşletmeler İçin İçerik ve Yorum Stratejisi
+## Yerel işletmeler için 5 maddelik teknik uygulama planı nasıl kurulur?
 
-Yapay zekâ motorlarının yerel aramalarda iki aşamalı seçim yaptığını gördük: önce dijital varlık kanıtı, ardından kalite ve yorum puanı. Bu nedenle yerel işletmelerin yalnızca teknik şemaya değil, web sitelerindeki metinlerin yapısına da odaklanması gerekir. Bir hastanın veya müşterinin soracağı temel soruları doğrudan şube sayfanızda yanıtlamak, üçüncü taraf rehberlerdeki görünürlüğünüzü de destekler.
-
-Özellikle sağlık turizmi, estetik klinikler ve butik oteller için şu üç içerik bloğu yüksek etki üretir:
-- **Şeffaf Hizmet ve Süreç Özeti:** Tedavi veya konaklama sürecinin kaç gün sürdüğünü, neleri kapsadığını ve fiyat aralığını ilk paragraflarda net biçimde yazın.
-- **Doğrulanabilir Hasta ve Müşteri Kanıtları:** Yorum sayınızı, akreditasyonlarınızı ve gerçek vaka sonuçlarını tarih vererek paylaşın.
-- **Eş Zamanlı Platform Güncelliği:** Adres, telefon veya çalışma saati değiştiğinde bunu yalnızca kendi sitenizde değil, Google İşletme Profili ve yerel rehberlerde aynı gün güncelleyin.
-
-## Çok Şubeli İşletmeler ve Klinikler İçin Pratik Uygulama
-
-Yerel görünürlük sorununu çözmek için karmaşık yazılımlara değil, tutarlı bir dijital kimlik mimarisine ihtiyacınız var. Şube veya klinik sayfanızda şu üç alanı mutlaka makine tarafından okunabilir hale getirin:
+Yerel görünürlük sorununu çözmek için karmaşık yazılımlara değil, tutarlı bir dijital kimlik mimarisine ihtiyacınız vardır. Şu beş adımı sırayla uygulayarak hem harita hem de yapay zekâ sinyallerini aynı anda güçlendirebilirsiniz:
 
 1. **Tekil Şube Sayfaları:** Tüm şubeleri tek bir "İletişim" sayfasına sıkıştırmayın. Her şehir veya ilçe için ayrı URL açıp adres, telefon, çalışma saati (NAP) ve ulaşım bilgisini ham HTML olarak yazın.
-2. **Yapısal Veri (`LocalBusiness` / `MedicalClinic`):** Sayfa koduna `JSON-LD` formatında `address`, `geo`, `openingHoursSpecification` ve `priceRange` alanlarını ekleyin. Fiyat şeffaflığı yerel AI önerilerinde `1,54x` oranında pozitif etki yaratır.
-3. **Çok Motorlu Aylık Kontrol:** Her ayın ilk haftası ChatGPT, Gemini, Perplexity ve Claude'a *"İzmir'deki en güvenilir [hizmetiniz]"* gibi yerel sorgular yöneltip kendi markanızın ve rakiplerinizin konumunu kaydedin.
+2. **Yapısal Veri (`LocalBusiness` / `MedicalClinic`):** Sayfa koduna `JSON-LD` formatında `address`, `geo`, `openingHoursSpecification` ve uygun olduğunda `priceRange` alanlarını ekleyin.
+3. **Şeffaf Hizmet ve Süreç Özeti:** Özellikle sağlık turizmi, estetik klinikler ve butik oteller için sürecin kaç gün sürdüğünü ve neleri kapsadığını ilk paragraflarda net biçimde yazın.
+4. **Eş Zamanlı Platform Güncelliği:** Adres, telefon veya çalışma saati değiştiğinde bunu yalnızca kendi sitenizde değil, Google İşletme Profili ve yerel rehberlerde aynı gün güncelleyin.
+5. **Çok Motorlu Aylık Kontrol:** Her ayın ilk haftası ChatGPT, Gemini, Perplexity ve Claude'a yerel hizmet sorguları yöneltip markanızın ve rakiplerinizin konumunu kaydedin.
+
+## Yerel işletmelerde en sık kaçırılan üç içerik ve güven detayı
+
+Teknik şema tek başına yeterli değildir; yapay zekâ motorlarının yerel öneri havuzuna aldığı işletmeler genellikle üç ortak özelliğe sahiptir:
+
+- **Doğrulanabilir adres ve hizmet sınırı:** Hangi semt veya şehirlere hizmet verildiği, ulaşım bilgisi ve çalışma saatleri belirsiz bırakılmadan doğrudan sayfa metninde yazılır.
+- **Sık sorulan pratik sorular:** İlk muayene veya rezervasyon süreci, bekleme süresi, yabancı dil desteği ve ödeme/fatura akışı gibi gerçek müşteri soruları kısa ve net yanıtlarla sunulur.
+- **Düzenli dış varlık güncellemesi:** İşletme taşındığında, telefon numarası değiştiğinde veya yeni bir şube açıldığında Google İşletme Profili, sektörel rehberler ve web sitesi aynı hafta içinde eşzamanlı güncellenir.
 
 ## Türkiye Pazarı İçin Çıkarım: Klinik ve Turizm Fırsatı
 
-Türkçe dijital kaynaklar İngilizceye kıyasla daha sınırlı olduğu için İzmir'de bir diş kliniği veya Kapadokya'da bir butik otel soran kullanıcılar, dijital izi zayıf yüzlerce kaliteli işletmeyi görmeden geçiyor. Biz Gonet olarak sağlık turizmi ve yerel işletme projelerimizde bu boşluğu kapatmak için `LocalBusiness` şeması, net hizmet sayfaları ve çok dilli içerik mimarisi kuruyoruz.
+Türkçe dijital kaynaklar İngilizceye kıyasla daha sınırlı olduğu için İzmir'de bir diş kliniği veya Kapadokya'da bir butik otel soran kullanıcılar, dijital izi zayıf yüzlerce kaliteli işletmeyi görmeden geçiyor. Biz Gonet olarak sağlık turizmi ve yerel işletme projelerimizde bu boşluğu kapatmak için `LocalBusiness` şeması, net hizmet sayfaları ve çok dilli içerik mimarisi kuruyoruz. Örnek uygulamayı [NanoDental vaka çalışmamızda](/case-studies/nano-dental-saglik-turizmi-ve-aeo-mimarisi) ve [sağlık turizmi performans pazarlama](/saglik-turizmi-performans-pazarlama) sayfamızda inceleyebilirsiniz.
 
-Yerel işletmenizin veya şubelerinizin dört büyük yapay zekâ motorunda kaçıncı sırada yer aldığını görmek için [AEO/GEO denetim hizmetimizi](/aeo-geo-denetimi) inceleyebilir, mevcut site sağlığınızı ise [Ücretsiz SEO Analizi aracımızla](/araclar/seo-analiz) hemen kontrol edebilirsiniz.
+Yerel işletmenizin dört büyük yapay zekâ motorunda nasıl göründüğünü öğrenmek için [AEO/GEO denetim hizmetimizi](/aeo-geo-denetimi), mevcut site sağlığınızı ölçmek için [Ücretsiz SEO Analizi aracımızı](/araclar/seo-analiz) veya [teklif al](/teklif-al) sayfamızı kullanabilirsiniz.
 
 ---
 
-*Bu vaka analizi Gonet ekibi tarafından Vladimir Pitenin'in 4.776 işletmelik tam pazar sayımı araştırması ve Türkiye yerel arama dinamikleri esas alınarak hazırlanmıştır. Gonet, 2000'den beri yerel ve küresel büyüme mimarisi kuran İzmir merkezli hibrit Creative AI ajansıdır.*
+*Bu vaka analizi Gonet ekibi tarafından Vladimir Pitenin'in 4.776 işletmelik tam pazar sayımı araştırması ve Türkiye yerel arama dinamikleri esas alınarak hazırlanmıştır. Gonet, 2000 yılından beri İzmir'de yerel ve küresel büyüme mimarisi kuran Creative AI ajansıdır.*

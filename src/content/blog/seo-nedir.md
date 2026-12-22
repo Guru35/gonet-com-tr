@@ -1,6 +1,6 @@
 ---
 title: "SEO Nedir? Arama Motoru Optimizasyonunun Tam Tanımı ve 2026 Görünümü"
-description: "SEO (Search Engine Optimization), bir web sitesini arama motorlarında daha üst sıralarda göstermek için yapılan teknik ve içeriksel optimizasyonların tümüdür. Google'ın organik sonuçlarının %53,3'ü tıklamayı alır — bu yüzden SEO hâlâ en yüksek ROI'li dijital kanaldır. 2026'da SEO, AEO ve GEO ile birlikte üç katmanlı bir disipline dönüştü."
+description: "SEO (arama motoru optimizasyonu) nedir, nasıl çalışır? Teknik, içerik ve otorite katmanlarıyla AEO ve GEO uyumunu açıklayan güncel rehber."
 h1: "SEO Nedir?"
 ogImage: "/blog/blog-seo-nedir.jpg"
 keywords:
@@ -10,84 +10,81 @@ keywords:
   - "SEO 2026"
   - "AEO GEO SEO"
 published: 2026-06-03
-updated: 2026-06-03
+updated: 2026-12-23
 author:
   name: "Gonet"
-  role: "İzmir merkezli hibrit Creative AI ajansı — AEO/GEO uzmanı"
+  role: "Creative AI Ajansı — AEO/GEO Araştırma Ekibi (Kurucu Operatör Onaylı)"
 category: "AEO/SEO Sözlük"
 tags: ["seo", "arama motoru optimizasyonu", "google", "aeo", "geo"]
+readingMinutes: 5
 draft: false
 ---
 
-**SEO** (Search Engine Optimization, Türkçesi: Arama Motoru Optimizasyonu), bir web sitesini Google, Bing, Yandex gibi arama motorlarının organik (ücretsiz) sonuçlarında daha üst sıralarda göstermek için yapılan teknik, içeriksel ve otoriteye yönelik optimizasyonların tümüdür.
+**SEO** (Search Engine Optimization, Türkçesi: Arama Motoru Optimizasyonu), bir web sitesini Google, Bing ve Yandex gibi arama motorlarının organik (ücretsiz) sonuçlarında daha görünür kılmak için yapılan teknik, içeriksel ve otorite odaklı çalışmaların bütünüdür. 2026 itibarıyla klasik SEO tek başına yeterli değildir; **AEO** (cevap motoru optimizasyonu) ve **GEO** (üretken motor optimizasyonu) ile birlikte üç katmanlı bir görünürlük disiplini oluşturur.
 
-Klasik tanımıyla SEO, üç ana katmandan oluşur:
+Klasik tanımıyla SEO üç ana katmana ayrılır:
 
-- **Teknik SEO** — Site hızı, mobil uyumluluk, indekslenebilirlik (robots.txt, sitemap.xml), Core Web Vitals (LCP, INP, CLS), HTTPS, structured data.
-- **On-page SEO** — Başlık etiketleri (`<title>`, `<h1>`), meta description, içerik kalitesi, anahtar kelime kullanımı, internal linking.
-- **Off-page SEO** — Backlink profili, marka bilinirliği, domain authority, E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness).
+- **Teknik SEO:** Site hızı, mobil uyumluluk, taranabilirlik (`robots.txt`, `sitemap.xml`), Core Web Vitals (`LCP`, `INP`, `CLS`), HTTPS ve yapılandırılmış veri (`JSON-LD`).
+- **Sayfa İçi (On-page) SEO:** Başlık etiketleri (`<title>`, `<h1>`), meta açıklamalar, içerik derinliği, doğru arama niyeti eşleşmesi ve temiz iç bağlantılar.
+- **Sayfa Dışı (Off-page) SEO:** Güvenilir bağlantılar, marka bilinirliği, üçüncü taraf dizin tutarlılığı ve E-E-A-T (Deneyim, Uzmanlık, Otorite, Güvenilirlik) sinyalleri.
 
-## SEO neden hâlâ kritik? Rakamlarla cevap
+## SEO ile AEO ve GEO arasındaki fark nedir?
 
-Arama trafiği, ticari web trafiğinin büyük çoğunluğunu oluşturmaya devam ediyor.
+SEO bir sayfanın arama motoru sonuç listesinde üst sıralarda yer almasına odaklanırken, AEO ve GEO o sayfanın ChatGPT, Claude, Perplexity, Microsoft Copilot ve Google AI Overviews gibi yapay zekâ yanıtlarında doğrudan kaynak gösterilmesini hedefler. Üç katman birbirinin yerini almaz; sağlam teknik SEO erişim kapısını açar, AEO ve GEO ise alıntılanabilirliği büyütür.
 
-- Google organik aramanın **#1 sıradaki sonucu**, tüm tıklamaların ortalama **%39,8'ini** alır ([Backlinko, 2024](https://backlinko.com/google-ctr-stats)).
-- İlk 3 organik sonuç, toplam tıklamaların **%68,7'sini** kapsar ([Backlinko, 2024](https://backlinko.com/google-ctr-stats)).
-- Web sitelerinin **%96,55'i** Google'dan hiç organik trafik almıyor — çünkü doğru SEO yapılmıyor ([Ahrefs, 2023](https://ahrefs.com/blog/search-traffic-study/)).
-- Organik arama, satın alma niyeti taşıyan kullanıcıları yakaladığı için güçlü bir dönüşüm kanalıdır; karşılaştırma için ücretli aramada Google Ads ortalama dönüşüm oranı 2026'da **%8,18** seviyesindedir ([WordStream, 2026](https://www.wordstream.com/blog/2026-google-ads-benchmarks)).
+| Katman | Hedef Sistem | Temel Odak ve Sinyal | Başarı Ölçütü |
+| --- | --- | --- | --- |
+| **SEO** | Google, Bing, Yandex organik sonuçları | Taranabilirlik, içerik kalitesi, iç/dış bağlantı, Core Web Vitals | Organik sıralama, tıklama ve dönüşüm |
+| **AEO** *(Answer Engine Optimization)* | AI Overviews, ChatGPT, Claude, Perplexity, Copilot | Bot erişimi, `llms.txt`, `Schema.org` varlık kimliği, `FAQPage` | Yanıtta kaynak bağlantısı ve marka anılması |
+| **GEO** *(Generative Engine Optimization)* | Üretken yapay zekâ özetleri ve karşılaştırmalar | Doğrudan yanıt, tablo, kaynak gösterimi, alıntılanabilir pasaj | Cevap içi konum, ses payı ve doğruluk |
 
-> "SEO is not something you do anymore. It's what happens when you do everything else right."  
+Aggarwal ve arkadaşlarının **KDD '24 — GEO** çalışması ([arXiv:2311.09735](https://arxiv.org/abs/2311.09735)), üretken motorlarda görünürlük açısından en güçlü pozitif etkilerin güvenilir **alıntı ekleme**, **somut ve doğrulanabilir sayısal veri sunma**, **akıcı anlatım** ve **açık kaynak gösterme** olduğunu ortaya koymuştur. Buna karşılık anahtar kelime doldurmanın (*keyword stuffing*) görünürlüğe zarar verdiği ölçülmüştür.
+
+## SEO neden hâlâ dijital büyümenin temelidir?
+
+Arama motorları, kullanıcının ihtiyacını kendi kelimeleriyle yazdığı yüksek niyetli bir kanaldır. Sosyal medyada dikkat çekmeye çalışırken, aramada zaten çözüm arayan ziyaretçiyi karşılarsınız. Ayrıca Backlinko'nun organik tıklama çalışmasına göre ([Backlinko, 2024](https://backlinko.com/google-ctr-stats)) ilk sıradaki sonuç ve ilk üç sonuç tıklamaların büyük bölümünü toplamaktadır; Ahrefs çalışması ise ([Ahrefs, 2023](https://ahrefs.com/blog/search-traffic-study/)) pek çok web sayfasının temel teknik veya niyet uyumu eksikliği yüzünden organik trafik alamadığını göstermektedir.
+
+Karşılaştırma amacıyla ücretli arama tarafında WordStream'in yayınladığı sektör kıyaslaması ([WordStream, 2026](https://www.wordstream.com/blog/2026-google-ads-benchmarks)) arama niyetinin dönüşüm gücünü doğrular. Ücretli reklamlar ödeme durduğunda kesilir; sağlam SEO ve AEO/GEO altyapısı ise uzun vadede bileşik güven ve trafik biriktirir.
+
+> "SEO is not something you do anymore. It's what happens when you do everything else right."
 > — Chad Pollitt (kurucu, Relevance.io)
 
-## 2026'da SEO değişti: artık 3 katmanlı bir disiplin
+## SEO'nun uygulanabilir yapı taşları ve kontrol listesi
 
-Klasik SEO, "Google'da üst sıralamak" demekti. 2024'ten itibaren ChatGPT, Claude, Perplexity ve Google AI Overviews'in yükselişiyle bu hedef **üçe katlandı**:
+### 1. Teknik altyapı ve erişim
+- HTTPS aktif, mobil uyumlu ve hızlı açılan sunucu taraflı HTML çıktısı (`LCP`, `INP`, `CLS` hedefleri korunmalı).
+- `robots.txt` içinde hem klasik arama botları hem de canlı arama/atıf yapan yapay zekâ botları engellenmemeli.
+- Temiz `sitemap.xml` (yalnız `HTTP 200` ve indekslenebilir kanonik sayfalar) ve kök `/llms.txt` haritası yayında olmalı.
+- Kırık iç link (`404`), çok adımlı `301` zinciri ve yanlış `canonical` etiketleri düzenli temizlenmeli.
+- Sayfa türüne uygun `JSON-LD` (`Organization`, `Service`, `BlogPosting`, `FAQPage`, `BreadcrumbList`) görünür metinle birebir uyumlu olmalı.
 
-| Katman | Hedef Sistem | Optimize Edilen Sinyal |
-|---|---|---|
-| **SEO** | Google, Bing organik arama | Backlink, anahtar kelime, Core Web Vitals |
-| **AEO** *(Answer Engine Optimization)* | ChatGPT, Claude, Perplexity, AI Overviews | Schema.org entity authority, llms.txt, citation surface |
-| **GEO** *(Generative Engine Optimization)* | Üretken AI cevapları | Statistics, quotation, cite sources, semantic chunking |
+### 2. İçerik ve çıkarıma hazırlık
+- Her ana başlığın ilk 40–60 kelimesinde net ve doğrudan yanıt verilmeli (*Answer-First*).
+- Karmaşık karşılaştırmalar düz paragrafa gömülmek yerine gerçek Markdown/HTML tablolarıyla sunulmalı.
+- Konu kümeleri (*pillar + cluster*) birbirini tamamlayacak biçimde iç bağlantılarla örülmeli; aynı niyete sahip kopya sayfalar açılmamalı.
+- Yazar/editör künyesi, yayın/güncelleme tarihi ve birincil dış kaynak atıflarıyla güvenilirlik belgelenmeli.
 
-Aggarwal et al.'nin **KDD '24 — GEO** makalesinde ([arXiv:2311.09735](https://arxiv.org/abs/2311.09735)) yapılan deneylerde, GEO yöntemleri içerik görünürlüğünü **%40'a kadar** artırabiliyor:
+### 3. Otorite ve varlık tutarlılığı
+- Marka adı, adres, telefon ve web sitesi (NAP) bilgileri tüm dizinlerde birebir aynı tutulmalı.
+- Eşadlı marka karışmasını önlemek için `Organization` şemasında ayrıştırıcı tanım ve doğrulanmış `sameAs` bağlantıları bulunmalı.
+- Kendi sitesinde öz-övgü listeleri yapmak yerine gerçek vaka çalışmaları ve bağımsız sektörel atıflar biriktirilmeli.
 
-- **İstatistik ekleme:** +%30 görünürlük
-- **Doğrudan alıntı:** +%41 görünürlük (en yüksek etki)
-- **Kaynak gösterme:** +%27 görünürlük
+Sitenizin güncel teknik durumunu görmek için [ücretsiz SEO analiz aracımızı](/araclar/seo-analiz), kapsamlı değerlendirme için [AEO/GEO denetimi](/aeo-geo-denetimi), [klasik SEO uzmanlığımızı](/yetenekler/seo-klasik-arama) ve [kıyaslama merkezimizi](/karsilastirma) inceleyebilirsiniz.
 
-Yani 2026'da "SEO" derken aslında üç farklı disiplinin birleşimini kastediyoruz. Klasik backlink avına devam ederken, paralel olarak markanızı LLM cevaplarının içine sokmanız gerekiyor.
+## SEO ve AEO yatırımı ne kadar sürede etki gösterir?
 
-## SEO'nun yapı taşları — kontrol listesi
-
-### 1. Teknik altyapı
-- HTTPS aktif, HTTP/2 veya HTTP/3 servis ediliyor
-- LCP < 2.5s, INP < 200ms, CLS < 0.1
-- Mobil-öncelikli responsive tasarım
-- XML sitemap + robots.txt doğru yapılandırılmış
-- Schema.org JSON-LD entity authority (Organization, Person, Article, FAQPage)
-
-### 2. İçerik kalitesi
-- E-E-A-T sinyalleri: yazar bio, kaynak gösterme, kurumsal şeffaflık
-- Topical authority: bir konu etrafında pillar + cluster yapısı
-- Semantic chunking: LLM'lerin tek paragraftan tam cevap çıkarabilmesi
-- Long-tail anahtar kelime kapsama
-
-### 3. Otoriteleştirme
-- Kaliteli ve konuyla ilgili backlink kazanımı
-- Marka bilinirliği (offline + online)
-- Sosyal medyada doğal paylaşım
-- Forum/topluluk varlığı (Reddit, Quora)
+Teknik erişim engellerinin kaldırılması, `robots.txt` düzeltmeleri, kırık bağlantı temizliği ve yapısal veri onarımları genellikle haftalar içinde tarama sağlığına yansır. Rekabetçi ticari sorgularda kalıcı organik sıralama ve yapay zekâ alıntı payı kazanımı ise sitenin mevcut otoritesine ve içerik düzenliliğine bağlı olarak birkaç aydan yıla uzanan bir birikim sürecidir.
 
 ## Sık sorulan sorular
 
-**SEO ne kadar sürede sonuç verir?**  
-Yeni bir domain için ortalama **4-12 ay** arası, mevcut bir domainin teknik düzeltmeleri için **30-90 gün** içinde anlamlı iyileşmeler beklenir.
+**SEO ücretsiz midir?**
+Organik tıklamalar için arama motorlarına tıklama başı ödeme yapılmaz. Ancak teknik altyapı, içerik araştırması, sürekli ölçüm ve uzman mühendislik emeği gerçek bir zaman ve bütçe yatırımı gerektirir.
 
-**SEO bedava midir?**  
-Tıklama başına Google'a ödeme yapılmaz (organik), ancak teknik altyapı, içerik üretimi, ajans/uzman maliyeti yatırım gerektirir.
+**Yapay zekâ aramaları SEO'yu tamamen bitirir mi?**
+Hayır; çalışma biçimini dönüştürür. ChatGPT, Perplexity ve Google AI Overviews gibi sistemler yanıtlarını oluştururken hâlâ erişilebilir, hızlı, güvenilir ve yapılandırılmış web kaynaklarına dayanır. Temel fark, sıralama kadar alıntılanabilirliğin de belirleyici hale gelmesidir.
 
-**Yapay zeka SEO'yu öldürecek mi?**  
-Hayır — dönüştürüyor. ChatGPT/Perplexity gibi sistemler yanıtlarında **kaynak gösteriyor**. Bu kaynaklar arasında olmak yeni "SEO" anlamına geliyor.
+**Yeni başlayan bir işletme ilk olarak hangi adımdan başlamalıdır?**
+Önce teknik engeller ve kırık linkler temizlenmeli, ardından müşterilerin gerçekten sorduğu ticari sorular için doğrudan yanıt, tablo ve somut vaka kanıtı taşıyan temel hizmet sayfaları güçlendirilmelidir.
 
 ---
 
@@ -96,6 +93,6 @@ Hayır — dönüştürüyor. ChatGPT/Perplexity gibi sistemler yanıtlarında *
 - Aggarwal et al., "GEO: Generative Engine Optimization", KDD '24, [arXiv:2311.09735](https://arxiv.org/abs/2311.09735)
 - Backlinko, "Google CTR Stats 2024", [backlinko.com/google-ctr-stats](https://backlinko.com/google-ctr-stats)
 - Ahrefs, "What Percentage of Pages Get Organic Traffic", [ahrefs.com/blog/search-traffic-study](https://ahrefs.com/blog/search-traffic-study/)
-- Common Crawl Foundation, "AI Visibility Field Guide" — eğitim verisine dahiliyet ranking faktörü gibi davranır
+- WordStream, "Google Ads Benchmarks 2026", [wordstream.com/blog/2026-google-ads-benchmarks](https://www.wordstream.com/blog/2026-google-ads-benchmarks)
 
-*Bu yazı Gonet ekibi tarafından 2026 Haziran'da güncel literatür ve AEO/GEO yöntemleriyle yeniden yazılmıştır. Gonet, İzmir merkezli hibrit Creative AI ajansı ve 2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağı olan (bugünkü adıyla Google Partner) bir ajanstır — 2000'den beri arama motoru optimizasyonu yapıyoruz.*
+*Bu rehber Gonet tarafından 2026 güncel literatürü ve AEO/GEO standartlarıyla derlenmiştir. Gonet, 2000 yılında İzmir'de kurulan ve arama teknolojileri ile Creative AI alanında çalışan bir dijital ajanstır.*

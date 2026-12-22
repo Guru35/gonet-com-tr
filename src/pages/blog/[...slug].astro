@@ -233,11 +233,11 @@ const breadcrumb = webpageSchema({
 
       <!-- Tarih + kategori massive split -->
       <div class="flex items-baseline gap-6 lg:gap-10 mb-10">
-        <span class="editorial-display text-7xl lg:text-9xl xl:text-[180px] leading-[0.85]">
+        <span class="editorial-display text-7xl lg:text-9xl xl:text-[180px] leading-[1.08]">
           {String(post.data.published.getDate()).padStart(2, '0')}
         </span>
         <div class="flex flex-col">
-          <span class="editorial-display text-3xl lg:text-5xl xl:text-[64px] leading-[0.9]">
+          <span class="editorial-display text-3xl lg:text-5xl xl:text-[64px] leading-[1.08]">
             {post.data.published.toLocaleDateString('tr-TR', { month: 'short' }).toUpperCase()}
           </span>
           <span class="editorial-display text-xl lg:text-3xl mt-1">{post.data.published.getFullYear()}</span>
@@ -249,7 +249,7 @@ const breadcrumb = webpageSchema({
 
       <!-- Title MASSIVE — set:html: İngilizce kelimeler frontmatter'da <span lang="en">
            ile işaretlenebilir; uppercase dönüşümü i→İ yerine i→I üretir (CİTATİON fix) -->
-      <h1 class="editorial-display text-[9.5vw] lg:text-[9vw] xl:text-[140px] leading-[0.85] mb-12 max-w-5xl"
+      <h1 class="editorial-display text-[9.5vw] lg:text-[9vw] xl:text-[140px] leading-[1.08] mb-12 max-w-5xl"
           set:html={post.data.h1 || post.data.title} />
 
       <!-- Description lead -->
@@ -349,7 +349,7 @@ const breadcrumb = webpageSchema({
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-10">
         {cta.eyebrow}
       </p>
-      <h2 class="editorial-display text-[12vw] lg:text-[8vw] xl:text-[120px] leading-[0.85] mb-10">
+      <h2 class="editorial-display text-[12vw] lg:text-[8vw] xl:text-[120px] leading-[1.08] mb-10">
         {cta.h2a}<br />
         <span style="color: #ff0000;">{cta.h2b}</span>
       </h2>
@@ -375,7 +375,7 @@ const breadcrumb = webpageSchema({
         <p class="text-[10px] font-medium uppercase tracking-[0.4em] opacity-60">
           Sıradaki yazı
         </p>
-        <p class="editorial-display text-2xl lg:text-4xl text-center max-w-2xl leading-[0.95]">
+        <p class="editorial-display text-2xl lg:text-4xl text-center max-w-2xl leading-[1.08]">
           {nextPost.data.h1 || nextPost.data.title}
         </p>
         <p class="text-[10px] uppercase tracking-[0.3em] opacity-60 next-post-status">aşağı doğru sürüklemeye devam edin…</p>
