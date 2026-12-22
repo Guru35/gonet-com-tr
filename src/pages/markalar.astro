@@ -384,7 +384,7 @@ const itemListSchema = {
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-8">
         Çalıştığımız Markalar
       </p>
-      <h1 class="editorial-display text-[14vw] lg:text-[9vw] xl:text-[140px] leading-[0.9] mb-10">
+      <h1 class="editorial-display text-[14vw] lg:text-[9vw] xl:text-[140px] leading-[1.08] mb-10">
         26 yılda 24 sektörde 190+ marka.
       </h1>
       <p class="text-xl text-slate-700 leading-relaxed">
@@ -483,10 +483,10 @@ const itemListSchema = {
         let sizeClass = 'text-base lg:text-lg font-medium';
         let displayClass = '';
         if (seed < 5) {
-          sizeClass = 'text-5xl lg:text-7xl leading-[0.9]';
+          sizeClass = 'text-5xl lg:text-7xl leading-[1.08]';
           displayClass = 'editorial-display';
         } else if (seed < 20) {
-          sizeClass = 'text-3xl lg:text-5xl leading-[0.9]';
+          sizeClass = 'text-3xl lg:text-5xl leading-[1.08]';
           displayClass = 'editorial-display';
         } else if (seed < 50) {
           sizeClass = 'text-xl lg:text-2xl font-bold';
@@ -525,8 +525,8 @@ const itemListSchema = {
 
           // Her yüklemede random boyut + gri ton + italic dağılımı
           const SIZE_TIERS = [
-            { p: 5,  classes: ['text-5xl','lg:text-7xl','leading-[0.9]','editorial-display'] },
-            { p: 20, classes: ['text-3xl','lg:text-5xl','leading-[0.9]','editorial-display'] },
+            { p: 5,  classes: ['text-5xl','lg:text-7xl','leading-[1.08]','editorial-display'] },
+            { p: 20, classes: ['text-3xl','lg:text-5xl','leading-[1.08]','editorial-display'] },
             { p: 50, classes: ['text-xl','lg:text-2xl','font-bold'] },
             { p: 80, classes: ['text-base','lg:text-lg','font-semibold'] },
             { p: 100,classes: ['text-base','lg:text-lg','font-medium'] },

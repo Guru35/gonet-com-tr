@@ -1,6 +1,6 @@
 ---
 title: "Kırık Linkler ve Arama Hataları AI Görünürlüğünü Nasıl Bozar?"
-description: "404 hataları, yönlendirme zincirleri ve yanlış canonical etiketleri yalnızca Google sıralamanızı değil, ChatGPT ve Perplexity alıntı güveninizi de düşürür. 5 dakikalık teknik kontrol rehberi."
+description: "404 hataları, 301 zincirleri ve yanlış canonical etiketleri Google kadar ChatGPT ve Perplexity atıf güvenini de bozar. Teknik kontrol rehberi."
 h1: "Kırık Linkler ve Arama Hataları AI Görünürlüğünü Nasıl Bozar?"
 ogImage: "/blog/aralik-2026/kirik-linkler-ve-arama-hatalari-ai-gorunurlugu-dark.png"
 ogImageLight: "/blog/aralik-2026/kirik-linkler-ve-arama-hatalari-ai-gorunurlugu-light.png"
@@ -11,13 +11,13 @@ keywords:
   - "canonical etiketi"
   - "teknik SEO denetimi"
 published: 2026-12-07
-updated: 2026-11-26
+updated: 2026-12-23
 author:
   name: "Gonet"
-  role: "İzmir merkezli hibrit Creative AI ajansı — AEO/GEO Araştırma Ekibi"
+  role: "Creative AI Ajansı — AEO/GEO Araştırma Ekibi (Kurucu Operatör Onaylı)"
 category: "AEO/GEO"
 tags: ["kirik-link", "teknik-seo", "404-hatasi", "canonical", "arama-sagligi"]
-readingMinutes: 6
+readingMinutes: 5
 draft: false
 mizanpaj: "D"
 ozetMaddeleri:
@@ -74,7 +74,7 @@ Otterly.ai Kasım 2026 Türkiye ölçümümüzde gördüğümüz üzere, *"kır�
 
 Bir insan ziyaretçi kırık bir linke tıkladığında geri dönüp başka bir sayfaya bakabilir. Yapay zekâ botları ise çok daha katı ve mekanik kurallarla hareket eder:
 
-1. **Bağlam Kopması:** `OAI-SearchBot` veya `PerplexityBot` hizmet sayfanızdan vaka çalışmanıza giden bir iç linke tıklandığında `404` hatası alırsa, iki sayfa arasındaki kanıt bağını kuramaz.
+1. **Bağlam Kopması:** `OAI-SearchBot` veya `PerplexityBot` hizmet sayfanızdan vaka çalışmanıza giden bir iç linke ulaştığında `404` hatası alırsa, iki sayfa arasındaki kanıt bağını kuramaz.
 2. **Tarama Bütçesi İsrafı:** Sitenizde yüzlerce kırık URL veya 3–4 adımlı `301` yönlendirme zinciri varsa, botlar yeni eklediğiniz değerli içeriklere ulaşmadan taramayı bırakır.
 3. **Güven Eşiği Düşüşü:** Yanlış tanımlanmış `canonical` etiketi, sitenizin aynı içeriği iki farklı adreste kopyaladığını düşündürür ve yapay zekânın hangi sayfayı alıntılayacağını şaşırtır.
 
@@ -82,7 +82,7 @@ Bir insan ziyaretçi kırık bir linke tıkladığında geri dönüp başka bir 
 
 Arama sağlığı bir kez kurulup unutulan bir ayar değildir; düzenli denetim gerektirir. Haziran 2026'da `gonet.com.tr` üzerinde 9 farklı uzman ajanla yürüttüğümüz teknik denetimde, sayfalarımız hızlı açılmasına rağmen bir `og:image 404` hatası ve bir kontrast ihlali yakaladık.
 
-Bu hatayı raporlayıp kenara koymak yerine aynı oturumda canlıya kapatarak tüm medya ve metadata yollarını `HTTP 200` seviyesine çektik. Bu sayede Kasım 2026 ölçümümüzde haftalık 708 yapay zekâ botu sitemizi tek bir kırık sayfa engeline takılmadan taradı ve teknik puanımız **100/100** oldu.
+Bu hatayı raporlayıp kenara koymak yerine aynı oturumda canlıya kapatarak tüm medya ve metadata yollarını `HTTP 200` seviyesine çektik. Bu sayede Kasım 2026 ölçümümüzde haftalık 708 yapay zekâ botu sitemizi tek bir kırık sayfa engeline takılmadan taradı ve teknik puanımız **100/100** oldu. Benzer otomatik takip altyapımızı [kırık link avcısı](/blog/kirik-link-avcisi) geliştirme günlüğümüzde ayrıntılı anlattık.
 
 ## Kötü ve İyi İç Linkleme Örneği
 
@@ -96,23 +96,35 @@ Bu hatayı raporlayıp kenara koymak yerine aynı oturumda canlıya kapatarak t�
 <a href="/yetenekler/seo-klasik-arama">Klasik SEO Hizmetlerimiz</a>
 ```
 
-## Kurumsal ve E-Ticaret Sitelerinde 404 Yönetim Matrisi
+## Kurumsal ve E-Ticaret Sitelerinde 404 ve Yönlendirme Matrisi
 
-Her `404` hatası aynı şekilde çözülmez. Yanlış sayfayı ana sayfaya yönlendirmek, arama motorları ve yapay zekâ botları tarafından "yumuşak 404" (*soft 404*) olarak algılanır ve sitenizin kalite sinyalini bozar. Doğru yönetim için şu üç senaryoyu ayırmalısınız:
+Her `404` hatası aynı şekilde çözülmez. İlgisiz bir sayfayı ana sayfaya yönlendirmek, arama motorları ve yapay zekâ botları tarafından "yumuşak 404" (*soft 404*) olarak algılanır ve sitenizin kalite sinyalini bozar. Doğru yönetim için aşağıdaki karar matrisini uygulamalısınız:
 
-- **Kalıcı Olarak Taşınan Sayfa:** Eski URL değiştiyse, doğrudan yeni adrese tek adımlı `301` kalıcı yönlendirmesi kurun ve tüm iç linkleri güncel adrese çevirin.
-- **Tükenen Ürün veya Eski Kampanya:** Benzer bir alternatif ürün veya kategori varsa oraya `301` verin; hiçbir alternatifi yoksa sayfayı ana sayfaya atmak yerine temiz bir `410 Gone` veya açıklayıcı `404` sayfası sunun.
-- **Yazım Hatası İçeren İç Linkler:** Kendi blog veya menü bağlantılarınızda yanlış yazılmış bir URL varsa yönlendirme kurmakla uğraşmayın, doğrudan kaynak dosyadaki bağlantıyı düzeltin.
+| Senaryo | Yanlış Uygulama | Doğru HTTP Yanıtı | Ek Teknik İşlem |
+| --- | --- | --- | --- |
+| **Kalıcı taşınan sayfa** | Ana sayfaya yönlendirmek | Tek adımlı `HTTP 301` | Tüm iç linkleri yeni URL'ye güncelle |
+| **Tükenen ürün / alternatifli** | `404` bırakmak | İlgili kategoriye `HTTP 301` | Sitemap'ten eski URL'yi çıkar |
+| **Karşılıksız eski duyuru** | İlgisiz sayfaya `301` atmak | `HTTP 410 Gone` veya temiz `404` | Dış kaynaklara doğru arşiv bilgisi ver |
+| **Yazım hatalı iç link** | Yönlendirme kuralı biriktirmek | Kaynak metni doğrudan düzelt | Derleme öncesi link taramasını aç |
+| **CDN e-posta gizleme (`4xx`)** | Görmezden gelmek | Özelliği kapat / temiz bağlantı | Canlı HTTP yanıt kodlarını yeniden test et |
 
 ## Yönlendirme Zinciri ve `canonical` Çatışması Nasıl Tespit Edilir?
 
 Sitenizde görünürde her sayfa açılıyor gibi dursa da arka planda iki sessiz sorun yapay zekâ botlarını yorabilir. Birincisi, A adresinin B adresine, B'nin de C adresine yönlendiği **çok adımlı 301 zincirleridir**. İkincisi ise bir sayfanın HTML `<head>` bölümündeki `rel="canonical"` etiketinin, yönlendirilmiş veya eski bir URL'yi işaret etmesidir.
 
-Bu iki hatayı önlemek için şu basit kuralı uygulayın:
+Bu iki hatayı önlemek için şu üç basit kuralı uygulayın:
 
 - **Tek Adım Kuralı:** Her yönlendirme doğrudan nihai `HTTP 200` sayfasına gitmelidir.
 - **Kendine İşaret Eden Canonical:** Her aktif sayfa, kendi güncel ve tam HTTPS adresini kanonik olarak bildirmelidir.
-- **Medya ve PDF Kontrolü:** Yalnızca HTML sayfalarını değil, sayfaların içindeki görsel, PDF ve `JSON-LD` referans URL'lerini de kırık link taramasına dahil edin.
+- **Medya, Şema ve Önbellek Testi:** Yalnızca HTML sayfalarını değil, görsel, PDF, `JSON-LD` referans URL'lerini ve CDN önbelleği arkasındaki orijin görselleri de taramaya dahil edin. Bir görsel önbellekten `200` dönerken orijinde silinmişse, `og:image` sessizce varsayılan görsele düşebilir.
+
+## Çok dilli sitelerde `hreflang` ve eğik çizgi hataları neden kritiktir?
+
+Çok dilli projelerde karşılıklı `tr`/`en` `hreflang` etiketlerinin yalnızca ana sayfada doğru kurulup ürün veya blog detay sayfalarında tek yönlü bırakılması sık rastlanan bir arama sağlığı kusurudur. Benzer şekilde `<base>` etiketi olmayan statik sayfalarda `/sayfa` yerine `/sayfa/` yolunun `301` olmadan açılması, göreceli görsel ve stil dosyalarının topluca `404` dönmesine yol açabilir. Her dil çiftinin karşılıklı doğrulanması ve tek kanonik eğik çizgi standardı bu iki sorunu kalıcı olarak önler. Ayrıca dil eşleşmesi olmayan tekil sayfalarda `hreflang` etiketini ana sayfaya yönlendirmek yerine yalnızca sayfanın kendi dilini korumak sahte indeks sinyallerini engeller.
+
+## Yayın sonrası izleme ritmi nasıl kurulmalıdır?
+
+Tek seferlik temizlik yeterli değildir; yeni içerikler, kampanya sonları ve şablon değişiklikleri zamanla yeni yönlendirme veya kırık bağlantı riski doğurur. Her derleme öncesinde otomatik iç bağlantı testi koşmak, ayda bir canlı site taraması yapmak ve büyük geçişlerde `robots.txt` ile `sitemap.xml` yanıtlarını yeniden kontrol etmek arama sağlığını kalıcı olarak korur.
 
 ## 5 Dakikada Sitenizi Kontrol Edin
 
@@ -120,9 +132,9 @@ Kırık linkleri ve arama sağlığı hatalarını temizlemek için haftalarca b
 
 - **Ücretsiz Tarama Başlatın:** [Gonet Ücretsiz SEO Analizi aracımızla](/araclar/seo-analiz) sayfalarınızın durum kodlarını, başlık hiyerarşisini ve temel teknik sağlığını saniyeler içinde görün.
 - **Sitemap Dosyanızı Temizleyin:** `sitemap-index.xml` içinde `404` veren veya `noindex` işaretli tek bir adres bırakmayın.
-- **Kaldırılan Sayfaları Yönlendirin:** Yayından kaldırdığınız eski kampanya veya ürün sayfalarını ana sayfaya değil, en yakın ilgili kategoriye tek adımlı `301` ile bağlayın.
-- **Altyapı Desteği Alın:** Geniş çaplı yönlendirme ve teknik mimari iyileştirmeleri için [web geliştirme ve altyapı hizmetlerimizi](/yetenekler/web-gelistirme-altyapi) ile [klasik SEO sayfamızı](/yetenekler/seo-klasik-arama) inceleyebilirsiniz.
+- **Kaldırılan Sayfaları Doğru Yönetin:** Taşınan sayfaları tek adımlı `301` ile bağlayın, karşılıksız eski sayfaları `410 Gone` ile temizleyin.
+- **Altyapı ve AEO Desteği Alın:** Geniş çaplı yönlendirme ve teknik mimari iyileştirmeleri için [web geliştirme ve altyapı hizmetlerimizi](/yetenekler/web-gelistirme-altyapi), [klasik SEO sayfamızı](/yetenekler/seo-klasik-arama) ve [AEO/GEO denetimi](/aeo-geo-denetimi) sayfamızı inceleyebilirsiniz.
 
 ---
 
-*Bu teknik rehber Gonet mühendislik ekibi tarafından `gonet.com.tr` 9-ajanlı canlı denetim bulguları ve Otterly.ai tarama sağlığı verileri esas alınarak hazırlanmıştır. Gonet, 2000'den beri web altyapısı ve arama mühendisliği sunan İzmir merkezli hibrit Creative AI ajansıdır.*
+*Bu teknik rehber Gonet mühendislik ekibi tarafından `gonet.com.tr` 9-ajanlı canlı denetim bulguları ve Otterly.ai tarama sağlığı verileri esas alınarak hazırlanmıştır. Gonet, 2000 yılından beri web altyapısı ve arama mühendisliği sunan Creative AI ajansıdır.*

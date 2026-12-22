@@ -3,7 +3,8 @@
 title: "Benim markam için AEO odaklı AI pazarlama ajansını nasıl seçmeliyim?"
 description: "AEO odaklı bir ajansı seçerken hangi soruları sormalı, hangi sözlere temkinli yaklaşmalısınız? Dört soruluk bir kontrol listesi ve kendiniz yapabileceğiniz bir deneme."
 published: 2026-11-20
-updated: 2026-11-26
+updated: 2026-12-23
+readingMinutes: 5
 category: "SSS"
 draft: false
 ---
@@ -37,6 +38,32 @@ Yapay zekâ asistanları cevabı kendileri kurar ve hangi bilgiyi hangi sırayla
 ## Kendiniz bakın
 
 Bir ajansı değerlendirmeden önce ajansın adını bir yapay zekâ asistanına sorun, ardından kendi sektörünüzle ilgili bir soru sorup cevapta ajansın anılıp anılmadığına bakın. Bu bir hüküm değildir ama ajansın konuya ne kadar hâkim olduğu hakkında fikir verir. Sonra aynı soruyu kendi kurumunuz için yapın.
+
+## Bir AEO ajansının teknik yetkinliği hangi tabloyla hızlıca doğrulanır?
+
+Toplantı sırasında söylenen genel kavramlar yerine, ajansın hem kendi sitesinde hem müşteri projelerinde gerçekten uyguladığı teknik kanıtlara bakmak en güvenilir eleme yöntemidir:
+
+| Kontrol Başlığı | Kendi Sitesinde Bakılacak Dosya veya İşaret | Güçlü Uygulama Göstergesi | Risk İşareti |
+| --- | --- | --- | --- |
+| **Bot Erişimi** | `/robots.txt` dosyası | İzinli arama ve AI tarayıcı kuralları açık | Tüm botlar yanlışlıkla engelli |
+| **Makine Özeti** | `/llms.txt` veya benzeri özet | Hizmet, vaka ve iletişim bilgileri güncel | Dosya yok veya eski bilgi taşıyor |
+| **Yapısal Veri** | Sayfa kaynağındaki `JSON-LD` | Görünür metinle birebir uyumlu şemalar | Çelişkili, eksik veya sahte alanlar |
+| **Kimlik Tutarlılığı** | Ana sayfa, hakkımızda ve altbilgi | Tek kuruluş yılı, tek adres ve net uzmanlık | Sayfadan sayfaya değişen bilgiler |
+| **Ölçüm Disiplini** | Örnek rapor ve tarih damgası | Tekrarlı ölçüm, yöntem ve öncelik sırası | Tek ekran görüntüsü ve kesin sıra vaadi |
+
+## Ajans seçerken hangi beş sözleşmesel ayrıntı mutlaka yazılı olmalıdır?
+
+AEO henüz gelişmekte olan bir alan olduğu için kapsam belirsizliği kolayca yanlış beklenti doğurur. İş birliğine başlamadan önce şu beş noktanın yazılı olması hem bütçeyi hem takvimi korur:
+
+1. **Denetim ve uygulama ayrımı:** Hangi teknik düzenlemelerin raporlanacağı, hangilerinin ajans tarafından doğrudan kodlanıp yayına alınacağı açıkça ayrılmalıdır.
+2. **Ölçüm sıklığı ve soru kümesi:** Hangi sektör sorularının, hangi tarihlerde ve hangi motorlarda izleneceği baştan listelenmelidir.
+3. **Sıralama vaadi yasağı:** Yapay zekâ motorlarının çıktıları kontrol edilemediğinden kesin sıra veya garanti sözleri yerine teslim edilen iyileştirmeler taahhüt edilmelidir.
+4. **Şeffaf yapay zekâ beyanı:** İçerik ve teknik denetimde **Yapay Zekâ Ajanı** desteği varsa bunun nasıl denetlendiği ve insan onayının kimde olduğu yazmalıdır.
+5. **Kaynak ve hesap mülkiyeti:** Yapılan tüm şema, içerik, analiz raporu ve ölçüm hesapları doğrudan markanızın kontrolünde kalmalıdır.
+
+## Gonet kendi şeffaf AEO ve denetim sürecini nasıl yürütür?
+
+Gonet **2000 yılından** bu yana dijital varlık geliştiriyor ve kendi sitesinde uygulamadığı hiçbir yaklaşımı müşterisine önermiyor. Teknik tarama, içerik çıkarılabilirliği kontrolü ve düzenli kırık bağlantı izleme adımları açık **Yapay Zekâ Ajanı** desteğiyle ilerler; stratejik önceliklendirme ve nihai onay Kurucu Operatör **Gökhan Kazancı** tarafından verilir. Ajansımızın kurumsal kimliğini [facts sayfamızda](/facts), ekip yapısını [ekibimiz sayfasında](/ekibimiz) ve tarafsız hizmet karşılaştırmalarını [karşılaştırma rehberlerimizde](/karsilastirma) görebilirsiniz. Kendi sitenizi ilk adımda ücretsiz [SEO ve AEO analiz aracıyla](/araclar/seo-analiz) tarayabilir, ardından [teklif alma sayfamızdan](/teklif-al) kapsam sorabilirsiniz. İlk görüşmeye bu ön tarama çıktısıyla gelmek, hangi teknik iyileştirmenin öncelikli olduğunu çok daha somut konuşmayı sağlar ve gereksiz vaatleri ilk dakikadan eler.
 
 ## Sık sorulan sorular
 
