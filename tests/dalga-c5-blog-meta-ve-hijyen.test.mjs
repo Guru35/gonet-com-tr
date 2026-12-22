@@ -160,3 +160,21 @@ test('Dalga C-5: /markalar #brand-arena animasyon kapsayıcısı overflow-hidden
   assert.match(markalar, /id="brand-arena"[^>]*class="[^"]*overflow-hidden[^"]*"/);
   assert.match(markalar, /id="brand-arena"[\s\S]{0,220}contain:\s*layout\s+style/);
 });
+
+test('Dalga C-5: MYvia vaka ve blog yılı 2010 başlangıç ve 2010–2012 aralığıyla hizalı', () => {
+  const vaka = fs.readFileSync(
+    path.join(KOK, 'src/content/case-studies/myvia-insaat-2-yilda-ikinci.md'),
+    'utf8',
+  );
+  assert.match(vaka, /^year:\s*2010$/m, 'myvia case-study year: 2010 olmalı');
+  assert.doesNotMatch(vaka, /^year:\s*2012$/m, 'myvia case-study year: 2012 kalmamalı');
+
+  const blog = fs.readFileSync(
+    path.join(KOK, 'src/content/blog/insaat-konut-projelerinde-lansmandan-satisa-dijital-reklam.md'),
+    'utf8',
+  );
+  assert.doesNotMatch(blog, /MYvia 2012/, 'MYvia 2012 etiketi kalmamalı');
+  assert.doesNotMatch(blog, /2012'de[^\n]*MYvia/, 'MYvia 2012 başlangıç ifadesi kalmamalı');
+  assert.doesNotMatch(blog, /2012 yılında \[MYvia/, '2012 yılında [MYvia kalmamalı');
+  assert.match(blog, /MYvia \(2010–2012\)/, 'MYvia (2010–2012) aralığı yer almalı');
+});

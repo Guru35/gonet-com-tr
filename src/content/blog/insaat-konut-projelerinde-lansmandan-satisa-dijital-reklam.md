@@ -20,7 +20,7 @@ ogImageLight: "/blog/aralik-2026/insaat-konut-projelerinde-lansmandan-satisa-dij
 mizanpaj: "B"
 ozetMaddeleri:
   - "Konut alımı 6–18 aylık uzun bir karar döngüsüdür; tek seferlik form kampanyaları yerine lansman, talep, CRM ve satış ofisi aşamalarını bağlayan bütünleşik huni gerekir."
-  - "Gonet, 2012'de inşaat sektöründeki öncü Google Ads kampanyalarıyla MYvia'yı sıfırdan 2 yılda İzmir'in en bilinen 2. inşaat markası konumuna taşıdı."
+  - "Gonet, 2010'da inşaat sektöründeki öncü Google Ads kampanyalarıyla MYvia'yı sıfırdan 2 yılda (2010–2012) İzmir'in en bilinen 2. inşaat markası konumuna taşıdı."
   - "2027'de reklam maliyetini düşürmek için ilçe/proje bazlı arama niyetini yakalamak, kat planlarını hızlı HTML vitrinde sunmak ve yapay zekâ yanıtlarında proje verisini görünür kılmak şarttır."
 infografikler:
   - tip: "surec"
@@ -40,8 +40,8 @@ infografikler:
         aciklama: "6–18 aylık karar sürecinde randevu takibi ve dinamik yeniden pazarlama ile satış kapatılır."
   - tip: "vurgu-kutusu"
     tur: "ajans-notu"
-    baslik: "Sahadan Kanıt: MYvia 2012 ve İzmir Portföyü"
-    metin: "Eski adı Myway olan MYvia, 2012'de bilinmeyen yeni bir markayken Gonet'in tasarladığı öncü inşaat Google Ads ve dijital marka stratejisiyle 2 yılda İzmir'in en bilinen 2. inşaat firması oldu; ardından Marport, Yapıtek, Kavuklar ve Narova gibi markalara model oluşturdu."
+    baslik: "Sahadan Kanıt: MYvia (2010–2012) ve İzmir Portföyü"
+    metin: "Eski adı Myway olan MYvia, 2010'da bilinmeyen yeni bir markayken Gonet'in tasarladığı öncü inşaat Google Ads ve dijital marka stratejisiyle 2 yılda (2010–2012) İzmir'in en bilinen 2. inşaat firması oldu; ardından Marport, Yapıtek, Kavuklar ve Narova gibi markalara model oluşturdu."
 ozelCta:
   eyebrow: "KONUT PROJELERİNDE ÖLÇÜLEBİLİR TALEP"
   h2a: "Lansman bütçenizi boşa yakmayın,"
@@ -61,7 +61,7 @@ sss:
 
 İnşaat ve konut projelerinde dijital reklamın başarısı, ucuz form toplamakla değil, 6 ila 18 ay süren satın alma kararını satış ofisi randevusuna dönüştüren bütüncül bir huni kurmakla ölçülür. Doğru konumlandırılmış arama niyeti reklamları, hızlı bir proje vitrini ve satış odaklı CRM entegrasyonu klasik açıkhava bütçelerinin çok altında maliyetle pazar liderliği sağlar.
 
-Gonet olarak 2012 yılında [MYvia İnşaat vakasında](/case-studies/myvia-insaat-2-yilda-ikinci) bunu bizzat kanıtladık. O tarihe kadar Türkiye'de inşaat sektörü büyük ölçüde gazete ilanları, billboard'lar ve TV bütçeleriyle büyüyordu. Eski adı Myway olan ve İzmir'de henüz tanınmayan marka için inşaat sektöründeki öncü Google Ads kampanyalarından birini ve proje vitrinini kurguladık. Sonuçta MYvia **2 yıl içinde İzmir'in en bilinen 2. inşaat firması** haline geldi; bu başarı Marport, Yapıtek, İkon Yapı, Kavuklar İnşaat ve Narova gibi bölgenin önde gelen projelerine giden yolu açtı.
+Gonet olarak 2010 yılında [MYvia İnşaat vakasında](/case-studies/myvia-insaat-2-yilda-ikinci) bunu bizzat kanıtladık. O tarihe kadar Türkiye'de inşaat sektörü büyük ölçüde gazete ilanları, billboard'lar ve TV bütçeleriyle büyüyordu. Eski adı Myway olan ve İzmir'de henüz tanınmayan marka için inşaat sektöründeki öncü Google Ads kampanyalarından birini ve proje vitrinini kurguladık. Sonuçta MYvia **2 yıl içinde İzmir'in en bilinen 2. inşaat firması** haline geldi; bu başarı Marport, Yapıtek, İkon Yapı, Kavuklar İnşaat ve Narova gibi bölgenin önde gelen projelerine giden yolu açtı.
 
 ## İnşaat Dijital Pazarlamasını Zor Kılan 3 Gerçek
 
@@ -116,4 +116,4 @@ Yeni bir konut projesini satışa açmadan önce pazarlama ve satış ekiplerini
 
 Bu dört adımı disiplinle işleten inşaat markaları, reklam bütçesini her çeyrek daha verimli kullanarak lansman hızını proje sonuna kadar korur.
 
-2012'de [MYvia](/case-studies/myvia-insaat-2-yilda-ikinci) ile başlattığımız sektör dönüşümünü bugün yapay zekâ ve veri odaklı performans mimarisiyle sürdürüyoruz. Yeni projenizin lansman veya stok eritme stratejisini kurgulamak için [inşaat dijital pazarlama](/insaat-dijital-pazarlama) sayfamızı ziyaret edebilir veya [teklif alabilirsiniz](/teklif-al).
+2010'da [MYvia](/case-studies/myvia-insaat-2-yilda-ikinci) ile başlattığımız sektör dönüşümünü bugün yapay zekâ ve veri odaklı performans mimarisiyle sürdürüyoruz. Yeni projenizin lansman veya stok eritme stratejisini kurgulamak için [inşaat dijital pazarlama](/insaat-dijital-pazarlama) sayfamızı ziyaret edebilir veya [teklif alabilirsiniz](/teklif-al).
