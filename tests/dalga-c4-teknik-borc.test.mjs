@@ -75,3 +75,8 @@ test('Dalga C-4: /case-studies giriş metni aktif (!draft) vaka sayısını dina
   const distHtml = oku('dist/case-studies/index.html');
   assert.match(distHtml, new RegExp(`seçilmiş\\s+${aktifSayi}\\s+hikaye`));
 });
+
+test('Dalga C-4: /sosyal-medya-galeri koyu temada beyaz panel üstünde koyu metin (#111111) korur', () => {
+  const smg = oku('src/pages/sosyal-medya-galeri.astro');
+  assert.match(smg, /:global\(\[data-theme="dark"\]\)\s*\.hpan,\s*:global\(\[data-theme="dark"\]\)\s*\.lightbox\s*\{\s*color:\s*#111111;\s*\}/);
+});
