@@ -1,6 +1,6 @@
 ---
 title: "Klasik SEO mu, AEO/GEO mu? 2027 Bütçesini Bölme Rehberi"
-description: "2027'de klasik SEO'yu bırakıp sadece AEO'ya geçmek hatadır. Teknik temel, klasik SEO, AEO/GEO ve performans reklamları arasında 2027 bütçenizi nasıl böleceğinizi görün."
+description: "2027'de klasik SEO'yu bırakıp yalnızca AEO'ya geçmek yeterli olmayabilir. Teknik temel, SEO, AEO/GEO ve reklam dengesini nasıl kuracağınızı görün."
 published: 2026-12-27
 updated: 2026-11-26
 ogImage: "/blog/aralik-2026/klasik-seo-mu-aeo-geo-mu-2027-butcesi-dark.png"

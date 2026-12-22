@@ -1,6 +1,6 @@
 ---
 title: "llms.txt ve Schema.org: Yapay Zekânın Okuduğu 5 Kritik Sinyal"
-description: "Yapay zekâ botları sitenizi tararken karmaşık JavaScript arayüzlerini değil; ham HTML hiyerarşisini, /llms.txt haritasını, JSON-LD @graph bağlarını, FAQPage bloklarını ve canonical kimliği okur. 5 teknik sinyalin derin analizi."
+description: "Yapay zekâ botları ham HTML hiyerarşisini, /llms.txt haritasını, JSON-LD @graph bağlarını, FAQPage ve canonical kimliği okur. 5 teknik sinyal analizi."
 published: 2026-12-14
 updated: 2026-11-26
 author:

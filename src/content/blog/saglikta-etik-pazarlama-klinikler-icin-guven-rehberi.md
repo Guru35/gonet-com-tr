@@ -1,6 +1,6 @@
 ---
 title: "Sağlıkta Etik Pazarlama: Klinikler İçin Güven ve Kanıt Rehberi"
-description: "Sağlık reklamcılığında abartılı vaatler hem Google politikalarına takılır hem de hastayı uzaklaştırır. 2005'ten bugüne uzanan saha tecrübemizle, E-E-A-T kanıt mimarisini ve etik klinik pazarlamasını inceliyoruz."
+description: "Sağlık iletişiminde abartılı vaatler hem reklam kurallarına takılır hem güven zedeler. E-E-A-T kanıt mimarisini ve etik klinik yaklaşımını inceliyoruz."
 published: 2026-12-10
 updated: 2026-11-26
 author:

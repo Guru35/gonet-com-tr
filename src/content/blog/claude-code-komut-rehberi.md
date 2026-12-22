@@ -1,6 +1,6 @@
 ---
 title: "Claude Code Slash Komutları: 95 Komutun Tam Türkçe Rehberi (2026)"
-description: "Claude Code'un terminal içinden kullanılan tüm \"/\" (slash) komutları — kurulumdan model seçimine, paralel çalışmadan kod incelemesine, hesap yönetiminden bulut entegrasyonuna kadar 95 komut, 10 kategoride, Türkçe açıklamalarıyla. Bir mesajın başında / yazarak hepsini görebilir, harf ekleyerek filtreleyebilirsiniz."
+description: "Claude Code terminalinde kullanılan 95 slash (/) komutunun 10 kategoride Türkçe rehberi: kurulum, model seçimi, paralel çalışma ve kod inceleme."
 h1: "Claude Code Komutları"
 ogImage: "/blog/blog-claude-code-komut-rehberi.png"
 keywords:

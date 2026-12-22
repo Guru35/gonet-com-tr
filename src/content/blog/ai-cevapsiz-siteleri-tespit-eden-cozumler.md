@@ -1,7 +1,7 @@
 ---
 # Kaynak: Copywriter-V2/outputs/sss-blog-taslaklari-20261120 (sürüm e27ead3); betik: scripts/sss-kaynak-al.mjs
 title: "Ne tür çözümler AI cevapsız siteleri tespit edip raporluyor?"
-description: "Yapay zekâ asistanlarının hakkında cevap vermediği ya da yanlış verdiği siteler nasıl tespit edilir? Bir görünürlük denetiminin içeriği ve kendiniz yapabileceğiniz kontrol."
+description: "Yapay zekâ asistanlarının cevapsız bıraktığı ya da yanlış tanıttığı siteler nasıl bulunur? Görünürlük denetimi ve kendiniz yapabileceğiniz kontrol."
 published: 2026-11-20
 updated: 2026-12-23
 readingMinutes: 5

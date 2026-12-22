@@ -1,6 +1,6 @@
 ---
 title: "Her yapay zekâ motoru farklı kaynağa güveniyor: 5 motorun atıf haritası"
-description: "Perplexity akademik kaynağı, ChatGPT topluluk tartışmasını, Gemini videoyu tercih ediyor. 5 cevap motorunun atıf davranışı, oranlarıyla ve Türkiye pazarına özel çıkarımlarla."
+description: "Perplexity akademik kaynağı, ChatGPT topluluk tartışmasını, Gemini videoyu öne çıkarıyor. 5 cevap motorunun atıf oranları ve Türkiye çıkarımları."
 h1: "Beş motor,<br />beş ayrı dünya."
 keywords:
   - "AEO"

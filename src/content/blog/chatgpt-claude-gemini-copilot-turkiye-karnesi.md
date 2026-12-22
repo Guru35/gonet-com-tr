@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT, Claude, Gemini ve Copilot: Türkiye Görünürlük Karnesi"
-description: "Otterly.ai Kasım 2026 ölçümüyle 540 AI yanıtında Türkiye görünürlük karnesi: Google AI Mode 35/90, ChatGPT 10/90, Perplexity 4/90, Claude 3/90 ve Copilot 0/90."
+description: "Otterly.ai Kasım 2026 ölçümü (540 yanıt): Google AI Mode 35/90, ChatGPT 10/90, Perplexity 4/90, Claude 3/90 ve Copilot 0/90 Türkiye karnesi."
 published: 2026-12-29
 updated: 2026-11-26
 ogImage: "/blog/aralik-2026/chatgpt-claude-gemini-copilot-turkiye-karnesi-dark.png"

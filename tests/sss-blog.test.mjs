@@ -214,8 +214,29 @@ test('üretici: depodaki dosyalar kasadaki güncel kaynaktan üretilenle aynı',
     // PR #59 (AEO Paket 3) ile 11 SSS bloguna eklenen updated/Kısa özet/SSS bölümleri korunurken
     // kaynaktaki title, description, published, category, giriş paragrafı ve tüm ## başlıklarının korunduğunu doğrula.
     const satirAl = (metin, anahtar) => metin.match(new RegExp(`^${anahtar}: .+$`, 'm'))?.[0];
-    for (const anahtar of ['title', 'description', 'published', 'category']) {
+    const degerCoz = (satir) => {
+      if (!satir) return '';
+      const ham = satir.replace(/^[^:]+:\s*/, '').trim();
+      if (ham.startsWith('"') && ham.endsWith('"')) {
+        return ham.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+      }
+      if (ham.startsWith("'") && ham.endsWith("'")) {
+        return ham.slice(1, -1).replace(/''/g, "'");
+      }
+      return ham;
+    };
+    for (const anahtar of ['title', 'published', 'category']) {
       assert.equal(satirAl(mevcut, anahtar), satirAl(icerik, anahtar), `${yol}: frontmatter '${anahtar}' kaynaktan sapmış`);
+    }
+    // Dalga C-5: salt-okunur Copywriter-V2'de >155 krk olan taslaklar <=155 meta sınırına çekildi
+    const mevcutDescSatir = satirAl(mevcut, 'description');
+    const kaynakDescSatir = satirAl(icerik, 'description');
+    const kaynakDesc = degerCoz(kaynakDescSatir);
+    const mevcutDesc = degerCoz(mevcutDescSatir);
+    if (kaynakDesc.length <= 155) {
+      assert.equal(mevcutDescSatir, kaynakDescSatir, `${yol}: frontmatter 'description' kaynaktan sapmış`);
+    } else {
+      assert.ok(mevcutDesc.length > 0 && mevcutDesc.length <= 155, `${yol}: 'description' boş veya >155 krk (${mevcutDesc.length})`);
     }
     const govde = (metin) => metin.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
     const kaynakGovde = govde(icerik);
