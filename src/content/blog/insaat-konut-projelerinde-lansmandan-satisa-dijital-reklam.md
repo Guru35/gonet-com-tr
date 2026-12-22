@@ -1,6 +1,6 @@
 ---
 title: "İnşaat ve Konut Projelerinde Lansmandan Satışa Dijital Reklam"
-description: "Konut projelerinde karar süreci 6 ila 18 ay sürer. MYvia İnşaat'ı 2 yılda İzmir'in en bilinen 2. markası yapan arama niyeti odaklı reklam, proje vitrini ve CRM hunisi modelini 2027 koşullarına uyarlıyoruz."
+description: "Konut projelerinde karar süreci 6–18 ay sürer. Arama niyeti odaklı reklam, proje vitrini ve CRM hunisi modelini 2027 koşullarına uyarlıyoruz."
 published: 2026-12-11
 updated: 2026-11-26
 author:

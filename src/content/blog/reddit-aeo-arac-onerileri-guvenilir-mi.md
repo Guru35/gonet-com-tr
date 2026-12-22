@@ -1,6 +1,6 @@
 ---
 title: "AEO Araçları Gerçeği Ölçüyor mu? Şeffaf Denetim Kriterleri"
-description: "Graphite araştırmasına göre Reddit'teki AEO araç yorumlarının %55'i tanıtım amaçlı hesaplardan geliyor. Şeffaf AEO denetimi için gerçek ölçüm ve ajans kriterlerini keşfedin."
+description: "Graphite verisine göre Reddit AEO araç yorumlarının %55'i tanıtım amaçlı hesaplardan geliyor. Şeffaf AEO denetimi için gerçek ölçüm ve ajans kriterleri."
 published: 2026-12-24
 updated: 2026-11-26
 ogImage: "/blog/aralik-2026/reddit-aeo-arac-onerileri-guvenilir-mi-dark.png"

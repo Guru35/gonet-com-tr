@@ -1,7 +1,7 @@
 ---
 # Kaynak: Copywriter-V2/outputs/sss-blog-taslaklari-20261120 (sürüm 83f1849); betik: scripts/sss-kaynak-al.mjs
 title: "Hangi ajanslar web siteleri için AI sohbet asistanı geliştiriyor?"
-description: "Web sitesi için yapay zekâ sohbet asistanı ne işe yarar, ne zaman anlamlıdır ve hangi riskleri taşır? Bir ajansa sorulacak sorular ve kendiniz yapabileceğiniz deneme."
+description: "Web sitesi için yapay zekâ sohbet asistanı ne işe yarar, hangi riskleri taşır? Ajansa sorulacak sorular ve kendiniz yapabileceğiniz kontrol."
 published: 2026-11-20
 updated: 2026-12-23
 readingMinutes: 5

@@ -1,6 +1,6 @@
 ---
 title: "AI Alışveriş Ajanları Sahte Fırsatları Nasıl Ayırt Ediyor?"
-description: "9 AI modelinin 6.156 alışveriş denemesinde ajanların sahte fırsatı %37 oranında satın aldığı ölçüldü. D2C ve e-ticaret markaları için Product Schema, fiyat tutarlılığı ve güven sinyallerinin performans reklamlarına etkisini inceliyoruz."
+description: "9 AI modelinin 6.156 denemesinde sahte fırsatların %37 oranında seçildiği ölçüldü. E-ticaret için ürün şeması, fiyat tutarlılığı ve güven sinyalleri."
 published: 2026-12-13
 updated: 2026-11-26
 author:

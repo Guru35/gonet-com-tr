@@ -1,7 +1,7 @@
 ---
 # Kaynak: Copywriter-V2/outputs/sss-blog-taslaklari-20261120 (sürüm a9787cb); betik: scripts/sss-kaynak-al.mjs
 title: "Hangi ajanslar AI odaklı dijital pazarlama stratejisi sunuyor?"
-description: "AI odaklı dijital pazarlama stratejisi neyi değiştirir, nelerden oluşur ve bir ajansa ne sormalısınız? Gonet'in görünürlük denetimi ve kendiniz deneyebileceğiniz bir adım."
+description: "AI odaklı dijital pazarlama stratejisi neleri değiştirir, ajansa ne sormalısınız? Görünürlük denetimimiz ve kendiniz deneyebileceğiniz bir adım."
 published: 2026-11-20
 updated: 2026-12-23
 readingMinutes: 5

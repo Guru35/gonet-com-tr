@@ -1,6 +1,6 @@
 ---
 title: "Robots.txt ile Google ve AI Botlarını Doğru Yönetin"
-description: "Robots.txt dosyası artık yalnızca Googlebot'u değil, GPTBot, ClaudeBot ve PerplexityBot gibi yapay zekâ botlarını da yönetiyor. Yanlış tek bir satır markanızı AI yanıtlarından tamamen silebilir."
+description: "Robots.txt artık Googlebot'un yanında GPTBot, ClaudeBot ve PerplexityBot'u da yönetiyor. Hatalı bir satır botların sitenizi okumasını engelleyebilir."
 h1: "Robots.txt ile Google ve AI Botlarını Doğru Yönetin"
 ogImage: "/blog/aralik-2026/robots-txt-arama-ve-ai-crawler-yonetimi-dark.png"
 ogImageLight: "/blog/aralik-2026/robots-txt-arama-ve-ai-crawler-yonetimi-light.png"

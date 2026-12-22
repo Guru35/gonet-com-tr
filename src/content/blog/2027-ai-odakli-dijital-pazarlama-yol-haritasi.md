@@ -1,6 +1,6 @@
 ---
 title: "2027 AI Odaklı Dijital Pazarlama Stratejisi Yol Haritası"
-description: "2027'de kazanan markalar bütçelerini rastgele dağıtmıyor. Q1 teşhisten Q4 ölçeklemeye kadar 4 çeyreklik AI odaklı dijital pazarlama, SEO ve AEO/GEO yol haritasını inceleyin."
+description: "2027 bütçenizi planlı yönetmek için Q1 teşhisten Q4 ölçeklemeye dört çeyreklik AI odaklı dijital pazarlama, SEO ve AEO/GEO yol haritasını inceleyin."
 published: 2026-12-25
 updated: 2026-11-26
 ogImage: "/blog/aralik-2026/2027-ai-odakli-dijital-pazarlama-yol-haritasi-dark.png"

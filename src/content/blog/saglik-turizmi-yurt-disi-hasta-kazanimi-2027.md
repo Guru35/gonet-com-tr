@@ -1,6 +1,6 @@
 ---
 title: "Sağlık Turizminde Yurt Dışı Hasta Kazanmanın 2027 Yolu"
-description: "Sağlık turizminde yurt dışı hasta kazanımı artık yalnızca reklam bütçesine değil; yapay zekâ görünürlüğüne, ülke bazlı çift site mimarisine ve KVKK/UK GDPR uyumlu CRM hızına bağlı. Nano Dental ve 2005'ten bu yana süren saha verileriyle 2027 yol haritası."
+description: "Sağlık turizminde 2027 yaklaşımı: yapay zekâ görünürlüğü, ülke bazlı çift site ve KVKK/UK GDPR uyumlu CRM hızı. Nano Dental ve saha notlarıyla."
 published: 2026-12-08
 updated: 2026-11-26
 author:

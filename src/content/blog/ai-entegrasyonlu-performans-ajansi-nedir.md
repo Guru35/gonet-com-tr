@@ -1,6 +1,6 @@
 ---
 title: "AI Entegrasyonlu Performans Ajansı Nedir, Ne Fark Yaratır?"
-description: "AI entegrasyonlu performans ajansı; reklam, SEO, AEO/GEO ve CRM verilerini yapay zeka iş akışlarıyla birleştirerek ölçülebilir büyüme üreten yeni nesil mühendislik ajansıdır."
+description: "AI entegrasyonlu performans ajansı nedir? Reklam, SEO, AEO/GEO ve CRM verilerini yapay zekâ iş akışlarıyla birleştiren ölçülebilir yaklaşımı inceleyin."
 published: 2026-12-22
 updated: 2026-11-26
 ogImage: "/blog/aralik-2026/ai-entegrasyonlu-performans-ajansi-nedir-dark.png"

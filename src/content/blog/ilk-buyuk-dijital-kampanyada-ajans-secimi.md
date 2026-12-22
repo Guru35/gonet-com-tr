@@ -1,6 +1,6 @@
 ---
 title: "İlk Büyük Dijital Kampanyanızda Ajans Seçerken Dikkat Edilecekler"
-description: "İlk büyük dijital kampanyanızda bütçeyi tek seferde yakmayın. Sixt, Adepo ve Tatil Vitrini saha birikimiyle ölçülü pilot, çok kanallı kurgu ve ajans seçim rehberi."
+description: "İlk büyük dijital kampanyanızda bütçenizi planlı yönetin. Sixt, Adepo ve Tatil Vitrini birikimiyle ölçülü pilot ve ajans seçim rehberini inceleyin."
 published: 2026-12-26
 updated: 2026-11-26
 ogImage: "/blog/aralik-2026/ilk-buyuk-dijital-kampanyada-ajans-secimi-dark.png"

@@ -1,6 +1,6 @@
 ---
 title: "Web Sitenizi 7/24 Satış Yapan AI Asistanına Dönüştürün"
-description: "Kural tabanlı eski sohbet botları ile bilgi tabanlı yapay zekâ satış asistanları arasındaki farklar. Web sitenizde 3 adımda kesintisiz talep toplama rehberi."
+description: "Kural tabanlı sohbet botları ile bilgi tabanlı yapay zekâ satış asistanlarının farkları. Web sitenizde 3 adımda düzenli talep toplama rehberi."
 h1: "Web Sitenizi 7/24 Satış Yapan AI Asistanına Dönüştürün"
 keywords:
   - "AI satış asistanı"

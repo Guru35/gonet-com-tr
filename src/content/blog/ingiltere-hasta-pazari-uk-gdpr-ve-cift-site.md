@@ -1,6 +1,6 @@
 ---
 title: "İngiltere Hasta Pazarında UK GDPR ve Çift Site Stratejisi"
-description: "Birleşik Krallık hasta pazarında güven kazanmak için Türkçe sitenin çevirisi yetmez. .co.uk alan adı, UK GDPR açık rıza akışı ve ortak Directus CRM ile çift site mimarisini nasıl kurduğumuzu Nano Dental vakasıyla anlatıyoruz."
+description: "Birleşik Krallık hasta pazarında çeviri çoğu zaman yetmez. .co.uk alan adı, UK GDPR açık rıza akışı ve ortak CRM mimarisini Nano Dental ile anlatıyoruz."
 published: 2026-12-09
 updated: 2026-11-26
 author:
