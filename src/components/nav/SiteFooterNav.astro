@@ -165,7 +165,7 @@ const donemMetni =
                   <li>
                     <a
                       href={oge.href}
-                      class={`inline-block px-1 py-0.5 transition-colors ${
+                      class={`inline-flex items-center justify-center sm:justify-start min-w-[44px] sm:min-w-0 px-1 py-0.5 transition-colors ${
                         aktif
                           ? 'bg-black text-white font-semibold'
                           : 'hover:bg-black hover:text-white'
@@ -194,7 +194,7 @@ const donemMetni =
           <a
             href={trHref}
             lang="tr"
-            class={`inline-flex items-center min-h-[44px] sm:min-h-0 px-2 sm:px-1 py-0.5 ${aktifDil === 'tr' ? 'underline decoration-2 underline-offset-4 font-bold' : 'hover:bg-black hover:text-white transition-colors'}`}
+            class={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-2 sm:px-1 py-0.5 ${aktifDil === 'tr' ? 'underline decoration-2 underline-offset-4 font-bold' : 'hover:bg-black hover:text-white transition-colors'}`}
             {...(aktifDil === 'tr' ? { 'aria-current': 'page' } : {})}
           >
             TR
@@ -203,7 +203,7 @@ const donemMetni =
           <a
             href={enHref}
             lang="en"
-            class={`inline-flex items-center min-h-[44px] sm:min-h-0 px-2 sm:px-1 py-0.5 ${aktifDil === 'en' ? 'underline decoration-2 underline-offset-4 font-bold' : 'hover:bg-black hover:text-white transition-colors'}`}
+            class={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-2 sm:px-1 py-0.5 ${aktifDil === 'en' ? 'underline decoration-2 underline-offset-4 font-bold' : 'hover:bg-black hover:text-white transition-colors'}`}
             {...(aktifDil === 'en' ? { 'aria-current': 'page' } : {})}
           >
             EN

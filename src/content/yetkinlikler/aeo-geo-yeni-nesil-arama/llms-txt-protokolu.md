@@ -117,7 +117,7 @@ AEO (Answer Engine Optimization - Yanıt Motoru Optimizasyonu) stratejisinin tem
   </div>
 </div>
 
-Gonet, llms.txt protokolünü 2024 yılında AEO hizmet hattına entegre eden Türkiye'deki ilk ajanslardan biridir. Yaklaşımımız üç katmanlı:
+Gonet, llms.txt protokolünü 2024 yılında AEO hizmet hattına erken entegre eden ajanslardan biridir. Yaklaşımımız üç katmanlı:
 
 **1. Strateji ve haritalama:** Müşteri sitesinin tüm içerik envanterini çıkarır, sayfa önceliklerini iş hedeflerine göre belirleriz. Hangi sayfaların LLM yanıtlarında ön plana çıkması gerektiğini (ürün sayfaları mı, blog içerikleri mi, referanslar mı) analiz ederiz. Örneğin bir B2B SaaS müşterisi için ürün özellikleri ve entegrasyon dökümanları öncelikli olurken, bir e-ticaret sitesinde kategori sayfaları ve kılavuzlar öne çıkar.
 

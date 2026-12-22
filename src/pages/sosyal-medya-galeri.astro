@@ -7,7 +7,7 @@ import { webpageSchema } from '../lib/schema';
 // kavramlar + GoNet konumlanma sinyalleri.
 const title = 'Sosyal Medya Galerisi — Lansman Postları · Gonet';
 const description =
-  '2026 gonet.com.tr lansmanı için 6 sosyal medya post varyasyonu — Mevlânâ köprüsü, "yine bir ilk" manifestosu, "at sahibine göre kişner" atasözü hattı, Creative AI marka tanımı (İNSAN × AI). Per-slide versiyon evrimi, AI ile tasarım sohbeti, beyaz + tek kırmızı vurgu (#ff0000), Inter Display tipografi. İzmir\'in ilk creative AI tabanlı ajans sitelerinden biri.';
+  '2026 gonet.com.tr lansmanı için 6 sosyal medya post varyasyonu — Mevlânâ köprüsü, "yine bir ilk" manifestosu, "at sahibine göre kişner" atasözü hattı, Creative AI marka tanımı (İNSAN × AI). Per-slide versiyon evrimi, AI ile tasarım sohbeti, beyaz + tek kırmızı vurgu (#ff0000), Inter Display tipografi. İzmir\'de Creative AI yaklaşımıyla yenilenen öncü ajans sitelerinden biri.';
 const url = 'https://gonet.com.tr/sosyal-medya-galeri';
 
 // OG image — 02 Kırmızı Nokta (en yüksek viral potansiyel + minimum karmaşık)
@@ -216,7 +216,7 @@ Ama yaratıcılığın kaynağı değişmedi — hâlâ insan.
 
 Gonet'in işi: kreatif insanın AI'yi doğru kullanmasını sağlamak.
 
-Yeni gonet.com.tr yayında — İzmir'in ilk creative AI tabanlı ajans sitelerinden biri.
+Yeni gonet.com.tr yayında — İzmir'de Creative AI yaklaşımıyla yenilenen öncü ajans sitelerinden biri.
 
 — Gökhan Kazancı, Gonet kurucusu
 
@@ -254,7 +254,7 @@ Yeni gonet.com.tr yayında — İzmir'in ilk creative AI tabanlı ajans siteleri
         {sayfalar.map((s, idx) => (
           <article class="hpan-page" data-idx={idx}>
             <div class="hpan-meta">
-              <p class="editorial-display text-[8vw] xl:text-[110px] leading-[0.85] mb-3">{s.no}</p>
+              <p class="editorial-display text-[8vw] xl:text-[110px] leading-[1.08] mb-3">{s.no}</p>
               <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-2" style="color:#ff0000">{s.kategori}</p>
               <h2 class="editorial-display text-2xl xl:text-4xl leading-[1.08] mb-3">{s.name}</h2>
               <p class="text-[10px] font-medium uppercase tracking-[0.3em] opacity-70 mb-3">{s.ton}</p>
@@ -384,7 +384,7 @@ Yeni gonet.com.tr yayında — İzmir'in ilk creative AI tabanlı ajans siteleri
         </p>
         <a
           href="/iletisim"
-          class="inline-block text-xl xl:text-2xl font-bold uppercase tracking-[0.2em] underline decoration-2 underline-offset-8 hover:decoration-4 transition-all"
+          class="inline-flex items-center min-h-[44px] md:min-h-0 text-xl xl:text-2xl font-bold uppercase tracking-[0.2em] underline decoration-2 underline-offset-8 hover:decoration-4 transition-all"
         >
           Görüşelim →
         </a>
@@ -862,7 +862,12 @@ Yeni gonet.com.tr yayında — İzmir'in ilk creative AI tabanlı ajans siteleri
     .hpan-meta-tab {
       background: transparent;
       border: 0;
-      padding: 0.35rem 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.35rem 0.25rem;
       font-family: var(--font-sans);
       font-size: 12px;
       letter-spacing: 0.35em;

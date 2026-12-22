@@ -21,7 +21,7 @@ mizanpaj: "C"
 ozetMaddeleri:
   - "9 AI modelinin 6.156 alışveriş denemesinde ajanların açıkça sahte bir fırsatı ortalama %37 oranında satın aldığı, yalnızca Claude Opus'un sıfır hata yaptığı ölçüldü."
   - "D2C ve e-ticaret markalarında fiyat-yorum tutarsızlığı veya eksik Product Schema, hem Google Shopping teklif verimliliğini hem de AI öneri güvenini doğrudan bozuyor."
-  - "Gonet'in 2007'de Temiz Mama ile başlattığı Türkiye'nin ilk D2C güven mimarisi, bugün yapay zekâ ajanlarının doğrulayabileceği şeffaf ürün verisiyle yeni bir aşamaya geçiyor."
+  - "Gonet'in 2007'de Temiz Mama ile kurduğu erken dönem D2C güven mimarisi, bugün yapay zekâ ajanlarının doğrulayabileceği şeffaf ürün verisiyle yeni bir aşamaya geçiyor."
 infografikler:
   - tip: "karsilastirma-karti"
     baslik: "İnsan Alıcı UX (Mit) vs. AI Ajanı Ürün Verisi (Gerçek)"
@@ -61,12 +61,12 @@ sss:
   - soru: "Bu araştırma D2C markaların Google Ads ve SEO stratejisini nasıl etkiler?"
     cevap: "Google Shopping ve Performance Max kampanyaları zaten yapay zekâ tabanlı feed değerlendirmesi kullanıyor. Ürün sayfasındaki Schema.org verisi ile reklam feed'i arasındaki uyumsuzluk hem tıklama maliyetini yükseltiyor hem de organik AI önerilerini engelliyor. Temiz ürün verisi artık hem ücretli reklam performansı hem AEO görünürlüğü için ortak temeldir."
   - soru: "Pazaryerlerinde satış yapan markalar kendi D2C sitelerini neden güçlendirmeli?"
-    cevap: "Trendyol, Hepsiburada veya Amazon gibi pazaryerleri kendi komisyon ve algoritma kurallarına göre çalışır; orada marka kimliği ve müşteri verisi size ait değildir. Gonet'in 2007'de Temiz Mama ile kurduğu ilk D2C modelinde olduğu gibi, kendi sitesinde doğrudan güven kanıtı sunan üreticiler AI ajanlarının birincil kaynağı haline gelir."
+    cevap: "Trendyol, Hepsiburada veya Amazon gibi pazaryerleri kendi komisyon ve algoritma kurallarına göre çalışır; orada marka kimliği ve müşteri verisi size ait değildir. Gonet'in 2007'de Temiz Mama ile kurduğu erken dönem D2C modelinde olduğu gibi, kendi sitesinde doğrudan güven kanıtı sunan üreticiler AI ajanlarının birincil kaynağı haline gelir."
 ---
 
 Bağımsız bir araştırmada dokuz farklı yapay zekâ modelinin 6.156 alışveriş denemesinde, ajanların açıkça sahte olan bir fırsatı ortalama **%37 oranında satın aldığı** ölçüldü. Bu bulgu, e-ticaret ve D2C (üreticiden tüketiciye) markalar için ürün sayfalarının yalnızca insan gözüne değil, yapay zekâ ajanlarının doğrulama mantığına göre de yapılandırılması gerektiğini gösteriyor.
 
-2007 yılında [Temiz Mama](/case-studies/temiz-mama-ilk-d2c) için Türkiye'nin ilk D2C online satış sistemini kurduğumuzda temel mesele şuydu: pazaryeri aracılığı olmadan tüketiciye doğrudan üretici güveni nasıl verilir? O gün bu güveni şeffaf ürün bilgisi, lojistik entegrasyonu ve Google Ads arama niyetiyle kurmuştuk. Bugün aynı güveni insan alıcıların yanında yapay zekâ alışveriş ajanlarına da kanıtlamak zorundayız.
+2007 yılında [Temiz Mama](/case-studies/temiz-mama-ilk-d2c) için Türkiye'de erken dönem D2C online satış örneklerinden birini kurduğumuzda temel mesele şuydu: pazaryeri aracılığı olmadan tüketiciye doğrudan üretici güveni nasıl verilir? O gün bu güveni şeffaf ürün bilgisi, lojistik entegrasyonu ve Google Ads arama niyetiyle kurmuştuk. Bugün aynı güveni insan alıcıların yanında yapay zekâ alışveriş ajanlarına da kanıtlamak zorundayız.
 
 ## Olay: 6.156 Alışveriş Denemesi ve Asimetrik Güven Açığı
 
@@ -104,7 +104,7 @@ Trendyol, Hepsiburada veya Amazon.com.tr gibi pazaryerlerinde rekabet çoğunluk
 
 ### 4. Üreticiden Tüketiciye (D2C) Güven Mirası
 
-2007 yılında [Temiz Mama](/case-studies/temiz-mama-ilk-d2c) ile Türkiye'de ilk doğrudan üreticiden tüketiciye online satış modelini kurduğumuzda da aynı kural geçerliydi: aracı pazaryerinin gölgesinden çıkan marka, kendi güven kanıtını kendisi üretmek zorundadır. O dönemde bu kanıtı şeffaf içerik, lojistik entegrasyonu ve doğru Google Ads hedeflemesi oluşturuyordu.
+2007 yılında [Temiz Mama](/case-studies/temiz-mama-ilk-d2c) ile Türkiye'de doğrudan üreticiden tüketiciye online satış modelinin öncü örneklerinden birini kurduğumuzda da aynı kural geçerliydi: aracı pazaryerinin gölgesinden çıkan marka, kendi güven kanıtını kendisi üretmek zorundadır. O dönemde bu kanıtı şeffaf içerik, lojistik entegrasyonu ve doğru Google Ads hedeflemesi oluşturuyordu.
 
 Bugün ise otonom alışveriş ajanları ve arama asistanları aynı şeffaflığı makine tarafından okunabilir veri katmanında arıyor. Ürünün nereden geldiği, gerçek stok durumu, kargo çıkış süresi ve bağımsız müşteri yorumları eksiksiz sunulduğunda D2C markalar pazaryeri devleriyle aynı masada rekabet edebiliyor.
 

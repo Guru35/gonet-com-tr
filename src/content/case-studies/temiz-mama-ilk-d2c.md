@@ -1,6 +1,6 @@
 ---
 title: "Temiz Mama 2007 — Türkiye'nin İlk D2C Online Satışı"
-description: "2007 yılında, üreticiden tüketiciye doğrudan online satış konseptini Temiz Mama markası için Türkiye'de ilk biz kurduk."
+description: "2007 yılında, erken dönem üreticiden tüketiciye doğrudan online satış modellerinden birini Temiz Mama için kurduk."
 ogImage: "/case-studies/temiz-mama-ilk-d2c.jpg"
 client: "Temiz Mama"
 industry: "E-ticaret / D2C üreticiden tüketiciye"
@@ -12,7 +12,7 @@ services:
 year: 2007
 results:
   - metric: "Türkiye ölçeği"
-    value: "İlk D2C (üreticiden tüketiciye) online satış kampanyası"
+    value: "Öncü D2C (üreticiden tüketiciye) online satış kampanyası"
   - metric: "Dönem"
     value: "2007 — Türkiye'de e-ticaret kavramı henüz emekleme döneminde"
 lang: tr
@@ -25,7 +25,7 @@ draft: false
 
 ## Çözüm
 
-Gonet, **Temiz Mama** için Türkiye'nin ilk D2C online satış kampanyasını tasarladı:
+Gonet, **Temiz Mama** için Türkiye'de erken dönem D2C online satış kampanyalarından birini tasarladı:
 
 - **Üreticinin kendi platformu** üzerinden satış — pazaryeri aracılığı yok
 - **Google Ads strateji** — D2C modelinin tanıtımı için aktif reklamcılık
@@ -34,15 +34,15 @@ Gonet, **Temiz Mama** için Türkiye'nin ilk D2C online satış kampanyasını t
 
 ## Sonuç
 
-- **Türkiye'nin ilk D2C online satış kampanyası** kategorisini açtık
+- **Türkiye'de erken dönem D2C online satış örneklerinden biri** oldu
 - Sonraki yıllarda Türk D2C ekosisteminin (örn. Yargıcı, Mavi gibi markaların kendi e-ticaret kollarının) öncüsü olduk
 - Aynı yılın (2007) Türk e-ticaret tarihinde 3 büyük "ilk"inden biri:
 
-| Müşteri | Türkiye ölçeğinde ilk |
+| Müşteri | Türkiye'de öncü dijital rol |
 |---|---|
-| **Temiz Mama** | İlk D2C online satış |
-| **Tatil Vitrini** | İlk online tatil satış reklamları |
-| **Adepo.com** (öncesi) | İlk online market |
+| **Temiz Mama** | Öncü D2C online satış |
+| **Tatil Vitrini** | Öncü online tatil satış reklamları |
+| **Adepo.com** (öncesi) | Öncü online market |
 
 ## Neden Gonet?
 

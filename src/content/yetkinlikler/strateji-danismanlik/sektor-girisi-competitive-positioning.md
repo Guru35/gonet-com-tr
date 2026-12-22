@@ -1,6 +1,6 @@
 ---
 title: "Sektör Girişi & Competitive Positioning: Yeni Pazarlarda İlk Olma Stratejisi"
-description: "15+ sektörde 'ilk' olma deneyimi: Gonet, markaların yeni pazarlara giriş stratejisini rakip analizi, konumlandırma ve dijital varlık kurgusuyla tasarlar."
+description: "15+ sektörde öncü dijital proje deneyimi: Gonet, markaların yeni pazarlara giriş stratejisini rakip analizi, konumlandırma ve dijital varlık kurgusuyla tasarlar."
 h1: "Sektör Girişi & Competitive Positioning: Yeni Pazarlarda İlk Olma Stratejisi"
 categorySlug: "strateji-danismanlik"
 categoryName: "Strateji & Danışmanlık"
@@ -59,7 +59,7 @@ Bu süreç yalnızca bir web sitesi açmak veya sosyal medya hesabı kurmak değ
 <div class="gonet-stat-grid">
   <div class="stat is-primary">
     <div class="n">Blue Ocean</div>
-    <div class="l">Rakipsiz<br>pazar</div>
+    <div class="l">Düşük rekabetli<br>niş pazar</div>
   </div>
   <div class="stat">
     <div class="n">Porter 5</div>
@@ -123,7 +123,7 @@ Gonet, "launch and leave" yapmaz. 3 aylık sprint'lerle (Agile metodoloji) içer
 
 | Durum | Etki |
 |-------|------|
-| **Kategori yaratma** (ör. Türkiye'de ilk subscription box servisi) | Gonet, kategoriyi tanımlayan glossary içerik (Schema.org/DefinedTerm) ve FAQ'larla LLM'lerin "authoritative source" olarak referans göstermesini sağlar. İlk 6 ayda organik trafiğin %80'i branded olmayan long-tail kelimelerden gelir. |
+| **Kategori yaratma** (ör. Türkiye'de yeni bir abonelik kutusu kategorisi) | Gonet, kategoriyi tanımlayan glossary içerik (Schema.org/DefinedTerm) ve FAQ'larla LLM'lerin "authoritative source" olarak referans göstermesini sağlar. İlk 6 ayda organik trafiğin %80'i branded olmayan long-tail kelimelerden gelir. |
 | **Yerli vs. global rakip dengesi** (ör. yerli fintech vs. Revolut/Wise) | Pozisyon manifestosunda "local compliance" (yerel uyumluluk) ve "Türkçe destek" diferansiyatörleri ön plana çıkar. GA4'te event tracking ile "destek talep" conversion'ı izlenir, global rakiplerin zayıf olduğu bu alanda CRO odaklı landing page'ler açılır. |
 | **B2B SaaS Türkiye lansmanı** | Gonet, LinkedIn Ads + Google Ads arama kombinasyonuyla decision-maker'ları (CTO, CMO, CFO) hedefler. Schema.org/SoftwareApplication + llms.txt ile ürün özelliklerini extraction-ready biçimde sunar. Demo request form'unu GTM ile track eder, CRM (HubSpot, Salesforce) entegrasyonu kurar. İlk 3 ayda MQL (marketing qualified lead) maliyeti sektör ortalamasının %40 altında gelir. |
 | **Fiziksel perakende → e-ticaret geçişi** | Mevcut mağaza trafiğini dijitale taşımak için Google My Business (GMB) optimizasyonu, yerel SEO (local pack), QR kod kampanyaları ve GA4'te online/offline attribution modeli. İlk 6 ayda online satışların %60'ı mağaza ziyaretçilerinden dönüşür. |
@@ -138,4 +138,4 @@ Gonet, "launch and leave" yapmaz. 3 aylık sprint'lerle (Agile metodoloji) içer
 
 ## Gonet ile çalışmak
 
-Gonet, 15+ sektörde "ilk" olma deneyimini 26 yıllık ajans hafızasıyla birleştirir. Yeni pazara girerken spekülasyon değil, veri ve kanıt odaklı strateji isterseniz, sektör girişi & competitive positioning yetkinliğimiz size özeldir. [İletişime geçin](/iletisim), pozisyon manifestonuzu birlikte yazalım.
+Gonet, 15+ sektörde öncü proje deneyimini 26 yıllık ajans hafızasıyla birleştirir. Yeni pazara girerken spekülasyon değil, veri ve kanıt odaklı strateji isterseniz, sektör girişi & competitive positioning yetkinliğimiz size özeldir. [İletişime geçin](/iletisim), pozisyon manifestonuzu birlikte yazalım.

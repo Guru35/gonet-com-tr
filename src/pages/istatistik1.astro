@@ -106,13 +106,13 @@ const ringSegs = annularSegments(services);
     <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-12">
       <nav class="text-[10px] uppercase tracking-[0.3em] font-medium mb-20 lg:mb-28">
         <ol class="flex items-center gap-3 flex-wrap">
-          <li><a href="/" class="hover:underline">Ana sayfa</a></li>
+          <li><a href="/" class="inline-flex items-center min-h-[44px] md:min-h-0 hover:underline">Ana sayfa</a></li>
           <li aria-hidden="true">/</li>
           <li class="opacity-60">İstatistikler · Minimal</li>
         </ol>
       </nav>
       <p class="text-[10px] uppercase tracking-[0.4em] mb-10">Veri · 26 Yıl</p>
-      <h1 class="editorial-display text-[20vw] lg:text-[16vw] xl:text-[240px] leading-[0.82] mb-6">Sayılarla.</h1>
+      <h1 class="editorial-display text-[20vw] lg:text-[16vw] xl:text-[240px] leading-[1.08] mb-6">Sayılarla.</h1>
       <hr class="border-0 h-px bg-black w-1/3 my-0" />
     </div>
   </section>
@@ -128,7 +128,7 @@ const ringSegs = annularSegments(services);
           { n: '23', l: 'kilometre taşı', accent: true },
         ].map((s) => (
           <div>
-            <p class="editorial-display text-[20vw] lg:text-[8vw] xl:text-[130px] leading-[0.85]" style={s.accent ? 'color:#ff0000' : ''}>{s.n}</p>
+            <p class="editorial-display text-[20vw] lg:text-[8vw] xl:text-[130px] leading-[1.08]" style={s.accent ? 'color:#ff0000' : ''}>{s.n}</p>
             <hr class="border-0 h-px bg-black w-12 my-3" />
             <p class="text-[10px] uppercase tracking-[0.3em]" style={s.accent ? 'color:#ff0000' : ''}>{s.l}</p>
           </div>
@@ -272,7 +272,7 @@ const ringSegs = annularSegments(services);
           { n: '24', label: 'Behance projesi · 23.000 toplam izlenme' },
         ].map((it) => (
           <div class="grid grid-cols-12 gap-4 items-baseline">
-            <p class="editorial-display col-span-12 lg:col-span-4 text-[24vw] lg:text-[10vw] xl:text-[180px] leading-[0.82]">{it.n}</p>
+            <p class="editorial-display col-span-12 lg:col-span-4 text-[24vw] lg:text-[10vw] xl:text-[180px] leading-[1.08]">{it.n}</p>
             <div class="col-span-12 lg:col-span-8">
               <hr class="border-0 h-px bg-black w-16 mb-4" />
               <p class="text-base lg:text-2xl leading-snug">{it.label}</p>

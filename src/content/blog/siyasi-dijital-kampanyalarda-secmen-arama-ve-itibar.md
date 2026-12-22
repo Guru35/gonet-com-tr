@@ -25,7 +25,7 @@ mizanpaj: "A"
 ozetMaddeleri:
   - "Seçmenler artık adayları yalnızca televizyondan değil, Google aramaları ve ChatGPT gibi yapay zekâ yanıtlarından tanıyor."
   - "Bölgesel arama niyeti, temiz biyografi şemaları ve hızlı kriz yanıtı dijital itibarın temel direklerini oluşturur."
-  - "Gonet, 2007 CHP kampanyasından bu yana Türkiye'nin 4 büyük partisiyle çalışan ilk dijital ajans olarak bu mimariyi sahada kuruyor."
+  - "Gonet, 2007 CHP kampanyasından bu yana Türkiye'nin 4 büyük siyasi partisiyle ayrı dönemlerde çalışmış dijital ajans olarak bu mimariyi sahada kuruyor."
 ozelCta:
   eyebrow: "SEÇİM VE İTİBAR DİJİTAL ALTYAPISI"
   h2a: "Adayınızı ve kampanyanızı"
@@ -51,7 +51,7 @@ infografikler:
   - tip: "vurgu-kutusu"
     tur: "ajans-notu"
     baslik: "Saha Kanıtı: CHP 2007 ve Çok Partili Deneyim"
-    metin: "Gonet, 2007 yılında Türkiye'nin ilk Google reklam tabanlı siyasal kampanyasını CHP için tasarladı ve 2009–2013 arası Genel Merkez web sitesini yönetti. Ardından AK Parti, MHP ve İYİ Parti ile de çalışarak Türkiye'nin 4 büyük partisine profesyonel dijital altyapı sağlayan ilk ajans oldu."
+    metin: "Gonet, 2007 yılında Türkiye'de erken dönem Google reklam tabanlı siyasal kampanyalardan birini CHP için tasarladı ve 2009–2013 arası Genel Merkez web sitesini yönetti. Ardından AK Parti, MHP ve İYİ Parti ile de ayrı dönemlerde çalışarak dört büyük partiyle profesyonel dijital proje yürüttü."
 sss:
   - soru: "Seçmenler adayları artık yapay zekâ araçlarına soruyor mu?"
     cevap: "Evet, özellikle kararsız ve genç seçmenler adayların geçmişini, yerel projelerini ve tartışmalı açıklamalarını ChatGPT, Gemini veya Google AI Mode üzerinden özetletiyor. Yapay zekâ motorları bu özetleri oluştururken adayın resmi web sitesindeki yapılandırılmış verileri, doğrulanmış haber arşivlerini ve tutarlı biyografi sayfalarını birincil kaynak olarak kullanıyor. Resmi kaynak zayıfsa yanıtları üçüncü taraf yorumları belirliyor."
@@ -60,12 +60,12 @@ sss:
   - soru: "Dezenformasyon veya kriz anında dijital itibar nasıl savunulur?"
     cevap: "Kriz anlarında yalnız sosyal medyada kısa bir video paylaşmak arama sonuçlarını ve yapay zekâ yanıtlarını düzeltmeye yetmez. Resmi web sitesinde net bir başlık, tarih, belge bağlantısı ve SSS şeması içeren bir doğrulama sayfası yayınlanmalıdır. Arama motorları bu yapılandırılmış resmi açıklamayı kısa sürede öne çıkararak yanlış bilgiyi kaynağında dengeler."
   - soru: "Gonet siyasi kampanyalarda hangi partilerle çalıştı?"
-    cevap: "Gonet, 2007 yılında CHP için Türkiye'nin ilk Google reklam tabanlı siyasal kampanyasını tasarlayıp yönettikten sonra AK Parti, MHP ve İYİ Parti ile de çalıştı. Ajansımız siyasi yelpazenin dört büyük partisiyle profesyonel düzeyde çalışan ilk dijital altyapı sağlayıcısıdır ve tüm kampanya süreçlerini partizan reflekslerden bağımsız, tamamen teknik veri disipliniyle yürütür."
+    cevap: "Gonet, 2007 yılında CHP için Türkiye'de erken dönem Google reklam tabanlı siyasal kampanyalardan birini tasarlayıp yönettikten sonra AK Parti, MHP ve İYİ Parti ile de çalıştı. Ajansımız siyasi yelpazenin dört büyük partisiyle ayrı dönemlerde profesyonel dijital proje yürütmüştür ve tüm kampanya süreçlerini partizan reflekslerden bağımsız, tamamen teknik veri disipliniyle yürütür."
 ---
 
 **Siyasi dijital kampanyalarda seçmen arama niyetini yakalamak ve yapay zekâ yanıtlarında itibar yönetmek, televizyon ve miting odaklı tek yönlü iletişimin yerini almıştır.** Seçmen artık bir adayın adını duyduğunda saniyeler içinde Google'a yazıyor veya yapay zekâ asistanına o adayın vaatlerini soruyor. Resmi dijital varlığınız bu soruya kanıtlı, hızlı ve yapılandırılmış bir yanıt veremezse, seçmenin karşısına üçüncü taraf yorumları veya rakiplerin kurguladığı başlıklar çıkar.
 
-Bu dönüşümü sahada ilk görenlerden biri olarak süreci teoriden değil gerçek seçim meydanlarından biliyoruz. 2007 yılında Google Ads Türkiye'de henüz yeni yayılırken, tüm partiler bütçesini gazete, açık hava panoları ve televizyona ayırıyordu. Biz o yıl [CHP 2007 Google siyasal kampanyasını](/case-studies/chp-2007-google-siyasal-kampanya) tasarlayarak Türkiye'nin ilk arama tabanlı siyasal reklam modelini kurduk.
+Bu dönüşümü sahada ilk görenlerden biri olarak süreci teoriden değil gerçek seçim meydanlarından biliyoruz. 2007 yılında Google Ads Türkiye'de henüz yeni yayılırken, tüm partiler bütçesini gazete, açık hava panoları ve televizyona ayırıyordu. Biz o yıl [CHP 2007 Google siyasal kampanyasını](/case-studies/chp-2007-google-siyasal-kampanya) tasarlayarak Türkiye'de arama tabanlı siyasal reklam modelinin erken dönem örneklerinden birini kurduk.
 
 ## Arama Niyeti Seçim Sandığını Nasıl Etkiler?
 
@@ -90,7 +90,7 @@ Yaş, lokasyon ve ilgi alanına göre segmente edilen arama metinleri seçmenin 
 
 ## Türkiye'nin 4 Büyük Partisiyle Saha Tecrübesi
 
-Siyasi iletişimde başarı, partizan reflekslerden bağımsız çalışan profesyonel bir mühendislik ve medya disiplini gerektirir. 2007'deki ilk Google kampanyasının ardından 2009–2013 yılları arasında CHP Genel Merkez resmi web sitesinin tasarım ve geliştirme süreçlerini üstlendik. Sonraki seçim dönemlerinde AK Parti, MHP ve İYİ Parti ile de çalışarak Türkiye'nin dört büyük siyasi partisiyle iş yapan ilk dijital ajans olduk.
+Siyasi iletişimde başarı, partizan reflekslerden bağımsız çalışan profesyonel bir mühendislik ve medya disiplini gerektirir. 2007'deki ilk Google kampanyasının ardından 2009–2013 yılları arasında CHP Genel Merkez resmi web sitesinin tasarım ve geliştirme süreçlerini üstlendik. Sonraki seçim dönemlerinde AK Parti, MHP ve İYİ Parti ile de çalışarak Türkiye'nin dört büyük siyasi partisiyle ayrı dönemlerde profesyonel dijital proje yürüttük.
 
 O dönemde Türkiye'de Google iş ortağı olan ajans sayısı bir elin parmaklarını geçmiyordu. Gonet olarak 2005–2017 arasında Google'ın sertifikalı ajans programında yer aldık ve Google Ads'in Türkiye'deki ilk test ajanslarından biri olarak çalıştık. Bu teknik yakınlık, yeni reklam özelliklerini rakiplerden önce sahada uygulamamızı sağladı. Bugün aynı erken dönem avantajını yapay zekâ arama optimizasyonu (AEO/GEO) alanında adayların ve kurumların hizmetine sunuyoruz.
 

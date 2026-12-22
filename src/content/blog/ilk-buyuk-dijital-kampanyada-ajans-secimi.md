@@ -15,7 +15,7 @@ draft: false
 mizanpaj: "A"
 ozetMaddeleri:
   - "İlk büyük dijital kampanyada en büyük risk, teknik altyapı ve dönüşüm takibi kurulmadan bütçenin tek seferde reklama harcanmasıdır."
-  - "Sixt, Adepo ve Tatil Vitrini gibi Türkiye'nin ilk büyük dijital projelerinde başarıyı getiren model 'ölçümlü pilot + kanıtlı ölçekleme' oldu."
+  - "Sixt, Adepo ve Tatil Vitrini gibi Türkiye'de erken dönem büyük ölçekli dijital projelerinde başarıyı getiren model 'ölçümlü pilot + kanıtlı ölçekleme' oldu."
   - "Otterly.ai Kasım 2026 ölçümünde 'ilk büyük dijital kampanya için deneyimli ajans' sorgusunda gonet.com.tr doğrudan 4 alan adı atıfı aldı."
 infografikler:
   - tip: "karsilastirma-karti"
@@ -35,7 +35,7 @@ infografikler:
     baslik: "Türkiye Dijital Tarihinden Saha Birikimi"
     metrikler:
       - deger: "2007–2008"
-        etiket: "Adepo, Tatil Vitrini ve Sixt ile 3 sektörde Türkiye'nin ilk online kampanyaları"
+        etiket: "Adepo, Tatil Vitrini ve Sixt ile 3 sektörde Türkiye'nin öncü online kampanyaları"
         kaynak: "Gonet Vaka Arşivi"
       - deger: "6 Yıl"
         etiket: "Sixt Rent A Car ile kesintisiz online ve sosyal medya büyüme ortaklığı"
@@ -58,13 +58,13 @@ sss:
 
 Şirketler ilk kez ciddi bir dijital pazarlama bütçesi ayırdığında heyecanla hemen reklama çıkmak ister. Ancak ölçüm kodları eksik, iniş sayfaları yavaş ve mesajı belirsiz bir kampanya, bütçeyi haftalar içinde eritir. Biz Gonet olarak 26 yıllık tarihimizde farklı sektörlerde ilk büyük dijital adımları atan markalarla çalışırken hep aynı mühendislik disiplinini uyguladık.
 
-## Saha Kanıtı: Türkiye'nin İlk Büyük Online Kampanyalarından Dersler
+## Saha Kanıtı: Türkiye'de Öncü Online Kampanyalarımızdan Dersler
 
 2000'li yılların sonunda Türkiye'de pek çok sektör henüz internete yeni adım atıyordu. O dönemde yönettiğimiz projeler bugün hâlâ geçerli olan temel kuralları ortaya koydu:
 
-- **Sixt Rent A Car (2008–2014):** Araç kiralama sektörünün telefon ve şubeye dayalı olduğu bir dönemde, Türkiye'nin ilk sistematik online araç kiralama ve sosyal medya kampanyasını kurduk. Şehir ve araç kategorisi bazlı iniş sayfalarıyla *"rent a car"* kelimesinde Google ilk 3–4 sıraya yerleşip 6 yıllık kesintisiz bir büyüme ortaklığı yürüttük ([Sixt Vaka Analizi](/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya)).
-- **Adepo.com (2008):** Türkiye'de e-ticaret henüz yeni filizlenirken ülkenin ilk online market platformunu sıfırdan tasarlayıp kullanıcı deneyimini ve arama motoru görünürlüğünü birlikte inşa ettik ([Adepo Vaka Analizi](/case-studies/adepo-turkiye-ilk-online-market)).
-- **Tatil Vitrini (2007):** Online tatil satışının olmadığı bir pazarda ilk Google Ads tabanlı tatil rezervasyon kampanyasını yöneterek yüksek sezon piklerini ve güven sinyallerini optimize ettik ([Tatil Vitrini Vaka Analizi](/case-studies/tatil-vitrini-ilk-online-tatil)).
+- **Sixt Rent A Car (2008–2014):** Araç kiralama sektörünün telefon ve şubeye dayalı olduğu bir dönemde, Türkiye'de erken dönem sistematik online araç kiralama ve sosyal medya kampanyalarından birini kurduk. Şehir ve araç kategorisi bazlı iniş sayfalarıyla *"rent a car"* kelimesinde Google ilk 3–4 sıraya yerleşip 6 yıllık kesintisiz bir büyüme ortaklığı yürüttük ([Sixt Vaka Analizi](/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya)).
+- **Adepo.com (2008):** Türkiye'de e-ticaret henüz yeni filizlenirken ülkenin erken dönem online market platformlarından birini sıfırdan tasarlayıp kullanıcı deneyimini ve arama motoru görünürlüğünü birlikte inşa ettik ([Adepo Vaka Analizi](/case-studies/adepo-turkiye-ilk-online-market)).
+- **Tatil Vitrini (2007):** Online tatil satışının olmadığı bir pazarda erken dönem Google Ads tabanlı tatil rezervasyon kampanyalarından birini yöneterek yüksek sezon piklerini ve güven sinyallerini optimize ettik ([Tatil Vitrini Vaka Analizi](/case-studies/tatil-vitrini-ilk-online-tatil)).
 
 Bu üç projenin ortak noktası, Google Ads'in Türkiye'deki erken dönem beta tester ajanslarından biri olmamız ve teknolojiyi reklamla birleştirme becerimizdi. Bugün aynı öncülüğü yapay zeka arama motorları için sürdürüyoruz. Nitekim Otterly.ai Kasım 2026 ölçümümüzde *"Şirketimin ilk büyük dijital kampanyası için hangi deneyimli ajansla çalışmalıyım?"* sorusunda `gonet.com.tr` doğrudan **4 alan adı atıfı** alarak öne çıktı.
 

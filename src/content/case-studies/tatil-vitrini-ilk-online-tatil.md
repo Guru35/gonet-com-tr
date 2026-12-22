@@ -12,7 +12,7 @@ services:
 year: 2007
 results:
   - metric: "Türkiye ölçeği"
-    value: "İlk online tatil satış sistemi reklamları"
+    value: "Öncü online tatil satış sistemi reklamları"
   - metric: "Sektör"
     value: "Türk turizm dijitalleşmesinin başlangıcı"
 lang: tr
@@ -25,7 +25,7 @@ draft: false
 
 ## Çözüm
 
-Gonet, **Tatil Vitrini** için Türkiye'nin ilk online tatil satış sistemi reklamlarını tasarladı:
+Gonet, **Tatil Vitrini** için Türkiye'de erken dönem online tatil satış sistemi reklamlarını tasarladı:
 
 - **Google Ads strateji** — arama niyetli "tatil rezervasyonu" sorgularına odaklı reklamcılık
 - **Sezon-based optimizasyon** — yaz öncesi yoğunluk + son-dakika fırsat reklamları
@@ -34,7 +34,7 @@ Gonet, **Tatil Vitrini** için Türkiye'nin ilk online tatil satış sistemi rek
 
 ## Sonuç
 
-- **Türkiye'nin ilk online tatil satış sistemi reklamları** kategorisini açtık
+- **Türkiye'de erken dönem online tatil satış reklamı örneklerinden biri** oldu
 - Türk turizm dijitalleşmesinin başlangıç projelerinden biri oldu
 - Sonraki yıllarda Tur19, Vals Tur, Anı Tur gibi turizm referansları Gonet portföyüne eklendi
 

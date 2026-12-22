@@ -190,7 +190,7 @@ const eventListSchema = {
       </p>
 
       <!-- Devasa aşağı ok — düz çizgi yerine, "aşağı kaydır" sinyali -->
-      <a href="#timeline" aria-label="Zaman çizgisine kaydır" class="block mt-16 lg:mt-24 w-3 mx-auto group">
+      <a href="#timeline" aria-label="Zaman çizgisine kaydır" class="flex justify-center mt-16 lg:mt-24 w-11 mx-auto group">
         <svg
           viewBox="0 0 12 360"
           preserveAspectRatio="none"
@@ -221,7 +221,7 @@ const eventListSchema = {
               <article>
                 <!-- Devasa yıl -->
                 <time
-                  class="editorial-display block text-[24vw] lg:text-[14vw] xl:text-[200px] leading-[0.8] mb-3"
+                  class="editorial-display block text-[24vw] lg:text-[14vw] xl:text-[200px] leading-[1.08] mb-3"
                   datetime={String(m.year)}
                 >
                   {m.year}
@@ -265,26 +265,26 @@ const eventListSchema = {
       <div class="space-y-16 lg:space-y-20">
         <!-- 26+ -->
         <div class="flex items-baseline gap-6 lg:gap-12" style="transform: rotate(-1deg); transform-origin: left;">
-          <span class="editorial-display text-[28vw] lg:text-[16vw] xl:text-[260px] leading-[0.8]">26+</span>
+          <span class="editorial-display text-[28vw] lg:text-[16vw] xl:text-[260px] leading-[1.08]">26+</span>
           <span class="text-base lg:text-3xl font-medium uppercase tracking-[0.2em]">yıl deneyim</span>
         </div>
 
         <!-- 100+ -->
         <div class="lg:ml-[14%] flex items-baseline gap-6 lg:gap-12 lg:justify-end" style="transform: rotate(1.5deg); transform-origin: right;">
           <span class="text-base lg:text-3xl font-medium uppercase tracking-[0.2em]">marka</span>
-          <span class="editorial-display text-[28vw] lg:text-[16vw] xl:text-[260px] leading-[0.8]">190+</span>
+          <span class="editorial-display text-[28vw] lg:text-[16vw] xl:text-[260px] leading-[1.08]">190+</span>
         </div>
 
         <!-- 15+ -->
         <div class="lg:ml-[6%] flex items-baseline gap-6 lg:gap-12" style="transform: rotate(-1.5deg); transform-origin: left;">
-          <span class="editorial-display text-[28vw] lg:text-[16vw] xl:text-[260px] leading-[0.8]">23</span>
+          <span class="editorial-display text-[28vw] lg:text-[16vw] xl:text-[260px] leading-[1.08]">23</span>
           <span class="text-base lg:text-3xl font-medium uppercase tracking-[0.2em]">sektör</span>
         </div>
 
         <!-- 12+ -->
         <div class="lg:ml-[22%] flex items-baseline gap-6 lg:gap-12 lg:justify-end" style="transform: rotate(0.8deg); transform-origin: right;">
           <span class="text-base lg:text-3xl font-medium uppercase tracking-[0.2em]" style="color:#ff0000">Kilometre taşı</span>
-          <span class="editorial-display text-[28vw] lg:text-[16vw] xl:text-[260px] leading-[0.8]" style="color:#ff0000">{milestones.length}</span>
+          <span class="editorial-display text-[28vw] lg:text-[16vw] xl:text-[260px] leading-[1.08]" style="color:#ff0000">{milestones.length}</span>
         </div>
       </div>
     </div>
@@ -300,7 +300,7 @@ const eventListSchema = {
       </p>
       <a
         href="/iletisim"
-        class="inline-block text-xl lg:text-2xl font-bold uppercase tracking-[0.2em] underline decoration-2 underline-offset-8 hover:decoration-4 transition-all"
+        class="inline-flex items-center min-h-[44px] md:min-h-0 text-xl lg:text-2xl font-bold uppercase tracking-[0.2em] underline decoration-2 underline-offset-8 hover:decoration-4 transition-all"
       >
         Bizimle çalışın →
       </a>

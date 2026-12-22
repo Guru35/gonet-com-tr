@@ -175,4 +175,4 @@ Claude Code çok sık güncellenir. En doğru kaynak her zaman terminalde `/` ve
 - Anthropic, "Claude Code — Slash commands", resmî belgeler, [code.claude.com/docs/en/commands](https://code.claude.com/docs/en/commands)
 - Claude Code, terminal içi `/help` çıktısı — Haziran 2026
 
-*Bu rehber, Gonet ekibinin günlük kullandığı Claude Code komutlarından Haziran 2026'da derlenmiştir. Gonet, İzmir'in ilk yapay zekâ ajansı olarak üretim süreçlerini yapay zekâ ile yeniden kuruyor — 2000'den beri dijitalin içindeyiz.*
+*Bu rehber, Gonet ekibinin günlük kullandığı Claude Code komutlarından Haziran 2026'da derlenmiştir. Gonet, İzmir merkezli hibrit Creative AI ajansı olarak üretim süreçlerini yapay zekâ ile yeniden kuruyor — 2000'den beri dijitalin içindeyiz.*
