@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { webpageSchema, SITE_URL } from '../../lib/schema';
+import {
+  KARSILASTIRMA_SAYFALARI,
+  KARSILASTIRMA_YASAL_VE_SEFFAF_AI_SERHLERI,
+} from '../../data/karsilastirmalar';
+
+const url = `${SITE_URL}/karsilastirma`;
+const title = 'AEO ve GEO Karşılaştırma Rehberleri — Yazılım Modelleri vs Gonet';
+const description =
+  'Self-serve AEO yazılımları, ham veri platformları, klasik SEO paketleri ve ek ücretli marka radarı modülleri ile şeffaf TL paketli Gonet modelinin tarafsız kategori karşılaştırmaları.';
+
+const pageSchema = webpageSchema({
+  title,
+  description,
+  url,
+  type: 'CollectionPage',
+  breadcrumb: [
+    { name: 'Ana sayfa', url: `${SITE_URL}/` },
+    { name: 'Karşılaştırma Rehberleri', url },
+  ],
+});
+
+const itemListSchema = {
+  '@type': 'ItemList',
+  '@id': `${url}#itemlist`,
+  name: title,
+  numberOfItems: KARSILASTIRMA_SAYFALARI.length,
+  itemListElement: KARSILASTIRMA_SAYFALARI.map((sayfa, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: sayfa.h1,
+    description: sayfa.metaDescription,
+    url: `${url}/${sayfa.slug}`,
+  })),
+};
+---
+
+<BaseLayout title={`${title} — GONET`} description={description} canonical={url} schemas={[pageSchema, itemListSchema]}>
+  <section class="bg-white text-black border-b border-black">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
+      <nav class="text-[11px] uppercase tracking-[0.26em] font-medium mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li>
+            <a href="/" class="inline-flex items-center min-h-[44px] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]">
+              Ana sayfa
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li class="opacity-75" aria-current="page">Karşılaştırma Rehberleri</li>
+        </ol>
+      </nav>
+
+      <p class="text-xs font-bold uppercase tracking-[0.26em] text-[var(--accent-text)] mb-4">
+        Tarafsız Kategori Karşılaştırmaları · 4 Karar Rehberi
+      </p>
+      <h1 class="editorial-display text-4xl lg:text-6xl xl:text-7xl mb-6 max-w-4xl" style="line-height: 1.15;">
+        AEO &amp; GEO Karşılaştırma Rehberleri
+      </h1>
+      <p class="text-base lg:text-xl leading-relaxed max-w-3xl opacity-90">
+        Yapay zekâ görünürlüğü için self-serve AEO yazılımları, veri odaklı platformlar, klasik SEO paketleri ve ek ücretli marka radarı modülleri ile şeffaf TL paketli Gonet yaklaşımının nesnel karşılaştırmaları.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white text-black py-16 lg:py-24 border-b border-black">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+      {KARSILASTIRMA_SAYFALARI.map((sayfa) => (
+        <article class="border border-black p-6 lg:p-8 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-text)]">
+                {sayfa.seriKodu}
+              </span>
+              <span class="text-xs font-medium uppercase tracking-[0.16em] opacity-75">
+                5 Ölçüt · 4 SSS
+              </span>
+            </div>
+            <h2 class="text-xl lg:text-2xl font-bold leading-snug mb-3">
+              {sayfa.kisaBaslik}
+            </h2>
+            <p class="text-sm leading-relaxed opacity-90 mb-6">
+              {sayfa.yoneticiOzeti}
+            </p>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] border-t border-black pt-4 opacity-80">
+              {sayfa.odakEtiketi}
+            </p>
+          </div>
+
+          <a
+            href={`/karsilastirma/${sayfa.slug}`}
+            class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-[var(--control-border)] bg-black text-white text-xs font-bold uppercase tracking-[0.18em] hover:bg-[#b80000] hover:border-[#b80000] hover:text-[#ffffff] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+          >
+            Karşılaştırmayı İncele <span aria-hidden="true" class="ml-2">→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white text-black py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside
+        aria-label="Tarafsız Karşılaştırma, Paket Kapsamı ve Şeffaf Yapay Zekâ Bildirimi"
+        data-yasal-uyarilar="true"
+        class="lg:col-span-8 border border-black bg-[var(--surface-2)] p-6 lg:p-8"
+      >
+        <h2 class="text-xs font-bold uppercase tracking-[0.24em] text-[var(--accent-text)] mb-4">
+          Tarafsız Karşılaştırma, Paket Kapsamı ve Şeffaf Yapay Zekâ Bildirimi
+        </h2>
+        <ul class="space-y-3 text-sm leading-relaxed">
+          {KARSILASTIRMA_YASAL_VE_SEFFAF_AI_SERHLERI.map((serh) => (
+            <li class="border-l-2 border-black pl-3">{serh}</li>
+          ))}
+        </ul>
+      </aside>
+
+      <div class="lg:col-span-4 border border-black p-6 lg:p-8 flex flex-col gap-4">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-text)]">
+          Karar Öncesi Ücretsiz Test Edin
+        </p>
+        <p class="text-sm leading-relaxed">
+          Sitenizin 21 AI bot erişimini, <code>/llms.txt</code> dosyasını ve yapısal veri sağlığını kayıt olmadan inceleyin veya 1 ücretsiz teknik site ön taraması başlatın.
+        </p>
+        <a
+          href="/araclar/seo-analiz"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-[var(--control-border)] bg-black text-white text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#b80000] hover:border-[#b80000] hover:text-[#ffffff] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+        >
+          Ücretsiz SEO &amp; AEO Analizi <span aria-hidden="true" class="ml-2">→</span>
+        </a>
+        <a
+          href="/teklif-al"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-[var(--control-border)] bg-[var(--surface-2)] text-black text-xs font-bold uppercase tracking-[0.16em] hover:bg-black hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+        >
+          Paketleri İncele ve Teklif Al <span aria-hidden="true" class="ml-2">→</span>
+        </a>
+        <a
+          href="https://seo.gonet.com.tr/ucretsiz-araclar/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] underline underline-offset-4 hover:text-[var(--accent-text)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+        >
+          Ücretsiz Mikro Araçlar (seo.gonet.com.tr) <span aria-hidden="true" class="ml-1.5">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

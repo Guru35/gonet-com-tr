@@ -280,6 +280,11 @@ const TR_KOKLER: readonly NavKok[] = [
             aciklama: 'Örnek n8n AEO izleme ve sağlık kontrolü akışları',
           },
           {
+            href: '/karsilastirma',
+            label: 'Karşılaştırma Rehberleri',
+            aciklama: 'AEO yazılımları, klasik SEO araçları ve ajans modeli karşılaştırmaları',
+          },
+          {
             href: '/blog',
             label: 'Blog',
             aciklama: 'Strateji, SEO ve AI yazıları',
@@ -610,6 +615,7 @@ export const NAVIGASYON_PAKETLERI: Record<Dil, DilNavigasyonPaketi> = {
       '/kurumsal-kimlik',
       '/arastirma',
       '/otomasyon-senaryolari',
+      '/karsilastirma',
       '/blog',
       '/sss',
       '/iletisim',

@@ -16,6 +16,7 @@ const { baslik = 'Karşılaştırma Tablosu', sutunlar, satirlar } = Astro.props
     <h2
       id="karsilastirma-tablosu-baslik"
       class="editorial-display text-2xl lg:text-4xl leading-tight mb-6"
+      style="line-height: 1.15;"
     >
       {baslik}
     </h2>
@@ -41,15 +42,20 @@ const { baslik = 'Karşılaştırma Tablosu', sutunlar, satirlar } = Astro.props
         <tbody>
           {satirlar.map((satir) => (
             <tr class="border-t border-black/20">
-              {satir.map((hucre, hucreIndex) => (
-                <td
-                  class={`px-4 py-3.5 lg:px-6 lg:py-4 align-top leading-relaxed ${
-                    hucreIndex === 0 ? 'font-semibold' : ''
-                  }`}
-                >
-                  {hucre}
-                </td>
-              ))}
+              {satir.map((hucre, hucreIndex) =>
+                hucreIndex === 0 ? (
+                  <th
+                    scope="row"
+                    class="px-4 py-3.5 lg:px-6 lg:py-4 align-top leading-relaxed font-semibold text-left"
+                  >
+                    {hucre}
+                  </th>
+                ) : (
+                  <td class="px-4 py-3.5 lg:px-6 lg:py-4 align-top leading-relaxed">
+                    {hucre}
+                  </td>
+                ),
+              )}
             </tr>
           ))}
         </tbody>
