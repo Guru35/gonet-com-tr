@@ -6,6 +6,12 @@ const title = "Sağlık Turizmi Performans Pazarlama ve AEO/GEO Görünürlük |
 const description =
   "Klinikler, hastaneler ve sağlık turizmi markaları için uluslararası hasta kazanımı, çok dilli Google Ads / Meta performans pazarlaması ve yapay zekâ yanıtlarında (AEO/GEO) doğrulanabilir görünürlük mimarisi.";
 const url = `${SITE_URL}/saglik-turizmi-performans-pazarlama`;
+const enUrl = `${SITE_URL}/en/medical-tourism-marketing`;
+const alternates = [
+  { lang: 'tr', href: url },
+  { lang: 'en', href: enUrl },
+  { lang: 'x-default', href: url },
+];
 
 const pageSchema = webpageSchema({
   title,
@@ -95,7 +101,7 @@ const faqItems = [
 const faq = faqSchema(faqItems);
 ---
 
-<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, serviceSchema, faq]}>
+<BaseLayout title={title} description={description} canonical={url} alternates={alternates} schemas={[pageSchema, serviceSchema, faq]}>
   <!-- Hero -->
   <section class="editorial-section bg-white"
     style="--rule-top-x:8%;--rule-top-w:52%;--rule-bot-x:30%;--rule-bot-w:34%">

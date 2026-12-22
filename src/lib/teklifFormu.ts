@@ -40,6 +40,7 @@ export interface TeklifGonderimSecenekleri {
   nowFn?: () => Date;
   search?: string;
   yedekKaynak?: string;
+  timeoutMs?: number;
 }
 
 export interface TeklifGonderimSonucu {
@@ -215,6 +216,13 @@ export async function teklifFormuGonder(
     kaynak: (veri.kaynak ?? '').trim() || teklifKaynakEtiketi(secenekler.search, secenekler.yedekKaynak),
   };
 
+  const timeoutMs =
+    typeof secenekler.timeoutMs === 'number' && secenekler.timeoutMs > 0
+      ? secenekler.timeoutMs
+      : 15000;
+  const controller = new AbortController();
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+
   try {
     const yanit = await fetchFn(endpoint, {
       method: 'POST',
@@ -223,11 +231,12 @@ export async function teklifFormuGonder(
         Accept: 'application/json',
       },
       body: JSON.stringify(govde),
+      signal: controller.signal,
     });
 
-    const veriJson = await yanit.json().catch(() => ({} as Record<string, unknown>));
+    const veriJson = (await yanit.json().catch(() => ({}))) as Record<string, unknown>;
 
-    if (yanit.ok && (veriJson.ok === undefined || veriJson.ok === true)) {
+    if (yanit.ok && veriJson.ok === true) {
       return {
         ok: true,
         durum: 'basari',
@@ -238,10 +247,15 @@ export async function teklifFormuGonder(
       };
     }
 
+    const sunucuMesaji =
+      typeof veriJson.message === 'string' && veriJson.message.trim().length > 0 && veriJson.message.trim().length <= 300
+        ? veriJson.message.trim()
+        : TEKLIF_FORM_MESAJLARI.sunucuHata;
+
     return {
       ok: false,
       durum: 'sunucu_hatasi',
-      mesaj: TEKLIF_FORM_MESAJLARI.sunucuHata,
+      mesaj: sunucuMesaji,
       apiyeGonderildi: true,
       kvkkOnayZamani,
       statusCode: yanit.status,
@@ -254,5 +268,7 @@ export async function teklifFormuGonder(
       apiyeGonderildi: true,
       kvkkOnayZamani,
     };
+  } finally {
+    globalThis.clearTimeout(timeoutId);
   }
 }

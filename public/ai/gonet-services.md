@@ -14,7 +14,7 @@ Gonet, 2000 yılından bu yana İzmir merkezli olarak 9 yetkinlik kategorisinde 
    - `Organization`, `Service`, `DefinedTermSet`, `FAQPage` ve `SoftwareApplication` yapısal veri mühendisliği.
 3. **Creative AI ve Ticari AI Medya Lisanslama:**
    - Yapay zekâ destekli görsel/video üretim iş akışları ve FSEK uyumlu ticari AI medya lisanslama danışmanlığı (`/ticari-ai-medya-lisanslama`).
-4. **Şeffaf Hibrit IA Ajans Kurulumu ve Otomasyon:**
+4. **Şeffaf Hibrit AI Ajans Kurulumu ve Otomasyon:**
    - Kurumsal ekipler için anayasal sınırlı, insan denetimli yapay zekâ ajan iş akışları (`/ekibimiz`, `/ik`).
 5. **Dijital Performans Reklamcılığı ve Sosyal Medya Operasyonu:**
    - Google Ads, Meta Ads ve yeni nesil yapay zekâ reklam kanalları; tek çatı müşteri paneli (`https://panel.gonet.com.tr/`) üzerinden raporlama.

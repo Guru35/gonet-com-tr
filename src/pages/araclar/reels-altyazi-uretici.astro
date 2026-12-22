@@ -6,7 +6,7 @@ import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
 const title = 'Ücretsiz Reels ve Dikey Video Altyazı Üretici — 9:16 Kelime Vurgulu .ASS / .SRT | Gonet';
 const description =
-  'Reels, Shorts ve TikTok dikey videolarınız için kelime vurgulu Türkçe altyazı üretin. Qwen3-ASR BFF veya tarayıcı içi MIT Whisper yedeğiyle 9:16 önizleme yapıp .ASS ve .SRT indirin.';
+  'Reels, Shorts ve TikTok dikey videolarınız için kelime vurgulu Türkçe altyazı üretin. Tarayıcı içi MIT Whisper motoruyla 9:16 önizleme yapıp .ASS ve .SRT indirin.';
 const url = `${SITE_URL}/araclar/reels-altyazi-uretici`;
 
 const pageSchema = webpageSchema({
@@ -43,17 +43,17 @@ const faqMaddeleri = [
   {
     question: 'Reels ve video dosyalarım sunucuda saklanıyor mu veya model eğitimine giriyor mu?',
     answer:
-      'Hayır. Birincil Gonet BFF (/api/araclar/reels-altyazi) yolunda dosyalar yalnızca sunucu belleğinde anlık işlenir ve yanıt dönüldüğü anda silinir; kalıcı disk kaydı tutulmaz ve model eğitimine aktarılmaz. Tarayıcı İçi Yerel Modda (WebGPU/WASM) ise medya dosyanız cihazınızdan hiç çıkmaz (0 bayt dış aktarım).',
+      'Hayır. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Tarayıcı İçi Yerel Modda (WebGPU/WASM) medya dosyanız cihazınızdan hiç çıkmaz (0 bayt dış aktarım) ve model eğitimine aktarılmaz.',
   },
   {
-    question: 'Çift motorlu altyazı mimarisi nasıl çalışıyor ve günlük ücretsiz sınır nedir?',
+    question: 'Çift motorlu altyazı mimarisi nasıl çalışıyor?',
     answer:
-      'Birincil motor olarak Apache-2.0 lisanslı Qwen3-ASR uyumlu hız sınırlı Gonet BFF vekili çalışır (iç testlerde 16/16 Türkçe kelime doğruluğu gözlenmiştir) ve kayıt olmadan günlük 3 ücretsiz işlem sunar. Günlük limit dolduğunda ücretsiz üyelikle (panel.gonet.com.tr/giris) devam edebilir ya da sınırsız çalışan tarayıcı içi MIT onnx-community/whisper-base_timestamped yedeğine geçebilirsiniz.',
+      'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Dosyalarınız doğrudan cihazınızda MIT lisanslı onnx-community/whisper-base_timestamped modeliyle ücretsiz ve sınırsız olarak işlenir.',
   },
   {
     question: 'Sayfa açıldığında cihazıma büyük bir yapay zekâ modeli otomatik indiriliyor mu?',
     answer:
-      'Hayır. Sayfa açılışında arka planda hiçbir model ağırlığı indirilmez. Tarayıcı içi yerel model yalnızca siz Yerel Modu seçip bir dosya başlattığınızda veya BFF yedeği gerektiğinde indirilir. Model indirmeden test etmek için «Sentetik Örnek Dikey Klip Yükle ve Dene» düğmesini kullanabilirsiniz.',
+      'Hayır. Sayfa açılışında arka planda hiçbir model ağırlığı indirilmez. Tarayıcı içi yerel model yalnızca siz bir dosya başlattığınızda indirilir. Model indirmeden test etmek için «Sentetik Örnek Dikey Klip Yükle ve Dene» düğmesini kullanabilirsiniz.',
   },
   {
     question: '.ASS (9:16 Dikey) ve .SRT çıktıları arasındaki fark nedir?',
@@ -79,9 +79,9 @@ const ozellikKartlari = [
   },
   {
     no: '02',
-    baslik: 'Qwen3-ASR BFF + Yerel Whisper Yedeği',
+    baslik: 'Tarayıcı İçi Yerel Whisper (MIT)',
     aciklama:
-      'Qwen3-ASR (iç örneklem testinde 16/16 Türkçe kelime doğruluğu) uyumlu günlük 3 ücretsiz BFF vekili; hata veya limit aşımında tarayıcı içi MIT whisper-base_timestamped yedeğine geçer.',
+      'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Videolarınız doğrudan cihazınızda 0 bayt aktarımla MIT whisper-base_timestamped ile işlenir.',
   },
   {
     no: '03',
@@ -131,7 +131,7 @@ const ozellikKartlari = [
       <!-- Şeffaf KVKK Sıfır-Saklama Beyanı -->
       <div class="border border-black bg-slate-50 px-4 py-3 mb-10 text-xs sm:text-sm text-slate-800 leading-relaxed">
         <strong class="text-black">KVKK Sıfır-Saklama Güvencesi:</strong> Tarayıcı İçi Yerel Modda cihazınızdan
-        0 bayt veri çıkar; Gonet BFF yolunda ise dosyalar sunucu belleğinde anlık işlenip silinir, kalıcı
+        0 bayt veri çıkar. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif; dosyalarınız kalıcı
         saklanmaz ve yapay zekâ eğitiminde kullanılmaz. Ayrıntılar için{' '}
         <a href="/kvkk" class="underline font-medium text-black">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.
       </div>

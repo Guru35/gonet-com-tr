@@ -125,7 +125,7 @@ const ringSegs = annularSegments(services);
           { n: '190+', l: 'marka' },
           { n: `${sectors.length}`, l: 'sektör' },
           { n: '26', l: 'yıl' },
-          { n: '12+', l: 'türkiye ilki', accent: true },
+          { n: '23', l: 'kilometre taşı', accent: true },
         ].map((s) => (
           <div>
             <p class="editorial-display text-[20vw] lg:text-[8vw] xl:text-[130px] leading-[0.85]" style={s.accent ? 'color:#ff0000' : ''}>{s.n}</p>
@@ -205,7 +205,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">03 · Yıl bazında</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">İlkler.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Kilometre taşları.</h2>
       <svg viewBox="0 -20 1000 140" width="100%" class="block">
         <path d={linePathD} stroke="#000" stroke-width="1" fill="none" />
         {linePoints.map((p) => (
@@ -265,10 +265,10 @@ const ringSegs = annularSegments(services);
       <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-20">Beş kritik sayı.</h2>
       <div class="space-y-20 lg:space-y-24">
         {[
-          { n: '25K', label: 'DEÜ Uzaktan Eğitim — anlık eşzamanlı kullanıcı (Avrupa\'nın en büyüğü, 2014)' },
+          { n: '25K', label: 'DEÜ Uzaktan Eğitim — anlık canlı kullanıcı kapasitesi (50+ sunucu, Sakai + BigBlueButton, 2020)' },
           { n: '16K', label: 'Gökhan Kazancı LinkedIn takipçi' },
           { n: '2009', label: 'Google Dublin Agencies@Google · Türkiye temsilcisi' },
-          { n: 'İlk 3', label: 'Türkiye Google Partner ajansı · 2. Google Analytics partneri (2025)' },
+          { n: '12 yıl', label: "2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydık (bugünkü adıyla Google Partner)." },
           { n: '24', label: 'Behance projesi · 23.000 toplam izlenme' },
         ].map((it) => (
           <div class="grid grid-cols-12 gap-4 items-baseline">
@@ -316,9 +316,9 @@ const ringSegs = annularSegments(services);
   <section class="bg-white" data-section-anim>
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">07 · Dikey bar</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Yıl × ilk.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Yıl × eşik.</h2>
 
-      <svg viewBox="0 0 1000 360" width="100%" class="block" role="img" aria-label="Yıl bazında Türkiye ilki yoğunluğu">
+      <svg viewBox="0 0 1000 360" width="100%" class="block" role="img" aria-label="Yıl bazında kilometre taşı yoğunluğu">
         <!-- Y axis (0 → 3) -->
         {[0, 1, 2, 3].map((n) => {
           const yPos = 320 - n * 100;
@@ -330,7 +330,7 @@ const ringSegs = annularSegments(services);
           );
         })}
         <!-- Y axis label -->
-        <text x="20" y="60" font-size="10" letter-spacing="2" font-weight="700" fill="#000">İLK</text>
+        <text x="20" y="60" font-size="10" letter-spacing="2" font-weight="700" fill="#000">EŞİK</text>
         <text x="20" y="75" font-size="10" letter-spacing="2" fill="#404040">SAYISI</text>
 
         <!-- Bars -->
@@ -349,7 +349,7 @@ const ringSegs = annularSegments(services);
                 stroke={accent ? '#ff0000' : '#000'}
                 stroke-width={accent ? '6' : '4'}
               >
-                <title>{p.y}: {p.n} Türkiye ilki</title>
+                <title>{p.y}: {p.n} kilometre taşı</title>
               </line>
               {accent && (
                 <text x={x} y={320 - barH - 8} text-anchor="middle" font-size="13" font-weight="700" fill="#ff0000">{p.n}</text>
@@ -366,7 +366,7 @@ const ringSegs = annularSegments(services);
       </svg>
 
       <p class="text-[10px] uppercase tracking-[0.3em] opacity-60 mt-6">
-        her dikey çubuk = o yıldaki Türkiye ilki imzaları · zirveler #ff0000 · üzerine gel → tooltip
+        her dikey çubuk = o yıldaki kilometre taşı kayıtları · zirveler #ff0000 · üzerine gel → tooltip
       </p>
     </div>
   </section>

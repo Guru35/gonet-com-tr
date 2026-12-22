@@ -47,9 +47,9 @@ const faqMaddeleri = [
       'Hayır. Birincil çalışma modunda tüm çok açılı perspektif, stüdyo ışığı, temas gölgesi ve yansıma işlemleri WebGL2 ve HTML5 Canvas aracılığıyla tamamen kendi tarayıcınızda çalışır. Sunucuya 0 bayt görsel aktarılır ve KVKK kapsamında hiçbir ürün görseli saklanmaz.',
   },
   {
-    question: 'İsteğe bağlı Stüdyo BFF modu nasıl çalışır ve 429/502 hatasında ne olur?',
+    question: 'Sunucu (BFF) modu şu anda aktif mi?',
     answer:
-      'Tarayıcıdan hiçbir dış model barındırıcısına doğrudan çağrı atılmaz. İsteğe bağlı Stüdyo BFF düğmesi yalnızca aynı alan adındaki /api/araclar/cok-acili-urun-studyosu vekil ucuna sıfır-saklama isteği gönderir; yoğunluk sınırı (429) veya geçici kesinti (502/503) durumunda güvenli durum mesajı gösterir ve yerel tarayıcı stüdyosu kesintisiz çalışmaya devam eder.',
+      'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. Tarayıcıdan hiçbir dış model barındırıcısına çağrı atılmaz ve 5 açılık görselleriniz 0 bayt aktarımla doğrudan cihazınızda üretilir.',
   },
   {
     question: 'Hangi kamera açılarını ve zemin seçeneklerini üretebilirim?',
@@ -80,9 +80,9 @@ const ozellikKartlari = [
   },
   {
     no: '03',
-    baslik: 'BFF Vekil Uç & 429/502 Güvenli Geri Çekilme',
+    baslik: 'Sunucu Modu Yakında · Yerel Mod Aktif',
     aciklama:
-      'İstemciden dış üçüncü taraf alan adlarına çağrı yapılmaz; isteğe bağlı /api/araclar/cok-acili-urun-studyosu vekil ucu yoğunlukta güvenli biçimde yerel motora devreder.',
+      'İstemciden dış üçüncü taraf alan adlarına çağrı yapılmaz. Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif.',
   },
   {
     no: '04',

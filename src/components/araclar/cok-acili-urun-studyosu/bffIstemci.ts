@@ -7,6 +7,8 @@
 import type { IsikProfili, ZeminTemasi } from './studyoMotoru';
 
 export const BFF_UCU = '/api/araclar/cok-acili-urun-studyosu';
+/** Operatör kararı A2: Canlıda /api/araclar/* henüz aktif olmadığından sunucu modu pasif tutulur. */
+export const BFF_MODU_AKTIF = false;
 
 export type BffDurumKodu =
   | 'basarili'
@@ -64,6 +66,15 @@ export async function bffCokAciliUret(
   istek: BffStudyoIstegi,
   hariciSignal?: AbortSignal
 ): Promise<BffStudyoSonucu> {
+  if (!BFF_MODU_AKTIF) {
+    return {
+      ok: false,
+      durum: 'yedek-aktif',
+      mesaj:
+        'Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif. 5 açılık görselinizi 0 bayt aktarımla doğrudan cihazınızda üretebilirsiniz.',
+    };
+  }
+
   const kontrol = new AbortController();
   const zamanAsimi = window.setTimeout(() => kontrol.abort(), 25000);
   const bagla = () => kontrol.abort();

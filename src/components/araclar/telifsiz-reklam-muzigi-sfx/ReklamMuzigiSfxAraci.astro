@@ -147,9 +147,11 @@
     <button
       id="ses-bff-btn"
       type="button"
-      class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-black bg-white text-black text-sm font-medium hover:bg-black hover:text-white transition cursor-pointer"
+      disabled
+      aria-disabled="true"
+      class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 border border-slate-400 bg-slate-100 text-slate-700 text-sm font-medium cursor-not-allowed opacity-80"
     >
-      Stüdyo Yapay Zekâ ile Üret (BFF)
+      Sunucu modu yakında — şu an tarayıcı içi yerel mod aktif
     </button>
   </div>
 
@@ -218,7 +220,7 @@
     type RuhHali,
     type SfxTuru,
   } from './webAudioSentez';
-  import { bffSesUret } from './bffIstemci';
+  import { bffSesUret, BFF_MODU_AKTIF } from './bffIstemci';
 
   const katMuzikBtn = document.getElementById('kat-muzik-btn') as HTMLButtonElement | null;
   const katSfxBtn = document.getElementById('kat-sfx-btn') as HTMLButtonElement | null;
@@ -283,7 +285,7 @@
     if (!durumKutusu || !durumMetin) return;
     durumMetin.textContent = mesaj;
     durumKutusu.className = uyariMi
-      ? 'mt-5 border-2 border-amber-700 bg-amber-50 p-4 text-sm text-black'
+      ? 'mt-5 border-2 durum-kutu-uyari p-4 text-sm'
       : 'mt-5 border border-slate-400 bg-white p-4 text-sm text-slate-800';
   }
 
@@ -412,7 +414,7 @@
         durumGoster(sonuc.mesaj, true);
       }
     } finally {
-      bffBtn.disabled = false;
+      bffBtn.disabled = !BFF_MODU_AKTIF;
       bffBtn.textContent = eskiYazi;
     }
   });
