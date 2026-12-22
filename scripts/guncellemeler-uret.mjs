@@ -117,6 +117,24 @@ function main() {
   return kayitlar;
 }
 
+function sigKlonMu() {
+  try {
+    return execSync('git rev-parse --is-shallow-repository', { encoding: 'utf8' }).trim() === 'true';
+  } catch {
+    return false;
+  }
+}
+
+/*
+ * Koruma: sığ (shallow) klonda (ör. CI actions/checkout fetch-depth: 1) git log
+ * yalnızca son commit'i döndürebilir; bu durumda mevcut dosyayı tek kayıtla ezmek
+ * yerine olduğu gibi bırak.
+ */
+if (sigKlonMu() && existsSync(CIKTI)) {
+  console.log(`  → Sığ klon algılandı, mevcut ${CIKTI} dokunulmadan bırakıldı.`);
+  process.exit(0);
+}
+
 let kayitlar = [];
 try {
   kayitlar = main();

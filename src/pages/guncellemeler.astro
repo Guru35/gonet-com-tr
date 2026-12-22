@@ -163,7 +163,13 @@ const filtreler = [
        ayrıca [data-theme="dark"] kuralı gerekmiyor. Bu sayfada Tailwind'in text-black
        utility'si tema flip'ini almıyordu; token yolu her iki temada da doğru çalışıyor. */
     .tip-chip.is-active { background: var(--text); color: var(--bg); }
-    .kayit-link { color: var(--text); }
+    .kayit-link {
+      display: inline-block;
+      min-width: 44px;
+      min-height: 44px;
+      padding-block: 11px;
+      color: var(--text);
+    }
     .kayit-link:hover { background: var(--text); color: var(--bg); }
   </style>
 
