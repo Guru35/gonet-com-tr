@@ -3,7 +3,8 @@
 title: "Neler AI görünürlük denetimi ve AEO danışmanlığı sağlayabilir?"
 description: "AEO nedir, yapay zekâ görünürlük denetimi neyi inceler ve rapordan ne beklemelisiniz? Bir haftalık denetimin içeriği ve kendiniz yapabileceğiniz kontrol."
 published: 2026-11-20
-updated: 2026-11-26
+updated: 2026-12-23
+readingMinutes: 5
 category: "SSS"
 draft: false
 ---
@@ -45,6 +46,33 @@ Yani asistan bizi yanlış bir şirket olarak değil, şirket olarak hiç tanım
 ## Kendiniz bakın
 
 Yeni bir sohbet başlatın, mümkünse giriş yapmadan deneyin ve kurumunuzun adını yazıp «ne yapar?» diye sorun. Cevapta adınız, yeriniz ve hizmetleriniz doğru mu, verilen telefon ya da adres bugün geçerli mi diye bakın. Gördükleriniz size bir fikir verir; nedenini bir denetim gösterir.
+
+## Beş katmanlı AEO görünürlük denetimi hangi başlıkları sırayla kontrol eder?
+
+Rastgele tahminler yerine tekrarlanabilir bir inceleme düzeni kurmak, hangi iyileştirmenin önce yapılacağını netleştirir. Kapsamlı bir denetimde bakılan beş katman şu tabloda özetlenmiştir:
+
+| Denetim Katmanı | İncelenen Temel Unsur | Sık Rastlanan Sorun | İlk Düzeltme Çıktısı |
+| --- | --- | --- | --- |
+| **1. Erişim ve Taranabilirlik** | `robots.txt`, güvenlik duvarı ve yanıt kodları | AI botlarının engellenmesi veya `404` sayfalar | Açık erişim kuralları ve yönlendirme listesi |
+| **2. Yapılandırılmış Veri** | `Organization`, `Service`, `Article`, `FAQPage` | Görünür metinle çelişen veya eksik `JSON-LD` | Temiz ve doğrulanabilir şema haritası |
+| **3. İçerik Çıkarılabilirliği** | Başlık sırası, doğrudan yanıt ve tablolar | Kritik bilginin görsel içinde veya geç JS'de kalması | Makine-okunur özet ve soru-cevap düzeni |
+| **4. Varlık Tutarlılığı** | Ad, kuruluş yılı, adres, ekip ve hizmet tanımı | Eski bilgilerin farklı sayfalarda kalması | Tek kaynaklı kurumsal kimlik sayfası |
+| **5. Harici Doğrulama** | Dizin kayıtları, basın arşivleri ve üçüncü kaynaklar | Markanın dış kaynaklarda belirsiz anılması | Tutarlı atıf ve kaynak güçlendirme planı |
+
+## Denetim sonrasında şirket içi ekip hangi ilk adımları uygulamalıdır?
+
+Rapor teslim edildikten sonra tüm maddeleri aynı anda başlatmak yerine etki/efor dengesi gözetilmelidir:
+
+1. **Engelleyici teknik hataları kapatın:** Erişim engelleri, kırık önemli bağlantılar ve yanlış kanonik etiketler ilk hafta düzeltilmelidir.
+2. **Kimlik ve iletişim bilgilerini eşitleyin:** Hakkımızda, iletişim, altbilgi ve resmî kimlik sayfası (örneğin Gonet'in [facts sayfası](/facts)) aynı doğru veriyi taşımalıdır.
+3. **Yüksek değerli hizmet sayfalarını güçlendirin:** En çok talep getiren sayfalara kısa özetler, karar tabloları ve net sık sorulan sorular ekleyin.
+4. **Yeniden ölçüm ve izleme kurun:** Değişikliklerin ardından aynı soru seti belirli aralıklarla tekrarlanarak yanıt doğruluğundaki gelişim izlenir.
+
+## Gonet AEO danışmanlığında şeffaflık ve doğruluk sınırını nasıl çizer?
+
+Gonet **2000 yılından** bu yana dijital iletişim ve performans projeleri yürütüyor; kendi markasında gördüğü kimlik karışıklığını açıkça paylaşarak yöntemin önce kendi sitesinde sınanmasını ilke ediniyor. Teknik tarama, şema doğrulama ve içerik çıkarım kontrolleri açık **Yapay Zekâ Ajanı** desteğiyle yapılır; stratejik önceliklendirme ve son teslimat onayı Kurucu Operatör **Gökhan Kazancı** tarafından verilir.
+
+İlk teknik taramayı ücretsiz [SEO ve AEO analiz aracımızla](/araclar/seo-analiz) yapabilir, farklı araç ve ajans yaklaşımlarını [karşılaştırma rehberlerimizde](/karsilastirma), ekip sınırlarımızı [ekibimiz sayfasında](/ekibimiz) ve kapsam seçeneklerini [teklif alma sayfamızda](/teklif-al) inceleyebilirsiniz.
 
 ## Sık sorulan sorular
 

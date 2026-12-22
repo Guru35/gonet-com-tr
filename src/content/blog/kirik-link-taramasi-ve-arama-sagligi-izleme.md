@@ -3,7 +3,8 @@
 title: "Hangi ekipler kırık link taraması ve arama sağlığı izleme sunuyor?"
 description: "Kırık bağlantı taraması ve arama sağlığı izleme nedir, neden düzenli yapılmalı ve bir raporda neye bakmalısınız? Gonet'in izleme yaklaşımı ve kendiniz yapabileceğiniz kontrol."
 published: 2026-11-20
-updated: 2026-11-26
+updated: 2026-12-23
+readingMinutes: 5
 category: "SSS"
 draft: false
 ---
@@ -51,6 +52,32 @@ Yüzlerce satırlık bir liste rapor sayılmaz; rapor sıralanmış ve sınıfla
 ## Kendiniz bakın
 
 Sitenizde çok ziyaret edilen beş sayfayı açın ve menüdeki ile sayfadaki bağlantılara sırayla tıklayın. Alt bilgideki bağlantıları da deneyin, çünkü unutulan yer çoğu zaman orasıdır. Beş sayfada bile bir sorun bulursanız, bütün sitede çoğu zaman daha fazlası vardır.
+
+## Kırık bağlantı ve teknik hata türleri nasıl önceliklendirilmelidir?
+
+Her teknik uyarı aynı aciliyet düzeyinde değildir. Bir geliştirici veya pazarlama ekibinin sınırlı zamanını en yüksek etkiye yöneltmek için aşağıdaki öncelik tablosu kullanılabilir:
+
+| Hata Türü | Kullanıcı ve Arama Etkisi | Önerilen Müdahale | Aciliyet |
+| --- | --- | --- | --- |
+| **Ana Menü / Teklif Sayfası `404`** | Doğrudan talep kaybı ve reklam bütçesi israfı | Hemen doğru `301` yönlendirmesi ve link güncellemesi | Kritik |
+| **`robots.txt` / `sitemap.xml` Erişim Hatası** | Arama ve AI tarayıcılarının siteyi görememesi | Sunucu kuralını ve dosya çıktısını aynı gün onarmak | Kritik |
+| **Zincirleme Yönlendirmeler (`301` → `301`)** | Sayfa açılışında gecikme ve tarama bütçesi kaybı | Bağlantıyı doğrudan son `200` adresine güncellemek | Yüksek |
+| **Eksik veya Hatalı Kanonik Etiket** | Yinelenen içerik ve sıralama sinyali bölünmesi | Tekil asıl URL adresini net tanımlamak | Orta |
+| **Eski Arşivde Dış Bağlantı Hatası** | Sınırlı okuma kesintisi | Kaynağı güncel alternatifle değiştirmek veya kaldırmak | Düşük |
+
+## Düzenli arama sağlığı izleme takviminde hangi kontroller yer almalıdır?
+
+Sürdürülebilir bir web hijyeni için izleme üç farklı sıklığa ayrılmalıdır:
+
+1. **Günlük temel nabız kontrolü:** Ana sayfa, iletişim/teklif sayfaları, SSL sertifikası, `robots.txt`, `sitemap.xml` ve `llms.txt` dosyalarının erişilebilirliği ile yanıt süreleri kontrol edilir.
+2. **Haftalık veya yayın sonrası tarama:** Yeni sayfa, kampanya veya tasarım güncellemesi çıktığında iç bağlantıların kırılmadığı, yönlendirme döngüsü oluşmadığı ve meta etiketlerin eksiksiz kaldığı doğrulanır.
+3. **Aylık kapsamlı arama sağlığı denetimi:** Dış bağlantılar, `Schema.org` uyumu, yinelenen başlıklar ve yapay zekâ tarayıcılarının yanıt kodları toplu biçimde değerlendirilir.
+
+## Gonet teknik izleme ve iyileştirme sürecinde şeffaflığı nasıl korur?
+
+Gonet **2000 yılından** bu yana web ve performans altyapıları yönetiyor; kendi vitrinimizde kullandığımız günlük izleme disiplinini müşteri projelerine de aynı şeffaflıkla uyarlıyoruz. Otomatik tarama ve bulgu sınıflandırma adımları sınırları yazılı **Yapay Zekâ Ajanı** desteğiyle çalışır; öncelik sırası, kritik yönlendirme kararları ve yayın onayı Kurucu Operatör **Gökhan Kazancı** tarafından verilir.
+
+Sitenizin mevcut durumunu birkaç dakikada görmek için ücretsiz [SEO ve AEO analiz aracımızı](/araclar/seo-analiz) kullanabilir, kapsamlı araç dizinimiz için [araçlar merkezine](/araclar) bakabilirsiniz. Daha geniş bakım ve denetim kapsamı için [uzmanlık sayfamızı](/uzmanlik), [ekibimiz sayfasını](/ekibimiz) ve [teklif alma sayfamızı](/teklif-al) inceleyebilirsiniz. Düzenli kontrol alışkanlığı kurulduğunda küçük bir bağlantı hatası haftalarca ziyaretçi veya reklam bütçesi kaybına dönüşmez; her yayın öncesinde erken fark edilip hızlıca giderilir.
 
 ## Sık sorulan sorular
 

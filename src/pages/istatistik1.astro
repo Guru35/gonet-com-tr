@@ -143,7 +143,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">01 · Sektör</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Dağılım.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-16">Dağılım.</h2>
       <div class="space-y-5">
         {sectors.map((s) => {
           const pct = (s.n / maxN) * 100;
@@ -168,7 +168,7 @@ const ringSegs = annularSegments(services);
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7">
         <p class="text-[10px] uppercase tracking-[0.4em] mb-8">02 · Hizmet</p>
-        <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Karışım.</h2>
+        <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-16">Karışım.</h2>
         <ul class="space-y-5">
           {services.map((s) => (
             <li class="flex items-baseline gap-4 border-b border-black/15 pb-3">
@@ -205,7 +205,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">03 · Yıl bazında</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Kilometre taşları.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-16">Kilometre taşları.</h2>
       <svg viewBox="0 -20 1000 140" width="100%" class="block">
         <path d={linePathD} stroke="#000" stroke-width="1" fill="none" />
         {linePoints.map((p) => (
@@ -235,7 +235,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">04 · Sosyal</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Kanallar.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-16">Kanallar.</h2>
       <div class="space-y-8 lg:space-y-10 max-w-4xl">
         {social.map((s) => {
           const pct = (s.val / socialTot) * 100;
@@ -262,7 +262,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">05 · Vurgu</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-20">Beş kritik sayı.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-20">Beş kritik sayı.</h2>
       <div class="space-y-20 lg:space-y-24">
         {[
           { n: '25K', label: 'DEÜ Uzaktan Eğitim — anlık canlı kullanıcı kapasitesi (50+ sunucu, Sakai + BigBlueButton, 2020)' },
@@ -289,7 +289,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">06 · Mikro trend</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-20">Üç çizgi.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-20">Üç çizgi.</h2>
       <div class="grid lg:grid-cols-3 gap-16 lg:gap-12">
         {[
           { lbl: 'LinkedIn · 2020 → 2026', pts: '5,55 25,52 50,48 75,40 100,32 130,22 160,12 195,5', val: '16K+', accent: true },
@@ -316,7 +316,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white" data-section-anim>
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">07 · Dikey bar</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Yıl × eşik.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-16">Yıl × eşik.</h2>
 
       <svg viewBox="0 0 1000 360" width="100%" class="block" role="img" aria-label="Yıl bazında kilometre taşı yoğunluğu">
         <!-- Y axis (0 → 3) -->
@@ -377,7 +377,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white" data-section-anim>
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">08 · Alan</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Marka büyümesi.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-16">Marka büyümesi.</h2>
 
       {(() => {
         // Kümülatif portföy büyümesi — yıl bazında toplam marka
@@ -451,7 +451,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white" data-section-anim>
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">09 · Dağılım</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Nokta dağılımı.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-16">Nokta dağılımı.</h2>
 
       {(() => {
         const w = 1000, h = 360, padL = 60, padR = 30, padT = 30, padB = 60;
@@ -521,7 +521,7 @@ const ringSegs = annularSegments(services);
   <section class="bg-white" data-section-anim>
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <p class="text-[10px] uppercase tracking-[0.4em] mb-8">10 · Basamak</p>
-      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[0.9] mb-16">Vaka akışı.</h2>
+      <h2 class="editorial-display text-[12vw] lg:text-[6vw] xl:text-[80px] leading-[1.08] mb-16">Vaka akışı.</h2>
 
       {(() => {
         const data = [
