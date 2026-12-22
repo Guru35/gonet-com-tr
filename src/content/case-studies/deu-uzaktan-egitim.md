@@ -1,6 +1,6 @@
 ---
 title: "Dokuz Eylül Üniversitesi Uzaktan Eğitim Sistemi"
-description: "Kurulduğunda Avrupa'nın en büyüğü olan canlı uzaktan eğitim platformu — anlık 25.000 kullanıcı, 2 ayda hayata geçirildi."
+description: "Anlık 25.000 eşzamanlı kullanıcı taşıyan canlı uzaktan eğitim platformu — 2 ayda hayata geçirildi."
 ogImage: "/case-studies/deu-uzaktan-egitim.jpg"
 client: "Dokuz Eylül Üniversitesi (DEÜ)"
 industry: "Yükseköğretim / EdTech"
@@ -13,8 +13,8 @@ year: 2020
 results:
   - metric: "Anlık eşzamanlı kullanıcı"
     value: "25.000"
-  - metric: "Avrupa ölçeği"
-    value: "En büyük canlı eğitim platformu"
+  - metric: "Eşzamanlı ölçek"
+    value: "Anlık 25.000 kullanıcılı canlı eğitim platformu"
   - metric: "Kurulum süresi"
     value: "2 ay"
 lang: tr
@@ -37,7 +37,7 @@ Gonet, 26 yıllık yazılım ve proje yönetimi deneyimini bir araya getirerek *
 ## Sonuç
 
 - **Anlık 25.000 kullanıcı kapasitesi** çalışır halde
-- Kurulduğunda **Avrupa'nın en büyüğü** — tek kurumun kendi altyapısı üzerinde
+- **Anlık 25.000 eşzamanlı kullanıcı** — tek kurumun kendi altyapısı üzerinde yüksek ölçekli canlı eğitim platformu
 - **2 ayda** kurulum — emsali projeler 9-12 ay sürer
 - Eğitim aksamadan binlerce derse erişti
 

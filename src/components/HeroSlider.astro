@@ -35,7 +35,7 @@ const tilts = ['-1.1deg', '0.8deg', '-0.6deg', '1deg', '-0.9deg', '0.5deg', '-1d
          işletim sisteminden farklıysa aşağıdaki betik yalnız o durumda görseli değiştirir. -->
     <picture class="hero-bg-pic">
       <source media="(prefers-color-scheme: dark)" srcset={markaBgDark} />
-      <img class="hero-bg" src={markaBgLight} alt="" fetchpriority="high" decoding="async" />
+      <img class="hero-bg" src={markaBgLight} alt="" width="1920" height="1072" fetchpriority="high" decoding="async" />
     </picture>
     <script is:inline define:vars={{ markaBgDark, markaBgLight }}>
       (function () {
@@ -196,7 +196,7 @@ const tilts = ['-1.1deg', '0.8deg', '-0.6deg', '1deg', '-0.9deg', '0.5deg', '-1d
     z-index: 2;
     max-width: 80rem;
     margin: 0 auto;
-    padding: clamp(5.5rem, 11vh, 8rem) 1.5rem clamp(11rem, 27vh, 15rem);
+    padding: clamp(5.5rem, 11vh, 8rem) 1.5rem clamp(12.5rem, 30vh, 17rem);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -272,8 +272,8 @@ const tilts = ['-1.1deg', '0.8deg', '-0.6deg', '1deg', '-0.9deg', '0.5deg', '-1d
   }
   .fm-konum { font-size: clamp(1.1rem, 1.7vw, 1.75rem); line-height: 1; color: var(--txt); }
   .fm-text {
-    font-size: clamp(0.75rem, 0.9vw, 0.9rem); line-height: 1.35; color: var(--txt-soft);
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: clamp(0.75rem, 0.9vw, 0.9rem); line-height: 1.4; color: var(--txt-soft);
+    overflow: visible;
   }
   .fm-konsept { display: none; }
   @media (min-width: 768px) { .fm-konsept { display: block; } }

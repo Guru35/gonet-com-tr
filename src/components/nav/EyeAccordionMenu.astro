@@ -43,7 +43,7 @@ const ctaDolu =
   'items-center justify-center min-h-[44px] box-border bg-accent-600 text-[#000000] hover:bg-black hover:text-white transition-colors font-semibold uppercase text-[11px]';
 ---
 
-<div class="fixed right-5 lg:right-8 z-50 print:hidden" id="eye-widget" style="bottom: var(--eye-cerez-h, var(--cerez-h, 0px));">
+<div class="fixed right-3 sm:right-5 lg:right-8 z-50 print:hidden" id="eye-widget" style="bottom: var(--eye-cerez-h, var(--cerez-h, 0px));">
   <button
     id="eye-toggle"
     type="button"
@@ -134,7 +134,7 @@ const ctaDolu =
                           <li>
                             <a
                               href={oge.href}
-                              class={`min-h-[44px] px-2.5 py-2 flex items-center justify-between gap-2 text-sm transition-colors ${
+                              class={`min-h-[44px] px-2.5 py-2 flex items-center justify-between gap-3 text-sm transition-colors ${
                                 aktif
                                   ? 'bg-black text-white font-semibold'
                                   : 'text-black hover:bg-black hover:text-white'
@@ -152,7 +152,7 @@ const ctaDolu =
                                 </span>
                               </span>
                               {oge.rozet && (
-                                <span class="shrink-0 px-1.5 py-0.5 bg-accent-600 text-[#000000] text-[10px] font-semibold uppercase tracking-[0.12em]">
+                                <span class="shrink-0 ml-1 px-2 py-0.5 whitespace-nowrap bg-accent-600 text-[#000000] text-[10px] font-semibold uppercase tracking-[0.12em]">
                                   {oge.rozet}
                                 </span>
                               )}
@@ -172,11 +172,11 @@ const ctaDolu =
       <div class="pt-4 space-y-2">
         <a
           href={aksiyonlar.seoAnaliz.href}
-          class={`flex w-full justify-between px-3 ${ctaCerceveli} tracking-[0.16em]`}
+          class={`flex w-full items-center justify-between gap-3 px-3 ${ctaCerceveli} tracking-[0.16em]`}
         >
           <span>{aksiyonlar.seoAnaliz.label}</span>
           {aksiyonlar.seoAnaliz.rozet && (
-            <span class="px-1.5 py-0.5 bg-accent-600 text-[#000000] text-[10px] tracking-[0.12em]">
+            <span class="shrink-0 ml-1 px-2 py-0.5 whitespace-nowrap bg-accent-600 text-[#000000] text-[10px] tracking-[0.12em]">
               {aksiyonlar.seoAnaliz.rozet}
             </span>
           )}
@@ -375,6 +375,11 @@ const ctaDolu =
       }
       #eye-widget {
         z-index: 110 !important;
+      }
+      /* Mobil ve tablette üst menüdeki #mobile-menu-toggle #eye-menu'yü açar;
+         yüzen #eye-toggle içerik/CTA örtmemesi için gizlenir (F-QA-01). */
+      #eye-toggle {
+        display: none !important;
       }
     }
   </style>

@@ -627,8 +627,10 @@ for (const cardId of Object.keys(EXAMPLES)) {
       kvkk:form.kvkk.checked
     };
     btn.disabled=true;btn.textContent='Gönderiliyor…';
+    var controller=new AbortController();
+    var timer=window.setTimeout(function(){controller.abort();},15000);
     fetch('https://panel.gonet.com.tr/api/sector-request',{
-      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal
     }).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
     .then(function(res){
       if(res.ok&&res.d&&res.d.ok){
@@ -639,10 +641,10 @@ for (const cardId of Object.keys(EXAMPLES)) {
         show((res.d&&res.d.message)||'Bir sorun oluştu, lütfen tekrar deneyin.');
         btn.disabled=false;btn.textContent='Örneklerimi hazırlayın →';
       }
-    }).catch(function(){
-      show('Bağlantı hatası. Lütfen birazdan tekrar deneyin.');
+    }).catch(function(err){
+      show(err&&err.name==='AbortError'?'İstek zaman aşımına uğradı. Lütfen tekrar deneyin.':'Bağlantı hatası. Lütfen birazdan tekrar deneyin.');
       btn.disabled=false;btn.textContent='Örneklerimi hazırlayın →';
-    });
+    }).finally(function(){window.clearTimeout(timer);});
   });}
 })();
 </script>

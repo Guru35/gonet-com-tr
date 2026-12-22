@@ -2,26 +2,63 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gonet.com.tr/facts</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://gonet.com.tr/facts.md</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://gonet.com.tr/ai/gonet-company.md</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://gonet.com.tr/ai/gonet-product.md</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://gonet.com.tr/ai/gonet-services.md</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://gonet.com.tr/ai/gonet-proof.md</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gonet.com.tr/ai/gonet-kvkk-rizago.md</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <!-- Gonet One: https://gonet.com.tr/araclar, https://gonet.com.tr/araclar/crmgo ve https://gonet.com.tr/araclar/kvkk-denetim (CRMgo, MetriGO, RızaGo, Görünürlük) -->
+  <url>
+    <loc>https://gonet.com.tr/araclar</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gonet.com.tr/araclar/crmgo</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gonet.com.tr/araclar/kvkk-denetim</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gonet.com.tr/karsilastirma</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gonet.com.tr/karsilastirma/self-serve-aeo-araclari-vs-anahtar-teslim-ajans</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gonet.com.tr/karsilastirma/ham-veri-aeo-platformlari-vs-guven-aralikli-raporlama</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gonet.com.tr/karsilastirma/klasik-seo-yazilimlari-vs-odakli-aeo-geo-izleme</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://gonet.com.tr/karsilastirma/ek-ucretli-marka-radari-modulleri-vs-sabit-tl-paketler</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

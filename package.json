@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/guncellemeler-uret.mjs && astro build",
-    "build:hizli": "astro build",
+    "build:hizli": "node scripts/guncellemeler-uret.mjs && astro build",
     "guncellemeler": "node scripts/guncellemeler-uret.mjs",
     "preview": "astro preview",
     "astro": "astro",

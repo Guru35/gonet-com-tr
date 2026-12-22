@@ -16,10 +16,9 @@ const catCounts = posts.reduce((acc, p) => {
 }, {} as Record<string, number>);
 const categories = Object.entries(catCounts).sort((a, b) => b[1] - a[1]);
 
-const title = 'Blog — Gonet\'ten Dijital, AI ve SEO/AEO İçgörüleri';
+const title = 'Blog — Dijital, AI ve SEO/AEO İçgörüleri | Gonet';
 const description =
-  'Reklam ajansları, dijital pazarlama, AEO/GEO, sağlık turizmi, web tasarım. ' +
-  'Gonet\'in 26 yıllık (2000\'den beri) sektör deneyiminden çıkardığı içgörüler.';
+  "Gonet'in 26 yıllık sektör deneyiminden dijital pazarlama, AEO/GEO, sağlık turizmi ve web tasarım analizleri.";
 
 const blogSchema = webpageSchema({
   title,
@@ -59,7 +58,7 @@ const blogSchema = webpageSchema({
         <button
           type="button"
           data-filter="all"
-          class="cat-chip is-active text-[11px] font-medium uppercase tracking-[0.3em] px-3 py-1.5 border border-black hover:bg-black hover:text-white transition-colors"
+          class="cat-chip is-active inline-flex items-center min-h-[44px] text-[11px] font-medium uppercase tracking-[0.3em] px-3 py-2 border border-black hover:bg-black hover:text-white transition-colors"
           aria-pressed="true"
         >
           Tümü · {posts.length}
@@ -68,7 +67,7 @@ const blogSchema = webpageSchema({
           <button
             type="button"
             data-filter={cat}
-            class="cat-chip text-[11px] font-medium uppercase tracking-[0.3em] px-3 py-1.5 border border-black hover:bg-black hover:text-white transition-colors"
+            class="cat-chip inline-flex items-center min-h-[44px] text-[11px] font-medium uppercase tracking-[0.3em] px-3 py-2 border border-black hover:bg-black hover:text-white transition-colors"
             aria-pressed="false"
           >
             {cat} · {count}
@@ -79,7 +78,7 @@ const blogSchema = webpageSchema({
         href="/haberler"
         title="Liste görünümü"
         aria-label="Liste görünümünde görüntüle"
-        class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.3em] px-3 py-1.5 border border-black hover:bg-black hover:text-white transition-colors"
+        class="inline-flex items-center min-h-[44px] gap-2 text-[11px] font-medium uppercase tracking-[0.3em] px-3 py-2 border border-black hover:bg-black hover:text-white transition-colors"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
           <line x1="8" y1="6" x2="21" y2="6"></line>
@@ -100,6 +99,7 @@ const blogSchema = webpageSchema({
       {posts.length === 0 ? (
         <p class="text-2xl">Henüz blog yazısı eklenmedi.</p>
       ) : (
+        <>
         <div class="space-y-28 lg:space-y-40">
           {posts.map((post, idx) => {
             // Deterministik tilt: ±1.5deg (1440px'te kartlar arası 0 px çakışma)
@@ -132,13 +132,19 @@ const blogSchema = webpageSchema({
                           <img
                             src={post.data.ogImageLight || post.data.ogImage}
                             alt=""
+                            width="800"
+                            height="600"
                             loading="lazy"
+                            decoding="async"
                             class="blog-kart-img blog-kart-img--light w-full h-full object-contain transition-all duration-500"
                           />
                           <img
                             src={post.data.ogImage}
                             alt=""
+                            width="800"
+                            height="600"
                             loading="lazy"
+                            decoding="async"
                             class="blog-kart-img blog-kart-img--dark w-full h-full object-contain transition-all duration-500"
                           />
                         </div>
@@ -184,6 +190,19 @@ const blogSchema = webpageSchema({
             );
           })}
         </div>
+        {posts.length > 12 && (
+          <div id="blog-load-more-wrap" class="mt-20 lg:mt-28 flex flex-col items-center gap-3">
+            <button
+              type="button"
+              id="blog-load-more"
+              class="inline-flex items-center justify-center min-h-[48px] px-8 py-3 border border-[var(--control-border)] bg-white text-black text-xs font-semibold uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-colors cursor-pointer"
+            >
+              Daha fazla yükle
+            </button>
+            <p id="blog-load-status" class="text-xs text-slate-600" aria-live="polite"></p>
+          </div>
+        )}
+        </>
       )}
     </div>
   </section>
@@ -207,21 +226,73 @@ const blogSchema = webpageSchema({
 
   <script is:inline>
     (function () {
+      const SAYFA_BOYUTU = 12;
       const chips = document.querySelectorAll('.cat-chip');
-      const cards = document.querySelectorAll('.blog-card');
+      const cards = Array.from(document.querySelectorAll('.blog-card'));
+      const loadMoreWrap = document.getElementById('blog-load-more-wrap');
+      const loadMoreBtn = document.getElementById('blog-load-more');
+      const loadStatus = document.getElementById('blog-load-status');
+      let aktifFiltre = 'all';
+      let gorunenLimit = SAYFA_BOYUTU;
+
+      function uygula() {
+        const eslesenler = cards.filter((card) => {
+          const cat = card.getAttribute('data-category');
+          return aktifFiltre === 'all' || cat === aktifFiltre;
+        });
+
+        const limit = aktifFiltre === 'all' ? gorunenLimit : eslesenler.length;
+        let gosterilen = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const eslesir = aktifFiltre === 'all' || cat === aktifFiltre;
+          if (!eslesir) {
+            card.style.display = 'none';
+            return;
+          }
+          if (gosterilen < limit) {
+            card.style.display = '';
+            gosterilen += 1;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (loadMoreWrap && loadMoreBtn) {
+          const kalan = Math.max(0, eslesenler.length - gosterilen);
+          if (aktifFiltre !== 'all' || kalan === 0) {
+            loadMoreWrap.hidden = true;
+          } else {
+            loadMoreWrap.hidden = false;
+            loadMoreBtn.textContent = 'Daha fazla yükle (' + kalan + ')';
+            if (loadStatus) {
+              loadStatus.textContent = gosterilen + ' / ' + eslesenler.length + ' yazı gösteriliyor';
+            }
+          }
+        }
+      }
+
       chips.forEach((chip) => {
         chip.addEventListener('click', () => {
-          const filter = chip.getAttribute('data-filter');
+          aktifFiltre = chip.getAttribute('data-filter') || 'all';
+          if (aktifFiltre === 'all') gorunenLimit = SAYFA_BOYUTU;
           chips.forEach((c) => {
             c.classList.toggle('is-active', c === chip);
             c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
           });
-          cards.forEach((card) => {
-            const cat = card.getAttribute('data-category');
-            card.style.display = filter === 'all' || cat === filter ? '' : 'none';
-          });
+          uygula();
         });
       });
+
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          gorunenLimit += SAYFA_BOYUTU;
+          uygula();
+        });
+      }
+
+      uygula();
     })();
   </script>
 

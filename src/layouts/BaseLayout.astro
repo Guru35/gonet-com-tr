@@ -11,6 +11,7 @@ interface Props {
   description: string;
   canonical?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
   schemas?: Record<string, any> | Record<string, any>[];
   lang?: 'tr' | 'en';
   alternates?: { lang: string; href: string }[];
@@ -25,6 +26,7 @@ const {
   description,
   canonical,
   ogImage = '/og-default.png',
+  ogType = 'website',
   schemas,
   lang = 'tr',
   alternates,
@@ -108,9 +110,10 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
 
     <!-- Inter (Adobe Clean'e en yakın açık alternatif) — kendi alan adımızdan (rıza öncesi üçüncü taraf isteği yok); @font-face: global.css -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -208,6 +211,9 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           window.dataLayer.push({ event: 'gonet_riza', gonet_riza_ga4: durum.ga4, gonet_riza_yandex: durum.yandex, gonet_riza_ads: durum.ads });
           if (durum.ga4 || durum.yandex || (GTM_ADS_TEK_BASINA && durum.ads)) gtmYukle();
           if (durum.cloudflare) cfYukle();
+          if (durum.ga4 || durum.cloudflare) {
+            try { window.dispatchEvent(new CustomEvent('gonet:riza-degisti', { detail: { ga4: durum.ga4, cloudflare: durum.cloudflare } })); } catch (e) {}
+          }
         };
       })();
       window.klaroConfig = {
@@ -292,8 +298,9 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
         ],
       };
     </script>
-    <!-- Klaro consent manager 0.7.22 (BSD-3) — kendi alan adımızdan (public/vendor/klaro; dosyalar eski CDN SRI özetleriyle doğrulandı) -->
-    <link rel="stylesheet" href="/vendor/klaro/klaro.min.css" />
+    <!-- Klaro consent manager 0.7.22 (BSD-3) — kendi alan adımızdan (public/vendor/klaro; render-blocking azaltıldı) -->
+    <link rel="stylesheet" href="/vendor/klaro/klaro.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/vendor/klaro/klaro.min.css" /></noscript>
     <script defer src="/vendor/klaro/klaro-no-css.js"></script>
   </head>
 
@@ -585,12 +592,12 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
     </style>
 
     <!-- Feedback Chatbox Lightbox — Gonet editöryel UI dili (siyah/beyaz/kırmızı, no rounded, hairline) -->
-    <div id="feedback-lightbox" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <div id="feedback-lightbox" class="fixed inset-0 z-[1100] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
       <div class="bg-white w-full max-w-2xl max-h-[92vh] flex flex-col border border-black">
         <header class="flex items-start justify-between px-6 py-5 border-b border-black/15 shrink-0">
           <div>
             <p id="feedback-eyebrow" class="text-[10px] font-semibold uppercase tracking-[0.3em] text-black/60 mb-2">— Geri bildirim</p>
-            <h3 id="feedback-title" class="text-xl font-bold leading-tight">Bu sayfada hata mı gördünüz?</h3>
+            <h2 id="feedback-title" class="text-xl font-bold leading-tight">Bu sayfada hata mı gördünüz?</h2>
           </div>
           <button type="button" id="feedback-close" aria-label="Kapat"
                   class="shrink-0 w-8 h-8 flex items-center justify-center border border-black hover:bg-black hover:text-white transition-colors">
@@ -651,7 +658,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
               <input type="checkbox" id="feedback-kvkk"
                      class="mt-0.5 w-4 h-4 accent-black shrink-0">
               <span class="text-xs text-slate-700 leading-relaxed">
-                E-posta adresimin <strong>sohbet kopyası göndermek</strong> amacıyla işlenmesini KVKK kapsamında onaylıyorum. <a href="https://gonet.com.tr/kvkk" target="_blank" class="underline">Aydınlatma metni →</a>
+                E-posta adresimin <strong>sohbet kopyası göndermek</strong> amacıyla işlenmesini KVKK kapsamında onaylıyorum. <a href="https://gonet.com.tr/kvkk" target="_blank" rel="noopener noreferrer" class="underline">Aydınlatma metni →</a>
               </span>
             </label>
 
@@ -671,10 +678,10 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
                        class="mt-0.5 w-4 h-4 accent-black shrink-0">
                 <span class="text-xs text-slate-800"><strong>Onaylamıyorum</strong> — mesajı silin, hiçbir yere iletmeyin.</span>
               </label>
-              <p class="mt-3 text-[10px] uppercase tracking-[0.18em] text-slate-500"><a href="https://gonet.com.tr/kvkk" target="_blank" class="underline">KVKK aydınlatma metni →</a></p>
+              <p class="mt-3 text-[10px] uppercase tracking-[0.18em] text-slate-500"><a href="https://gonet.com.tr/kvkk" target="_blank" rel="noopener noreferrer" class="underline">KVKK aydınlatma metni →</a></p>
             </div>
             <div class="flex items-center gap-4 text-[11px]">
-              <button type="button" id="feedback-copy" class="text-black/70 hover:text-black border-b border-black/30 hover:border-black pb-px">Sohbeti kopyala</button>
+              <button type="button" id="feedback-copy" disabled class="text-black/70 hover:text-black border-b border-black/30 hover:border-black pb-px disabled:opacity-40 disabled:cursor-not-allowed">Sohbeti kopyala</button>
               <button type="button" id="feedback-skip-email" class="text-black/70 hover:text-black border-b border-black/30 hover:border-black pb-px">E-posta istemiyorum</button>
             </div>
           </div>
@@ -853,7 +860,12 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
 
         function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
 
+        function updateCopyBtn() {
+          if (copyBtn) copyBtn.disabled = messages.length === 0;
+        }
+
         function showStatus(text, isError) {
+          if (!statusEl) return;
           if (!text) { statusEl.classList.add('hidden'); return; }
           statusEl.textContent = text;
           statusEl.classList.remove('hidden');
@@ -915,6 +927,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           wrap.appendChild(bubble);
           msgsEl.appendChild(wrap);
           msgsEl.scrollTop = msgsEl.scrollHeight;
+          updateCopyBtn();
         }
 
         function renderSystemMessage(text) {
@@ -930,6 +943,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           wrap.appendChild(bubble);
           msgsEl.appendChild(wrap);
           msgsEl.scrollTop = msgsEl.scrollHeight;
+          updateCopyBtn();
         }
 
         function open(trigger) {
@@ -944,7 +958,8 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           var overridePlaceholder = trigger.getAttribute('data-feedback-placeholder');
           var overrideWelcome = trigger.getAttribute('data-feedback-welcome');
           messages = []; images = []; ended = false;
-          msgsEl.innerHTML = ''; imgsEl.innerHTML = ''; txtEl.value = ''; emailEl.value = '';
+          updateCopyBtn();
+          if (msgsEl) msgsEl.innerHTML = ''; if (imgsEl) imgsEl.innerHTML = ''; if (txtEl) txtEl.value = ''; if (emailEl) emailEl.value = '';
           if (kvkkEl) kvkkEl.checked = false;
           if (kvkkWrap) { kvkkWrap.classList.add('hidden'); kvkkWrap.classList.remove('flex'); }
           if (piiWrap) piiWrap.classList.add('hidden');
@@ -1161,6 +1176,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
         }
 
         async function copyTranscript() {
+          if (messages.length === 0) return;
           const txt = messages.map(m => (m.role === 'user' ? 'SİZ' : 'ASİSTAN') + ':\n' + m.content).join('\n\n');
           try { await navigator.clipboard.writeText(txt); showStatus('Panoya kopyalandı'); }
           catch (e) { window.prompt('Sohbeti kopyalayın:', txt); }
@@ -1184,53 +1200,61 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           };
           open(fakeTrigger);
         };
-        closeBtn.addEventListener('click', close);
+        if (closeBtn) closeBtn.addEventListener('click', close);
         lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.classList.contains('hidden')) close(); });
-        sendBtn.addEventListener('click', sendUser);
-        txtEl.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendUser(); }
-        });
-        txtEl.addEventListener('input', () => {
-          txtEl.style.height = 'auto';
-          txtEl.style.height = Math.min(240, txtEl.scrollHeight) + 'px';
-          txtEl.style.overflowY = txtEl.scrollHeight > 240 ? 'auto' : 'hidden';
-        });
-        fileEl.addEventListener('change', () => {
-          const f = fileEl.files && fileEl.files[0];
-          if (f) uploadFile(f);
-          fileEl.value = '';
-        });
-        emailEl.addEventListener('input', updateKvkkGate);
+        if (sendBtn) sendBtn.addEventListener('click', sendUser);
+        if (txtEl) {
+          txtEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendUser(); }
+          });
+          txtEl.addEventListener('input', () => {
+            txtEl.style.height = 'auto';
+            txtEl.style.height = Math.min(240, txtEl.scrollHeight) + 'px';
+            txtEl.style.overflowY = txtEl.scrollHeight > 240 ? 'auto' : 'hidden';
+          });
+        }
+        if (fileEl) {
+          fileEl.addEventListener('change', () => {
+            const f = fileEl.files && fileEl.files[0];
+            if (f) uploadFile(f);
+            fileEl.value = '';
+          });
+        }
+        if (emailEl) emailEl.addEventListener('input', updateKvkkGate);
         if (kvkkEl) kvkkEl.addEventListener('change', updateKvkkGate);
 
         if (piiYes) piiYes.addEventListener('change', updatePiiGate);
         if (piiNo) piiNo.addEventListener('change', updatePiiGate);
 
-        finalBtn.addEventListener('click', () => {
-          const email = emailEl.value.trim();
-          if (email && (!kvkkEl || !kvkkEl.checked)) {
-            showStatus('E-posta gönderilmesi için KVKK onayı gerekli.', true);
-            return;
-          }
-          // PII consent zorunlu kontrol
-          if (isPiiGateActive() && piiConsentValue() === null) {
-            showStatus('Lütfen KVKK onayı seçeneklerinden birini işaretleyin.', true);
-            return;
-          }
-          finalize(email);
-        });
-        skipBtn.addEventListener('click', () => {
-          emailEl.value = '';
-          updateKvkkGate();
-          // PII tespiti aktifse "E-posta istemiyorum" düğmesi rıza kilidini atlayamaz
-          if (isPiiGateActive() && piiConsentValue() === null) {
-            showStatus('Lütfen kişisel veri için KVKK onayı seçeneklerinden birini işaretleyin.', true);
-            return;
-          }
-          finalize('');
-        });
-        copyBtn.addEventListener('click', copyTranscript);
+        if (finalBtn) {
+          finalBtn.addEventListener('click', () => {
+            const email = emailEl ? emailEl.value.trim() : '';
+            if (email && (!kvkkEl || !kvkkEl.checked)) {
+              showStatus('E-posta gönderilmesi için KVKK onayı gerekli.', true);
+              return;
+            }
+            // PII consent zorunlu kontrol
+            if (isPiiGateActive() && piiConsentValue() === null) {
+              showStatus('Lütfen KVKK onayı seçeneklerinden birini işaretleyin.', true);
+              return;
+            }
+            finalize(email);
+          });
+        }
+        if (skipBtn) {
+          skipBtn.addEventListener('click', () => {
+            if (emailEl) emailEl.value = '';
+            updateKvkkGate();
+            // PII tespiti aktifse "E-posta istemiyorum" düğmesi rıza kilidini atlayamaz
+            if (isPiiGateActive() && piiConsentValue() === null) {
+              showStatus('Lütfen kişisel veri için KVKK onayı seçeneklerinden birini işaretleyin.', true);
+              return;
+            }
+            finalize('');
+          });
+        }
+        if (copyBtn) copyBtn.addEventListener('click', copyTranscript);
       })();
     </script>
     <script is:inline>
@@ -1249,6 +1273,33 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           // Depolama erişimi kısıtlıysa sessizce geç
         }
       })();
+    </script>
+    <script>
+      import { trackAiReferrer } from '../lib/aiReferrer';
+
+      // Rıza-duyarlı AI referrer ölçümü (Klaro rızası yoksa null döner, 0 çerez / 0 PII)
+      trackAiReferrer();
+      window.addEventListener('gonet:riza-degisti', () => {
+        trackAiReferrer();
+      });
+
+      // SSS dışı araç açılır panelleri: <button data-arac-toggle aria-expanded>
+      document.addEventListener('click', (event) => {
+        const hedef = event.target;
+        if (!(hedef instanceof Element)) return;
+        const dugme = hedef.closest<HTMLButtonElement>('[data-arac-toggle]');
+        if (!dugme) return;
+        const panelId = dugme.getAttribute('data-arac-toggle');
+        if (!panelId) return;
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        const acikMi = dugme.getAttribute('aria-expanded') === 'true';
+        const sonraki = !acikMi;
+        dugme.setAttribute('aria-expanded', sonraki ? 'true' : 'false');
+        panel.hidden = !sonraki;
+        const ikon = dugme.querySelector('.arac-toggle-ikon');
+        if (ikon) ikon.textContent = sonraki ? '−' : '+';
+      });
     </script>
   </body>
 </html>

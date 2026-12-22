@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../lib/schema';
 
-const title = "Sağlık Turizmi Performans Pazarlama ve AEO/GEO Görünürlük | Gonet";
+const title = "Sağlık Turizmi Performans Pazarlama ve AEO/GEO | Gonet";
 const description =
-  "Klinikler, hastaneler ve sağlık turizmi markaları için uluslararası hasta kazanımı, çok dilli Google Ads / Meta performans pazarlaması ve yapay zekâ yanıtlarında (AEO/GEO) doğrulanabilir görünürlük mimarisi.";
+  "Klinikler için uluslararası hasta kazanımı, çok dilli Google Ads / Meta yönetimi ve yapay zekâ yanıtlarında doğrulanabilir AEO/GEO görünürlüğü.";
 const url = `${SITE_URL}/saglik-turizmi-performans-pazarlama`;
 const enUrl = `${SITE_URL}/en/medical-tourism-marketing`;
 const alternates = [
@@ -284,6 +284,18 @@ const faq = faqSchema(faqItems);
           </details>
         ))}
       </div>
+      <aside
+        aria-label="Şeffaf Yapay Zekâ ve Operatör Onay Beyanı"
+        data-seffaf-ai-operator-beyani="true"
+        class="mt-12 border border-slate-300 bg-white p-6"
+      >
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-black mb-2">
+          Şeffaf Yapay Zekâ, Regülasyon ve Operatör Onay Beyanı
+        </p>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Bu sayfadaki strateji özetleri ve kampanya planlama taslakları, anayasal sınırlarla çalışan <strong>Yapay Zekâ Ajanı</strong> desteğiyle üretilir. Sağlık sektörüne yönelik her dış iletişim, teknik mimari ve teklif Kurucu Operatör <strong>Gökhan Kazancı</strong> gözetim ve onayından geçer; tıbbi teşhis veya tedavi garantisi verilmez.
+        </p>
+      </aside>
     </div>
   </section>
 

@@ -1422,6 +1422,19 @@ const schemas = [pageSchema, serviceSchema, ...(faqSchema ? [faqSchema] : [])];
           </div>
         )}
 
+        <aside
+          aria-label="Şeffaf Yapay Zekâ ve Operatör Onay Beyanı"
+          data-seffaf-ai-operator-beyani="true"
+          class="mt-10 border border-black/15 bg-slate-50 p-5"
+        >
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-black mb-1.5">
+            Şeffaf Yapay Zekâ ve Operatör Onayı
+          </p>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Bu sayfadaki yetkinlik dokümantasyonu ve teknik özetler <strong>Yapay Zekâ Ajanı</strong> desteğiyle hazırlanır; kapsam, uygulama kararları ve tüm son onaylar Kurucu Operatör <strong>Gökhan Kazancı</strong> gözetimindedir.
+          </p>
+        </aside>
+
         <!-- Telif notu -->
         <p class="mt-10 pt-6 border-t border-black/10 text-xs text-slate-500 leading-relaxed">
           © {new Date().getFullYear()} Pigme Proje ve İş Geliştirme Merkezi Yazılım A.Ş. — Gonet markası altında yayımlanmaktadır. İçerik atıfla paylaşılabilir; ticari yeniden kullanım için izin alınmalıdır.

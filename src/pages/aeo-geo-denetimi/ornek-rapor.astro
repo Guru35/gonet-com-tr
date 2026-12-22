@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { webpageSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
-const title = "Örnek Denetim Raporu — Gonet AEO/GEO Denetim Hizmeti | Canlı Vitrin";
+const title = "Örnek AEO/GEO Denetim Raporu — Canlı Vitrin | Gonet";
 const description =
-  "Gonet'in kendi sitesinde uyguladığı AEO/GEO denetim raporunun tam paket örneği. 5 katmanlı metodoloji (Erişim → Crawl → Tech → Content → Researcher), ilk ölçümdeki hatamız ve 19 Kasım 2026 yeniden ölçümü (adımızı vermeden sorulan sorularda anılma 2/192), 6 P0-P5 aksiyon planı. PDF indirilebilir.";
+  "Gonet'in kendi sitesinde uyguladığı 5 katmanlı AEO/GEO denetim raporu, 19 Kasım 2026 yeniden ölçümü (2/192) ve 6 öncelikli aksiyon planı (PDF).";
 const url = `${SITE_URL}/aeo-geo-denetimi/ornek-rapor`;
 const pdfUrl = `${SITE_URL}/raporlar/gonet-aeo-geo-denetim-ornek-2026-11-v6.pdf`;
 
@@ -38,7 +38,7 @@ const reportSchema = {
     contentUrl: pdfUrl,
   },
   abstract:
-    "5 katmanlı sistematik denetim: Erişim (5/5 AI bot 200), Crawl (Common Crawl son taramasında 27 sayfa, 2026-39), Tech-Auditor (0 critical), Content (extraction-ready), Researcher (adımızı vermeden sorulan sorularda anılma 2/192; adıyla sorulunca web aramasıyla doğru tanım 26/54, aramasız 1/90; Claude ve Gemini, 19 Kasım 2026, tek koşu). Tanı: altyapı sınıfının en iyisi, ama LLM eğitim setlerine henüz girmemiş. 6 P0-P5 aksiyon planı önceliklendirildi.",
+    "5 katmanlı sistematik denetim: Erişim (5/5 AI bot 200), Crawl (Common Crawl son taramasında 27 sayfa, 2026-39), Tech-Auditor (0 critical), Content (extraction-ready), Researcher (adımızı vermeden sorulan sorularda anılma 2/192; adıyla sorulunca web aramasıyla doğru tanım 26/54, aramasız 1/90; Claude ve Gemini, 19 Kasım 2026, tek koşu). Tanı: güncel teknik standartlara uygun altyapı, ancak LLM eğitim setlerine henüz girmemiş. 6 P0-P5 aksiyon planı önceliklendirildi.",
 };
 ---
 
@@ -161,7 +161,7 @@ const reportSchema = {
       <div class="mt-12 p-6 bg-white border-l-4 border-black">
         <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-3">Tek cümlelik tanı</p>
         <p class="text-lg text-slate-700">
-          Gonet'in <strong>altyapısı sınıfının en iyisi</strong> (Schema.org @graph + llms.txt + robots.txt'te 28 User-agent satırı + CF AI Crawl Control),
+          Gonet'in <strong>teknik altyapısı güncel AEO standartlarını karşılıyor</strong> (Schema.org @graph + llms.txt + robots.txt'te 28 User-agent satırı + CF AI Crawl Control),
           ama bu altyapı <strong>henüz LLM eğitim setlerine ulaşmamış</strong>. Common Crawl'da görünüyor ancak Claude'un parametrik belleğine girememiş.
           <strong>Ayrıştırıcı kimlik (Wikidata, dizinler) + basın + bağımsız kaynak anılması</strong> 3-6 ay vadede etkili.
         </p>
@@ -188,7 +188,7 @@ const reportSchema = {
         </div>
         <div class="border-b border-slate-200 pb-4">
           <p class="font-medium text-lg"><span style="color:#eab308">P2</span> — Basın açıklaması + 3rd-party doğrulama</p>
-          <p class="text-slate-600 text-sm mt-1">"İzmir'in İlk AI Ajansı" temasında Marketing Türkiye / Capital / Webrazzi PR.</p>
+          <p class="text-slate-600 text-sm mt-1">"İzmir'de Yapay Zekâ Destekli Ajans Modeli" temasında Marketing Türkiye / Capital / Webrazzi PR.</p>
         </div>
         <div class="border-b border-slate-200 pb-4">
           <p class="font-medium text-lg"><span style="color:#94a3b8">P3</span> — Yapısal iyileştirmeler</p>
@@ -200,7 +200,7 @@ const reportSchema = {
         </div>
         <div>
           <p class="font-medium text-lg"><span style="color:#94a3b8">P5</span> — Drift takibi</p>
-          <p class="text-slate-600 text-sm mt-1">Aylık (Standart) veya haftalık (Enterprise) LLM probe. Merhaba portal canlı drift dashboard (Enterprise).</p>
+          <p class="text-slate-600 text-sm mt-1">Ayda 2 ölçüm (Başlangıç) veya haftalık ölçüm (Standart / Kurumsal) ile LLM izleme. <a href="https://panel.gonet.com.tr" target="_blank" rel="noopener noreferrer" class="underline hover:text-black">Gonet Portalı (panel.gonet.com.tr)</a> canlı değişim takip paneli.</p>
         </div>
       </div>
     </div>
@@ -214,8 +214,8 @@ const reportSchema = {
       </p>
       <p class="editorial-display text-5xl md:text-7xl mb-6">$0.0083</p>
       <p class="text-lg text-slate-300 mb-16 max-w-xl mx-auto">
-        Tek seferlik LLM probe maliyeti (Anthropic Haiku 4.5, 5 soru).
-        Standart pakette Claude ve Gemini probe'u · Enterprise pakette aylık tekrar — fiyatlandırma kanıt-bazlı sürdürülebilir.
+        Tek seferlik LLM probe maliyeti (Anthropic Haiku 4.5, 5 soru — Haziran 2026 pilot ölçümü).
+        Güncel paketler: Başlangıç (ayda 2 ölçüm, 3 motor), Standart ve Kurumsal (haftalık, 4 motor) — fiyatlandırma kanıt-bazlı sürdürülebilir.
       </p>
       <p class="editorial-display text-3xl md:text-4xl leading-[1.2] mb-10">
         Kendi markanız için<br/>
