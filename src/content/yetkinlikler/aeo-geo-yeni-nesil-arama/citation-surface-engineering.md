@@ -92,7 +92,7 @@ Markaların citation yüzeyi olmadan GEO'da var olması mümkün değil. ChatGPT
 
 ## Gonet yaklaşımı
 
-Gonet, 2024'ün ikinci yarısından itibaren Türkiye'nin ilk GEO hizmet hattını kurarken citation surface engineering'i protokol haline getirdi. Her içerik için üç katmanlı citation yüzeyi tasarımı uyguluyoruz:
+Gonet, 2024'ün ikinci yarısından itibaren Türkiye'de erken dönem GEO hizmet hattını yapılandırırken citation surface engineering'i protokol haline getirdi. Her içerik için üç katmanlı citation yüzeyi tasarımı uyguluyoruz:
 
 **1. Statistics layer (istatistik katmanı):** İçeriğe özgün sayısal veri enjeksiyonu. Sektör raporları, kendi müşteri verilerimiz, açık kaynaklı araştırmalar (Statista, TUIK, sektör birlikleri) üzerinden doğrulanabilir rakamlar yerleştiriyoruz. Örnek: "E-ticaret dönüşüm oranları %2,3 sektör ortalamasındayken, Gonet müşterilerinde ortalama %4,1" gibi kanıtlanabilir iddialar.
 
@@ -133,4 +133,4 @@ Her yetkinlik sayfası, bu üç katmanın en az ikisini içerecek şekilde tasar
 
 ## Gonet ile çalışmak
 
-Gonet, Türkiye'de GEO hizmet hattını kuran ilk ajanslardan biri olarak citation surface engineering'i standart uygulama haline getirdi. 26 yıllık dijital deneyimimiz, bu yeni disiplini hızla müşteri portföyüne entegre etmemizi sağladı. Citation stratejinizi birlikte tasarlamak, LLM yanıtlarında markanızı kaynak haline getirmek için [iletişime geçin](/iletisim).
+Gonet, Türkiye'de GEO hizmet hattını erken dönem kuran ajanslardan biri olarak citation surface engineering'i standart uygulama haline getirdi. 26 yıllık dijital deneyimimiz, bu yeni disiplini hızla müşteri portföyüne entegre etmemizi sağladı. Citation stratejinizi birlikte tasarlamak, LLM yanıtlarında markanızı kaynak haline getirmek için [iletişime geçin](/iletisim).

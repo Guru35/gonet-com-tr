@@ -1,6 +1,6 @@
 ---
 title: "CHP 2007 — Türkiye'nin İlk Google Siyasal Kampanyası"
-description: "2007 yılında Türkiye'nin ilk Google reklam tabanlı siyasal kampanyasını CHP için tasarladık. Aynı dönemde 2009-2013 arası CHP Genel Merkez web sitesi de Gonet imzalı."
+description: "2007 yılında Türkiye'de erken dönem Google reklam tabanlı siyasal kampanya örneklerinden birini CHP için tasarladık. Aynı dönemde 2009-2013 arası CHP Genel Merkez web sitesi de Gonet imzalı."
 ogImage: "/case-studies/chp-2007-google-siyasal-kampanya.jpg"
 client: "Cumhuriyet Halk Partisi (CHP)"
 industry: "Siyasi kampanya yönetimi"
@@ -11,7 +11,7 @@ services:
 year: 2007
 results:
   - metric: "Türkiye ölçeği"
-    value: "İlk Google siyasal reklam kampanyası"
+    value: "Öncü Google siyasal reklam kampanyası"
   - metric: "Genel Merkez web sitesi"
     value: "2009-2013 arası 4 yıl"
   - metric: "Sonraki yıllarda"
@@ -26,7 +26,7 @@ draft: false
 
 ## Çözüm
 
-Gonet, CHP için **Türkiye'nin ilk Google reklam tabanlı siyasal kampanyasını** tasarlayıp yönetti:
+Gonet, CHP için **Türkiye'de erken dönem Google reklam tabanlı siyasal kampanya örneklerinden birini** tasarlayıp yönetti:
 
 - **Hedef kitle segmentasyonu** — yaş, lokasyon, ilgi alanına göre
 - **Mesaj ağırlıklı reklam metinleri** — TV reklamcılığından farklı, arama niyetine cevap veren
@@ -39,7 +39,7 @@ Gonet, CHP için **Türkiye'nin ilk Google reklam tabanlı siyasal kampanyasın�
 
 ## Sonraki etkisi
 
-CHP 2007'nin başarısı sonrası **Türkiye'nin 4 büyük partisinin tamamıyla çalışan ilk dijital reklam ajansı olduk:**
+CHP 2007'nin başarısı sonrası **Türkiye'nin 4 büyük partisinin tamamıyla ayrı dönemlerde çalışan dijital reklam ajansı olduk:**
 
 - AK Parti
 - CHP

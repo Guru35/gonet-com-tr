@@ -48,7 +48,7 @@ infografikler:
   - tip: "vurgu-kutusu"
     tur: "ajans-notu"
     baslik: "Saha Kanıtı: Sixt Rent A Car (2008–2014)"
-    metin: "Gonet, Sixt için Türkiye'nin ilk online Google Ads araç kiralama kampanyasını, ilk büyük SEO konumlanmasını ('rent a car' ilk 3–4 sıra) ve ilk sosyal medya iletişimini tek rezervasyon hunisinde 6 yıl boyunca kesintisiz yönetti."
+    metin: "Gonet, Sixt için erken dönem online Google Ads araç kiralama kampanyasını, kapsamlı SEO konumlanmasını ('rent a car' ilk 3–4 sıra) ve öncü sosyal medya iletişimini tek rezervasyon hunisinde 6 yıl boyunca kesintisiz yönetti."
 sss:
   - soru: "GEO (yapay zekâ optimizasyonu) yaparsak Google Ads bütçesini sıfırlayabilir miyiz?"
     cevap: "Hayır, GEO reklamların yerini tamamen almaz ancak pahalı soğuk reklam bağımlılığını belirgin biçimde azaltır. Yapay zekâ yanıtlarında doğal olarak önerilen bir marka olduğunuzda kullanıcılar markanızı Google'da doğrudan aramaya başlar. Marka aramalarında tıklama maliyetleri genel sektör kelimelerine göre çok daha düşüktür ve dönüşüm oranı belirgin biçimde yükselir."
@@ -88,7 +88,7 @@ Aynı sayfayı HTML-first prensibiyle, ilk iki cümlede soruyu doğrudan yanıtl
 
 Bu bütünleşik yaklaşım bizim için yeni bir moda değil, 2008'den beri uyguladığımız bir mühendislik geleneğidir. 2008 yılında Türkiye'de araç kiralama sektörü hâlâ telefon ve şube üzerinden işlerken [Sixt Rent A Car vakasında](/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya) üç kanalı tek rezervasyon hunisinde birleştirdik.
 
-Şehir, lokasyon ve araç kategorisi bazlı ilk sistematik Google Ads kampanyasını kurarken, aynı anda "rent a car" anahtar kelimesinde Google ana sayfada ilk 3–4 sıraya yerleşen büyük SEO mimarisini inşa ettik. Üstüne Türkiye'de kategori ilki olan sosyal medya iletişimini, Rich Media reklamları ve rezervasyon dönüşümüne odaklanan özel iniş sayfalarını ekledik. Sonuçta Sixt ile 2008–2014 arasında 6 yıllık kesintisiz bir online büyüme dönemi yönettik; ardından global rakipler de Türkiye'de bu modeli örnek almak zorunda kaldı.
+Şehir, lokasyon ve araç kategorisi bazlı ilk sistematik Google Ads kampanyasını kurarken, aynı anda "rent a car" anahtar kelimesinde Google ana sayfada ilk 3–4 sıraya yerleşen büyük SEO mimarisini inşa ettik. Üstüne sektörde öncü örneklerden biri olan sosyal medya iletişimini, Rich Media reklamları ve rezervasyon dönüşümüne odaklanan özel iniş sayfalarını ekledik. Sonuçta Sixt ile 2008–2014 arasında 6 yıllık kesintisiz bir online büyüme dönemi yönettik; ardından global rakipler de Türkiye'de bu modeli örnek almak zorunda kaldı.
 
 ## Yapay Zekâ Aramaları Tıklama Hacmini Nasıl Değiştiriyor?
 

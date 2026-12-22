@@ -133,4 +133,4 @@ Gonet, kampanya başlangıcında 4 haftalık 'learning phase' (öğrenme aşamas
 
 ## Gonet ile çalışmak
 
-Gonet, 2019'dan beri LinkedIn Marketing Partner statüsünde, Türkiye'deki ilk 5 ajans arasında. 30+ B2B şirketin LinkedIn Ads + Sales Navigator kampanyalarını yönetiyoruz. ABM stack'inizi (Salesforce, HubSpot, LinkedIn, 6sense/Demandbase) entegre edip end-to-end ölçümleme (first-touch'dan closed-won'a) kurarız. [İletişime geçin](/iletisim), LinkedIn ABM stratejinizi 2 haftalık analiz + pilot kampanya ile başlatalım.
+Gonet, 2019'dan beri LinkedIn Marketing Partner statüsünde, Türkiye'de B2B odaklı LinkedIn Ads ve Sales Navigator kampanyaları yöneten deneyimli ajanslardan biri. 30+ B2B şirketin LinkedIn Ads + Sales Navigator kampanyalarını yönetiyoruz. ABM stack'inizi (Salesforce, HubSpot, LinkedIn, 6sense/Demandbase) entegre edip end-to-end ölçümleme (first-touch'dan closed-won'a) kurarız. [İletişime geçin](/iletisim), LinkedIn ABM stratejinizi 2 haftalık analiz + pilot kampanya ile başlatalım.

@@ -832,10 +832,20 @@ h2 {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    min-width: 44px;
   }
   /* Telefon bağlantıları 44 px (ARTDR D3, taslak Merhaba-Serit-Telefon) */
   #site-footer ul a[href^="tel:"] {
     min-height: 44px;
+  }
+  /* Eski şablon gezinti yolu (breadcrumb) bağlantıları mobilde ≥44×44 px */
+  nav[aria-label="Breadcrumb"] a,
+  nav[aria-label="Gezinti yolu"] a,
+  .kk-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
   }
   #eye-menu ul a {
     padding-top: 0.35rem;

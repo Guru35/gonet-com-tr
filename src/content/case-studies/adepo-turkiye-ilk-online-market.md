@@ -1,6 +1,6 @@
 ---
 title: "Adepo.com — Türkiye'nin İlk Online Marketi"
-description: "Türkiye'de henüz e-ticaret kavramı yokken, Adepo.com'u tasarladık, geliştirdik ve büyüttük. Türkiye'nin ilk online market alışveriş platformu Gonet imzalı."
+description: "Türkiye'de henüz e-ticaret kavramı yokken, Adepo.com'u tasarladık, geliştirdik ve büyüttük. Türkiye'nin erken dönem online market alışveriş platformlarından biri Gonet imzalı."
 ogImage: "/case-studies/adepo-turkiye-ilk-online-market.jpg"
 client: "Adepo.com"
 industry: "E-ticaret / Online perakende"
@@ -12,7 +12,7 @@ services:
 year: 2008
 results:
   - metric: "Türkiye ölçeği"
-    value: "İlk online market"
+    value: "Öncü online market"
   - metric: "Kategori"
     value: "Türk e-ticaret tarihinde öncü"
   - metric: "Bizim portföyümüzde"
@@ -27,7 +27,7 @@ draft: false
 
 ## Çözüm
 
-Gonet, **Adepo.com**'u sıfırdan tasarladı ve geliştirdi — Türkiye'nin ilk online market alışveriş platformu olarak.
+Gonet, **Adepo.com**'u sıfırdan tasarladı ve geliştirdi — Türkiye'nin erken dönem online market alışveriş platformlarından biri olarak.
 
 Proje kapsamı:
 
@@ -38,7 +38,7 @@ Proje kapsamı:
 
 ## Sonuç
 
-- **Türkiye'nin ilk online marketi** olarak tarihe geçti
+- **Türkiye'nin erken dönem online market örneklerinden biri** oldu
 - Türk e-ticaret ekosisteminin öncülerinden biri haline geldi
 - Bizim portföyümüzde **3 büyük "ilk online"** sayfasından biri (Adepo + Temiz Mama + Tatil Vitrini)
 
@@ -52,8 +52,8 @@ Bu proje, Gonet'in farklı bir avantajını gösterir: **teknoloji öncülüğü
 
 Bu üç avantaj, Türkiye'de e-ticaret kavramı henüz olgunlaşmadan **3 farklı dikey için ilk online satış sistemini** Gonet'in tasarlamasını sağladı:
 
-| Yıl | Müşteri | Türkiye ölçeğinde ilk |
+| Yıl | Müşteri | Türkiye'de öncü dijital rol |
 |---|---|---|
-| 2008 | **Adepo.com** | İlk online marketi |
-| 2007 | **Temiz Mama** | İlk D2C (üreticiden tüketiciye) online satış |
-| 2007 | **Tatil Vitrini** | İlk online tatil satış sistemi reklamları |
+| 2008 | **Adepo.com** | Öncü online market |
+| 2007 | **Temiz Mama** | Öncü D2C (üreticiden tüketiciye) online satış |
+| 2007 | **Tatil Vitrini** | Öncü online tatil satış sistemi reklamları |

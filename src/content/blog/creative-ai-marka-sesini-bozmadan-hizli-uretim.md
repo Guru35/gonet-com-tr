@@ -87,7 +87,7 @@ Tam otomatik içerik fabrikaları aynı bilgiyi döndürüp durduğu için AEO/G
 
 Yapay zekâ araçları ne kadar gelişirse gelişsin, kampanyaya ruh veren ana fikir her zaman insan içgörüsünden doğar. 2018 yılında İzmir Su ve Kanalizasyon İdaresi için hazırladığımız [İZSU "Elimizi Suyun Altına Koyduk" kampanyasında](/case-studies/izsu-elimizi-suyun-altina-koyduk) farkı yaratan şey, kurumun teknik raporlarını değil kentlilerin duygusal bağ kurabileceği sembolik bir fikri merkeze almaktı.
 
-Benzer şekilde [Sixt Rent A Car](/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya) için Türkiye'nin ilk online ve sosyal medya araç kiralama iletişimini kurarken, farklı mecralara uygun Rich Media reklamları ve tutarlı bir marka sesi oluşturduk. Bugün Creative AI araçları bize bu tür kampanyaların farklı dil, boyut ve kanal uyarlamalarını haftalar yerine saatler içinde hazırlama gücü veriyor; ancak ana fikri ve marka sesini yine insan aklı yönetiyor.
+Benzer şekilde [Sixt Rent A Car](/case-studies/sixt-rent-a-car-ilk-online-sosyal-medya) için Türkiye'de öncü online ve sosyal medya araç kiralama iletişimlerinden birini kurarken, farklı mecralara uygun Rich Media reklamları ve tutarlı bir marka sesi oluşturduk. Bugün Creative AI araçları bize bu tür kampanyaların farklı dil, boyut ve kanal uyarlamalarını haftalar yerine saatler içinde hazırlama gücü veriyor; ancak ana fikri ve marka sesini yine insan aklı yönetiyor.
 
 ## Ekip İçi İş Akışı ve Teslimat Hızı
 

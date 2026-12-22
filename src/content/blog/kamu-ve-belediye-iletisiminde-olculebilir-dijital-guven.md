@@ -40,7 +40,7 @@ infografikler:
         etiket: "Anlık eşzamanlı öğrenci kapasitesi, 2 ayda kuruldu"
         kaynak: "Dokuz Eylül Üniversitesi (DEÜ) 2020"
       - deger: "4 Büyük Parti"
-        etiket: "Türkiye'de politik dengeyle dijital iş yapan ilk ajans"
+        etiket: "Dört büyük parti ve kamu kurumlarıyla çalışan ajans"
         kaynak: "Gonet Kamu & Siyasi Portföyü"
       - deger: "İZSU 2018"
         etiket: "Elimizi Suyun Altına Koyduk sürdürülebilirlik kampanyası"

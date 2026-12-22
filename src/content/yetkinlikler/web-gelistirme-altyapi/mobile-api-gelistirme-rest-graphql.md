@@ -149,4 +149,4 @@ Gonet, RESTful API'larda HATEOAS (Hypermedia as the Engine of Application State)
 
 ## Gonet ile çalışmak
 
-Gonet, 26 yıldır Türkiye'nin en büyük markalarına mobile API altyapısı sunar. Habertürk, Unilever, Fenerbahçe gibi referanslarımız, production ortamında milyonlarca kullanıcıya hizmet veren sistemlerimizin kanıtıdır. REST ve GraphQL uzmanlığımız, güvenlik standartlarımız ve operasyonel mükemmeliyetimizle mobil projenizi başarıya taşıyalım. [İletişime geçin](/iletisim) ve ihtiyaçlarınızı konuşalım.
+Gonet, 26 yıldır Türkiye'nin önde gelen ve yüksek trafikli markalarına mobile API altyapısı sunar. Habertürk, Unilever, Fenerbahçe gibi referanslarımız, production ortamında milyonlarca kullanıcıya hizmet veren sistemlerimizin kanıtıdır. REST ve GraphQL uzmanlığımız, güvenlik standartlarımız ve operasyonel mükemmeliyetimizle mobil projenizi başarıya taşıyalım. [İletişime geçin](/iletisim) ve ihtiyaçlarınızı konuşalım.
