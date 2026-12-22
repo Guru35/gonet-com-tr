@@ -39,6 +39,31 @@ test('Dalga C-3: mobil dokunma hedefi korumaları (footer, breadcrumb, guncellem
 
   const deneyimler = oku('src/pages/deneyimler.astro');
   assert.match(deneyimler, /href="#timeline"[^>]*w-11/);
+
+  const smg = oku('src/pages/sosyal-medya-galeri.astro');
+  assert.match(smg, /\.hpan-meta-tab\s*\{[\s\S]*?min-height:\s*44px;[\s\S]*?min-width:\s*44px;/);
+  assert.match(smg, /min-h-\[44px\][\s\S]{0,240}Görüşelim →/);
+
+  const istatistik = oku('src/pages/istatistik.astro');
+  assert.match(istatistik, /aria-label="Breadcrumb"/);
+  assert.match(istatistik, /href="\/"[^>]*min-h-\[44px\]/);
+
+  // src/pages/ genelinde 0.8x / 0.9x sıkı satır aralığı kalıntısı SIFIR
+  const taranan = [
+    'src/pages/galeri.astro',
+    'src/pages/markalar.astro',
+    'src/pages/uzmanlik.astro',
+    'src/pages/case-studies/index.astro',
+    'src/pages/case-studies/[...slug].astro',
+    'src/pages/istatistik.astro',
+    'src/pages/istatistik1.astro',
+    'src/pages/deneyimler.astro',
+    'src/pages/sosyal-medya-galeri.astro',
+  ];
+  for (const yol of taranan) {
+    assert.doesNotMatch(oku(yol), /leading-\[0\.(8|9)|line-height:\s*0\.(8|9)/, `${yol} içinde 0.8/0.9 satır aralığı kaldı`);
+  }
+  assert.match(oku('src/pages/uzmanlik.astro'), /text-\[10\.5vw\][\s\S]*?break-words/);
 });
 
 test('Dalga C-3: Hukuk (HKDANG1) K-11 / Yön. m. 9 KALDIR ve YUMUŞAT temizliği doğrulandı', () => {

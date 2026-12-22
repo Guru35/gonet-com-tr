@@ -85,7 +85,7 @@ const pageSchema = webpageSchema({
 
       <!-- Yıl + müşteri + sektör massive split -->
       <div class="flex items-baseline gap-6 lg:gap-10 mb-10">
-        <span class="editorial-display text-7xl lg:text-9xl xl:text-[200px] leading-[0.82]">
+        <span class="editorial-display text-7xl lg:text-9xl xl:text-[200px] leading-[1.08]">
           {cs.data.year}
         </span>
         <div class="flex flex-col">
@@ -124,7 +124,7 @@ const pageSchema = webpageSchema({
             const rot = tilts[idx % tilts.length];
             return (
               <div class={`${align} max-w-5xl`} style={`transform: rotate(${rot}deg); transform-origin: left;`}>
-                <p class={`editorial-display ${sizeClass} leading-[0.85]`}>{r.value}</p>
+                <p class={`editorial-display ${sizeClass} leading-[1.08]`}>{r.value}</p>
                 <p class="text-sm lg:text-base font-medium uppercase tracking-[0.2em] mt-2 opacity-70">{r.metric}</p>
               </div>
             );

@@ -44,7 +44,7 @@ const pageSchema = webpageSchema({
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-8">
         Vaka Çalışmaları
       </p>
-      <h1 class="editorial-display text-[14vw] lg:text-[9vw] xl:text-[140px] leading-[1.08] mb-10">
+      <h1 class="editorial-display text-[11vw] sm:text-[12vw] lg:text-[9vw] xl:text-[140px] leading-[1.08] mb-10 break-words">
         Öncü dijital vakalarımız
       </h1>
       <p class="text-xl text-slate-700 leading-relaxed">
@@ -73,7 +73,7 @@ const pageSchema = webpageSchema({
               <div class={`grid grid-cols-12 gap-6 lg:gap-10 ${isRight ? 'lg:text-right' : ''}`}>
                 <!-- YEAR — devasa açılış + altında hero görseli (perspective article'dan inherit) -->
                 <div class={`col-span-12 lg:col-span-4 ${isRight ? 'lg:col-start-9 lg:order-2' : ''}`}>
-                  <p class="editorial-display text-[24vw] lg:text-[14vw] xl:text-[200px] leading-[0.8] mb-2">
+                  <p class="editorial-display text-[24vw] lg:text-[14vw] xl:text-[200px] leading-[1.08] mb-2">
                     {cs.data.year}
                   </p>
                   <p class="text-[10px] font-medium uppercase tracking-[0.3em]">
@@ -100,7 +100,7 @@ const pageSchema = webpageSchema({
 
                   {heroStat && (
                     <div class={`mb-10 ${isRight ? 'lg:text-right' : ''}`}>
-                      <p class="editorial-display text-[16vw] lg:text-[10vw] xl:text-[140px] leading-[0.85]">
+                      <p class="editorial-display text-[16vw] lg:text-[10vw] xl:text-[140px] leading-[1.08]">
                         {heroStat.value}
                       </p>
                       <p class="text-sm font-medium uppercase tracking-[0.2em] mt-2 opacity-70">
