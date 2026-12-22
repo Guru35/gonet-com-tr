@@ -1,6 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  AEO_GEO_PAKETLERI,
+  RIZAGO_PAKETLERI,
+  rizagoOfferSemalari,
+  tlTamSayiFormatla,
+} from '../../data/paket-fiyatlari';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
+
+const [rizagoFree, rizagoPro, rizagoBusiness, rizagoBusinessPlus] = RIZAGO_PAKETLERI;
+const [aeoBaslangic, aeoStandart, aeoKurumsal] = AEO_GEO_PAKETLERI;
+
+const crmgoProNet = 3900;
+const crmgoBusinessNet = 8900;
+const crmgoBusinessPlusNet = 17500;
+
+const toplamProTekil = crmgoProNet + rizagoPro.tekilAylikNetTl + aeoBaslangic.aylikNetTl;
+const toplamProPanel = crmgoProNet + rizagoPro.panelAylikNetTl + aeoBaslangic.aylikNetTl;
+const toplamBusinessTekil =
+  crmgoBusinessNet + rizagoBusiness.tekilAylikNetTl + aeoStandart.aylikNetTl;
+const toplamBusinessPanel =
+  crmgoBusinessNet + rizagoBusiness.panelAylikNetTl + aeoStandart.aylikNetTl;
+const toplamBusinessPlusTekil =
+  crmgoBusinessPlusNet + rizagoBusinessPlus.tekilAylikNetTl + aeoKurumsal.aylikNetTl;
+const toplamBusinessPlusPanel =
+  crmgoBusinessPlusNet + rizagoBusinessPlus.panelAylikNetTl + aeoKurumsal.aylikNetTl;
 
 const title = 'CRMgo, MetriGO & RızaGo — Gonet One B2B Büyüme ve KVKK Uyum Platformu | Gonet';
 const description =
@@ -40,29 +64,66 @@ const appSchema = {
       name: 'Free — Ön Tarama & Teşhis',
       price: '0',
       priceCurrency: 'TRY',
+      availability: 'https://schema.org/InStock',
       url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=free',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: '0',
+        priceCurrency: 'TRY',
+        valueAddedTaxIncluded: false,
+        unitCode: 'MON',
+        billingIncrement: 1,
+      },
     },
     {
       '@type': 'Offer',
       name: 'CRMgo + MetriGO Pro',
-      price: '3900',
+      price: String(crmgoProNet),
       priceCurrency: 'TRY',
+      availability: 'https://schema.org/InStock',
       url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=pro',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: String(crmgoProNet),
+        priceCurrency: 'TRY',
+        valueAddedTaxIncluded: false,
+        unitCode: 'MON',
+        billingIncrement: 1,
+      },
     },
     {
       '@type': 'Offer',
       name: 'CRMgo + MetriGO Business',
-      price: '8900',
+      price: String(crmgoBusinessNet),
       priceCurrency: 'TRY',
+      availability: 'https://schema.org/InStock',
       url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=business',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: String(crmgoBusinessNet),
+        priceCurrency: 'TRY',
+        valueAddedTaxIncluded: false,
+        unitCode: 'MON',
+        billingIncrement: 1,
+      },
     },
     {
       '@type': 'Offer',
       name: 'CRMgo + MetriGO Business+',
-      price: '17500',
+      price: String(crmgoBusinessPlusNet),
       priceCurrency: 'TRY',
+      availability: 'https://schema.org/InStock',
       url: 'https://panel.gonet.com.tr/giris?urun=crmgo&paket=business_plus',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: String(crmgoBusinessPlusNet),
+        priceCurrency: 'TRY',
+        valueAddedTaxIncluded: false,
+        unitCode: 'MON',
+        billingIncrement: 1,
+      },
     },
+    ...rizagoOfferSemalari(),
   ],
   provider: { '@id': ORG_ID },
 };
@@ -144,24 +205,24 @@ const paketSatirlari = [
   },
   {
     urun: 'RızaGo (KVKK & Çerez)',
-    free: '0 TL/ay (Ayda 1 özet tarama)',
-    pro: '1.950 TL/ay (1 domain, Consent Mode v2)',
-    business: '4.900 TL/ay (3 domain, 1 Avukat koltuğu)',
-    businessPlus: '11.500 TL/ay (10 domain, 7/24 piksel nöbetçisi)',
+    free: `${rizagoFree.tekilFiyatMetni} (Tekil ve Panel · ön-tarama)`,
+    pro: `${rizagoPro.crmgoKisaNot}`,
+    business: `${rizagoBusiness.crmgoKisaNot}`,
+    businessPlus: `${rizagoBusinessPlus.crmgoKisaNot}`,
   },
   {
     urun: 'Görünürlük (AEO / GEO)',
     free: '0 TL/ay (1 teknik bot/şema taraması)',
-    pro: '4.500 TL/ay (Başlangıç · 3 AI motoru)',
-    business: '9.500 TL/ay (Standart · 4 AI motoru)',
-    businessPlus: '18.000 TL/ay (Kurumsal · 30 soru/haftalık)',
+    pro: `${aeoBaslangic.fiyatMetni} (${aeoBaslangic.ad} · ${aeoBaslangic.motorSayisi} AI motoru, ${aeoBaslangic.olcumSikligiKisa})`,
+    business: `${aeoStandart.fiyatMetni} (${aeoStandart.ad} · ${aeoStandart.motorSayisi} AI motoru, ${aeoStandart.olcumSikligiKisa})`,
+    businessPlus: `${aeoKurumsal.fiyatMetni} (${aeoKurumsal.ad} · ${aeoKurumsal.soruKotasi} soru, ${aeoKurumsal.olcumSikligiKisa})`,
   },
   {
-    urun: 'Gonet One Çatı Paket (4 Modül)',
+    urun: 'Gonet One Çatı Paket (4 Modül)*',
     free: '0 TL/ay (Tek tarama, 4 modül kancası)',
-    pro: '7.500 TL/ay (Tekil 10.350 TL yerine)',
-    business: '16.900 TL/ay (Tekil 23.300 TL yerine)',
-    businessPlus: '32.900 TL/ay (Tekil 47.000 TL yerine)',
+    pro: `7.500 TL/ay (Tekil toplam: ${tlTamSayiFormatla(toplamProTekil)} TL / Panel toplam: ${tlTamSayiFormatla(toplamProPanel)} TL yerine)`,
+    business: `16.900 TL/ay (Tekil toplam: ${tlTamSayiFormatla(toplamBusinessTekil)} TL / Panel toplam: ${tlTamSayiFormatla(toplamBusinessPanel)} TL yerine)`,
+    businessPlus: `32.900 TL/ay (Tekil toplam: ${tlTamSayiFormatla(toplamBusinessPlusTekil)} TL / Panel toplam: ${tlTamSayiFormatla(toplamBusinessPlusPanel)} TL yerine)`,
   },
 ];
 ---
@@ -247,9 +308,13 @@ const paketSatirlari = [
       <h2 class="editorial-display text-4xl md:text-5xl mb-6" style="line-height: 1.05;">
         Şeffaf modüler fiyatlandırma
       </h2>
-      <p class="text-slate-700 max-w-2xl mb-10">
-        Tekil modüllerle başlayabilir veya 4 modülü içeren Gonet One çatı paketiyle yaklaşık %28–30
-        avantaj elde edebilirsiniz. Tüm tutarlara KDV hariçtir.
+      <p class="text-slate-700 max-w-3xl mb-10">
+        Tekil modüllerle başlayabilir veya 4 modülü içeren Gonet One çatı paketiyle seçilen RızaGo kanalına göre avantajlı toplam bedelle ilerleyebilirsiniz. RızaGo çift-kanal fiyat detayı ve KDV tevkifatı simülatörü için{' '}
+        <a href="/araclar/kvkk-denetim#fiyat-bolumu" class="underline hover:text-black">KVKK Denetim Aracı</a>{' '}
+        sayfasını inceleyebilirsiniz. Tüm tutarlara %20 KDV hariçtir.
+      </p>
+      <p class="md:hidden text-xs font-medium text-slate-700 mb-3" aria-hidden="true">
+        Tüm kademeleri görmek için tabloyu yana kaydırın →
       </p>
       <div class="overflow-x-auto border border-slate-300">
         <table class="w-full text-left border-collapse text-sm">
@@ -278,6 +343,9 @@ const paketSatirlari = [
           </tbody>
         </table>
       </div>
+      <p class="mt-4 text-xs text-slate-700 leading-relaxed max-w-4xl">
+        * RızaGo (KVKK &amp; Çerez) modülü 17 Aralık 2026 güncel çift-kanal fiyatlamasıyla Tekil Site Admin ({rizagoPro.tekilFiyatMetni} / {rizagoBusiness.tekilFiyatMetni} / {rizagoBusinessPlus.tekilFiyatMetni}) ve Merkezi Panel ({rizagoPro.panelFiyatMetni} / {rizagoBusiness.panelFiyatMetni} / {rizagoBusinessPlus.panelFiyatMetni}) olarak iki ayrı kanalda sunulur. Çatı paket toplam karşılaştırmaları seçilen RızaGo kanalına göre hesaplanmıştır; nihai kapsam ve dönem bedeli yazılı teklif özetinde netleştirilir.
+      </p>
       <div class="mt-8 flex flex-wrap gap-4">
         <a
           href="https://panel.gonet.com.tr/giris?urun=crmgo&paket=free"

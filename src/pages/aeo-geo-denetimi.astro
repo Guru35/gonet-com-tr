@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  AEO_GEO_PAKETLERI,
+  AEO_GEO_TEKLIF_NOTU,
+  aeoGeoOfferSemalari,
+} from '../data/paket-fiyatlari';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../lib/schema';
 
-const title = "AEO/GEO Denetim Hizmeti — Yapay Zekâ Markanızı Nasıl Tanıyor? | Gonet";
+const title = "AEO/GEO Denetim ve Görünürlük Paketleri — Gonet";
 const description =
-  "Common Crawl 5-kontrollü AI Visibility Audit + Tech-Auditor (robots/schema) + Content-Auditor + Drift Detection. " +
-  "Markanın Claude ve Gemini yanıtlarındaki temsiline kanıt-bazlı denetim. " +
-  "Express / Standart / Enterprise paketler. Express 1 hafta, Standart 2 hafta.";
+  "ChatGPT, Gemini, Perplexity ve Claude yanıtlarında marka görünürlüğü ölçümü ve 5 katmanlı AEO/GEO denetimi. " +
+  "Açık paketler: Başlangıç 4.500 TL/ay, Standart 9.500 TL/ay, Kurumsal 18.000 TL/ay (+ %20 KDV).";
 const url = `${SITE_URL}/aeo-geo-denetimi`;
 const enUrl = `${SITE_URL}/en/aeo-geo-audit`;
 const alternates = [
@@ -26,11 +30,11 @@ const pageSchema = webpageSchema({
   ],
 });
 
-// Service schema — satılabilir hizmet
+// Service schema — satılabilir hizmet ve açık TL paketler
 const serviceSchema = {
   '@type': 'Service',
   '@id': `${url}#service`,
-  name: 'AEO/GEO Denetim Hizmeti',
+  name: 'AEO/GEO Denetim ve Görünürlük Hizmeti',
   alternateName: [
     'Answer Engine Optimization Audit',
     'Generative Engine Optimization Audit',
@@ -44,24 +48,8 @@ const serviceSchema = {
   category: 'Search Engine Optimization',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'AEO/GEO Denetim Paketleri',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        name: 'Express',
-        description: '1 haftada — Tech-Auditor (robots.txt + schema.org + llms.txt + SSR + 5 sayfa) + 1 sayfalık özet rapor',
-      },
-      {
-        '@type': 'Offer',
-        name: 'Standart',
-        description: '2 haftada — Express + Common Crawl 5-kontrol + Content-Auditor (10 sayfa) + LLM probe (Claude ve Gemini) + 8 sayfalık tam rapor + 3 aylık drift baseline',
-      },
-      {
-        '@type': 'Offer',
-        name: 'Enterprise',
-        description: 'Aylık abonelik — Standart + her ay drift takibi + Cloudflare AI Crawl Control baseline + öncelikli implementation desteği + aylık review konuşması',
-      },
-    ],
+    name: 'AEO/GEO Görünürlük Paketleri',
+    itemListElement: aeoGeoOfferSemalari(url),
   },
 };
 
@@ -70,9 +58,16 @@ const faq = faqSchema([
     question: 'AEO/GEO denetimi nedir, klasik SEO denetimiyle farkı nedir?',
     // Yapısal cevap sayfadaki görünür cevabın BİREBİR aynısıdır (WEBDV-17 M1, CEO kararı a); görünür metin değişirse bu da değişmeli.
     answer:
-      "Klasik SEO Google sıralamasını hedefler: Core Web Vitals, on-page, backlink, technical SEO. " +
-      "AEO/GEO denetimi ise LLM motorlarını hedefler: markanın Claude ve Gemini'de " +
-      "nasıl temsil edildiği. 2025'te arama trafiğinin %35'i AI motorlarına kaydı — klasik SEO yetmez, ek AEO/GEO denetimi gerek.",
+      "Klasik SEO Google sıralamasını hedefler: Core Web Vitals, on-page, backlink ve technical SEO. " +
+      "AEO/GEO denetimi ise yapay zekâ motorlarını hedefler: markanızın ChatGPT, Gemini, Perplexity ve Claude yanıtlarında " +
+      "nasıl temsil edildiğini ölçüm günündeki anlık görüntü olarak raporlar.",
+  },
+  {
+    question: 'AEO/GEO görünürlük paketleri ve aylık ücretleri nelerdir?',
+    answer:
+      "Başlangıç paketi 4.500 TL/ay + %20 KDV (15 soru, ayda 2 ölçüm, 3 motor: ChatGPT, Gemini, Perplexity). " +
+      "Standart paketi 9.500 TL/ay + %20 KDV (15 soru, haftalık ölçüm, 4 motor: ChatGPT, Gemini, Perplexity, Claude). " +
+      "Kurumsal paketi 18.000 TL/ay + %20 KDV (30 soru, haftalık ölçüm, 4 motor: ChatGPT, Gemini, Perplexity, Claude).",
   },
 ]);
 ---
@@ -90,16 +85,16 @@ const faq = faqSchema([
             <li class="text-slate-700" aria-current="page">AEO/GEO Denetim Hizmeti</li>
           </ol>
         </nav>
-        <a href="/en/aeo-geo-audit" class="text-xs font-medium uppercase tracking-wider border border-slate-300 px-3 py-1.5 hover:border-black transition">
+        <a href="/en/aeo-geo-audit" class="min-h-[44px] inline-flex items-center text-xs font-medium uppercase tracking-wider border border-slate-300 px-3 py-1.5 hover:border-black transition">
           English
         </a>
       </div>
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-10">
         Hizmet · Denetim & Strateji
       </p>
-      <h1 class="editorial-display text-[12vw] lg:text-[7vw] xl:text-[100px] leading-[0.95] mb-12">
+      <h1 class="editorial-display text-[12vw] lg:text-[7vw] xl:text-[100px] mb-12" style="line-height: 1.05;">
         ChatGPT'ye markanızı sorun.<br/>
-        <span style="color:#ff0000">Ne çıkıyor?</span>
+        <span style="color:var(--accent-text)">Ne çıkıyor?</span>
       </h1>
       <p class="text-xl text-slate-700 leading-relaxed max-w-3xl">
         2025'te arama trafiğinin <strong>%35'i AI motorlarına kaydı</strong>. Klasik SEO sıralama oyununu hâlâ oynuyor —
@@ -115,7 +110,7 @@ const faq = faqSchema([
   <section class="bg-slate-50 border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-6 py-20">
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Metodoloji</p>
-      <h2 class="editorial-display text-5xl md:text-7xl mb-16 leading-[0.95]">
+      <h2 class="editorial-display text-5xl md:text-7xl mb-16" style="line-height: 1.05;">
         5 katmanlı denetim
       </h2>
       <p class="text-lg text-slate-700 mb-12">
@@ -131,7 +126,7 @@ const faq = faqSchema([
             <p class="text-slate-700 mb-2">
               <code>robots.txt</code> + CDN/WAF + Cloudflare AI Crawl Control. CCBot, GPTBot, ClaudeBot, PerplexityBot,
               Google-Extended, OAI-SearchBot, ChatGPT-User, Perplexity-User, Bytespider, Applebot-Extended erişimi.
-              UA-bazlı WAF tuzakları (siten 200 dönüyor ama CCBot 403 alıyor) burada yakalanır.
+              UA-bazlı WAF tuzakları (siteniz 200 dönüyor ama CCBot 403 alıyor) burada yakalanır.
             </p>
             <p class="text-sm text-slate-500"><strong>Çıktı:</strong> Bot başına erişim haritası + WAF düzeltme talimatı.</p>
           </div>
@@ -181,13 +176,11 @@ const faq = faqSchema([
         <li class="grid md:grid-cols-12 gap-6 items-start pb-8">
           <span class="md:col-span-2 editorial-display text-6xl text-slate-400">05</span>
           <div class="md:col-span-10">
-            <h3 class="text-2xl font-medium mb-3">Researcher — LLM'ler beni nasıl temsil ediyor?</h3>
+            <h3 class="text-2xl font-medium mb-3">Researcher — AI motorları markanızı nasıl temsil ediyor?</h3>
             <p class="text-slate-700 mb-2">
-              <strong>Standart + Enterprise pakette.</strong> Claude ve Gemini'ye markayı sor, yanıtları analiz et:
-              Share-of-Model (SoM), Citation Rate, Sentiment, Citation Error Rate (CER), platform-spesifik bias.
-              Drift detection — önceki audit ile kıyaslama, hangi platformda hangi yönde değişim.
+              <strong>Başlangıç paketinde 3 motor (ChatGPT, Gemini, Perplexity), Standart ve Kurumsal paketlerde 4 motor (ChatGPT, Gemini, Perplexity, Claude)</strong> resmî API üzerinden 3 tekrarla ölçülür ve Wilson %95 güven aralığı ile raporlanır.
             </p>
-            <p class="text-sm text-slate-500"><strong>Çıktı:</strong> Claude ve Gemini yanıt tablosu + SoM skorları + drift değişimleri.</p>
+            <p class="text-sm text-slate-500"><strong>Çıktı:</strong> Motor bazlı yanıt tablosu, Hayalet Atıf ayrımı ve dönemler arası değişim özeti.</p>
           </div>
         </li>
       </ol>
@@ -195,65 +188,74 @@ const faq = faqSchema([
   </section>
 
   <!-- 3 paket -->
-  <section class="bg-white border-t border-slate-200">
+  <section id="paketler" class="bg-white border-t border-slate-200">
     <div class="max-w-6xl mx-auto px-6 py-20">
-      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Paketler</p>
-      <h2 class="editorial-display text-5xl md:text-7xl mb-16 leading-[0.95]">
-        Üç paket, üç kapsam.
+      <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Açık Paket Fiyatları</p>
+      <h2 class="editorial-display text-5xl md:text-7xl mb-6" style="line-height: 1.05;">
+        Üç paket, açık TL fiyat.
       </h2>
+      <p class="text-base text-slate-700 leading-relaxed max-w-3xl mb-14">
+        Tüm paketler <code>panel.gonet.com.tr</code> üzerinde Türkçe raporlanır. Satın almadan önce <code>seo.gonet.com.tr</code> adresinden 1 ücretsiz teknik site ön taraması başlatabilirsiniz.
+      </p>
 
       <div class="grid md:grid-cols-3 gap-8">
-        <!-- Express -->
-        <div class="border-2 border-slate-300 p-8 hover:border-black transition">
-          <p class="text-[10px] font-medium uppercase tracking-[0.3em] text-slate-500 mb-4">Hızlı başlangıç</p>
-          <h3 class="editorial-display text-4xl mb-4">Express</h3>
-          <p class="text-slate-700 mb-6">1 hafta — hızlı resim + somut öneri.</p>
-          <ul class="space-y-3 text-sm">
-            <li>✓ Tech-Auditor — robots/schema/SSR</li>
-            <li>✓ Anasayfa + 5 strategik sayfa</li>
-            <li>✓ 1 sayfalık öncelik raporu</li>
-            <li>✓ Markdown + PDF biçim</li>
-          </ul>
-        </div>
-
-        <!-- Standart -->
-        <div class="border-2 p-8 hover:border-black transition relative" style="border-color:#ff0000">
-          <span class="absolute -top-3 left-8 bg-white px-3 text-xs font-medium uppercase tracking-wider" style="color:#ff0000">En yaygın</span>
-          <p class="text-[10px] font-medium uppercase tracking-[0.3em] mb-4" style="color:#ff0000">Önerilen</p>
-          <h3 class="editorial-display text-4xl mb-4">Standart</h3>
-          <p class="text-slate-700 mb-6">2 hafta — tam tablo + LLM probe + baseline.</p>
-          <ul class="space-y-3 text-sm">
-            <li>✓ <strong>Express paket tümü</strong></li>
-            <li>✓ Common Crawl 5-kontrol</li>
-            <li>✓ Content-Auditor (10 sayfa derin)</li>
-            <li>✓ LLM probe (Claude ve Gemini)</li>
-            <li>✓ Share-of-Model + Citation Rate</li>
-            <li>✓ 8 sayfalık tam rapor</li>
-            <li>✓ 3 ay drift baseline (CF AI Crawl Control)</li>
-          </ul>
-        </div>
-
-        <!-- Enterprise -->
-        <div class="border-2 border-slate-300 p-8 hover:border-black transition">
-          <p class="text-[10px] font-medium uppercase tracking-[0.3em] text-slate-500 mb-4">Kurumsal</p>
-          <h3 class="editorial-display text-4xl mb-4">Enterprise</h3>
-          <p class="text-slate-700 mb-6">Aylık abonelik — sürekli takip + implementation.</p>
-          <ul class="space-y-3 text-sm">
-            <li>✓ <strong>Standart paket tümü</strong></li>
-            <li>✓ Aylık drift raporu + CF baseline</li>
-            <li>✓ Uygulama desteği (yapısal veri ve içerik düzenlemesi)</li>
-            <li>✓ Merhaba portal'da canlı drift dashboard</li>
-            <li>✓ Aylık review konuşması</li>
-            <li>✓ Öncelikli yanıt + Slack/Discord kanalı</li>
-          </ul>
-        </div>
+        {AEO_GEO_PAKETLERI.map((paket) => (
+          <article
+            class={`p-8 flex flex-col justify-between gap-8 relative transition ${
+              paket.oneCikan
+                ? 'border-2 border-black bg-white'
+                : 'border border-slate-300 bg-slate-50 hover:border-black'
+            }`}
+          >
+            <div>
+              {paket.oneCikan && (
+                <span
+                  class="absolute -top-3 left-6 bg-white border border-black px-3 py-0.5 text-xs font-semibold uppercase tracking-wider"
+                  style="color:var(--accent-text)"
+                >
+                  Önerilen
+                </span>
+              )}
+              <p
+                class="text-[11px] font-semibold uppercase tracking-[0.2em] mb-4"
+                style={paket.oneCikan ? 'color:var(--accent-text)' : undefined}
+              >
+                {paket.etiket}
+              </p>
+              <h3 class="editorial-display text-4xl mb-4" style="line-height: 1.05;">{paket.ad}</h3>
+              <p class="text-3xl font-bold tracking-tight text-slate-900 mb-1">{paket.fiyatMetni}</p>
+              <p class="text-xs font-medium text-slate-600 mb-6">{paket.kdvMetni}</p>
+              <p class="text-sm text-slate-700 leading-relaxed mb-6">{paket.ozet}</p>
+              <ul class="space-y-3 text-sm text-slate-800">
+                {paket.maddeler.map((madde) => (
+                  <li>• {madde}</li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href="/teklif-al"
+              class={`min-h-[44px] inline-flex items-center justify-center px-4 py-3 text-xs font-semibold uppercase tracking-[0.08em] whitespace-nowrap text-center transition ${
+                paket.oneCikan
+                  ? 'text-white'
+                  : 'border border-black bg-white text-black hover:bg-black hover:text-white'
+              }`}
+              style={paket.oneCikan ? 'background-color:#b80000' : undefined}
+            >
+              {paket.ad} İçin Teklif Alın →
+            </a>
+          </article>
+        ))}
       </div>
 
-      <div class="mt-16 flex flex-wrap items-center justify-center gap-4">
-        <a href="/iletisim" class="inline-flex items-center gap-2 px-10 py-4 bg-black text-white font-medium hover:bg-slate-800 transition">
+      <p class="mt-8 text-sm text-slate-700 leading-relaxed max-w-4xl">
+        {AEO_GEO_TEKLIF_NOTU}
+      </p>
+
+      <div class="mt-12 flex flex-wrap items-center justify-center gap-4">
+        <a href="/teklif-al" class="min-h-[48px] inline-flex items-center gap-2 px-10 py-4 bg-black text-white font-medium hover:bg-slate-800 transition">
           Teklif alın →
         </a>
-        <a href="/aeo-geo-denetimi/ornek-rapor" class="inline-flex items-center gap-2 px-10 py-4 border-2 border-black text-black font-medium hover:bg-black hover:text-white transition">
+        <a href="/aeo-geo-denetimi/ornek-rapor" class="min-h-[48px] inline-flex items-center gap-2 px-10 py-4 border-2 border-black text-black font-medium hover:bg-black hover:text-white transition">
           Örnek raporu görün →
         </a>
       </div>
@@ -264,7 +266,7 @@ const faq = faqSchema([
   <section class="bg-slate-50 border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-6 py-20">
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Canlı vitrin</p>
-      <h2 class="editorial-display text-5xl md:text-7xl mb-12 leading-[0.95]">
+      <h2 class="editorial-display text-5xl md:text-7xl mb-12" style="line-height: 1.05;">
         Gonet kendi sitesinde uyguluyor.
       </h2>
       <p class="text-lg text-slate-700 mb-12">
@@ -305,39 +307,42 @@ const faq = faqSchema([
   <section class="bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-6 py-20">
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Sıkça sorulanlar</p>
-      <h2 class="editorial-display text-5xl md:text-7xl mb-16 leading-[0.95]">
+      <h2 class="editorial-display text-5xl md:text-7xl mb-16" style="line-height: 1.05;">
         AEO/GEO denetimi hakkında.
       </h2>
       <div class="space-y-10">
         <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
+          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
             AEO/GEO denetimi nedir, klasik SEO denetimiyle farkı nedir?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
-            Klasik SEO Google sıralamasını hedefler: Core Web Vitals, on-page, backlink, technical SEO.
-            AEO/GEO denetimi ise <strong>LLM motorlarını</strong> hedefler: markanın Claude ve Gemini'de
-            nasıl temsil edildiği. 2025'te arama trafiğinin %35'i AI motorlarına kaydı — klasik SEO yetmez, ek AEO/GEO denetimi gerek.
+            Klasik SEO Google sıralamasını hedefler: Core Web Vitals, on-page, backlink ve technical SEO.
+            AEO/GEO denetimi ise yapay zekâ motorlarını hedefler: markanızın ChatGPT, Gemini, Perplexity ve Claude yanıtlarında
+            nasıl temsil edildiğini ölçüm günündeki anlık görüntü olarak raporlar.
           </p>
         </details>
         <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Bir denetim ne kadar sürer, ne zaman rapor alırım?
+          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
+            AEO/GEO görünürlük paketleri ve aylık ücretleri nelerdir?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
-            <strong>Express:</strong> 1 hafta. <strong>Standart:</strong> 2 hafta. <strong>Enterprise:</strong> aylık abonelik (her ay drift takibi).
+            Başlangıç paketi 4.500 TL/ay + %20 KDV (15 soru, ayda 2 ölçüm, 3 motor: ChatGPT, Gemini, Perplexity).
+            Standart paketi 9.500 TL/ay + %20 KDV (15 soru, haftalık ölçüm, 4 motor: ChatGPT, Gemini, Perplexity, Claude).
+            Kurumsal paketi 18.000 TL/ay + %20 KDV (30 soru, haftalık ölçüm, 4 motor: ChatGPT, Gemini, Perplexity, Claude).
           </p>
         </details>
         <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Hangi platformlar test ediliyor?
+          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
+            Hangi yapay zekâ motorları ve ölçüm sıklıkları kapsanıyor?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
-            Erişim + crawl: Common Crawl, OpenAI, Anthropic, Google, Perplexity, Meta, xAI, Apple. Researcher (Standart+):
-            Claude ve Gemini ile gerçek probe.
+            Başlangıç paketinde 15 soru ayda 2 kez (15 günde 1) ChatGPT, Gemini ve Perplexity üzerinde ölçülür.
+            Standart paketinde 15 soru, Kurumsal paketinde ise 30 soru haftalık olarak ChatGPT, Gemini, Perplexity ve Claude üzerinde ölçülür.
+            Erişim katmanında ise 21 AI bot erişimi ve Common Crawl kontrolleri yapılır.
           </p>
         </details>
         <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
+          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
             Gonet bu hizmeti kendi sitesinde uyguluyor mu?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
@@ -346,19 +351,21 @@ const faq = faqSchema([
           </p>
         </details>
         <details class="border-b border-slate-300 pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
+          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
             Bulduğunuz sorunları çözüm uygulamak da hizmete dahil mi?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
-            Express + Standart pakette rapor + öneri var; uygulama Enterprise'a dahil veya ayrı saatli projeyle çalışır (2-4 hafta).
+            Aylık TL paket bedelleri ölçüm ve raporlama hizmetini kapsar. Tespit edilen teknik şema, robots.txt ve llms.txt eksikleri
+            <code>panel.gonet.com.tr</code> üzerindeki ek kapsam ve ücret onayı süreciyle ayrıca uygulanabilir.
           </p>
         </details>
         <details class="pb-6">
-          <summary class="text-xl font-medium cursor-pointer hover:text-black">
-            Fiyatlandırma nasıl?
+          <summary class="min-h-[44px] flex items-center text-xl font-medium cursor-pointer hover:text-black">
+            Satın almadan önce ücretsiz ön kontrol yapabilir miyim?
           </summary>
           <p class="mt-4 text-slate-700 leading-relaxed">
-            Proje kapsamı + müşteri büyüklüğü + drift periyoduna göre özelleşir. Teklif için <a href="/iletisim" class="underline">iletişim</a> formundan ulaşın.
+            Evet. <code>seo.gonet.com.tr</code> üzerinden 1 ücretsiz teknik site ön taraması başlatabilir,
+            açık paketlerle ilgili yazılı teklif özetini <a href="/teklif-al" class="underline">/teklif-al</a> sayfasından talep edebilirsiniz.
           </p>
         </details>
       </div>
@@ -368,11 +375,11 @@ const faq = faqSchema([
   <!-- CTA kapanış -->
   <section class="border-t border-slate-200" style="background-color:#000;color:#fff">
     <div class="max-w-3xl mx-auto px-6 py-20 text-center">
-      <p class="editorial-display text-3xl md:text-5xl leading-[1.1] mb-10">
+      <p class="editorial-display text-3xl md:text-5xl mb-10" style="line-height: 1.1;">
         AI motorlarında ne kadar görünür olduğunuzu<br/>
         <span style="color:#ff0000">tahminle değil, ölçümle öğrenin</span>.
       </p>
-      <a href="/iletisim" class="inline-flex items-center gap-2 px-10 py-4 bg-white text-black font-medium hover:bg-slate-200 transition">
+      <a href="/teklif-al" class="min-h-[48px] inline-flex items-center gap-2 px-10 py-4 bg-white text-black font-medium hover:bg-slate-200 transition">
         Teklif alın →
       </a>
     </div>
