@@ -4,7 +4,7 @@
 // Veri kaynağı: AEO/wiki/syntheses/gonet-kurumsal-profil-2026-06.md
 // Kurucu beyanı + bağımsız araştırma (Web Archive, Haberler.com 2009, LinkedIn, IRD üye listesi)
 
-import type { AjanVitrinKaydi } from '../data/kadro';
+import { UZMAN_AJANLAR, type AjanVitrinKaydi } from '../data/kadro.ts';
 
 export const SITE_URL = 'https://gonet.com.tr';
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -403,7 +403,73 @@ export const bookSchema = {
   description: 'Gökhan Kazancı tarafından kaleme alınan, yalın düşünce ve bilinç ekseninde geliştirilmiş özgün bir felsefe ve yaşam pratiği kitabı.',
 };
 
-// Article schema (blog post için)
+const KURUCU_AD_NORMALIZE = 'gökhan kazancı';
+
+function trKucukHarf(deger: string): string {
+  return deger.toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
+}
+
+function eslesenAiAjaniMi(ad: string, rol?: string): boolean {
+  const birlesik = trKucukHarf(`${ad} ${rol ?? ''}`);
+  if (
+    birlesik.includes('yapay zekâ ajanı') ||
+    birlesik.includes('yapay zeka ajani') ||
+    birlesik.includes('ai ajanı') ||
+    birlesik.includes('ai ajani') ||
+    birlesik.includes('ai agent')
+  ) {
+    return true;
+  }
+  const adNormal = trKucukHarf(ad);
+  return UZMAN_AJANLAR.some((ajan) => {
+    const persona = trKucukHarf(ajan.personaAdi);
+    const kod = ajan.kod.toLowerCase();
+    const kodRegex = new RegExp(`(^|[^a-z0-9])${kod}([^a-z0-9]|$)`, 'i');
+    return adNormal.includes(persona) || kodRegex.test(ad);
+  });
+}
+
+function articleAuthorSchema(author?: { name: string; role?: string; url?: string }) {
+  const rawName = author?.name?.trim() ?? '';
+  const role = author?.role?.trim() ?? '';
+  const url = author?.url?.trim() ?? '';
+  const adNormal = trKucukHarf(rawName);
+
+  // Yalnız gerçek insan kurucu Gökhan Kazancı Person varlığına (FOUNDER_ID) bağlanır.
+  if (!rawName || adNormal === KURUCU_AD_NORMALIZE || adNormal === 'gokhan kazanci') {
+    return { '@id': FOUNDER_ID };
+  }
+
+  // Yapay zekâ ajanları hiçbir koşulda @type: "Person" olamaz.
+  if (eslesenAiAjaniMi(rawName, role)) {
+    return {
+      '@type': 'SoftwareApplication',
+      name: rawName,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      creator: { '@id': ORG_ID },
+      description: role
+        ? `${role} — Anayasal görev sınırlarıyla çalışan şeffaf yapay zekâ ajanı; nihai onay ve sorumluluk kurucu insan Gökhan Kazancı'ya aittir.`
+        : "Anayasal görev sınırlarıyla çalışan şeffaf yapay zekâ ajanı; nihai onay ve sorumluluk kurucu insan Gökhan Kazancı'ya aittir.",
+      ...(url ? { url } : {}),
+    };
+  }
+
+  // Kurumsal marka/ekip adları ("Gonet ...", "Pigme ...") ve diğer tüm insan dışı adlar Organization olarak modellenir.
+  if (adNormal === 'gonet' || adNormal === 'gonet dijital' || adNormal === 'gonet ajans') {
+    return { '@id': ORG_ID };
+  }
+
+  return {
+    '@type': 'Organization',
+    name: rawName,
+    parentOrganization: { '@id': ORG_ID },
+    ...(role ? { description: role } : {}),
+    ...(url ? { url } : {}),
+  };
+}
+
+// Article schema (blog ve araştırma yazıları için — Person yalnız FOUNDER_ID)
 export function articleSchema(opts: {
   title: string;
   description: string;
@@ -425,12 +491,7 @@ export function articleSchema(opts: {
     url,
     datePublished: opts.published.toISOString(),
     dateModified: (opts.updated || opts.published).toISOString(),
-    author: {
-      '@type': 'Person',
-      name: opts.author?.name || 'Gökhan Kazancı',
-      jobTitle: opts.author?.role,
-      url: opts.author?.url,
-    },
+    author: articleAuthorSchema(opts.author),
     publisher: { '@id': ORG_ID },
     inLanguage: 'tr',
     isPartOf: { '@id': SITE_ID },

@@ -105,22 +105,27 @@ export default defineConfig({
       // "Crawled - currently not indexed" GSC raporuna düşüyorlardı.
       // /sosyal-medya-galeri/<slug> görsel viewer'lar; noindex + sitemap dışı olmalı.
       // /yaratici-manifesto + /sergi de thin (131w/159w) deneme sayfaları → çıkarıldı.
-      filter: (page) =>
-        !page.includes('/admin/') &&
-        !/\/galeri\/0[1-7]-/.test(page) &&
-        !/\/sosyal-medya-galeri\/[0-9]/.test(page) &&
-        !page.endsWith('/yaratici-manifesto/') &&
-        !page.endsWith('/yaratici-manifesto') &&
-        !page.endsWith('/sergi/') &&
-        !page.endsWith('/sergi') &&
-        !page.endsWith('/istatistik1/') &&
-        !page.endsWith('/istatistik1') &&
-        // /merhaba — müşteri portalı yapım-aşamasında placeholder (noindex); portal
-        // canlıya çıkınca bu satır kaldırılır. (2026-06-12)
-        !page.endsWith('/merhaba/') &&
-        !page.endsWith('/merhaba') &&
-        !page.includes('/blog/onizleme') &&
-        !gizliBlogYollari.has(new URL(page).pathname),
+      filter: (page) => {
+        const yol = new URL(page).pathname;
+        return (
+          !page.includes('/admin/') &&
+          !/\/galeri\/0[1-7]-/.test(page) &&
+          !/\/sosyal-medya-galeri\/[0-9]/.test(page) &&
+          !page.endsWith('/yaratici-manifesto/') &&
+          !page.endsWith('/yaratici-manifesto') &&
+          !page.endsWith('/sergi/') &&
+          !page.endsWith('/sergi') &&
+          !page.endsWith('/istatistik1/') &&
+          !page.endsWith('/istatistik1') &&
+          // /merhaba — müşteri portalı yapım-aşamasında placeholder (noindex); portal
+          // canlıya çıkınca bu satır kaldırılır. (2026-06-12)
+          !page.endsWith('/merhaba/') &&
+          !page.endsWith('/merhaba') &&
+          !/(?:^|\/)portal(?:\/|$)/.test(yol) &&
+          !/(?:^|\/)blog\/onizleme(?:\/|$)/.test(yol) &&
+          !gizliBlogYollari.has(yol)
+        );
+      },
       // Site haritası adresi sayfanın canonical'ı ile aynı olsun: canonical çizgisiz (BaseLayout, Astro.url.pathname),
       // harita çizgili üretiyordu → sondaki «/» atılır (ana sayfa «/» kalır). Canonical'a dokunulmaz.
       serialize: (item) => {

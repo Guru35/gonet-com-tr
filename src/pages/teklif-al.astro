@@ -1,11 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KvkkTeklifFormu from '../components/form/KvkkTeklifFormu.astro';
-import { webpageSchema, SITE_URL } from '../lib/schema';
+import {
+  AEO_GEO_PAKETLERI,
+  AEO_GEO_TEKLIF_NOTU,
+  aeoGeoOfferSemalari,
+} from '../data/paket-fiyatlari';
+import { webpageSchema, ORG_ID, SITE_URL } from '../lib/schema';
 
 const title = 'Teklif Al — Gonet İzmir';
 const description =
-  'Projeniz için KVKK onaylı teklif talebi oluşturun. Web, SEO, AEO/GEO ve kurumsal strateji çalışmaları için hızlı ön değerlendirme.';
+  'Projeniz için KVKK onaylı teklif talebi oluşturun. Açık AEO/GEO görünürlük paketleri (4.500 / 9.500 / 18.000 TL/ay + %20 KDV), web ve kurumsal strateji çalışmaları.';
 const url = `${SITE_URL}/teklif-al`;
 
 const pageSchema = webpageSchema({
@@ -18,9 +23,22 @@ const pageSchema = webpageSchema({
     { name: 'Teklif Al', url },
   ],
 });
+
+const offerCatalogSchema = {
+  '@type': 'Service',
+  '@id': `${url}#gorunurluk-paketleri`,
+  name: 'Gonet Görünürlük (AEO/GEO) İzleme Paketleri',
+  provider: { '@id': ORG_ID },
+  areaServed: { '@type': 'Country', name: 'Türkiye' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'AEO/GEO Açık Paket Fiyatları',
+    itemListElement: aeoGeoOfferSemalari(url),
+  },
+};
 ---
 
-<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema]}>
+<BaseLayout title={title} description={description} canonical={url} schemas={[pageSchema, offerCatalogSchema]}>
   <section class="bg-white border-b border-black">
     <div class="max-w-4xl mx-auto px-6 py-16">
       <nav class="text-sm text-slate-500 mb-8" aria-label="Breadcrumb">
@@ -33,7 +51,7 @@ const pageSchema = webpageSchema({
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">
         KVKK Onaylı Teklif Köprüsü
       </p>
-      <h1 class="editorial-display text-[12vw] lg:text-[7vw] xl:text-[104px] leading-[0.95] mb-8">
+      <h1 class="editorial-display text-[12vw] lg:text-[7vw] xl:text-[104px] mb-8" style="line-height: 1.05;">
         Projeniz için teklif alın.
       </h1>
       <p class="text-lg text-slate-700 leading-relaxed max-w-2xl">
@@ -116,7 +134,7 @@ const pageSchema = webpageSchema({
             Net Kapsam ve Dijital Köken Doğrulaması
           </h3>
           <p class="text-sm text-slate-700 leading-relaxed">
-            Yapay korku senaryoları veya tutulamayacak sınırsızlık vaatleri sunmuyoruz. Çalışma kapsamını baştan net biçimde tanımlıyor; ürettiğimiz görsel ve videoları C2PA dijital köken künyesi ve TÜBİTAK Nitelikli Elektronik Zaman Damgası ile doğrulama kasasında saklıyoruz.
+            Yapay korku senaryoları veya tutulamayacak sınırsızlık vaatleri sunmuyoruz. Çalışma kapsamını baştan net biçimde tanımlıyoruz. C2PA dijital köken künyesi ve nitelikli elektronik zaman damgalı doğrulama kasası hazırlık aşamasındadır; talep üzerine proje kapsamında teknik kapsam paylaşılır.
           </p>
         </article>
 
@@ -135,43 +153,60 @@ const pageSchema = webpageSchema({
   <section id="acik-paket-kapsamlari" class="border-t border-black bg-white py-16">
     <div class="max-w-6xl mx-auto px-6">
       <p class="text-xs font-medium uppercase tracking-[0.3em] text-slate-600 mb-3">
-        Açık Paket Çerçevesi
+        Açık Paket Fiyatları · Gonet Görünürlük (AEO / GEO)
       </p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 mb-10">
-        Satış görüşmesi şartı olmadan açık paket kapsamları.
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 mb-4" style="line-height: 1.05;">
+        Satış görüşmesi şartı olmadan açık paketler ve güncel TL fiyatlar.
       </h2>
+      <p class="text-sm md:text-base text-slate-700 leading-relaxed max-w-3xl mb-10">
+        Ölçüm ve raporlama paketlerimizin aylık net bedelleri, soru kotaları ve yapay zekâ motoru kapsamları aşağıdadır. Web yenileme veya özel yazılım kapsamları yazılı teklif özetinde ayrıca paylaşılır.
+      </p>
 
       <div class="grid md:grid-cols-3 gap-6 mb-8">
-        <article class="border border-black/15 bg-slate-50 p-6 md:p-8">
-          <h3 class="text-lg font-bold text-slate-900 mb-3">
-            1. Keşif ve Görünürlük Denetimi (1–2 Hafta)
-          </h3>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Teknik altyapı, arama ve yapay zekâ görünürlüğü (SEO / AEO / GEO) ile veri akışı risklerinin ölçülüp önceliklendirilmiş yol haritasının teslim edilmesi. Kurulum katmanına geçişte keşif kapsamı çalışma planına mahsup edilir.
-          </p>
-        </article>
-
-        <article class="border border-black/15 bg-slate-50 p-6 md:p-8">
-          <h3 class="text-lg font-bold text-slate-900 mb-3">
-            2. Kurulum ve Dijital Dönüşüm (2–6 Hafta)
-          </h3>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Kurumsal web mimarisi, yapısal veri şemaları, içerik altyapısı ve onaylı iş akışı otomasyonlarının devreye alınması. Teslim sınırları ve takvim çalışmaya başlamadan önce yazılı olarak netleştirilir.
-          </p>
-        </article>
-
-        <article class="border border-black/15 bg-slate-50 p-6 md:p-8">
-          <h3 class="text-lg font-bold text-slate-900 mb-3">
-            3. Aylık Değer ve Görünürlük Yönetimi (6 / 12 Ay)
-          </h3>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Sürekli görünürlük takibi, içerik üretimi, teknik bakım ve değer kanıtlı dönem özeti. Altı ve on iki aylık anlaşmalarda Sabit TL Fiyat Kalkanı ve 90 gün kredi devri uygulanır.
-          </p>
-        </article>
+        {AEO_GEO_PAKETLERI.map((paket) => (
+          <article
+            class={`border p-6 md:p-8 flex flex-col justify-between gap-6 ${
+              paket.oneCikan ? 'border-2 border-black bg-white' : 'border-black/15 bg-slate-50'
+            }`}
+          >
+            <div>
+              <p
+                class="text-[11px] font-bold uppercase tracking-[0.2em] mb-3"
+                style={paket.oneCikan ? 'color:var(--accent-text)' : undefined}
+              >
+                {paket.etiket}
+              </p>
+              <h3 class="text-2xl font-bold text-slate-900 mb-3" style="line-height: 1.05;">
+                {paket.ad}
+              </h3>
+              <p class="text-3xl font-bold tracking-tight text-slate-900 mb-1">
+                {paket.fiyatMetni}
+              </p>
+              <p class="text-xs font-medium text-slate-600 mb-5">{paket.kdvMetni}</p>
+              <p class="text-sm text-slate-700 leading-relaxed mb-5">{paket.ozet}</p>
+              <ul class="space-y-2 text-sm text-slate-800">
+                {paket.maddeler.map((madde) => (
+                  <li>• {madde}</li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href="#kvkk-teklif-formu"
+              class={`min-h-[44px] inline-flex items-center justify-center px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+                paket.oneCikan
+                  ? 'text-white'
+                  : 'border border-black bg-white text-black hover:bg-black hover:text-white'
+              }`}
+              style={paket.oneCikan ? 'background-color:#b80000' : undefined}
+            >
+              {paket.ad} İçin Teklif İste
+            </a>
+          </article>
+        ))}
       </div>
 
       <p class="text-sm text-slate-700 leading-relaxed mb-6">
-        Paket kapsamlarımız görüşme ön koşulu olmadan açıkça paylaşılır; projenizin ölçeğine uygun dönem bedeli ve açık KDV kırılımı yazılı teklif özetinde sunulur. Paket kapsamı, kullanım kotası ve fiyat politikasını güncelleme hakkı Gonet yönetiminde saklıdır.
+        {AEO_GEO_TEKLIF_NOTU} Paket kapsamı, kullanım kotası ve fiyat politikasını güncelleme hakkı Gonet yönetiminde saklıdır.
       </p>
 
       <div class="flex flex-wrap gap-4">

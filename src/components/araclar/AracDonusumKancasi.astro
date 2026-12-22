@@ -21,6 +21,12 @@ const {
   leadEndpoint = 'https://panel.gonet.com.tr/api/halka-acik/arac-lead',
 } = Astro.props;
 
+// Cloudflare Turnstile kamu site anahtarı (BaseLayout.astro ile aynı yedek; statik Coolify derlemesinde env boş olabilir).
+const TURNSTILE_SITE_KEY =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ||
+  import.meta.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+  '0x4AAAAAAGSPNi5GvDpHXVf4';
+
 const temizSlug = toolSlug.trim().replace(/[^a-z0-9_-]/gi, '').slice(0, 48) || 'genel';
 const arac = aracSicilGetir(temizSlug) ?? ARACLAR_SICILI[0];
 
@@ -126,6 +132,12 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
             kapsamında açık rıza veriyorum. (Boş bırakıp e-postasız devam edebilirsiniz.)
           </label>
         </div>
+
+        <div
+          data-arac-turnstile
+          data-sitekey={TURNSTILE_SITE_KEY}
+          class="empty:hidden"
+        ></div>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <button
@@ -243,6 +255,108 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
     var leadEndpoint = kok.getAttribute('data-lead-endpoint') || 'https://panel.gonet.com.tr/api/halka-acik/arac-lead';
     var panelHref = kok.getAttribute('data-panel-href') || 'https://panel.gonet.com.tr/giris?urun=crmgo';
     var teklifHref = kok.getAttribute('data-teklif-href') || '/teklif-al';
+    var turnstileEl = form ? form.querySelector('[data-arac-turnstile]') : null;
+    var turnstileSiteKey = (turnstileEl && turnstileEl.getAttribute('data-sitekey')) || '';
+
+    var turnstileScriptPromise = null;
+    var turnstileWidgetId = null;
+    var resolveTurnstileToken = null;
+
+    function settleTurnstileToken(token) {
+      if (resolveTurnstileToken) {
+        var fn = resolveTurnstileToken;
+        resolveTurnstileToken = null;
+        fn(token || '');
+      }
+    }
+
+    function ensureTurnstileScript() {
+      if (window.turnstile && typeof window.turnstile.render === 'function') {
+        return Promise.resolve(window.turnstile);
+      }
+      if (turnstileScriptPromise) return turnstileScriptPromise;
+      turnstileScriptPromise = new Promise(function (resolve) {
+        var mevcut = document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]');
+        var s = mevcut || document.createElement('script');
+        var bitti = false;
+        function tamamla(sonuc) {
+          if (bitti) return;
+          bitti = true;
+          clearTimeout(timer);
+          if (!sonuc) {
+            turnstileScriptPromise = null;
+          }
+          resolve(sonuc);
+        }
+        var timer = setTimeout(function () {
+          tamamla(window.turnstile || null);
+        }, 8000);
+        s.addEventListener('load', function () {
+          tamamla(window.turnstile || null);
+        }, { once: true });
+        s.addEventListener('error', function () {
+          tamamla(null);
+        }, { once: true });
+        if (!mevcut) {
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          s.async = true;
+          s.defer = true;
+          document.head.appendChild(s);
+        }
+      });
+      return turnstileScriptPromise;
+    }
+
+    async function ensureTurnstileWidget() {
+      if (!turnstileSiteKey || !turnstileEl) return null;
+      var ts = await ensureTurnstileScript();
+      if (!ts || typeof ts.render !== 'function') return null;
+      if (turnstileWidgetId === null) {
+        try {
+          turnstileEl.textContent = '';
+          turnstileWidgetId = ts.render(turnstileEl, {
+            sitekey: turnstileSiteKey,
+            action: 'arac_lead',
+            execution: 'execute',
+            appearance: 'interaction-only',
+            callback: function (token) { settleTurnstileToken(token); },
+            'error-callback': function () { settleTurnstileToken(''); },
+            'expired-callback': function () { settleTurnstileToken(''); },
+          });
+        } catch (e) {
+          turnstileWidgetId = null;
+          return null;
+        }
+      }
+      return ts;
+    }
+
+    async function getFreshTurnstileToken() {
+      var ts = await ensureTurnstileWidget();
+      if (!ts || turnstileWidgetId === null) return '';
+      settleTurnstileToken('');
+      return new Promise(function (resolve) {
+        var timer = setTimeout(function () {
+          if (resolveTurnstileToken === done) {
+            resolveTurnstileToken = null;
+            resolve('');
+          }
+        }, 12000);
+        function done(token) {
+          clearTimeout(timer);
+          resolve(token || '');
+        }
+        resolveTurnstileToken = done;
+        try {
+          ts.reset(turnstileWidgetId);
+          ts.execute(turnstileWidgetId);
+        } catch (e) {
+          clearTimeout(timer);
+          if (resolveTurnstileToken === done) resolveTurnstileToken = null;
+          resolve('');
+        }
+      });
+    }
 
     function kopruKartiniAc() {
       if (!kopruKarti) return;
@@ -276,11 +390,17 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
       if (!durumKutusu) return;
       durumKutusu.className = 'p-4 border text-sm leading-relaxed ';
       if (tip === 'hata') {
+        durumKutusu.setAttribute('role', 'alert');
+        durumKutusu.setAttribute('aria-live', 'assertive');
         durumKutusu.className += 'border-red-600 bg-red-50 text-red-700';
       } else if (tip === 'basari') {
+        durumKutusu.setAttribute('role', 'status');
+        durumKutusu.setAttribute('aria-live', 'polite');
         durumKutusu.className += 'border-2 border-black bg-slate-50 text-black';
       } else {
-        durumKutusu.className += 'border-black bg-slate-50 text-black';
+        durumKutusu.setAttribute('role', 'status');
+        durumKutusu.setAttribute('aria-live', 'polite');
+        durumKutusu.className += 'border-[var(--control-border)] bg-slate-50 text-black';
       }
 
       durumKutusu.textContent = '';
@@ -294,12 +414,12 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
 
         var panelLink = document.createElement('a');
         panelLink.href = panelHref;
-        panelLink.className = 'inline-flex items-center min-h-[44px] underline font-semibold text-current';
+        panelLink.className = 'inline-flex items-center justify-center min-h-[44px] px-4 py-2 border border-[var(--control-border)] bg-white text-black text-sm font-medium hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition';
         panelLink.textContent = 'CRMgo Müşteri Paneline Devam Edin →';
 
         var teklifLink = document.createElement('a');
         teklifLink.href = teklifHref;
-        teklifLink.className = 'inline-flex items-center min-h-[44px] underline font-semibold text-current';
+        teklifLink.className = 'inline-flex items-center justify-center min-h-[44px] px-4 py-2 border border-[var(--control-border)] bg-white text-black text-sm font-medium hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition';
         teklifLink.textContent = 'Teklif Formuna Geçin →';
 
         aksiyonDiv.appendChild(panelLink);
@@ -348,32 +468,56 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
         }
 
         gonderBtn.disabled = true;
-        gonderBtn.textContent = 'Yönlendiriliyor…';
-
-        var govde = {
-          kaynak: kaynakEtiketi,
-          aracSlug: temizSlug,
-          kvkkAcikRiza: eposta.length > 0 ? kvkkAcikRiza : false,
-          eposta: eposta.length > 0 ? eposta : undefined,
-          istemciZamani: new Date().toISOString(),
-        };
+        gonderBtn.textContent = 'Doğrulanıyor…';
 
         try {
+          var turnstileToken = await getFreshTurnstileToken();
+          if (!turnstileToken) {
+            durumGoster(
+              'hata',
+              'Güvenlik doğrulaması (Turnstile) tamamlanamadığı için talebiniz gönderilemedi. Reklam engelleyiciniz varsa kapatıp tekrar deneyebilir veya aşağıdaki bağlantılarla doğrudan devam edebilirsiniz.',
+              true
+            );
+            return;
+          }
+
+          gonderBtn.textContent = 'Gönderiliyor…';
+
+          var govde = {
+            kaynak: kaynakEtiketi,
+            aracSlug: temizSlug,
+            kvkkAcikRiza: eposta.length > 0 ? kvkkAcikRiza : false,
+            eposta: eposta.length > 0 ? eposta : undefined,
+            istemciZamani: new Date().toISOString(),
+            turnstileToken: turnstileToken,
+            'cf-turnstile-response': turnstileToken,
+          };
+
           var yanit = await fetch(leadEndpoint, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
               Accept: 'application/json',
+              'X-Turnstile-Token': turnstileToken,
             },
             body: JSON.stringify(govde),
           });
 
-          if (yanit.ok) {
+          var yanitVerisi = null;
+          try {
+            yanitVerisi = await yanit.json();
+          } catch (jsonErr) {
+            yanitVerisi = null;
+          }
+
+          var sunucuBasarisiz = Boolean(yanitVerisi && yanitVerisi.ok === false);
+
+          if (yanit.ok === true && !sunucuBasarisiz) {
             durumGoster(
               'basari',
               eposta.length > 0
                 ? 'Talebiniz CRMgo aday kapısına kaydedildi. Çalışma alanınıza veya yazılı teklif özetine aşağıdan hemen geçebilirsiniz.'
-                : 'Ücretsiz araç kaynak bilginiz oturumunuzda korundu. Müşteri panelinden 15 saniyelik alan adı taramanızı başlatabilirsiniz.',
+                : 'İsteğiniz işlendi. Müşteri panelinden 15 saniyelik alan adı taramanızı başlatabilirsiniz.',
               true
             );
             if (eposta.length === 0) {
@@ -381,18 +525,34 @@ const durumKutuId = `arac-aday-durum-${temizSlug}`;
             } else {
               form.reset();
             }
+          } else if (yanit.status === 403) {
+            durumGoster(
+              'hata',
+              'Güvenlik doğrulaması sunucu tarafından kabul edilmediği için talebiniz kaydedilemedi. Lütfen sayfayı yenileyip tekrar deneyin veya aşağıdaki bağlantılarla doğrudan devam edin.',
+              true
+            );
+          } else if (yanit.status === 422 || yanit.status === 400) {
+            var dogrulamaMesaji =
+              (yanitVerisi && (yanitVerisi.hata || yanitVerisi.mesaj || yanitVerisi.message || yanitVerisi.error)) ||
+              'Form bilgileriniz doğrulanamadığı için talebiniz kaydedilemedi. Lütfen e-posta adresinizi ve KVKK onay kutusunu kontrol edip tekrar deneyin.';
+            durumGoster('hata', String(dogrulamaMesaji), true);
+          } else if (yanit.status === 429) {
+            durumGoster(
+              'hata',
+              'Çok fazla deneme yapıldı. Lütfen kısa bir süre bekleyip tekrar deneyin veya aşağıdaki bağlantılarla devam edin.',
+              true
+            );
           } else {
             durumGoster(
-              'bilgi',
-              'Kaynak bilginiz tarayıcı oturumunuzda güvenle saklandı. Aşağıdaki doğrudan bağlantılarla CRMgo paneline veya teklif sayfasına hemen geçebilirsiniz.',
+              'hata',
+              'Sunucu yanıt veremediği için talebiniz şu an kaydedilemedi. Lütfen biraz sonra tekrar deneyin veya aşağıdaki doğrudan bağlantıları kullanın.',
               true
             );
           }
         } catch (err) {
-          // Ağ hatasında veya statik önizleme ortamında zarif geri dönüş
           durumGoster(
-            'bilgi',
-            'Kaynak bilginiz tarayıcı oturumunuzda güvenle saklandı. Doğrudan CRMgo müşteri paneli veya kurumsal teklif sayfası üzerinden kesintisiz devam edebilirsiniz.',
+            'hata',
+            'Bağlantı hatası nedeniyle talebiniz kaydedilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin veya aşağıdaki doğrudan bağlantılarla devam edin.',
             true
           );
         } finally {
