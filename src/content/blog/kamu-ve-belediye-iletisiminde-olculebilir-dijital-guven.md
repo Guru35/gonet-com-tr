@@ -83,7 +83,7 @@ Kuru uyarı afişleri basmak yerine, hem fiziksel hem mecazi anlam taşıyan sem
 
 Dijital güven yalnızca güzel sözlerle değil, sistemin en kritik anda çökmemesiyle kazanılır. Pandemi döneminde Dokuz Eylül Üniversitesi on binlerce öğrencisine aynı anda canlı ders ulaştırmak zorundaydı. Mevcut yazılımlar bu yükü kaldıramıyor, hazır bulut çözümleri ise öğrenci başı lisans maliyetleriyle dakikalar içinde milyonluk faturalara dönüşüyordu.
 
-Biz Gonet ekibi olarak DEPARK bünyesindeki akademik tanışıklığımız ve 26 yıllık mühendislik birikimimizle [Dokuz Eylül Üniversitesi uzaktan eğitim sistemini](/case-studies/deu-uzaktan-egitim) yalnızca 2 ayda kurduk. Kurulduğunda tek kurumun kendi altyapısı üzerinde Avrupa'nın en büyük canlı eğitim platformu olan bu sistem, anlık 25.000 kullanıcıyı kesintisiz taşıdı. Mevcut kimlik yönetimine tam entegre olan, düşük gecikmeli soru-cevap katmanı sunan ve cluster mimarisiyle çalışan bu yapı, kamu kurumlarının doğru mimariyle neleri başarabileceğinin somut kanıtıdır.
+Biz Gonet ekibi olarak DEPARK bünyesindeki akademik tanışıklığımız ve 26 yıllık mühendislik birikimimizle [Dokuz Eylül Üniversitesi uzaktan eğitim sistemini](/case-studies/deu-uzaktan-egitim) yalnızca 2 ayda kurduk. Tek kurumun kendi altyapısı üzerinde yüksek ölçekli canlı eğitim platformu olarak çalışan bu sistem, anlık 25.000 eşzamanlı kullanıcıyı kesintisiz taşıdı. Mevcut kimlik yönetimine tam entegre olan, düşük gecikmeli soru-cevap katmanı sunan ve cluster mimarisiyle çalışan bu yapı, kamu kurumlarının doğru mimariyle neleri başarabileceğinin somut kanıtıdır.
 
 ## Belediyeler İçin 4 Aşamalı Dijital Güven Çerçevesi
 

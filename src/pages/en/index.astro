@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { webpageSchema, SITE_URL } from '../../lib/schema';
 
-const title = "Gonet — İzmir-Based Hybrid Creative AI & Digital Agency (Since 2000)";
+const title = 'Gonet — Hybrid Creative AI & AEO/GEO Agency in İzmir';
 const description =
-  "Founded in 2000 in İzmir (DEPARK Technopark), Gonet is a hybrid Creative AI & digital performance agency: AEO/GEO audits, Google Ads performance marketing, medical tourism growth, and 190+ brands across 24 industries.";
+  'Founded in 2000 in İzmir (DEPARK BAMBU), Gonet delivers AEO/GEO audits, Google Ads, medical tourism growth, and transparent Human × AI delivery.';
 const url = `${SITE_URL}/en`;
 const trUrl = `${SITE_URL}/`;
 
@@ -43,7 +43,7 @@ const pageSchema = webpageSchema({
       <div class="flex items-center justify-between gap-4 flex-wrap mb-10">
         <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
           <ol class="flex items-center gap-2 flex-wrap">
-            <li class="text-slate-700" aria-current="page">Home</li>
+            <li><a href="/en" class="text-slate-700 hover:text-black" aria-current="page">Home</a></li>
           </ol>
         </nav>
         <a href="/" class="text-xs font-medium uppercase tracking-wider border border-slate-300 px-3 py-1.5 hover:border-black transition">
@@ -54,7 +54,7 @@ const pageSchema = webpageSchema({
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-10">
         Since 2000 · İzmir, Turkey (DEPARK Technopark)
       </p>
-      <h1 class="editorial-display text-[11vw] lg:text-[6.5vw] xl:text-[96px] leading-[0.95] mb-12">
+      <h1 class="editorial-display text-[11vw] lg:text-[6.5vw] xl:text-[96px] leading-[1.08] mb-12">
         26 years of digital.<br />
         Now <span style="color:#ff0000">built for AI</span>.
       </h1>
@@ -65,7 +65,10 @@ const pageSchema = webpageSchema({
         <strong>Agencies@Google Dublin (2009)</strong>, and a member of <strong>IRD</strong> (İzmir Advertisers
         Association) — serving <strong>190+ brands across 24 industries</strong>.
       </p>
-      <div class="mt-12 flex flex-wrap gap-4">
+      <aside data-en-ai-disclosure="true" class="mt-8 border-l-2 border-black pl-4 text-xs leading-relaxed text-slate-700 max-w-3xl">
+        <strong>AI Transparency:</strong> Prepared with disclosed AI Agent assistance under written scope boundaries. Final review and approval belong exclusively to Founder &amp; Operator <strong>Gökhan Kazancı</strong>.
+      </aside>
+      <div class="mt-10 flex flex-wrap gap-4">
         <a href="/en/aeo-geo-audit"
            class="inline-flex items-center gap-2 px-8 py-4 bg-black text-white font-medium hover:bg-slate-800 transition">
           Explore AEO/GEO Audit →
@@ -230,8 +233,8 @@ const pageSchema = webpageSchema({
         <span style="color:#ff0000">hybrid Creative AI agency</span>?
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/iletisim" class="inline-flex items-center gap-2 px-10 py-4 bg-white text-black font-medium hover:bg-slate-200 transition">
-          Contact Gonet →
+        <a href="mailto:gonet@gonet.com.tr?subject=Project%20Inquiry%20(EN)" class="inline-flex items-center gap-2 px-10 py-4 bg-white text-black font-medium hover:bg-slate-200 transition">
+          Email Gonet in English →
         </a>
         <a href="/en/aeo-geo-audit" class="inline-flex items-center gap-2 px-10 py-4 border-2 border-white text-white font-medium hover:bg-white hover:text-black transition">
           View AEO/GEO Audit →

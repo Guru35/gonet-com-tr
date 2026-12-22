@@ -213,14 +213,23 @@ import { SABIT_SENTETIK_KARAKTERLER } from './sentetikSunucuMotoru';
     </div>
 
     <!-- WCAG 1.2.1 Erişilebilir Metin Dökümü (Transkript) -->
-    <details class="mt-4 border-t border-slate-200 pt-3">
-      <summary class="min-h-[44px] flex items-center text-xs font-semibold uppercase tracking-wider text-slate-800 cursor-pointer">
-        Erişilebilir Konuşma Metni Dökümü (Transkript)
-      </summary>
-      <p id="sunucu-transkript" class="mt-2 text-sm text-slate-700 leading-relaxed">
-        Merhaba, yeni nesil müşteri talep takip sistemimiz ile tüm reklam dönüşümlerinizi tek ekrandan sunucu kanıtıyla doğrulayın.
-      </p>
-    </details>
+    <div class="mt-4 border-t border-slate-200 pt-3">
+      <button
+        type="button"
+        data-arac-toggle="sunucu-transkript-panel"
+        aria-expanded="false"
+        aria-controls="sunucu-transkript-panel"
+        class="w-full text-left min-h-[44px] flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-wider text-slate-800 cursor-pointer"
+      >
+        <span>Erişilebilir Konuşma Metni Dökümü (Transkript)</span>
+        <span aria-hidden="true" class="arac-toggle-ikon text-xs font-mono">+</span>
+      </button>
+      <div id="sunucu-transkript-panel" hidden>
+        <p id="sunucu-transkript" class="mt-2 text-sm text-slate-700 leading-relaxed">
+          Merhaba, yeni nesil müşteri talep takip sistemimiz ile tüm reklam dönüşümlerinizi tek ekrandan sunucu kanıtıyla doğrulayın.
+        </p>
+      </div>
+    </div>
   </div>
 
   <!-- KVKK / Deepfake Koruma Özeti -->

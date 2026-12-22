@@ -30,7 +30,8 @@ export type OnizlemeDogrulamaSonucu =
     };
 
 function kanonikMesaj(slug: string, tenantId: string, exp: number): string {
-  return `${slug}:${tenantId}:${exp}`;
+  // JSON dizi serileştirme ':' ayırıcı çakışması ve alan kaydırma riskini sıfırlar.
+  return JSON.stringify(['gonet-onizleme-v2', slug, tenantId, exp]);
 }
 
 function expMsCoz(exp: number): number {

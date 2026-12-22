@@ -56,7 +56,7 @@ Gonet, **Sixt Rent A Car** için **3 katmanlı** bir Türkiye-ilki kampanyasın�
 
 2008'de Türkiye'de online + sosyal medyayı birlikte düşünebilen ajans sayısı çok azdı. Gonet:
 
-- **Google Ads'in Türkiye'deki ilk beta tester ajansıydı**
+- **Google Ads'in Türkiye'deki erken dönem beta tester ajanslarındandı**
 - **2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydı (bugünkü adıyla Google Partner)**
 - **Sosyal medyanın Türkiye'ye girdiği ilk yıllarda kampanya kurabilen sayılı ajanstan biri**
 

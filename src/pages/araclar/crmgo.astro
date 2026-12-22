@@ -26,9 +26,9 @@ const toplamBusinessPlusTekil =
 const toplamBusinessPlusPanel =
   crmgoBusinessPlusNet + rizagoBusinessPlus.panelAylikNetTl + aeoKurumsal.aylikNetTl;
 
-const title = 'CRMgo, MetriGO & RızaGo — Gonet One B2B Büyüme ve KVKK Uyum Platformu | Gonet';
+const title = 'CRMgo, MetriGO & RızaGo — Gonet One | Gonet';
 const description =
-  'Gerçek müşteri taleplerini bot ve testlerden ayıran CRMgo, sunucu kanıtlı reklam denetçisi MetriGO ve Reddet-sonrası kaçak çerez yakalayıcı RızaGo tek panelde.';
+  'Bot ve testleri eleyen CRMgo, gerçek CPA denetçisi MetriGO ve Reddet-sonrası kaçak çerez yakalayıcı RızaGo tek güvenli müşteri panelinde.';
 const url = `${SITE_URL}/araclar/crmgo`;
 
 const pageSchema = webpageSchema({
@@ -250,9 +250,11 @@ const paketSatirlari = [
         <span style="color:#ff0000">gerçek müşteri kanıtı.</span>
       </h1>
       <p class="text-xl text-slate-700 leading-relaxed max-w-3xl mb-10">
-        Reklam bütçenizin ne kadarının kırık dönüşüm etiketleri, bot şişirmeleri veya KVKK uyumu
-        dışındaki takip kodları nedeniyle boşa gittiğini görün. <strong>CRMgo</strong>,{' '}
-        <strong>MetriGO</strong> ve <strong>RızaGo</strong> tek müşteri panelinde çalışır.
+        Gonet One; kırık dönüşüm etiketleri, bot şişirmeleri ve KVKK uyumsuz takip kodları nedeniyle
+        boşa giden reklam bütçesini ölçen bütünleşik B2B platformudur. <strong>CRMgo</strong> gerçek
+        talepleri doğrular, <strong>MetriGO</strong> sunucu kanıtlı CPA hesabını çıkarır,{' '}
+        <strong>RızaGo</strong> ise Reddet-sonrası kaçak çerezleri yakalar; tüm modüller tek güvenli
+        müşteri panelinde çalışır.
       </p>
       <div class="flex flex-wrap gap-4 items-center">
         <a
@@ -270,8 +272,8 @@ const paketSatirlari = [
         </a>
       </div>
       <p class="mt-4 text-xs text-slate-700">
-        Tek mimari ürün vitrini: <code>gonet.com.tr/araclar/crmgo</code> · Tek güvenli giriş kapısı:{' '}
-        <code>panel.gonet.com.tr</code> (<code>__Host-panel_oturum</code> korumalı).
+        Tek mimari ürün vitrini: <a href="/araclar/crmgo" class="underline hover:text-black">gonet.com.tr/araclar/crmgo</a> · Tek güvenli giriş kapısı:{' '}
+        <a href="https://panel.gonet.com.tr" target="_blank" rel="noopener noreferrer" class="underline hover:text-black">panel.gonet.com.tr</a> (<code>__Host-panel_oturum</code> korumalı).
       </p>
     </div>
   </section>
@@ -316,7 +318,7 @@ const paketSatirlari = [
       <p class="md:hidden text-xs font-medium text-slate-700 mb-3" aria-hidden="true">
         Tüm kademeleri görmek için tabloyu yana kaydırın →
       </p>
-      <div class="overflow-x-auto border border-slate-300">
+      <div class="overflow-x-auto border border-slate-300" tabindex="0" role="region" aria-label="Gonet One ve modül paketleri karşılaştırma tablosu">
         <table class="w-full text-left border-collapse text-sm">
           <caption class="sr-only">
             Gonet One ve CRMgo, MetriGO, RızaGo, Görünürlük 4 kademeli paket tablosu
@@ -409,7 +411,7 @@ const paketSatirlari = [
           <p class="mt-4 text-slate-700 leading-relaxed">
             Tüm oturumlar ve kiracı verileri <a href="https://panel.gonet.com.tr/giris?urun=crmgo" class="underline">panel.gonet.com.tr</a> altında
             <code>__Host-panel_oturum</code> güvenlik politikasıyla korunur. Ürün inceleme ve modül
-            tanıtımları <code>gonet.com.tr/araclar/crmgo</code> sayfasında sunulur ve buradan
+            tanıtımları <a href="/araclar/crmgo" class="underline hover:text-black">gonet.com.tr/araclar/crmgo</a> sayfasında sunulur ve buradan
             doğrudan aynı tek güvenli müşteri paneli kapısına yönlendirilirsiniz.
           </p>
         </details>

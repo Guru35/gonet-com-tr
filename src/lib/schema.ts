@@ -128,7 +128,7 @@ export const organizationSchema = {
   // Lokasyon — DEPARK çalışma ofisi
   location: {
     '@type': 'Place',
-    name: 'Dokuz Eylül Teknopark (DEPARK)',
+    name: 'Dokuz Eylül Teknopark (DEPARK BAMBU)',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Adatepe Mah. DEÜ Tınaztepe Kampüsü',
@@ -137,9 +137,8 @@ export const organizationSchema = {
       addressCountry: 'TR',
     },
   },
-  // Google ödülleri — Türkiye Google Partner programının önde gelen ajanslarından biri olarak
+  // Doğrulanabilir Google ve sektör kilometre taşları (nötr ifade — P3-6)
   award: [
-    'Google\'dan birden fazla ajans ödülü (yıllar boyunca, çeşitli kategorilerde)',
     '2005–2017 arasında Google\'ın ajans programlarında sertifikalı iş ortağı (bugünkü adıyla Google Partner)',
     '2009 Google Agencies@Google Dublin — 30 ajans arasından Türkiye temsilcisi seçimi',
     'Google tarafından yayımlanan case study — MYvia inşaat kampanyası',
@@ -355,7 +354,6 @@ export const founderSchema = {
     'https://www.behance.net/GonetCompany',
   ],
   award: [
-    'Google ajans ödülleri (çoklu, yıllar boyunca)',
     '2009 Google Agencies@Google Dublin — 30 ajans arasından Türkiye temsilcisi',
     '2005–2017 arasında Google\'ın ajans programlarında sertifikalı iş ortağı (bugünkü adıyla Google Partner) (kurucu)',
   ],
@@ -502,6 +500,7 @@ export function articleSchema(opts: {
   category?: string;
   tags?: string[];
   image?: string;
+  wordCount?: number;
 }) {
   const url = opts.url || `${SITE_URL}/blog/${opts.slug}`;
   return {
@@ -519,6 +518,7 @@ export function articleSchema(opts: {
     image: opts.image ? { '@type': 'ImageObject', url: opts.image } : undefined,
     articleSection: opts.category,
     keywords: opts.tags?.join(', '),
+    ...(opts.wordCount && opts.wordCount > 0 ? { wordCount: Math.round(opts.wordCount) } : {}),
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   };
 }

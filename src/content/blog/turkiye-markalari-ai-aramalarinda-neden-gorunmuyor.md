@@ -39,7 +39,7 @@ infografikler:
     baslik: "Türkçe Ticari Sorgularda Görünürlük Boşlukları (36 Yanıt Üzerinden)"
     kaynak: "Otterly.ai Kasım 2026 İstem Dağılımı"
     ogeler:
-      - etiket: "AEO Görünürlük Denetimi (#1)"
+      - etiket: "AEO Görünürlük Denetimi (Sorgu #1)"
         deger: "9 alan adı atıfı"
         yuzde: 25
         vurgulu: true

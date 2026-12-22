@@ -43,8 +43,8 @@ Gonet, İZSU için **"Elimizi Suyun Altına Koyduk"** sosyal medya kampanyasın�
 
 İZSU kampanyası, Gonet'in kamu sektörü deneyimine eklendi. Diğer kamu + STK referansları:
 
-- **4 büyük siyasi parti** (AK Parti, CHP, MHP, İYİ Parti) — Türkiye'nin 4 partisiyle çalışan ilk ajans
-- **Dokuz Eylül Üniversitesi** — Avrupa'nın en büyük canlı uzaktan eğitim sistemi
+- **4 büyük siyasi parti** (AK Parti, CHP, MHP, İYİ Parti) — Türkiye'de bu 4 partiyle dijital altyapı çalışmış deneyimli ajans
+- **Dokuz Eylül Üniversitesi** — anlık 25.000 eşzamanlı kullanıcılı canlı uzaktan eğitim sistemi
 - **DEPARK (Dokuz Eylül Teknopark)** — danışmanlık + web sitesi
 - **Bir profesör** — kişisel dijital varlık yönetimi
 

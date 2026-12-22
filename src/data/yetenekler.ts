@@ -129,8 +129,8 @@ export const categories: Category[] = [
     emoji: '◇',
     intro:
       'WordPress\'ten Astro\'ya, monolitten edge-rendering\'a, klasik PHP\'den serverless\'a — ' +
-      'her ölçek ve her bütçe için altyapı kurabiliriz. Avrupa\'nın en büyüğü olan DEÜ Uzaktan ' +
-      'Eğitim Sistemi (anlık 25K kullanıcı) bizim altyapımız.',
+      'her ölçek ve her bütçe için altyapı kurabiliriz. DEÜ Uzaktan ' +
+      'Eğitim Sistemi (anlık 25K eşzamanlı kullanıcı) bizim altyapımız.',
     heroImage: '/yetenekler-images/web-gelistirme-altyapi/web-gelistirme-hero.jpg',
     skills: [
       { name: 'Astro 5 + Content Collections', level: 'Uzman', detail: 'Server Islands, View Transitions, content layer, edge runtime' },

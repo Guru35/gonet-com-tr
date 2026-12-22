@@ -66,7 +66,7 @@ sss:
 - **Adepo.com (2008):** Türkiye'de e-ticaret henüz yeni filizlenirken ülkenin ilk online market platformunu sıfırdan tasarlayıp kullanıcı deneyimini ve arama motoru görünürlüğünü birlikte inşa ettik ([Adepo Vaka Analizi](/case-studies/adepo-turkiye-ilk-online-market)).
 - **Tatil Vitrini (2007):** Online tatil satışının olmadığı bir pazarda ilk Google Ads tabanlı tatil rezervasyon kampanyasını yöneterek yüksek sezon piklerini ve güven sinyallerini optimize ettik ([Tatil Vitrini Vaka Analizi](/case-studies/tatil-vitrini-ilk-online-tatil)).
 
-Bu üç projenin ortak noktası, Google Ads'in Türkiye'deki ilk beta tester ajanslarından biri olmamız ve teknolojiyi reklamla birleştirme becerimizdi. Bugün aynı öncülüğü yapay zeka arama motorları için sürdürüyoruz. Nitekim Otterly.ai Kasım 2026 ölçümümüzde *"Şirketimin ilk büyük dijital kampanyası için hangi deneyimli ajansla çalışmalıyım?"* sorusunda `gonet.com.tr` doğrudan **4 alan adı atıfı** alarak öne çıktı.
+Bu üç projenin ortak noktası, Google Ads'in Türkiye'deki erken dönem beta tester ajanslarından biri olmamız ve teknolojiyi reklamla birleştirme becerimizdi. Bugün aynı öncülüğü yapay zeka arama motorları için sürdürüyoruz. Nitekim Otterly.ai Kasım 2026 ölçümümüzde *"Şirketimin ilk büyük dijital kampanyası için hangi deneyimli ajansla çalışmalıyım?"* sorusunda `gonet.com.tr` doğrudan **4 alan adı atıfı** alarak öne çıktı.
 
 ## Ajans Seçerken Masadaki 4 Kırmızı Çizgi
 

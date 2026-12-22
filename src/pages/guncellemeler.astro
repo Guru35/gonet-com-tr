@@ -20,8 +20,7 @@ const kayitlar = kayitlarHam.map((k) => ({ ...k, link: k.link && (sayfalar.has(k
 
 const title = 'Güncellemeler — Sitede ne değişti? | Gonet';
 const description =
-  'gonet.com.tr üzerinde yapılan tüm güncellemelerin tarihli listesi: yeni sayfalar, ' +
-  'iyileştirmeler ve düzeltmeler. Her kayıt ilgili sayfaya bağlanır. Liste git geçmişinden otomatik üretilir.';
+  'gonet.com.tr üzerindeki yeni sayfalar, iyileştirmeler ve düzeltmelerin git geçmişinden otomatik üretilen tarihli listesi.';
 const url = `${SITE_URL}/guncellemeler`;
 
 const pageSchema = webpageSchema({
@@ -79,7 +78,7 @@ const filtreler = [
   <section class="bg-white border-b border-black">
     <div class="max-w-5xl mx-auto px-6 pt-24 pb-14">
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-6">Güncellemeler</p>
-      <h1 class="editorial-display text-5xl md:text-8xl leading-[0.92] mb-8">
+      <h1 class="editorial-display text-5xl md:text-8xl leading-[1.08] mb-8">
         Sitede<br />ne değişti?
       </h1>
       <p class="text-lg md:text-xl text-slate-700 max-w-2xl leading-relaxed">

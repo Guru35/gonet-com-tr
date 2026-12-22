@@ -9,6 +9,7 @@ const CDN_ADRESLERI = [
   'https://cdn.jsdelivr.net/npm/wasm_vtracer@0.2.0',
   'https://unpkg.com/wasm_vtracer@0.2.0',
 ];
+const CDN_ZAMAN_ASIMI_MS = 15_000;
 
 export interface VektorAyarlari {
   colorMode: 'color' | 'binary';
@@ -33,12 +34,40 @@ interface YukluVTracer {
 let motorPromise: Promise<YukluVTracer> | null = null;
 let islemKuyrugu: Promise<void> = Promise.resolve();
 
+function zamanAsimliPromise<T>(soz: Promise<T>, ms: number, mesaj: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const zamanlayici = setTimeout(() => reject(new Error(mesaj)), ms);
+    soz.then(
+      (deger) => {
+        clearTimeout(zamanlayici);
+        resolve(deger);
+      },
+      (hata) => {
+        clearTimeout(zamanlayici);
+        reject(hata);
+      },
+    );
+  });
+}
+
 async function wasmModuluYukle(tabanUrl: string): Promise<YukluVTracer> {
   const bgUrl = `${tabanUrl}/wasm_vtracer_bg.js`;
   const wasmUrl = `${tabanUrl}/wasm_vtracer_bg.wasm`;
 
-  const bg = await import(/* @vite-ignore */ bgUrl);
-  const yanit = await fetch(wasmUrl);
+  const bg = await zamanAsimliPromise(
+    import(/* @vite-ignore */ bgUrl),
+    CDN_ZAMAN_ASIMI_MS,
+    `CDN modül yüklemesi zaman aşımına uğradı (${tabanUrl})`,
+  );
+
+  const controller = new AbortController();
+  const fetchTimer = setTimeout(() => controller.abort(), CDN_ZAMAN_ASIMI_MS);
+  let yanit: Response;
+  try {
+    yanit = await fetch(wasmUrl, { signal: controller.signal });
+  } finally {
+    clearTimeout(fetchTimer);
+  }
   if (!yanit.ok) {
     throw new Error(`WASM indirilemedi (${yanit.status}): ${wasmUrl}`);
   }

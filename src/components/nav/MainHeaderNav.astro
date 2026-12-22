@@ -187,11 +187,11 @@ function ogeListeSinifi(kok: NavKok): string {
                                     }`}
                                     {...(ogeAktif ? { 'aria-current': 'page' } : {})}
                                   >
-                                    <span class="flex items-center justify-between gap-2 text-sm font-semibold leading-snug">
+                                    <span class="flex items-center justify-between gap-3 text-sm font-semibold leading-snug">
                                       <span>{oge.label}</span>
                                       {oge.rozet && (
                                         <span
-                                          class={`shrink-0 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.15em] ${
+                                          class={`shrink-0 ml-1 px-2 py-0.5 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.15em] ${
                                             oge.oneCikan
                                               ? 'bg-accent-600 text-[#000000]'
                                               : 'border border-black text-black'
@@ -230,10 +230,10 @@ function ogeListeSinifi(kok: NavKok): string {
                           ? { 'aria-current': 'page' }
                           : {})}
                       >
-                        <span class="flex items-center justify-between gap-2 text-sm font-semibold leading-snug">
+                        <span class="flex items-center justify-between gap-3 text-sm font-semibold leading-snug">
                           <span>{paket.aksiyonlar.seoAnaliz.label}</span>
                           {paket.aksiyonlar.seoAnaliz.rozet && (
-                            <span class="shrink-0 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.15em] bg-accent-600 text-[#000000]">
+                            <span class="shrink-0 ml-1 px-2 py-0.5 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.15em] bg-accent-600 text-[#000000]">
                               {paket.aksiyonlar.seoAnaliz.rozet}
                             </span>
                           )}
@@ -357,7 +357,7 @@ function ogeListeSinifi(kok: NavKok): string {
   </nav>
 
   <!-- Alt çizgi — sol kenardan başlar, logo "Gonet" sağ kenarında biter -->
-  <div id="header-line" class="absolute bottom-0 left-0 h-px bg-black pointer-events-none" style="width:0"></div>
+  <div id="header-line" class="absolute bottom-0 left-0 h-px bg-black pointer-events-none z-10" style="width:0"></div>
 </header>
 
 <style>
@@ -406,11 +406,13 @@ function ogeListeSinifi(kok: NavKok): string {
   (function () {
     // 1. Logo alt çizgisi (#header-line) konumlama
     function updateHeaderLine() {
+      var headerEl = document.getElementById('site-header');
       var logo = document.getElementById('site-logo');
       var line = document.getElementById('header-line');
       if (!logo || !line) return;
       var r = logo.getBoundingClientRect();
-      line.style.width = r.right + 'px';
+      var baseLeft = headerEl ? headerEl.getBoundingClientRect().left : 0;
+      line.style.width = Math.max(0, Math.round(r.right - baseLeft)) + 'px';
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', updateHeaderLine);

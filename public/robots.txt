@@ -35,6 +35,10 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
+# Claude arama ve atıf botu
+User-agent: Claude-SearchBot
+Allow: /
+
 # ChatGPT Search — retrieval/atıf botu (eğitim botu GPTBot'tan ayrı)
 User-agent: OAI-SearchBot
 Allow: /
@@ -96,6 +100,10 @@ User-agent: FacebookBot
 Allow: /
 
 User-agent: Meta-ExternalAgent
+Allow: /
+
+# Meta canlı kullanıcı isteği ve atıf botu
+User-agent: Meta-ExternalFetcher
 Allow: /
 
 # ─────────────────────────────────────────────────────────────

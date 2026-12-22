@@ -4,9 +4,9 @@ import SesDesifreAraci from '../../components/araclar/ses-desifre-srt/SesDesifre
 import AracDonusumKancasi from '../../components/araclar/AracDonusumKancasi.astro';
 import { webpageSchema, faqSchema, ORG_ID, SITE_URL } from '../../lib/schema';
 
-const title = 'Ücretsiz Ses Deşifre ve SRT Altyazı Üretici — Tarayıcı İçi Whisper | Gonet';
+const title = 'Ücretsiz Ses Deşifre ve SRT Altyazı | Gonet';
 const description =
-  'Ses ve video dosyalarınızı sunucuya 0 bayt veri göndermeden doğrudan tarayıcınızda (WebGPU / WASM Whisper) Türkçe deşifre edin, zaman damgalarını düzenleyip .SRT, .VTT ve .TXT indirin.';
+  'Ses ve video kayıtlarını sunucuya yüklemeden tarayıcınızda (WebGPU/WASM Whisper) Türkçe deşifre edin; .SRT, .VTT ve .TXT olarak indirin.';
 const url = `${SITE_URL}/araclar/ses-desifre-srt`;
 
 const pageSchema = webpageSchema({
@@ -119,9 +119,11 @@ const ozellikKartlari = [
       </h1>
 
       <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
-        Türkçe ve çok dilli ses/video kayıtlarınızı saniyeler içinde zaman damgalı metne çevirin,
-        satırları düzenleyip <strong>.SRT, .VTT ve .TXT</strong> olarak indirin.
-        <strong>WebGPU / WASM</strong> motoru doğrudan tarayıcınızda çalışır.
+        Türkçe ve çok dilli ses/video kayıtlarınızı saniyeler içinde zaman damgalı metne çeviren
+        ücretsiz tarayıcı içi deşifre aracıdır. <strong>WebGPU / WASM</strong> motoru doğrudan
+        cihazınızda çalışır; ses dosyalarınız sunucuya yüklenmez ve üyelik gerekmez. Düzenlediğiniz
+        altyazıları <strong>.SRT, .VTT ve .TXT</strong> formatlarında anında indirip yayınlarda
+        kullanabilirsiniz.
       </p>
 
       <!-- Şeffaf KVKK Sıfır-Saklama Beyanı -->

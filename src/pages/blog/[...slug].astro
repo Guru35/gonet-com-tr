@@ -136,6 +136,20 @@ const currentIdx = allPosts.findIndex((p) => p.id === post.id);
 const nextPost = currentIdx >= 0 && currentIdx < allPosts.length - 1 ? allPosts[currentIdx + 1] : null;
 
 const url = `https://gonet.com.tr/blog/${post.id}`;
+function hesaplaKelimeSayisi(md: string): number {
+  const temiz = md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_~|`-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return temiz ? temiz.split(' ').filter(Boolean).length : 0;
+}
+const wordCount = hesaplaKelimeSayisi(post.body ?? '');
+
 const article = articleSchema({
   title: post.data.title,
   description: post.data.description,
@@ -146,6 +160,7 @@ const article = articleSchema({
   category: post.data.category,
   tags: post.data.tags,
   image: post.data.ogImage,
+  wordCount,
 });
 
 const breadcrumb = webpageSchema({
@@ -166,6 +181,7 @@ const breadcrumb = webpageSchema({
   description={post.data.description}
   canonical={url}
   ogImage={post.data.ogImage}
+  ogType="article"
   schemas={faqNode ? [article, breadcrumb, faqNode] : [article, breadcrumb]}
   noindex={post.data.draft}
 >

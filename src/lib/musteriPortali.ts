@@ -64,8 +64,14 @@ export interface PortalDurumSonucu {
   firsatlar: PortalDealOzeti[];
 }
 
-function kanonikPortalMesaji(kiraciId: string, musteriId: string, exp: number): string {
-  return `${kiraciId}:${musteriId}:${exp}`;
+function kanonikPortalMesaji(
+  kiraciId: string,
+  musteriId: string,
+  exp: number,
+  adSoyad?: string,
+): string {
+  // JSON dizi serileştirme ayırıcı enjeksiyonunu önler; adSoyad da imzaya dahil edilir.
+  return JSON.stringify(['gonet-portal-v2', kiraciId, musteriId, adSoyad ?? '', exp]);
 }
 
 function expMsCoz(exp: number): number {
@@ -103,7 +109,7 @@ export function oturumJetonuOlustur(
   const payloadB64 = Buffer.from(JSON.stringify(temizYuk), 'utf8').toString('base64url');
   const imza = crypto
     .createHmac('sha256', gizliAnahtar)
-    .update(kanonikPortalMesaji(temizYuk.kiraciId, temizYuk.musteriId, temizYuk.exp))
+    .update(kanonikPortalMesaji(temizYuk.kiraciId, temizYuk.musteriId, temizYuk.exp, temizYuk.adSoyad))
     .digest('hex');
   return `${payloadB64}.${imza}`;
 }
@@ -167,7 +173,7 @@ export function oturumJetonuDogrula(
 
   const beklenenImza = crypto
     .createHmac('sha256', gizliAnahtar)
-    .update(kanonikPortalMesaji(kiraciId, musteriId, exp))
+    .update(kanonikPortalMesaji(kiraciId, musteriId, exp, adSoyad))
     .digest('hex');
 
   if (!guvenliHexEslesirMi(beklenenImza, parcalar[1])) {

@@ -48,7 +48,7 @@ Gonet, **Temiz Mama** için Türkiye'nin ilk D2C online satış kampanyasını t
 
 2007'de Türkiye'de Google Ads, beta veya yeni özelliklerine erişimi olan ajans sayısı çok azdı. Gonet:
 
-- **Google Ads'in Türkiye'deki ilk beta tester ajansıydı**
+- **Google Ads'in Türkiye'deki erken dönem beta tester ajanslarındandı**
 - **2005–2017 arasında Google'ın ajans programlarında sertifikalı iş ortağıydı (bugünkü adıyla Google Partner)**
 - **2005–2017 Google Partner dönemi boyunca analitik ve dönüşüm ölçümüne dayalı optimizasyon disiplini** yürüttü
 

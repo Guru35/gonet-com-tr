@@ -78,7 +78,7 @@ Türk B2B pazarı için en kritik nokta: bu alan henüz büyük ölçüde boş. 
 - **Sentiment Score:** Modelin markayı nasıl sunduğu (lider mi, "alternatiflerden biri" mi, sorunlu mu).
 - **Citation Error Rate (CER):** Markayla ilgili yanıtların ne kadarının hatalı/eksik temsil içerdiği.
 
-Gonet bu metriği kendi üzerinde uyguladı ve örnek raporda açıkça paylaştı: kendi sitesinde Claude **SoM %20**, Citation Rate **%0** ve **Citation Error Rate %80** çıktı. Yani altyapı sınıfının en iyisi olmasına rağmen, marka henüz LLM ağırlıklarına doğru biçimde girmemişti. Hiçbir bulgu gizlenmedi — çünkü atıf ekonomisinde dürüst teşhis, satış argümanının kendisidir.
+Gonet bu metriği kendi üzerinde uyguladı ve örnek raporda açıkça paylaştı: kendi sitesinde Claude **SoM %20**, Citation Rate **%0** ve **Citation Error Rate %80** çıktı. Yani teknik altyapı güncel standartlara uygun olmasına rağmen, marka henüz LLM ağırlıklarına doğru biçimde girmemişti. Hiçbir bulgu gizlenmedi — çünkü atıf ekonomisinde dürüst teşhis, satış argümanının kendisidir.
 
 Gonet'in [AEO/GEO denetim hizmeti](https://gonet.com.tr/aeo-geo-denetimi) tam burada devreye giriyor: 5 katmanlı denetim (erişim → crawl → tech → içerik → researcher) markanızın citation surface'ini ölçer, SoM ve CER'i raporlar, ve atıf açığını kapatacak yol haritasını çıkarır. Sürecin nasıl işlediğini [örnek raporda](https://gonet.com.tr/aeo-geo-denetimi/ornek-rapor) — Gonet'in kendi açığını gösterdiği belgede — görebilirsiniz.
 
