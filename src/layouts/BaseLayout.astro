@@ -161,8 +161,9 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
          Klaro: kullanıcı kabul edene dek GTM YÜKLENMEZ (data-name pattern).
          GTM Container: GTM-PLNFNL — tüm tag'ler buradan yönetilir.
          ─────────────────────────────────────────────────────────── -->
-    <script is:inline define:vars={{ cfBeaconToken: CF_BEACON_TOKEN }}>
+    <script is:inline define:vars={{ cfBeaconToken: CF_BEACON_TOKEN, klaroLang: lang }}>
       window.gonetCfToken = cfBeaconToken;
+      window.gonetLang = klaroLang === 'en' ? 'en' : 'tr';
     </script>
     <script is:inline>
       // Kutu henüz karara bağlanmadıysa onun yüksekliğini baştan ayır: ilk ekran bağlantıları kutunun altında kalmaz, kutu görününce yerleşim kaymaz.
@@ -234,7 +235,7 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
         hideLearnMore: false,
         noticeAsModal: false,
         disablePoweredBy: true,
-        lang: 'tr',
+        lang: window.gonetLang === 'en' || document.documentElement.lang === 'en' ? 'en' : 'tr',
         translations: {
           tr: {
             consentModal: {
@@ -261,15 +262,65 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
               services: 'servis',
             },
             poweredBy: 'Gizlilik tercihleri',
+            ga4: {
+              title: 'Google Analytics 4',
+              description: 'Google (üçüncü taraf, ABD). Site kullanım istatistikleri. Google Tag Manager üzerinden yüklenir.',
+            },
+            yandex: {
+              title: 'Yandex Metrica',
+              description: 'Yandex (üçüncü taraf, Rusya). Oturum kaydı, tıklama haritası ve Yandex\'in reklam ölçümü. Google Tag Manager üzerinden yüklenir.',
+            },
+            cloudflare: {
+              title: 'Cloudflare Web Analytics',
+              description: 'Cloudflare (üçüncü taraf, ABD). Site kullanım istatistikleri. Google Tag Manager kullanmadan doğrudan yüklenir.',
+            },
+          },
+          en: {
+            consentModal: {
+              title: 'Cookie and Privacy Preferences',
+              description: 'gonet.com.tr loads the services below only with your consent; each service is listed by name, purpose, and third-party provider. Until you make a choice, consent defaults to denied (Google Consent Mode v2). You can change or withdraw your choice at any time via «Cookie settings» in the footer. <a href="/kvkk" hreflang="tr">Privacy notice (in Turkish)</a>',
+            },
+            consentNotice: {
+              description: 'We use analytics cookies only with your consent; these services do not load until you decide. <a href="/kvkk" hreflang="tr">Privacy notice (in Turkish)</a>',
+              learnMore: 'Preferences',
+            },
+            acceptAll: 'Accept all',
+            acceptSelected: 'Save selection',
+            decline: 'Decline all',
+            ok: 'Accept all',
+            purposes: {
+              analytics: { title: 'Analytics', description: 'Website usage statistics.' },
+              marketing: { title: 'Marketing', description: 'Advertising performance measurement and retargeting.' },
+            },
+            service: {
+              disableAll: { title: 'Disable all', description: 'Turns off all third-party services.' },
+            },
+            purposeItem: {
+              service: 'service',
+              services: 'services',
+            },
+            poweredBy: 'Privacy preferences',
+            ga4: {
+              title: 'Google Analytics 4',
+              description: 'Google (third party, USA). Website usage statistics. Loaded via Google Tag Manager only after consent.',
+            },
+            yandex: {
+              title: 'Yandex Metrica',
+              description: 'Yandex (third party, Russia). Session recording, click heatmaps, and Yandex advertising measurement. Loaded via Google Tag Manager only after consent.',
+            },
+            cloudflare: {
+              title: 'Cloudflare Web Analytics',
+              description: 'Cloudflare (third party, USA). Website usage statistics. Loaded directly without Google Tag Manager only after consent.',
+            },
           },
         },
         // Anahtar → servis: «Analitik» = ga4 + yandex (Google Tag Manager üzerinden) + cloudflare (doğrudan). Kapsayıcıda Ads etiketi yok → «Google Ads / DoubleClick» servisi kutuda listelenmez; «Pazarlama» grubu boş kalır.
+        // Not: Klaro 0.7.22 service.description alanını translations[lang][name].description önünde okur; çok dilli metin için düz description burada tutulmaz.
         services: [
           {
             name: 'ga4',
             title: 'Google Analytics 4',
             purposes: ['analytics'],
-            description: 'Google (üçüncü taraf, ABD). Site kullanım istatistikleri. Google Tag Manager üzerinden yüklenir.',
             cookies: [/^_ga/, /^_gid/, /^_fbp/, [/^_fbp/, '/', '.gonet.com.tr'], /^_fbc/, [/^_fbc/, '/', '.gonet.com.tr']], // _fbp/_fbc: eski ziyaretten kalmış kalıntı çerezler «Hepsini reddet»te silinir (QA ead49de)
             required: false,
             default: false,
@@ -279,7 +330,6 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
             name: 'yandex',
             title: 'Yandex Metrica',
             purposes: ['analytics'],
-            description: 'Yandex (üçüncü taraf, Rusya). Oturum kaydı, tıklama haritası ve Yandex\'in reklam ölçümü. Google Tag Manager üzerinden yüklenir.',
             cookies: [/^_ym/, /^yandexuid/, /^yabs-sid/],
             required: false,
             default: false,
@@ -289,7 +339,6 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
             name: 'cloudflare',
             title: 'Cloudflare Web Analytics',
             purposes: ['analytics'],
-            description: 'Cloudflare (üçüncü taraf, ABD). Site kullanım istatistikleri. Google Tag Manager kullanmadan doğrudan yüklenir.',
             cookies: [],
             required: false,
             default: false,
@@ -420,24 +469,25 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
     <script is:inline>
       (function () {
         function bagla() {
+          var isEn = document.documentElement.lang === 'en';
           var b = document.getElementById('cerez-ayarlari');
           if (b && !b.dataset.bagli) { b.dataset.bagli = '1'; b.addEventListener('click', function () { if (window.klaro && window.klaro.show) window.klaro.show(window.klaroConfig); }); }
           var n = document.getElementById('klaro-cookie-notice');
-          if (n) { n.removeAttribute('aria-labelledby'); n.setAttribute('aria-label', 'Çerez tercihleri'); }
+          if (n) { n.removeAttribute('aria-labelledby'); n.setAttribute('aria-label', isEn ? 'Cookie preferences' : 'Çerez tercihleri'); }
           var m = document.querySelector('#cookieScreen .cm-modal');
-          if (m && !m.getAttribute('aria-label')) { m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Çerez ve gizlilik tercihleri'); }
+          if (m && !m.getAttribute('aria-label')) { m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', isEn ? 'Cookie and privacy preferences' : 'Çerez ve gizlilik tercihleri'); }
           var l = document.querySelector('.klaro .cn-learn-more');
           if (l && l.getAttribute('role') !== 'button') l.setAttribute('role', 'button');
           var kh = n ? Math.round(n.getBoundingClientRect().height) : 0;
           if (n && kh) { document.documentElement.style.setProperty('--cerez-h', kh + 'px'); document.documentElement.setAttribute('data-cerez', ''); }
           else if (!n && window.klaro) { document.documentElement.style.removeProperty('--cerez-h'); document.documentElement.removeAttribute('data-cerez'); }
-          // Karar verildikten sonra Klaro tercih ekranında «Hepsini reddet» göstermiyor: geri çekme tek tıkla olsun.
+          // Karar verildikten sonra Klaro tercih ekranında «Hepsini reddet» / «Decline all» göstermiyor: geri çekme tek tıkla olsun.
           var ft = document.querySelector('#cookieScreen .cm-footer-buttons') || document.querySelector('#cookieScreen .cm-footer');
           if (ft && !ft.querySelector('.cn-decline') && window.klaro && window.klaro.getManager) {
             var r = document.createElement('button');
             r.type = 'button';
             r.className = 'cm-btn cm-btn-danger cn-decline';
-            r.textContent = 'Hepsini reddet';
+            r.textContent = isEn ? 'Decline all' : 'Hepsini reddet';
             r.addEventListener('click', function () {
               var mg = window.klaro.getManager(window.klaroConfig);
               mg.changeAll(false);
