@@ -24,7 +24,7 @@ const faqs = [
   {
     question: 'AI ajanlarınız müşteriyle doğrudan konuşur mu?',
     answer:
-      'Hayır. Müşteri görüşmeleri, teklif kararları ve nihai teslimat onayı kurucu Gökhan Kazancı’nın sorumluluğundadır. Herhangi bir dijital arayüzde bir AI asistanıyla etkileşime girerseniz bu durum her etkileşimin başında açıkça bildirilir.',
+      'Hayır. Müşteri görüşmeleri, teklif kararları ve nihai teslimat onayı kurucu Gökhan Kazancı’nın sorumluluğundadır. Herhangi bir dijital arayüzde bir AI asistanıyla etkileşime girerseniz bu durum AB Yapay Zekâ Yasası (EU AI Act) Madde 50 uyarınca her etkileşimin başında açıkça bildirilir.',
   },
   {
     question: 'Ajanlara neden insan adı verdiniz? Bu yanıltıcı değil mi?',
@@ -124,7 +124,7 @@ const gonetKadroMaddeleri = [
           href="/en/team"
           lang="en"
           hreflang="en"
-          class="min-h-[44px] inline-flex items-center px-4 border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text)] hover:bg-black hover:text-white transition-colors"
+          class="lang-switch-btn min-h-[44px] inline-flex items-center px-4 border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text)] transition-colors"
         >
           English
         </a>
@@ -143,6 +143,10 @@ const gonetKadroMaddeleri = [
         gelişim karneleriyle açıkça deklare ediyoruz. Hiçbir ajanımız insan taklidi yapmaz; her
         teslimat bağımsız kalite kontrolü ve kurucu onayıyla çıkar.
       </p>
+
+      <aside data-seffaf-ai-operator-beyani="true" class="mb-8 border-l-2 border-[var(--border)] pl-4 text-xs leading-relaxed text-[var(--text-secondary)] max-w-3xl">
+        <strong>AI Şeffaflığı:</strong> Bu sayfa, yazılı görev sınırları içinde açıkça deklare edilmiş Yapay Zekâ Ajanı desteğiyle hazırlanmıştır. Nihai inceleme ve onay yalnızca Kurucu ve Operatör <strong>Gökhan Kazancı</strong>’ya aittir.
+      </aside>
 
       <div class="mb-12">
         <a
@@ -301,14 +305,14 @@ const gonetKadroMaddeleri = [
         role="tablist"
         aria-label="Departmana göre AI ajanlarını filtrele"
         id="dept-tablist"
-        tabindex="0"
-        class="flex flex-nowrap overflow-x-auto gap-1 border-b border-[var(--border)]"
+        class="flex flex-nowrap overflow-x-auto gap-1 py-1 border-b border-[var(--border)]"
       >
         {departmanSayilari.map((dept, idx) => (
           <button
             type="button"
             role="tab"
             id={`tab-${dept.kod}`}
+            aria-controls="roster-grid"
             aria-selected={idx === 0 ? 'true' : 'false'}
             tabindex={idx === 0 ? '0' : '-1'}
             data-filter={dept.kod}
@@ -331,6 +335,8 @@ const gonetKadroMaddeleri = [
       <!-- Kart Izgarası -->
       <div
         id="roster-grid"
+        role="tabpanel"
+        aria-labelledby="tab-all"
         class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       >
         {UZMAN_AJANLAR.map((ajan) => <AjanKarti ajan={ajan} lang="tr" />)}
@@ -406,7 +412,7 @@ const gonetKadroMaddeleri = [
   <!-- Tek Dolu Kırmızı CTA -->
   <section class="bg-[var(--bg)] text-[var(--text)] py-16 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 lg:px-12 flex flex-col gap-6">
-      <h2 class="editorial-display text-[32px] lg:text-[52px] leading-[1.02] text-[var(--text-heading)] max-w-3xl">
+      <h2 class="editorial-display text-[32px] lg:text-[52px] leading-[1.08] text-[var(--text-heading)] max-w-3xl">
         Hibrit kadromuzla tanışmaya hazır mısınız?
       </h2>
       <p class="text-base lg:text-lg text-[var(--text-secondary)] max-w-2xl">
@@ -416,7 +422,7 @@ const gonetKadroMaddeleri = [
       <div>
         <a
           href="/iletisim"
-          class="team-primary-cta inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-accent-600 text-[#000000] hover:bg-black hover:text-white transition-colors font-semibold text-xs uppercase tracking-[0.2em]"
+          class="team-primary-cta inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-accent-600 text-[#000000] transition-colors font-semibold text-xs uppercase tracking-[0.2em]"
         >
           Hibrit kadromuzla projenizi konuşalım <span aria-hidden="true">&nbsp;→</span>
         </a>
@@ -441,12 +447,36 @@ const gonetKadroMaddeleri = [
     border-block-end: 3px solid #ff0000;
   }
 
-  #roster-grid article[data-dept][hidden] {
-    display: none;
+  #roster-grid :global(article[data-dept][hidden]) {
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .lang-switch-btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+
+  :global([data-theme="dark"]) .lang-switch-btn:hover {
+    background-color: #f2f2f2;
+    color: #0a0a0a;
+    border-color: #f2f2f2;
   }
 
   .team-primary-cta {
     box-shadow: none;
+  }
+
+  .team-primary-cta:hover {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  :global([data-theme="dark"]) .team-primary-cta:hover {
+    background-color: #ffffff;
+    color: #000000;
   }
 
   .faq-summary::-webkit-details-marker {
@@ -500,6 +530,7 @@ const gonetKadroMaddeleri = [
         tab.tabIndex = isSelected ? 0 : -1;
       }
 
+      grid.setAttribute('aria-labelledby', nextTab.id);
       nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
       if (moveFocus) {
