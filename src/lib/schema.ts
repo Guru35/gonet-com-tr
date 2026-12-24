@@ -687,7 +687,7 @@ export function teamPageSchema(
   const title =
     lang === 'tr'
       ? 'Ekibimiz — Tek İnsan Liderliği ve Şeffaf AI Ajan Kadrosu | Gonet'
-      : 'Team — Single Human Leadership & Transparent AI Roster | Gonet';
+      : 'Team — Human Leadership & 27 AI Agents | Gonet';
   const description =
     lang === 'tr'
       ? "Gonet'te her karar tek insan onayından geçer; üretimde 27 uzman yapay zekâ ajanı açık kimlik, görev sınırı ve gelişim karnesiyle çalışır."

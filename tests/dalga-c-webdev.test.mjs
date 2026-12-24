@@ -84,7 +84,7 @@ test('Dalga C-1: 5 araç bileşeninde SSS dışı <details> yok ve h1->h3 atlama
 
   const ekibimiz = oku('src/pages/ekibimiz.astro');
   assert.match(ekibimiz, /href="\/en\/team"\s+lang="en"/);
-  assert.match(ekibimiz, /id="dept-tablist"\s+tabindex="0"/);
+  assert.doesNotMatch(ekibimiz, /id="dept-tablist"[^>]*\btabindex="0"/);
 });
 
 test('Dalga C-1: HMAC ayırıcı çakışmasına dayanıklı ve adSoyad imzaya dahil', () => {
