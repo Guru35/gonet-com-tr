@@ -344,12 +344,12 @@ const breadcrumb = webpageSchema({
   </article>
 
   <!-- CTA — her blog post'a özel -->
-  <section class="editorial-section bg-white text-black py-32" style="--rule-top-x:18%;--rule-top-w:42%;--rule-bot-x:36%;--rule-bot-w:30%">
+  <section class="editorial-section bg-white text-black py-32 overflow-x-clip" style="--rule-top-x:18%;--rule-top-w:42%;--rule-bot-x:36%;--rule-bot-w:30%">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
       <p class="text-[10px] font-medium uppercase tracking-[0.4em] mb-10">
         {cta.eyebrow}
       </p>
-      <h2 class="editorial-display text-[12vw] lg:text-[8vw] xl:text-[120px] leading-[1.08] mb-10">
+      <h2 class="editorial-display text-[clamp(1.6rem,7.8vw,2.75rem)] sm:text-[10vw] lg:text-[8vw] xl:text-[120px] leading-[1.08] mb-10">
         {cta.h2a}<br />
         <span style="color: #ff0000;">{cta.h2b}</span>
       </h2>

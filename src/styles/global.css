@@ -438,6 +438,8 @@ body { padding-bottom: var(--cerez-h, 0px); }
 /* Blog post — paragraf cascade (her paragraf farklı boyut + farklı sol margin) */
 .prose-irregular {
   --p-base: clamp(1rem, 1.3vw, 1.15rem);
+  min-width: 0;
+  max-width: 100%;
 }
 .prose-irregular p {
   margin-bottom: 1.5em;
@@ -522,7 +524,21 @@ body { padding-bottom: var(--cerez-h, 0px); }
   font-size: clamp(0.9rem, 1.2vw, 1.05rem);
   border-collapse: collapse;
   width: 100%;
+  max-width: 100%;
   margin: 2em 0;
+}
+@media (max-width: 767px) {
+  .prose-irregular table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .prose-irregular h2,
+  .prose-irregular h3,
+  .prose-irregular p,
+  .prose-irregular li {
+    overflow-wrap: break-word;
+  }
 }
 .prose-irregular th, .prose-irregular td {
   border-bottom: 1px solid currentColor;
@@ -687,6 +703,15 @@ body { padding-bottom: var(--cerez-h, 0px); }
 .blog-viz ul li,
 .prose-irregular .blog-viz ul li {
   padding-left: 0;
+}
+
+/* VurguKutusu etiket kontrastı — açık temada #f8fafc üstünde #ff0000 (3.82:1) AA kalıyordu;
+   #b80000 ile 6.61:1 sağlanır, koyu temada --accent-strong (#ff2b2b / #1d1d1d = 4.52:1) korunur. */
+.vurgu-kutusu-etiket {
+  color: #b80000;
+}
+[data-theme="dark"] .vurgu-kutusu-etiket {
+  color: var(--accent-strong);
 }
 
 /* Beyaz metinlerde siyah halo görünmesin — koyu zeminde okunaksız olur */
