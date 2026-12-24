@@ -474,15 +474,19 @@ const alternateTrHref = alternates?.find((alt) => alt.lang.toLowerCase() === 'tr
           if (b && !b.dataset.bagli) { b.dataset.bagli = '1'; b.addEventListener('click', function () { if (window.klaro && window.klaro.show) window.klaro.show(window.klaroConfig); }); }
           var n = document.getElementById('klaro-cookie-notice');
           if (n) { n.removeAttribute('aria-labelledby'); n.setAttribute('aria-label', isEn ? 'Cookie preferences' : 'Çerez tercihleri'); }
-          var m = document.querySelector('#cookieScreen .cm-modal');
-          if (m && !m.getAttribute('aria-label')) { m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', isEn ? 'Cookie and privacy preferences' : 'Çerez ve gizlilik tercihleri'); }
+          var m = document.querySelector('#cookieScreen .cm-modal, .klaro .cm-modal');
+          if (m) {
+            m.setAttribute('role', 'dialog');
+            m.setAttribute('aria-modal', 'true');
+            m.setAttribute('aria-label', isEn ? 'Cookie and privacy preferences' : 'Çerez ve gizlilik tercihleri');
+          }
           var l = document.querySelector('.klaro .cn-learn-more');
           if (l && l.getAttribute('role') !== 'button') l.setAttribute('role', 'button');
           var kh = n ? Math.round(n.getBoundingClientRect().height) : 0;
           if (n && kh) { document.documentElement.style.setProperty('--cerez-h', kh + 'px'); document.documentElement.setAttribute('data-cerez', ''); }
           else if (!n && window.klaro) { document.documentElement.style.removeProperty('--cerez-h'); document.documentElement.removeAttribute('data-cerez'); }
           // Karar verildikten sonra Klaro tercih ekranında «Hepsini reddet» / «Decline all» göstermiyor: geri çekme tek tıkla olsun.
-          var ft = document.querySelector('#cookieScreen .cm-footer-buttons') || document.querySelector('#cookieScreen .cm-footer');
+          var ft = document.querySelector('#cookieScreen .cm-footer-buttons, .klaro .cm-footer-buttons') || document.querySelector('#cookieScreen .cm-footer, .klaro .cm-footer');
           if (ft && !ft.querySelector('.cn-decline') && window.klaro && window.klaro.getManager) {
             var r = document.createElement('button');
             r.type = 'button';

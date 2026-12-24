@@ -217,8 +217,38 @@
 [data-theme="dark"] .klaro .cookie-notice strong,
 [data-theme="dark"] .klaro .cm-modal p,
 [data-theme="dark"] .klaro .cm-modal strong,
-[data-theme="dark"] .klaro .cm-caption {
+[data-theme="dark"] .klaro .cm-caption,
+[data-theme="dark"] .klaro .cm-modal h1,
+[data-theme="dark"] .klaro .cm-modal h2,
+[data-theme="dark"] .klaro .cm-modal h3,
+[data-theme="dark"] .klaro .cm-modal .title,
+[data-theme="dark"] .klaro .cm-modal .cm-list-title,
+[data-theme="dark"] .klaro .cm-modal .cm-list-label,
+[data-theme="dark"] .klaro .cm-modal .cm-list-description,
+[data-theme="dark"] .klaro .cm-modal .cm-purpose,
+[data-theme="dark"] .klaro .cm-modal .cm-app-title,
+[data-theme="dark"] .klaro .cm-modal .cm-header,
+[data-theme="dark"] .klaro .cm-modal .cm-body,
+[data-theme="dark"] .klaro .cm-modal .cm-footer,
+[data-theme="dark"] .klaro .cm-modal label,
+[data-theme="dark"] .klaro .cm-modal span,
+[data-theme="dark"] .klaro .cm-modal .cm-caret,
+[data-theme="dark"] .klaro .cm-modal .hide {
+  color: #f0f0f0 !important;
+}
+[data-theme="dark"] .klaro .cm-modal .cm-list-description,
+[data-theme="dark"] .klaro .cm-modal .cm-body p {
   color: #e6e6e6 !important;
+}
+[data-theme="dark"] .klaro .cm-modal .cm-header,
+[data-theme="dark"] .klaro .cm-modal .cm-footer,
+[data-theme="dark"] .klaro .cm-modal .cm-body {
+  background-color: #161616 !important;
+  border-color: #2a2a2a !important;
+}
+[data-theme="dark"] .klaro .cm-modal .hide svg {
+  stroke: #f0f0f0 !important;
+  color: #f0f0f0 !important;
 }
 /* Klaro link/Tercihler — yeşil kaldırıldı, site link diline çevrildi (her iki tema) */
 .klaro .cm-link,

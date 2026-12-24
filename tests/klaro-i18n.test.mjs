@@ -61,3 +61,14 @@ test('EN /en/team: Klaro dili en, translations.en servis açıklamaları ve EN e
   assert.match(html, /window\.gonetLang\s*=\s*klaroLang\s*===\s*'en'\s*\?\s*'en'\s*:\s*'tr'/);
   assert.match(html, /window\.gonetRiza\s*=\s*function/);
 });
+
+test('Klaro modal erişilebilirlik seçicisi ve koyu tema kontrast kuralları', () => {
+  const layout = fs.readFileSync(path.resolve(process.cwd(), 'src/layouts/BaseLayout.astro'), 'utf8');
+  const css = fs.readFileSync(path.resolve(process.cwd(), 'src/styles/global.css'), 'utf8');
+
+  assert.match(layout, /document\.querySelector\('#cookieScreen \.cm-modal, \.klaro \.cm-modal'\)/, 'bagla() .klaro .cm-modal seçicisini kapsamalı');
+  assert.match(layout, /m\.setAttribute\('aria-modal',\s*'true'\)/, 'Modal aria-modal="true" almalı');
+  assert.match(css, /\[data-theme="dark"\]\s+\.klaro\s+\.cm-modal\s+h1/, 'Koyu tema modal h1 kontrast kuralı olmalı');
+  assert.match(css, /\[data-theme="dark"\]\s+\.klaro\s+\.cm-modal\s+\.cm-list-title/, 'Koyu tema modal servis başlığı kontrast kuralı olmalı');
+  assert.match(css, /\[data-theme="dark"\]\s+\.klaro\s+\.cm-modal\s+\.hide\s+svg/, 'Koyu tema modal kapatma ikonu kontrast kuralı olmalı');
+});
