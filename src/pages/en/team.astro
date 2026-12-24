@@ -11,7 +11,7 @@ import { teamPageSchema, faqSchema } from '../../lib/schema';
 
 const title = 'Team — Human Leadership & 27 AI Agents | Gonet';
 const description =
-  'Every deliverable at Gonet is approved by founder Gökhan Kazancı. Meet our 27 specialist AI agents with declared boundaries and growth levels.';
+  'Every deliverable at Gonet is approved by human founder Gökhan Kazancı. Meet our 27 specialist AI agents with declared boundaries and growth levels.';
 const url = 'https://gonet.com.tr/en/team';
 
 const alternates = [
@@ -61,7 +61,7 @@ const deliverySteps = [
     no: '01',
     title: 'Strategic Brief',
     description:
-      'The human founder sets goals and boundaries; CEO-G1 (AI Agent) structures task packages.',
+      'The human founder sets goals and boundaries; CEO-G1 (Kaan Demirsoy · AI Agent) structures task packages.',
   },
   {
     no: '02',
@@ -73,7 +73,7 @@ const deliverySteps = [
     no: '03',
     title: 'Independent Verification',
     description:
-      'QA-G1, Tester1-G1, and Legal Advisor (AI) audit outputs against evidence and compliance rules.',
+      'QA-G1 (Gizem Sertkaya · AI Agent), Tester1-G1 (Tamer Uslu · AI Agent), and Hukuk-Danismani-G1 (Meltem Akıncılar · Legal Advisor · AI Agent) audit outputs against evidence and compliance rules.',
   },
   {
     no: '04',
@@ -122,8 +122,9 @@ const gonetRosterItems = [
 
         <a
           href="/ekibimiz"
+          lang="tr"
           hreflang="tr"
-          class="min-h-[44px] inline-flex items-center px-4 border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text)] hover:bg-black hover:text-white transition-colors"
+          class="lang-switch-btn min-h-[44px] inline-flex items-center px-4 border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text)] transition-colors"
         >
           Türkçe
         </a>
@@ -302,13 +303,14 @@ const gonetRosterItems = [
         role="tablist"
         aria-label="Filter AI agents by department"
         id="dept-tablist"
-        class="flex flex-nowrap overflow-x-auto gap-1 border-b border-[var(--border)]"
+        class="flex flex-nowrap overflow-x-auto gap-1 py-1 border-b border-[var(--border)]"
       >
         {departmanSayilari.map((dept, idx) => (
           <button
             type="button"
             role="tab"
             id={`tab-${dept.kod}`}
+            aria-controls="roster-grid"
             aria-selected={idx === 0 ? 'true' : 'false'}
             tabindex={idx === 0 ? '0' : '-1'}
             data-filter={dept.kod}
@@ -331,6 +333,8 @@ const gonetRosterItems = [
       <!-- Agent Grid -->
       <div
         id="roster-grid"
+        role="tabpanel"
+        aria-labelledby="tab-all"
         class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       >
         {UZMAN_AJANLAR.map((ajan) => <AjanKarti ajan={ajan} lang="en" />)}
@@ -406,7 +410,7 @@ const gonetRosterItems = [
   <!-- Single Solid Red CTA -->
   <section class="bg-[var(--bg)] text-[var(--text)] py-16 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 lg:px-12 flex flex-col gap-6">
-      <h2 class="editorial-display text-[32px] lg:text-[52px] leading-[1.02] text-[var(--text-heading)] max-w-3xl">
+      <h2 class="editorial-display text-[32px] lg:text-[52px] leading-[1.08] text-[var(--text-heading)] max-w-3xl">
         Ready to work with a transparent hybrid team?
       </h2>
       <p class="text-base lg:text-lg text-[var(--text-secondary)] max-w-2xl">
@@ -416,7 +420,7 @@ const gonetRosterItems = [
       <div>
         <a
           href="mailto:gonet@gonet.com.tr?subject=Hybrid%20Team%20Project%20Inquiry%20(EN)"
-          class="team-primary-cta inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-accent-600 text-[#000000] hover:bg-black hover:text-white transition-colors font-semibold text-xs uppercase tracking-[0.2em]"
+          class="team-primary-cta inline-flex items-center justify-center min-h-[48px] px-7 py-3 bg-accent-600 text-[#000000] transition-colors font-semibold text-xs uppercase tracking-[0.2em]"
         >
           Email our founder in English <span aria-hidden="true">&nbsp;→</span>
         </a>
@@ -441,12 +445,36 @@ const gonetRosterItems = [
     border-block-end: 3px solid #ff0000;
   }
 
-  #roster-grid article[data-dept][hidden] {
-    display: none;
+  #roster-grid :global(article[data-dept][hidden]) {
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .lang-switch-btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+
+  :global([data-theme="dark"]) .lang-switch-btn:hover {
+    background-color: #f2f2f2;
+    color: #0a0a0a;
+    border-color: #f2f2f2;
   }
 
   .team-primary-cta {
     box-shadow: none;
+  }
+
+  .team-primary-cta:hover {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  :global([data-theme="dark"]) .team-primary-cta:hover {
+    background-color: #ffffff;
+    color: #000000;
   }
 
   .faq-summary::-webkit-details-marker {
@@ -500,6 +528,7 @@ const gonetRosterItems = [
         tab.tabIndex = isSelected ? 0 : -1;
       }
 
+      grid.setAttribute('aria-labelledby', nextTab.id);
       nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
       if (moveFocus) {

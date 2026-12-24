@@ -41,7 +41,7 @@ const SAYFALAR = [
   "/araclar/ses-temizleyici",
   "/araclar/kvkk-denetim",
 ];
-const GENISLIKLER = [320, 375, 1440];
+const GENISLIKLER = [320, 375, 390, 768, 1440];
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
